@@ -1,0 +1,209 @@
+[
+ {
+  "output": "audio/reload/ak_home.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the bolt rotating shut, pitched -25 % (9.384-9.534 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_home.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the carrier's steel face striking the trunnion, pitched -10 % (31.711-31.861 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_home.ogg",
+  "source": "foley/tight_door_lock_gs.wav",
+  "title": "Tight door lock (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tight_door_lock_(Gravity_Sound).wav",
+  "use": "the carrier slamming into battery, pitched -20 % (0.251-0.491 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_in.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the front lug into its recess, pitched -30 % (1.791-1.941 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_in.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the magazine rocked back onto the catch, pitched -30 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_in.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the catch snapping over the rear lug, pitched -30 % (41.333-41.493 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_land.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the bounce, pitched -50 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_land.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the polymer magazine striking the ground, pitched -35 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_land.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the ground under the magazine, pitched -20 % (0.502-0.662 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_landfull.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the loaded magazine striking the ground, pitched -48 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_landfull.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the cartridges settling, pitched -30 % (0.400-0.600 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_landfull.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the cartridges shifting inside, pitched -25 % (0.400-0.600 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_landfull.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the ground under the magazine, pitched -52 % (0.502-0.662 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_out.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the fresh magazine striking the old one, pitched -25 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_out.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the old magazine's lug unhooking, pitched -30 % (9.384-9.534 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pat.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the fingers on the handguard, pitched -50 % (36.924-37.074 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pouch.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "the magazine knocking the pouch mouth, pitched -38 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pouch.ogg",
+  "source": "foley/buckling_on_seatbelt_clattering.wav",
+  "title": "Buckling on seatbelt clattering.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckling_on_seatbelt_clattering.ogg",
+  "use": "two polymer magazines knocking, pitched -30 % (3.899-4.079 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pouch.ogg",
+  "source": "foley/jump_into_snow_gs.wav",
+  "title": "Jump into Snow (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jump_into_Snow_(Gravity_Sound).mp3",
+  "use": "the webbing and flap, pitched +25 % (0.130-0.530 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pouch.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the pouch flap's tab letting go, pitched -45 % (36.924-37.074 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pull.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the knob taken, the bolt unlocking, pitched -30 % (41.333-41.493 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_pull.ogg",
+  "source": "metal/metal_pole_hit_gs.wav",
+  "title": "Metal pole hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
+  "use": "the carrier on its rear stop, pitched +10 % (0.237-0.497 s of the file)"
+ },
+ {
+  "output": "audio/reload/ak_release.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the paddle pushed forward, pitched -25 % (48.411-48.511 s of the file)"
+ }
+]

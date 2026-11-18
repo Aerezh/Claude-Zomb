@@ -1,0 +1,52 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Grim Perimeter"
+config/description="A gloomy PS1-style wave survival shooter with physics-driven weapons and base building."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+Game="*res://scripts/autoload/game.gd"
+Art="*res://scripts/autoload/art.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
+Fx="*res://scripts/autoload/fx.gd"
+Net="*res://scripts/autoload/net.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="enemy"
+3d_physics/layer_4="buildable"
+3d_physics/layer_5="debris"
+3d_physics/layer_6="projectile"
+3d_physics/layer_7="trap"
+3d_physics/layer_8="small_debris"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=5
+
+[rendering]
+
+mesh_lod/lod_change/threshold_pixels=2.5
+
+limits/global_shader_variables/buffer_size=262144
+
+textures/canvas_textures/default_texture_filter=0
+anti_aliasing/quality/msaa_3d=0
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+lights_and_shadows/positional_shadow/atlas_size=2048

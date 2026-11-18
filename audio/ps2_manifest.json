@@ -1,0 +1,2021 @@
+{
+"reload/sawbow_whirr.ogg": {
+"sig": "14478:1794950276",
+"store": 22050,
+"loop": true,
+"chain": 2
+},
+"laser/laser_loop.ogg": "122458:1794761992",
+"laser/laser_start.ogg": "22517:1794761992",
+"laser/laser_stop.ogg": "20244:1794761992",
+"ambience/furnace_loop.ogg": {
+"sig": "599944:1794950297",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"forest/forest_wind.ogg": {
+"sig": "804980:1794950314",
+"store": 32000,
+"loop": true,
+"chain": 2
+},
+"factory/blast_hum.ogg": {
+"sig": "53365:1794950319",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"factory/crucible.ogg": {
+"sig": "42951:1794950319",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"factory/factory_loop.ogg": {
+"sig": "256068:1794950321",
+"store": 22050,
+"loop": true,
+"chain": 2
+},
+"mine/wind_loop.ogg": {
+"sig": "963868:1794950335",
+"store": 22050,
+"loop": true,
+"chain": 2
+},
+"sfx/embers.ogg": {
+"sig": "51124:1794950337",
+"store": 22050,
+"loop": true,
+"chain": 2
+},
+"sfx/flies.ogg": {
+"sig": "41904:1794950338",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"sfx/wind.ogg": {
+"sig": "189852:1794950342",
+"store": 22050,
+"loop": true,
+"chain": 2
+},
+"guns/ak_0.wav": {
+"sig": "36386:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/ak_1.wav": {
+"sig": "35322:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/ak_2.wav": {
+"sig": "35836:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/elephant_0.wav": {
+"sig": "90232:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/elephant_1.wav": {
+"sig": "92170:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/elephant_2.wav": {
+"sig": "92076:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/finest_0.wav": {
+"sig": "89104:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/finest_1.wav": {
+"sig": "89472:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/finest_2.wav": {
+"sig": "89720:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/gl_0.wav": {
+"sig": "45618:1795035692",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/gl_1.wav": {
+"sig": "46450:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/gl_2.wav": {
+"sig": "46636:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/m16_0.wav": {
+"sig": "28890:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/m16_1.wav": {
+"sig": "28890:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/m16_2.wav": {
+"sig": "28292:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/mg_0.wav": {
+"sig": "36058:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/mg_1.wav": {
+"sig": "36940:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/mg_2.wav": {
+"sig": "36744:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/pistol_0.wav": {
+"sig": "31916:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/pistol_1.wav": {
+"sig": "33314:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/pistol_2.wav": {
+"sig": "33428:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/revolver_0.wav": {
+"sig": "60088:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/revolver_1.wav": {
+"sig": "63116:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/revolver_2.wav": {
+"sig": "63746:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/rifle_0.wav": {
+"sig": "26476:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/rifle_1.wav": {
+"sig": "27634:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/rifle_2.wav": {
+"sig": "28036:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/rpg_0.wav": {
+"sig": "82264:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/rpg_1.wav": {
+"sig": "79410:1795035693",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/rpg_2.wav": {
+"sig": "83712:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/sentry_0.wav": {
+"sig": "24628:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/sentry_1.wav": {
+"sig": "24284:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/sentry_2.wav": {
+"sig": "25554:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/shotgun_0.wav": {
+"sig": "71700:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/shotgun_1.wav": {
+"sig": "71732:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"guns/shotgun_2.wav": {
+"sig": "70944:1795035694",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"reload/ak_home.wav": {
+"sig": "15764:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_in.wav": {
+"sig": "17454:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_land.wav": {
+"sig": "13800:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_landfull.wav": {
+"sig": "15304:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_out.wav": {
+"sig": "9814:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_pat.wav": {
+"sig": "16178:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_pouch.wav": {
+"sig": "19726:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_pull.wav": {
+"sig": "21416:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/ak_release.wav": {
+"sig": "6994:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_belt.wav": {
+"sig": "17468:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_close.wav": {
+"sig": "14996:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_eject1.wav": {
+"sig": "19402:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_extract.wav": {
+"sig": "22282:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_load1.wav": {
+"sig": "12220:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_load2.wav": {
+"sig": "12688:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/elephant_open.wav": {
+"sig": "23218:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/finest_case.wav": {
+"sig": "31366:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/finest_gate.wav": {
+"sig": "6500:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/finest_rod.wav": {
+"sig": "20700:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/finest_round.wav": {
+"sig": "19268:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/finest_shut.wav": {
+"sig": "9824:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/finest_turn.wav": {
+"sig": "19550:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_detent.wav": {
+"sig": "9936:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_drop.wav": {
+"sig": "13766:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_in.wav": {
+"sig": "12972:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_latch.wav": {
+"sig": "8056:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_lever.wav": {
+"sig": "30126:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_out.wav": {
+"sig": "20394:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_rack.wav": {
+"sig": "42328:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/laser_release.wav": {
+"sig": "16020:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_in.wav": {
+"sig": "19936:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_land.wav": {
+"sig": "16446:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_landfull.wav": {
+"sig": "14210:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_out.wav": {
+"sig": "15486:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_pat.wav": {
+"sig": "12064:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_pouch.wav": {
+"sig": "23158:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_release.wav": {
+"sig": "6988:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/m16_slap.wav": {
+"sig": "11960:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_drop.wav": {
+"sig": "16050:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_enter.wav": {
+"sig": "12300:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_grip.wav": {
+"sig": "12192:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_land.wav": {
+"sig": "24814:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_landfull.wav": {
+"sig": "14352:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_out.wav": {
+"sig": "9348:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_pouch.wav": {
+"sig": "13646:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_release.wav": {
+"sig": "6842:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/pistol_seat.wav": {
+"sig": "6114:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_case.wav": {
+"sig": "26298:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_close.wav": {
+"sig": "8524:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_drop.wav": {
+"sig": "22514:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_eject.wav": {
+"sig": "16122:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_insert.wav": {
+"sig": "14078:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_open.wav": {
+"sig": "17570:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_pouch.wav": {
+"sig": "22510:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/revolver_twist.wav": {
+"sig": "8878:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_cloth.wav": {
+"sig": "19690:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_home.wav": {
+"sig": "10778:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_hook.wav": {
+"sig": "10970:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_land.wav": {
+"sig": "17056:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_landfull.wav": {
+"sig": "14920:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_latch.wav": {
+"sig": "7470:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_pat.wav": {
+"sig": "12012:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_pouch.wav": {
+"sig": "21536:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_pull.wav": {
+"sig": "6834:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_seat.wav": {
+"sig": "11780:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_seathard.wav": {
+"sig": "11724:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rifle_unhook.wav": {
+"sig": "19054:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_cap.wav": {
+"sig": "5890:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_capland.wav": {
+"sig": "14624:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_clock.wav": {
+"sig": "11380:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_cock.wav": {
+"sig": "11358:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_grab.wav": {
+"sig": "26760:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_insert.wav": {
+"sig": "30310:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_safe.wav": {
+"sig": "6266:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/rpg_seat.wav": {
+"sig": "9338:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_clang.wav": {
+"sig": "56542:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_cut.wav": {
+"sig": "20690:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_draw.wav": {
+"sig": "37864:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_fire.wav": {
+"sig": "27282:1794962339",
+"store": 24000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_grab.wav": {
+"sig": "24580:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_home.wav": {
+"sig": "17452:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_hook.wav": {
+"sig": "12134:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_latch.wav": {
+"sig": "9814:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_lay.wav": {
+"sig": "15606:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/sawbow_stirrup.wav": {
+"sig": "11414:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/shotgun_back.wav": {
+"sig": "11252:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/shotgun_carrier.wav": {
+"sig": "9422:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/shotgun_close.wav": {
+"sig": "15046:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/shotgun_pump.wav": {
+"sig": "25160:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/shotgun_release.wav": {
+"sig": "8584:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/shotgun_shell.wav": {
+"sig": "9118:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/sblink_0.wav": {
+"sig": "73356:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/sblink_1.wav": {
+"sig": "82796:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/sblink_2.wav": {
+"sig": "66634:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/shiss_0.wav": {
+"sig": "69414:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/shiss_1.wav": {
+"sig": "77676:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/swhisper_0.wav": {
+"sig": "115462:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/swhisper_1.wav": {
+"sig": "136942:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/swhisper_2.wav": {
+"sig": "98462:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/swhisper_3.wav": {
+"sig": "123204:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zdeath_0.wav": {
+"sig": "97732:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zdeath_1.wav": {
+"sig": "85898:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zdeath_2.wav": {
+"sig": "74576:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zmoan_0.wav": {
+"sig": "139138:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zmoan_1.wav": {
+"sig": "99456:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zmoan_2.wav": {
+"sig": "134694:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zmoan_3.wav": {
+"sig": "148380:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zmoan_4.wav": {
+"sig": "133726:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zmoan_5.wav": {
+"sig": "142822:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zpain_0.wav": {
+"sig": "33610:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zpain_1.wav": {
+"sig": "30170:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zpain_2.wav": {
+"sig": "35446:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zpain_3.wav": {
+"sig": "41846:1794962339",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zroar_0.wav": {
+"sig": "114674:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zroar_1.wav": {
+"sig": "106822:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zshriek_0.wav": {
+"sig": "73504:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zshriek_1.wav": {
+"sig": "56464:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zshriek_2.wav": {
+"sig": "74746:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zsnarl_0.wav": {
+"sig": "59686:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zsnarl_1.wav": {
+"sig": "54002:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zsnarl_2.wav": {
+"sig": "65688:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"zombie/zsnarl_3.wav": {
+"sig": "61760:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/clank_0.wav": {
+"sig": "98724:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/clank_1.wav": {
+"sig": "104918:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/clank_2.wav": {
+"sig": "90746:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/clank_3.wav": {
+"sig": "96152:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/grind_0.wav": {
+"sig": "146096:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/grind_1.wav": {
+"sig": "182214:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/grind_2.wav": {
+"sig": "158446:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/grind_3.wav": {
+"sig": "153750:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/grind_4.wav": {
+"sig": "152296:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/grind_5.wav": {
+"sig": "184940:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/strain_0.wav": {
+"sig": "166196:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/strain_1.wav": {
+"sig": "185836:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"ambience/strain_2.wav": {
+"sig": "174696:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/creak_0.wav": {
+"sig": "170880:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/creak_1.wav": {
+"sig": "150680:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/creak_2.wav": {
+"sig": "170260:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/creak_3.wav": {
+"sig": "172284:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/crow_0.wav": {
+"sig": "121906:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/crow_1.wav": {
+"sig": "110628:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/crow_2.wav": {
+"sig": "152542:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/crow_3.wav": {
+"sig": "90626:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/crow_4.wav": {
+"sig": "63354:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/gust_0.wav": {
+"sig": "708672:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/gust_1.wav": {
+"sig": "525560:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/gust_2.wav": {
+"sig": "574268:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"forest/gust_3.wav": {
+"sig": "714112:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"factory/steam_0.wav": {
+"sig": "87706:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"factory/steam_1.wav": {
+"sig": "102656:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"factory/steam_2.wav": {
+"sig": "76622:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/creak_0.wav": {
+"sig": "172836:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/creak_1.wav": {
+"sig": "138076:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/creak_2.wav": {
+"sig": "191788:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/creak_3.wav": {
+"sig": "149244:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/drip_0.wav": {
+"sig": "70254:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/drip_1.wav": {
+"sig": "70012:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/drip_2.wav": {
+"sig": "82302:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/drip_3.wav": {
+"sig": "70106:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/howl_0.wav": {
+"sig": "323732:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/howl_1.wav": {
+"sig": "300556:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/howl_2.wav": {
+"sig": "344204:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/howl_3.wav": {
+"sig": "306680:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/pebble_0.wav": {
+"sig": "84510:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/pebble_1.wav": {
+"sig": "81066:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/pebble_2.wav": {
+"sig": "94504:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/rockfall_far_0.wav": {
+"sig": "224924:1794962340",
+"store": 11025,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/rockfall_far_1.wav": {
+"sig": "265216:1794962340",
+"store": 11025,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/rockfall_far_2.wav": {
+"sig": "266988:1794962340",
+"store": 11025,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/rockfall_near_0.wav": {
+"sig": "176520:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/rockfall_near_1.wav": {
+"sig": "173762:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/rockfall_near_2.wav": {
+"sig": "183556:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/whisper_0.wav": {
+"sig": "174756:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/whisper_1.wav": {
+"sig": "157964:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"mine/whisper_2.wav": {
+"sig": "192172:1794962340",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/bad.wav": {
+"sig": "23686:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/break.wav": {
+"sig": "92126:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/build.wav": {
+"sig": "15710:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/buy.wav": {
+"sig": "25018:1794962340",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/clear.wav": {
+"sig": "402492:1794962340",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/click.wav": {
+"sig": "3164:1794962340",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/door.wav": {
+"sig": "74302:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/empty.wav": {
+"sig": "2628:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/explosion.wav": {
+"sig": "131764:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/good.wav": {
+"sig": "16048:1794962340",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/headshot.wav": {
+"sig": "15014:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/hit.wav": {
+"sig": "11982:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/hurt.wav": {
+"sig": "27282:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/perfect.wav": {
+"sig": "28820:1794962340",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/reload.wav": {
+"sig": "20316:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/shell.wav": {
+"sig": "9562:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/step.wav": {
+"sig": "12448:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/swipe.wav": {
+"sig": "14860:1794962340",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"sfx/wave.wav": {
+"sig": "382680:1794962340",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"flamer/flamer_dry.wav": {
+"sig": "62864:1795034023",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"flamer/flamer_ignite.wav": {
+"sig": "215084:1795034021",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"flamer/flamer_relight.wav": {
+"sig": "32780:1795034022",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"flamer/flamer_stop.wav": {
+"sig": "40180:1795027990",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"flamer/flamer_vent.wav": {
+"sig": "51916:1795027990",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"lich/lich_bones_0.wav": {
+"sig": "53266:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_bones_1.wav": {
+"sig": "47968:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_bones_2.wav": {
+"sig": "62718:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_crackle_0.wav": {
+"sig": "102444:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_crackle_1.wav": {
+"sig": "102444:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_crackle_2.wav": {
+"sig": "102444:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_crackle_3.wav": {
+"sig": "102444:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_death_0.wav": {
+"sig": "179500:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_enter_0.wav": {
+"sig": "128044:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_hurt_0.wav": {
+"sig": "31336:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_hurt_1.wav": {
+"sig": "26140:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_hurt_2.wav": {
+"sig": "36350:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_hurt_3.wav": {
+"sig": "28372:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_laugh_0.wav": {
+"sig": "67244:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_laugh_1.wav": {
+"sig": "86444:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_laugh_2.wav": {
+"sig": "105644:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_laugh_3.wav": {
+"sig": "124844:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_rise_0.wav": {
+"sig": "58816:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_rise_1.wav": {
+"sig": "70136:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_rise_2.wav": {
+"sig": "58540:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_rise_3.wav": {
+"sig": "72780:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_summon_0.wav": {
+"sig": "128044:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_summon_1.wav": {
+"sig": "128044:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_unbind_0.wav": {
+"sig": "32196:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_unbind_1.wav": {
+"sig": "27464:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_unbind_2.wav": {
+"sig": "38680:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_whoosh_0.wav": {
+"sig": "28040:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_whoosh_1.wav": {
+"sig": "24308:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"lich/lich_whoosh_2.wav": {
+"sig": "32712:1794986589",
+"store": 32000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_aaah.wav": {
+"sig": "220728:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_agony.wav": {
+"sig": "208144:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_cries.wav": {
+"sig": "281436:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_help.wav": {
+"sig": "241732:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_no_no.wav": {
+"sig": "244452:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_nooo.wav": {
+"sig": "207768:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"screams/scream_why.wav": {
+"sig": "194144:1794986589",
+"store": 16000,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_clamp.wav": {
+"sig": "11992:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_in.wav": {
+"sig": "12102:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_land.wav": {
+"sig": "20130:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_lock.wav": {
+"sig": "17288:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_out.wav": {
+"sig": "13158:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_pilot.wav": {
+"sig": "29392:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_pouch.wav": {
+"sig": "26318:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_prime.wav": {
+"sig": "14622:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_shut.wav": {
+"sig": "12850:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"reload/flamer_twist.wav": {
+"sig": "27628:1794986589",
+"store": 22050,
+"loop": false,
+"chain": 2,
+"via": "ogg"
+},
+"flamer/flamer_rumble.wav": {
+"sig": "160712:1795034024",
+"store": 24000,
+"loop": false,
+"chain": 2
+},
+"flamer/flamer_loop.ogg": {
+"sig": "37676:1795027990",
+"store": 24000,
+"loop": true,
+"chain": 2
+},
+"helios/helios_sub_loop.ogg": {
+"sig": "27357:1795028860",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"helios/helios_sub_start.wav": {
+"sig": "60844:1795028860",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"helios/helios_sub_stop.wav": {
+"sig": "61448:1795028878",
+"store": 16000,
+"loop": false,
+"chain": 2
+}
+}

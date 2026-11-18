@@ -1,0 +1,371 @@
+[
+ {
+  "output": "audio/sfx/break.ogg",
+  "source": "metal/wws_emptyingsteelscrapfromatruck.wav",
+  "title": "WWS Emptyingsteelscrapfromatruck.ogg",
+  "author": "Work With Sounds / Technical Museum of Slovenia",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Emptyingsteelscrapfromatruck.ogg",
+  "use": "the debris: steel scrap tumbling, fading over 1.2 s (31.000-32.400 s of the file)"
+ },
+ {
+  "output": "audio/sfx/break.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "splinters: three bright snaps (1.900-2.500 s of the file)"
+ },
+ {
+  "output": "audio/sfx/break.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the low boom under the crash (2.700-2.950 s of the file)"
+ },
+ {
+  "output": "audio/sfx/break.ogg",
+  "source": "wood/slam_closet_door_gs.wav",
+  "title": "Slam closet door (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Slam_closet_door_(Gravity_Sound).wav",
+  "use": "the crash: the slam, pitched 0.75x (0.680-1.300 s of the file)"
+ },
+ {
+  "output": "audio/sfx/break.ogg",
+  "source": "wood/wws_fellingachristmastree.wav",
+  "title": "WWS FellingaChristmastree.ogg",
+  "author": "Work With Sounds / Technical Museum of Slovenia",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_FellingaChristmastree.ogg",
+  "use": "the wood crack: the trunk giving way (33.980-34.400 s of the file)"
+ },
+ {
+  "output": "audio/sfx/build.ogg",
+  "source": "metal/wws_blacksmith8217sanvil.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "the metal edge: an anvil strike pitched 0.5x, damped (16.500-16.800 s of the file)"
+ },
+ {
+  "output": "audio/sfx/build.ogg",
+  "source": "metal/wws_emptyingsteelscrapfromatruck.wav",
+  "title": "WWS Emptyingsteelscrapfromatruck.ogg",
+  "author": "Work With Sounds / Technical Museum of Slovenia",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Emptyingsteelscrapfromatruck.ogg",
+  "use": "the rattle after the knock: loose steel scrap (39.530-39.800 s of the file)"
+ },
+ {
+  "output": "audio/sfx/build.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the knock: one hollow wooden knock, pitched 0.7x (3.180-3.320 s of the file)"
+ },
+ {
+  "output": "audio/sfx/build.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the thud: a low log knock's boom pitched up 1.7x (2.700-2.860 s of the file)"
+ },
+ {
+  "output": "audio/sfx/door.ogg",
+  "source": "foley/tight_door_lock_gs.wav",
+  "title": "Tight door lock (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tight_door_lock_(Gravity_Sound).wav",
+  "use": "the latch catching on the thump (0.300-0.600 s of the file)"
+ },
+ {
+  "output": "audio/sfx/door.ogg",
+  "source": "wood/slam_closet_door_gs.wav",
+  "title": "Slam closet door (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Slam_closet_door_(Gravity_Sound).wav",
+  "use": "the wooden body of the thump: the slam, pitched 0.85x (0.680-1.400 s of the file)"
+ },
+ {
+  "output": "audio/sfx/door.ogg",
+  "source": "wood/squeaky_door.wav",
+  "title": "Squeaky door.ogg",
+  "author": "leonmire",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Squeaky_door.ogg",
+  "use": "the creak and the door's own thump: its dense stick-slip stretch, pitched 0.88x (6.610-7.300 s of the file)"
+ },
+ {
+  "output": "audio/sfx/embers.ogg",
+  "source": "fire/dry_grass_burning_in_open_fireplace.wav",
+  "title": "Dry grass burning in open fireplace.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+  "use": "the soft hiss (high-passed 2 kHz) (4.000-9.800 s of the file)"
+ },
+ {
+  "output": "audio/sfx/embers.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "crackles and pops (high-passed 1.5 kHz: no roar) (12.000-17.800 s of the file)"
+ },
+ {
+  "output": "audio/sfx/flies.ogg",
+  "source": "insects/hummel_bee.wav",
+  "title": "Hummel bee.ogg",
+  "author": "soerena",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hummel_bee.ogg",
+  "use": "fly voice 1: the bee's buzz pitched 1.12x with a slow wander (16.200-25.024 s of the file)"
+ },
+ {
+  "output": "audio/sfx/flies.ogg",
+  "source": "insects/hummel_bee.wav",
+  "title": "Hummel bee.ogg",
+  "author": "soerena",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hummel_bee.ogg",
+  "use": "fly voice 2: the bee's buzz pitched 1.25x with a slow wander (19.000-28.825 s of the file)"
+ },
+ {
+  "output": "audio/sfx/flies.ogg",
+  "source": "insects/hummel_bee.wav",
+  "title": "Hummel bee.ogg",
+  "author": "soerena",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hummel_bee.ogg",
+  "use": "fly voice 3: the bee's buzz pitched 1.33x with a slow wander (30.500-40.941 s of the file)"
+ },
+ {
+  "output": "audio/sfx/flies.ogg",
+  "source": "insects/hummel_bee.wav",
+  "title": "Hummel bee.ogg",
+  "author": "soerena",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hummel_bee.ogg",
+  "use": "fly voice 4: the bee's buzz pitched 1.40x with a slow wander (2.200-13.180 s of the file)"
+ },
+ {
+  "output": "audio/sfx/headshot.ogg",
+  "source": "impacts/slime_wet_smacking.wav",
+  "title": "Slime wet smacking.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Slime_wet_smacking.ogg",
+  "use": "splatter drops: six different wet clicks scattered over 30-180 ms (1.500-2.520 s of the file)"
+ },
+ {
+  "output": "audio/sfx/headshot.ogg",
+  "source": "impacts/stab_damage_monster_gs.wav",
+  "title": "Stab Damage (Monster) (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stab_Damage_(Monster)_(Gravity_Sound).mp3",
+  "use": "the splatter's squish, pitched 1.2x (0.360-0.660 s of the file)"
+ },
+ {
+  "output": "audio/sfx/headshot.ogg",
+  "source": "impacts/watermelon_hit_gs.wav",
+  "title": "Watermelon hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Watermelon_hit_(Gravity_Sound).wav",
+  "use": "the hollow pop: the hit, high-passed 100 Hz (0.850-1.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/headshot.ogg",
+  "source": "impacts/watermelon_smack_gs.wav",
+  "title": "Watermelon smack (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Watermelon_smack_(Gravity_Sound).wav",
+  "use": "the wet crack under the pop (0.780-1.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/headshot.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "the bone snap: one dry snap (3.490-3.580 s of the file)"
+ },
+ {
+  "output": "audio/sfx/headshot.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "the bright edge of the crack: a second, brighter snap (2.130-2.200 s of the file)"
+ },
+ {
+  "output": "audio/sfx/hit.ogg",
+  "source": "impacts/hard_punch_flesh_gs.wav",
+  "title": "Hard Punch Flesh (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hard_Punch_Flesh_(Gravity_Sound).mp3",
+  "use": "the thud (first 30 ms): the punch, high-passed 90 Hz (0.050-0.400 s of the file)"
+ },
+ {
+  "output": "audio/sfx/hit.ogg",
+  "source": "impacts/punch_gut_gs.wav",
+  "title": "Punch Gut (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Punch_Gut_(Gravity_Sound).mp3",
+  "use": "the body under the thud: a gut punch pitched up 3x (its 35 Hz boom to ~100-200 Hz) (0.050-0.400 s of the file)"
+ },
+ {
+  "output": "audio/sfx/hit.ogg",
+  "source": "impacts/stab_damage_monster_gs.wav",
+  "title": "Stab Damage (Monster) (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stab_Damage_(Monster)_(Gravity_Sound).mp3",
+  "use": "the squelch tail: its wet squish (0.360-0.600 s of the file)"
+ },
+ {
+  "output": "audio/sfx/hit.ogg",
+  "source": "impacts/watermelon_smack_gs.wav",
+  "title": "Watermelon smack (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Watermelon_smack_(Gravity_Sound).wav",
+  "use": "the wet crack: the smack, pitched 0.85x (0.780-1.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/hurt.ogg",
+  "source": "impacts/hard_punch_flesh_gs.wav",
+  "title": "Hard Punch Flesh (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hard_Punch_Flesh_(Gravity_Sound).mp3",
+  "use": "the body thud: the punch, high-passed 120 Hz (0.050-0.300 s of the file)"
+ },
+ {
+  "output": "audio/sfx/hurt.ogg",
+  "source": "voice/male_pain_grunts.wav",
+  "title": "Male pain grunts.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Male_pain_grunts.ogg",
+  "use": "the pain grunt (\"uh!\", the file's first grunt), pitched 0.94x (0.500-0.950 s of the file)"
+ },
+ {
+  "output": "audio/sfx/step.ogg",
+  "source": "foley/jump_into_snow_gs.wav",
+  "title": "Jump into Snow (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jump_into_Snow_(Gravity_Sound).mp3",
+  "use": "the snow crunch on the step, pitched 0.9x (0.070-0.240 s of the file)"
+ },
+ {
+  "output": "audio/sfx/step.ogg",
+  "source": "foley/walking_through_snow.wav",
+  "title": "Walking through snow.mp3",
+  "author": "Lukas Beck",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Walking_through_snow.mp3",
+  "use": "the footfall: one snow step, pitched 0.9x, high-passed 90 Hz (8.030-8.300 s of the file)"
+ },
+ {
+  "output": "audio/sfx/step.ogg",
+  "source": "impacts/punch_gut_gs.wav",
+  "title": "Punch Gut (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Punch_Gut_(Gravity_Sound).mp3",
+  "use": "the heel's weight: a gut punch pitched up 3x (0.050-0.400 s of the file)"
+ },
+ {
+  "output": "audio/sfx/swipe.ogg",
+  "source": "foley/swipe_gs.wav",
+  "title": "Swipe (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swipe_(Gravity_Sound).wav",
+  "use": "the air edge on the swell: its swoosh pitched 0.7x (0.050-0.220 s of the file)"
+ },
+ {
+  "output": "audio/sfx/swipe.ogg",
+  "source": "foley/sword_swipe_gs.wav",
+  "title": "Sword Swipe (Gravity Sound).mp3",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sword_Swipe_(Gravity_Sound).mp3",
+  "use": "the fwoosh: pitched 0.6x (a heavier arm), its quiet first 40 ms cut (0.000-0.310 s of the file)"
+ },
+ {
+  "output": "audio/sfx/wind.ogg",
+  "source": "wind/howling_wind.wav",
+  "title": "Howling wind.ogg",
+  "author": "Tvabutzku1234",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+  "use": "the moan, left side (a 13 s stretch) (44.000-57.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/wind.ogg",
+  "source": "wind/howling_wind.wav",
+  "title": "Howling wind.ogg",
+  "author": "Tvabutzku1234",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+  "use": "the moan, right side (another 13 s stretch) (92.000-105.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/wind.ogg",
+  "source": "wind/wind_in_forest_gs.wav",
+  "title": "Wind in forest (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wind_in_forest_(Gravity_Sound).wav",
+  "use": "the cold hiss, left (high-passed 1 kHz, low-passed 6 kHz) (14.000-27.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/wind.ogg",
+  "source": "wind/wind_in_forest_gs.wav",
+  "title": "Wind in forest (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wind_in_forest_(Gravity_Sound).wav",
+  "use": "the cold hiss, right (another stretch) (30.000-43.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/wind.ogg",
+  "source": "wind/windy_day_gs.wav",
+  "title": "Windy day (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Windy_day_(Gravity_Sound).wav",
+  "use": "gusting body, left (high-passed 140 Hz) (1.000-14.100 s of the file)"
+ },
+ {
+  "output": "audio/sfx/wind.ogg",
+  "source": "wind/windy_day_gs.wav",
+  "title": "Windy day (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Windy_day_(Gravity_Sound).wav",
+  "use": "gusting body, right (another stretch) (8.500-21.600 s of the file)"
+ }
+]

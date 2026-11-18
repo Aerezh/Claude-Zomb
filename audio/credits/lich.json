@@ -1,0 +1,580 @@
+[
+ {
+  "output": "audio/lich/lich_bones_0.ogg",
+  "source": "rock/small_pebbles_on_concrete.wav",
+  "title": "Small pebbles on concrete.ogg",
+  "author": "earthcalling",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Small_pebbles_on_concrete.ogg",
+  "use": "grit under the bones: pebbles high-passed at 400 Hz"
+ },
+ {
+  "output": "audio/lich/lich_bones_0.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "skull and long-bone knocks: single knocks pitched to 1.25-1.9x"
+ },
+ {
+  "output": "audio/lich/lich_bones_1.ogg",
+  "source": "rock/small_pebbles_on_concrete.wav",
+  "title": "Small pebbles on concrete.ogg",
+  "author": "earthcalling",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Small_pebbles_on_concrete.ogg",
+  "use": "grit under the bones: pebbles high-passed at 400 Hz"
+ },
+ {
+  "output": "audio/lich/lich_bones_1.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "skull and long-bone knocks: single knocks pitched to 1.25-1.9x"
+ },
+ {
+  "output": "audio/lich/lich_bones_2.ogg",
+  "source": "rock/small_pebbles_on_concrete.wav",
+  "title": "Small pebbles on concrete.ogg",
+  "author": "earthcalling",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Small_pebbles_on_concrete.ogg",
+  "use": "grit under the bones: pebbles high-passed at 400 Hz"
+ },
+ {
+  "output": "audio/lich/lich_bones_2.ogg",
+  "source": "wood/hollow_log_knocking_gs.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "skull and long-bone knocks: single knocks pitched to 1.25-1.9x"
+ },
+ {
+  "output": "audio/lich/lich_crackle_0.ogg",
+  "source": "fire/dry_grass_burning_in_open_fireplace.wav",
+  "title": "Dry grass burning in open fireplace.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+  "use": "fast crackle: pops band-passed 900-6000 Hz (3.000-5.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_0.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fire roar and crackle: a 1.6 s stretch pitched to 1.06-1.12x (4.000-6.200 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_1.ogg",
+  "source": "fire/dry_grass_burning_in_open_fireplace.wav",
+  "title": "Dry grass burning in open fireplace.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+  "use": "fast crackle: pops band-passed 900-6000 Hz (7.500-9.500 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_1.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fire roar and crackle: a 1.6 s stretch pitched to 1.06-1.12x (15.000-17.200 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_2.ogg",
+  "source": "fire/dry_grass_burning_in_open_fireplace.wav",
+  "title": "Dry grass burning in open fireplace.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+  "use": "fast crackle: pops band-passed 900-6000 Hz (12.000-14.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_2.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fire roar and crackle: a 1.6 s stretch pitched to 1.06-1.12x (26.000-28.200 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_3.ogg",
+  "source": "fire/dry_grass_burning_in_open_fireplace.wav",
+  "title": "Dry grass burning in open fireplace.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+  "use": "fast crackle: pops band-passed 900-6000 Hz (16.500-18.500 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_crackle_3.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fire roar and crackle: a 1.6 s stretch pitched to 1.06-1.12x (37.000-39.200 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_death_0.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "the blow-out: reversed (the suck-in) and forward pitched to 0.65x"
+ },
+ {
+  "output": "audio/lich/lich_death_0.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "ember shower after the blow-out (1.0 s), high-passed at 300 Hz (30.000-31.200 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_enter_0.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "the eye fires igniting: two fwips pitched to 1.8x and 2.0x, high-passed at 400 Hz"
+ },
+ {
+  "output": "audio/lich/lich_enter_0.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "the pillar's roar: 2.1 s pitched to 0.85x (15.000-17.600 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_enter_0.ogg",
+  "source": "fire/wws_tappingofablastfurnace.wav",
+  "title": "WWS Tappingofablastfurnace.ogg",
+  "author": "Work With Sounds / Konrad Gutkowski",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Tappingofablastfurnace.ogg",
+  "use": "roaring flame under the pillar (2.4 s) (40.000-42.600 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_hurt_0.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "bone rattle: pitched to 0.55-0.7x"
+ },
+ {
+  "output": "audio/lich/lich_hurt_0.ogg",
+  "source": "voice/alligatorhiss.wav",
+  "title": "Alligatorhiss.ogg",
+  "author": "U.S. Fish and Wildlife Service (federal work)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+  "use": "hiss layer: a stretch band-passed 700-6000 Hz (1.000-1.800 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_hurt_1.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "bone rattle: pitched to 0.55-0.7x"
+ },
+ {
+  "output": "audio/lich/lich_hurt_1.ogg",
+  "source": "voice/alligatorhiss.wav",
+  "title": "Alligatorhiss.ogg",
+  "author": "U.S. Fish and Wildlife Service (federal work)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+  "use": "hiss layer: a stretch band-passed 700-6000 Hz (3.200-4.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_hurt_1.ogg",
+  "source": "voice/dragon_wheeze.wav",
+  "title": "Dragon wheeze.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dragon_wheeze.ogg",
+  "use": "wheeze under the hiss: pitched to 0.8x"
+ },
+ {
+  "output": "audio/lich/lich_hurt_2.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "bone rattle: pitched to 0.55-0.7x"
+ },
+ {
+  "output": "audio/lich/lich_hurt_2.ogg",
+  "source": "voice/alligatorhiss.wav",
+  "title": "Alligatorhiss.ogg",
+  "author": "U.S. Fish and Wildlife Service (federal work)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+  "use": "hiss layer: a stretch band-passed 700-6000 Hz (5.400-6.200 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_hurt_3.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "bone rattle: pitched to 0.55-0.7x"
+ },
+ {
+  "output": "audio/lich/lich_hurt_3.ogg",
+  "source": "voice/alligatorhiss.wav",
+  "title": "Alligatorhiss.ogg",
+  "author": "U.S. Fish and Wildlife Service (federal work)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+  "use": "hiss layer: a stretch band-passed 700-6000 Hz (7.600-8.400 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_hurt_3.ogg",
+  "source": "voice/dragon_wheeze.wav",
+  "title": "Dragon wheeze.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dragon_wheeze.ogg",
+  "use": "wheeze under the hiss: pitched to 0.8x"
+ },
+ {
+  "output": "audio/lich/lich_laugh_0.ogg",
+  "source": "voice/cuts/beast_laughter_cut01.wav",
+  "title": "Beast laughter.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Beast_laughter.ogg",
+  "use": "throat grain: pitched to 0.82x, band-passed 150-2500 Hz, gated onto the synthetic laugh's own syllables (its rhythm and contour are not used)",
+  "derived_from": "voice/beast_laughter.wav",
+  "cut_s": [
+   0.03,
+   2.64
+  ]
+ },
+ {
+  "output": "audio/lich/lich_laugh_1.ogg",
+  "source": "voice/cuts/beast_laughter_cut02.wav",
+  "title": "Beast laughter.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Beast_laughter.ogg",
+  "use": "throat grain: pitched to 0.78x, band-passed 150-2500 Hz, gated onto the synthetic laugh's own syllables (its rhythm and contour are not used)",
+  "derived_from": "voice/beast_laughter.wav",
+  "cut_s": [
+   6.89,
+   12.885
+  ]
+ },
+ {
+  "output": "audio/lich/lich_laugh_2.ogg",
+  "source": "voice/cuts/beast_laughter_cut03.wav",
+  "title": "Beast laughter.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Beast_laughter.ogg",
+  "use": "throat grain: pitched to 0.86x, band-passed 150-2500 Hz, gated onto the synthetic laugh's own syllables (its rhythm and contour are not used)",
+  "derived_from": "voice/beast_laughter.wav",
+  "cut_s": [
+   3.265,
+   6.19
+  ]
+ },
+ {
+  "output": "audio/lich/lich_laugh_3.ogg",
+  "source": "voice/cuts/beast_laughter_cut01.wav",
+  "title": "Beast laughter.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Beast_laughter.ogg",
+  "use": "throat grain: pitched to 0.74x, band-passed 150-2500 Hz, gated onto the synthetic laugh's own syllables (its rhythm and contour are not used)",
+  "derived_from": "voice/beast_laughter.wav",
+  "cut_s": [
+   0.03,
+   2.64
+  ]
+ },
+ {
+  "output": "audio/lich/lich_rise_0.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "the green-fire fwoomp: pitched to 0.8-1.0x, high-passed at 150 Hz"
+ },
+ {
+  "output": "audio/lich/lich_rise_0.ogg",
+  "source": "rock/dropping_rocks_on_ground_gs.wav",
+  "title": "Dropping rocks on ground (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav",
+  "use": "falling grit and stones, pitched to 0.8-0.95x"
+ },
+ {
+  "output": "audio/lich/lich_rise_0.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "the crack: snaps pitched to 0.5-0.65x (frozen earth breaking)"
+ },
+ {
+  "output": "audio/lich/lich_rise_1.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "the green-fire fwoomp: pitched to 0.8-1.0x, high-passed at 150 Hz"
+ },
+ {
+  "output": "audio/lich/lich_rise_1.ogg",
+  "source": "rock/dropping_rocks_on_ground_gs.wav",
+  "title": "Dropping rocks on ground (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav",
+  "use": "falling grit and stones, pitched to 0.8-0.95x"
+ },
+ {
+  "output": "audio/lich/lich_rise_1.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "the crack: snaps pitched to 0.5-0.65x (frozen earth breaking)"
+ },
+ {
+  "output": "audio/lich/lich_rise_2.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "the green-fire fwoomp: pitched to 0.8-1.0x, high-passed at 150 Hz"
+ },
+ {
+  "output": "audio/lich/lich_rise_2.ogg",
+  "source": "rock/dropping_rocks_on_ground_gs.wav",
+  "title": "Dropping rocks on ground (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav",
+  "use": "falling grit and stones, pitched to 0.8-0.95x"
+ },
+ {
+  "output": "audio/lich/lich_rise_2.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "the crack: snaps pitched to 0.5-0.65x (frozen earth breaking)"
+ },
+ {
+  "output": "audio/lich/lich_rise_3.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "the green-fire fwoomp: pitched to 0.8-1.0x, high-passed at 150 Hz"
+ },
+ {
+  "output": "audio/lich/lich_rise_3.ogg",
+  "source": "rock/dropping_rocks_on_ground_gs.wav",
+  "title": "Dropping rocks on ground (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav",
+  "use": "falling grit and stones, pitched to 0.8-0.95x"
+ },
+ {
+  "output": "audio/lich/lich_rise_3.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "the crack: snaps pitched to 0.5-0.65x (frozen earth breaking)"
+ },
+ {
+  "output": "audio/lich/lich_summon_0.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "release whoomp: pitched to 0.7x, high-passed at 110 Hz"
+ },
+ {
+  "output": "audio/lich/lich_summon_0.ogg",
+  "source": "rock/dropping_rocks_on_ground_gs.wav",
+  "title": "Dropping rocks on ground (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav",
+  "use": "grit and stone settling, pitched to 0.7-0.8x"
+ },
+ {
+  "output": "audio/lich/lich_summon_0.ogg",
+  "source": "rock/kleemann_crushing_plant_koskela_depot.wav",
+  "title": "Kleemann crushing plant Koskela depot.opus",
+  "author": "Antti Lepp\u00e4nen",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kleemann_crushing_plant_Koskela_depot.opus",
+  "use": "ground rumble: grinding rock, pitched to 0.6x, low-passed at 500 Hz, its level flattened (20.000-25.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_summon_0.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "ground cracks: snaps pitched to 0.45-0.6x (stone splitting)"
+ },
+ {
+  "output": "audio/lich/lich_summon_1.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "release whoomp: pitched to 0.7x, high-passed at 110 Hz"
+ },
+ {
+  "output": "audio/lich/lich_summon_1.ogg",
+  "source": "rock/dropping_rocks_on_ground_gs.wav",
+  "title": "Dropping rocks on ground (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav",
+  "use": "grit and stone settling, pitched to 0.7-0.8x"
+ },
+ {
+  "output": "audio/lich/lich_summon_1.ogg",
+  "source": "rock/kleemann_crushing_plant_koskela_depot.wav",
+  "title": "Kleemann crushing plant Koskela depot.opus",
+  "author": "Antti Lepp\u00e4nen",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kleemann_crushing_plant_Koskela_depot.opus",
+  "use": "ground rumble: grinding rock, pitched to 0.6x, low-passed at 500 Hz, its level flattened (29.000-34.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_summon_1.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
+  "author": "stilgar",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "ground cracks: snaps pitched to 0.45-0.6x (stone splitting)"
+ },
+ {
+  "output": "audio/lich/lich_unbind_0.ogg",
+  "source": "fire/water_vaporizing_on_hot_stones.wav",
+  "title": "Water vaporizing on hot stones.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+  "use": "the fizzle: a sizzle stretch band-passed 1-6 kHz (2.000-3.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_unbind_1.ogg",
+  "source": "fire/water_vaporizing_on_hot_stones.wav",
+  "title": "Water vaporizing on hot stones.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+  "use": "the fizzle: a sizzle stretch band-passed 1-6 kHz (5.000-6.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_unbind_2.ogg",
+  "source": "fire/water_vaporizing_on_hot_stones.wav",
+  "title": "Water vaporizing on hot stones.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+  "use": "the fizzle: a sizzle stretch band-passed 1-6 kHz (8.000-9.000 s of the file)"
+ },
+ {
+  "output": "audio/lich/lich_whoosh_0.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "fire body of the whoosh: pitched to 1.3-1.5x, high-passed at 160 Hz"
+ },
+ {
+  "output": "audio/lich/lich_whoosh_0.ogg",
+  "source": "foley/swipe_gs.wav",
+  "title": "Swipe (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swipe_(Gravity_Sound).wav",
+  "use": "cloth swish: pitched to 0.55-0.65x, band-passed 300-5000 Hz"
+ },
+ {
+  "output": "audio/lich/lich_whoosh_1.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "fire body of the whoosh: pitched to 1.3-1.5x, high-passed at 160 Hz"
+ },
+ {
+  "output": "audio/lich/lich_whoosh_1.ogg",
+  "source": "foley/swipe_gs.wav",
+  "title": "Swipe (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swipe_(Gravity_Sound).wav",
+  "use": "cloth swish: pitched to 0.55-0.65x, band-passed 300-5000 Hz"
+ },
+ {
+  "output": "audio/lich/lich_whoosh_2.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "fire body of the whoosh: pitched to 1.3-1.5x, high-passed at 160 Hz"
+ },
+ {
+  "output": "audio/lich/lich_whoosh_2.ogg",
+  "source": "foley/swipe_gs.wav",
+  "title": "Swipe (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swipe_(Gravity_Sound).wav",
+  "use": "cloth swish: pitched to 0.55-0.65x, band-passed 300-5000 Hz"
+ }
+]

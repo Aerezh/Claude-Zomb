@@ -1,0 +1,11 @@
+# Godot's import cache (rebuilt when the project is opened)
+.godot/
+export/
+# not part of the game
+shots/
+*.zip
+__pycache__/
+audio/_tmp_*
+music/preview/
+music/stems/
+music/tracks/

@@ -1,0 +1,188 @@
+{
+ "sblink_0": {
+  "Mmax": -17.05,
+  "L_ref": -15.21,
+  "metric": "Mmax (brief section 3, E2, E1 Lbar)",
+  "peak": -3.49
+ },
+ "sblink_1": {
+  "Mmax": -15.57,
+  "L_ref": -14.12,
+  "metric": "Mmax (brief section 3, E2, E1 Lbar)",
+  "peak": -1.87
+ },
+ "sblink_2": {
+  "Mmax": -15.65,
+  "L_ref": -13.64,
+  "metric": "Mmax (brief section 3, E2, E1 Lbar)",
+  "peak": -2.57
+ },
+ "shiss_0": {
+  "Mmax": -9.95,
+  "L_ref": -10.09,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.06
+ },
+ "shiss_1": {
+  "Mmax": -9.64,
+  "L_ref": -9.66,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.24
+ },
+ "swhisper_0": {
+  "Mmax": -14.42,
+  "L_ref": -14.7,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.08
+ },
+ "swhisper_1": {
+  "Mmax": -14.49,
+  "L_ref": -15.69,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -2.07
+ },
+ "swhisper_2": {
+  "Mmax": -13.54,
+  "L_ref": -13.19,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.51
+ },
+ "swhisper_3": {
+  "Mmax": -14.04,
+  "L_ref": -12.9,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.61
+ },
+ "zdeath_0": {
+  "Mmax": -14.25,
+  "L_ref": -14.28,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.41
+ },
+ "zdeath_1": {
+  "Mmax": -15.07,
+  "L_ref": -15.08,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.25
+ },
+ "zdeath_2": {
+  "Mmax": -14.32,
+  "L_ref": -14.17,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.77
+ },
+ "zmoan_0": {
+  "Mmax": -13.1,
+  "L_ref": -13.17,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.45
+ },
+ "zmoan_1": {
+  "Mmax": -13.09,
+  "L_ref": -13.29,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.5
+ },
+ "zmoan_2": {
+  "Mmax": -13.94,
+  "L_ref": -13.94,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.05
+ },
+ "zmoan_3": {
+  "Mmax": -13.97,
+  "L_ref": -14.0,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.74
+ },
+ "zmoan_4": {
+  "Mmax": -13.06,
+  "L_ref": -13.26,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.3
+ },
+ "zmoan_5": {
+  "Mmax": -13.83,
+  "L_ref": -13.66,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -2.2
+ },
+ "zpain_0": {
+  "Mmax": -15.27,
+  "L_ref": -15.26,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.52
+ },
+ "zpain_1": {
+  "Mmax": -14.47,
+  "L_ref": -14.61,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.14
+ },
+ "zpain_2": {
+  "Mmax": -16.12,
+  "L_ref": -15.97,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.87
+ },
+ "zpain_3": {
+  "Mmax": -14.4,
+  "L_ref": -14.3,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.19
+ },
+ "zroar_0": {
+  "Mmax": -14.42,
+  "L_ref": -14.6,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -2.17
+ },
+ "zroar_1": {
+  "Mmax": -13.55,
+  "L_ref": -13.58,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.43
+ },
+ "zshriek_0": {
+  "Mmax": -8.93,
+  "L_ref": -9.11,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.27
+ },
+ "zshriek_1": {
+  "Mmax": -9.91,
+  "L_ref": -9.81,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.16
+ },
+ "zshriek_2": {
+  "Mmax": -8.83,
+  "L_ref": -8.99,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.64
+ },
+ "zsnarl_0": {
+  "Mmax": -10.93,
+  "L_ref": -10.96,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.15
+ },
+ "zsnarl_1": {
+  "Mmax": -11.58,
+  "L_ref": -11.58,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.16
+ },
+ "zsnarl_2": {
+  "Mmax": -12.13,
+  "L_ref": -12.32,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.44
+ },
+ "zsnarl_3": {
+  "Mmax": -11.06,
+  "L_ref": -11.21,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.55
+ }
+}

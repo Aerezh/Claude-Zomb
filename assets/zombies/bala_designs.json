@@ -1,0 +1,49 @@
+{
+ "rect": [
+  3.943227998601634,
+  -3.1595238095238103,
+  6.113544002796732,
+  8.571428571428573
+ ],
+ "designs": {
+  "classic": {
+   "base": null,
+   "tex": null
+  },
+  "white": {
+   "base": [
+    0.86,
+    0.86,
+    0.83
+   ],
+   "tex": null
+  },
+  "skull": {
+   "base": [
+    0.07,
+    0.07,
+    0.075
+   ],
+   "tex": "bala_skull.png"
+  },
+  "demon": {
+   "base": [
+    0.07,
+    0.065,
+    0.065
+   ],
+   "tex": "bala_demon.png"
+  },
+  "blood": {
+   "base": null,
+   "tex": "bala_blood.png",
+   "gloss": 1.0
+  },
+  "gold": {
+   "base": null,
+   "tex": "bala_gold.png",
+   "gloss": 1.0,
+   "metal": 1.0
+  }
+ }
+}

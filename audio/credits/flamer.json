@@ -1,0 +1,146 @@
+[
+ {
+  "output": "audio/flamer/flamer_dry.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "fireball body (pitched down) (0.350-0.621 s of the file, pitched x0.85)"
+ },
+ {
+  "output": "audio/flamer/flamer_dry.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fuel crackle (high-passed) (5.000-5.310 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_dry.ogg",
+  "source": "fire/wws_tappingofablastfurnace.wav",
+  "title": "WWS Tappingofablastfurnace.ogg",
+  "author": "Work With Sounds / Konrad Gutkowski",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Tappingofablastfurnace.ogg",
+  "use": "roar texture (the furnace's burner) (52.000-52.310 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_ignite.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "fireball body (pitched down) (0.350-0.706 s of the file, pitched x0.85)"
+ },
+ {
+  "output": "audio/flamer/flamer_ignite.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fuel crackle (high-passed) (5.000-5.410 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_ignite.ogg",
+  "source": "fire/wws_tappingofablastfurnace.wav",
+  "title": "WWS Tappingofablastfurnace.ogg",
+  "author": "Work With Sounds / Konrad Gutkowski",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Tappingofablastfurnace.ogg",
+  "use": "roar texture (the furnace's burner) (52.000-52.410 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_ignite.ogg",
+  "source": "foley/tight_door_lock_gs.wav",
+  "title": "Tight door lock (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tight_door_lock_(Gravity_Sound).wav",
+  "use": "the ignition lever's clack (0.331-0.451 s of the file, pitched x0.62)"
+ },
+ {
+  "output": "audio/flamer/flamer_ignite.ogg",
+  "source": "metal/metal_pole_hit_gs.wav",
+  "title": "Metal pole hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
+  "use": "the gas valve's iron body (0.302-0.482 s of the file, pitched x0.70)"
+ },
+ {
+  "output": "audio/flamer/flamer_relight.ogg",
+  "source": "fire/pressurized_fire.wav",
+  "title": "Pressurized fire.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressurized_fire.ogg",
+  "use": "fireball body (pitched down) (0.350-0.799 s of the file, pitched x0.85)"
+ },
+ {
+  "output": "audio/flamer/flamer_relight.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fuel crackle (high-passed) (2.000-2.520 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_relight.ogg",
+  "source": "fire/wws_bonfireburning.wav",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "use": "fuel crackle (high-passed) (5.000-5.520 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_relight.ogg",
+  "source": "fire/wws_tappingofablastfurnace.wav",
+  "title": "WWS Tappingofablastfurnace.ogg",
+  "author": "Work With Sounds / Konrad Gutkowski",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Tappingofablastfurnace.ogg",
+  "use": "roar texture (the furnace's burner) (52.000-52.520 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_relight.ogg",
+  "source": "fire/wws_tappingofablastfurnace.wav",
+  "title": "WWS Tappingofablastfurnace.ogg",
+  "author": "Work With Sounds / Konrad Gutkowski",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Tappingofablastfurnace.ogg",
+  "use": "roar texture (the furnace's burner) (70.000-70.520 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_stop.ogg",
+  "source": "metal/metal_pole_hit_gs.wav",
+  "title": "Metal pole hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
+  "use": "the gate slap's metal grain (clamped) (0.302-0.602 s of the file, pitched x0.50)"
+ },
+ {
+  "output": "audio/flamer/flamer_vent.ogg",
+  "source": "fire/water_vaporizing_on_hot_stones.wav",
+  "title": "Water vaporizing on hot stones.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+  "use": "pressure bleeding off (steam hiss) (0.600-1.400 s of the file)"
+ },
+ {
+  "output": "audio/flamer/flamer_vent.ogg",
+  "source": "metal/metal_pole_hit_gs.wav",
+  "title": "Metal pole hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
+  "use": "the relief valve's iron (0.302-0.422 s of the file, pitched x0.90)"
+ }
+]

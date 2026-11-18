@@ -1,0 +1,121 @@
+[
+ {
+  "output": "audio/reload/flamer_clamp.ogg",
+  "source": "foley/cuts/tools_ratchet_cut03.wav",
+  "title": "Tools Ratchet.ogg",
+  "author": "CapsLok",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tools_Ratchet.ogg",
+  "use": "the clamp's ratchet pawl (pitched down) (0.098-0.138 s of the file, pitched x0.50)",
+  "derived_from": "foley/tools_ratchet.wav",
+  "cut_s": [
+   10.725,
+   10.88
+  ]
+ },
+ {
+  "output": "audio/reload/flamer_clamp.ogg",
+  "source": "foley/tight_door_lock_gs.wav",
+  "title": "Tight door lock (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tight_door_lock_(Gravity_Sound).wav",
+  "use": "the clamp lever's clack (pitched down) (0.331-0.530 s of the file, pitched x0.70)"
+ },
+ {
+  "output": "audio/reload/flamer_in.ogg",
+  "source": "foley/tight_door_lock_gs.wav",
+  "title": "Tight door lock (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tight_door_lock_(Gravity_Sound).wav",
+  "use": "the canister seating on the coupling (clunk) (0.331-0.581 s of the file, pitched x0.60)"
+ },
+ {
+  "output": "audio/reload/flamer_in.ogg",
+  "source": "metal/cuts/wws_blacksmith8217sanvil_cut03.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "steel knock (damped anvil strike, pitched down) (0.000-0.300 s of the file, pitched x0.50)",
+  "derived_from": "metal/wws_blacksmith8217sanvil.wav",
+  "cut_s": [
+   78.16,
+   78.495
+  ]
+ },
+ {
+  "output": "audio/reload/flamer_land.ogg",
+  "source": "metal/metal_drop_thump.wav",
+  "title": "Metal drop thump.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_drop_thump.ogg",
+  "use": "the canister's weight on the floor (0.459-0.709 s of the file)"
+ },
+ {
+  "output": "audio/reload/flamer_lock.ogg",
+  "source": "foley/cuts/tools_ratchet_cut03.wav",
+  "title": "Tools Ratchet.ogg",
+  "author": "CapsLok",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tools_Ratchet.ogg",
+  "use": "the coupling's ratchet clicks (pitched down) (0.098-0.148 s of the file, pitched x0.42)",
+  "derived_from": "foley/tools_ratchet.wav",
+  "cut_s": [
+   10.725,
+   10.88
+  ]
+ },
+ {
+  "output": "audio/reload/flamer_out.ogg",
+  "source": "fire/water_vaporizing_on_hot_stones.wav",
+  "title": "Water vaporizing on hot stones.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+  "use": "the coupling's pressure hiss (0.500-0.800 s of the file)"
+ },
+ {
+  "output": "audio/reload/flamer_prime.ogg",
+  "source": "foley/mechanical_tack.wav",
+  "title": "Mechanical tack.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mechanical_tack.ogg",
+  "use": "the plunger driven home (clack, pitched down) (0.108-0.189 s of the file, pitched x0.55)"
+ },
+ {
+  "output": "audio/reload/flamer_shut.ogg",
+  "source": "metal/cuts/wws_blacksmith8217sanvil_cut03.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "the clamp slammed shut (anvil strike, pitched down) (0.000-0.300 s of the file, pitched x0.72)",
+  "derived_from": "metal/wws_blacksmith8217sanvil.wav",
+  "cut_s": [
+   78.16,
+   78.495
+  ]
+ },
+ {
+  "output": "audio/reload/flamer_shut.ogg",
+  "source": "metal/metal_pole_hit_gs.wav",
+  "title": "Metal pole hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
+  "use": "the clamp's iron ring (0.302-0.502 s of the file, pitched x0.85)"
+ },
+ {
+  "output": "audio/reload/flamer_twist.ogg",
+  "source": "foley/342706_spacejoe_lock_3_open_lock_3.wav",
+  "title": "342706 spacejoe lock-3-open-lock-3.wav",
+  "author": "SpaceJoe",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:342706_spacejoe_lock-3-open-lock-3.wav",
+  "use": "the lugs breaking free (detent snap, pitched down) (0.120-0.200 s of the file, pitched x0.42)"
+ }
+]

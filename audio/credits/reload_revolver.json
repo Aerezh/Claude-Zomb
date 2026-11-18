@@ -1,0 +1,475 @@
+[
+ {
+  "output": "audio/reload/revolver_case.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the case rolling to rest, pitched x1.10"
+ },
+ {
+  "output": "audio/reload/revolver_case.ogg",
+  "source": "metal/ringing_light_metal_piece_on_hard_floor.wav",
+  "title": "Ringing light metal piece on hard floor.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+  "use": "the .38 case's tink on the ground, pitched x0.42"
+ },
+ {
+  "output": "audio/reload/revolver_case.ogg",
+  "source": "metal/ringing_light_metal_piece_on_hard_floor.wav",
+  "title": "Ringing light metal piece on hard floor.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+  "use": "the case bouncing, pitched x0.45"
+ },
+ {
+  "output": "audio/reload/revolver_case.ogg",
+  "source": "metal/ringing_light_metal_piece_on_hard_floor.wav",
+  "title": "Ringing light metal piece on hard floor.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+  "use": "the case bouncing, pitched x0.47"
+ },
+ {
+  "output": "audio/reload/revolver_close.ogg",
+  "source": "foley/mechanical_tack.wav",
+  "title": "Mechanical tack.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mechanical_tack.ogg",
+  "use": "the crane's latch snapping, pitched x0.90"
+ },
+ {
+  "output": "audio/reload/revolver_close.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the cylinder stop dropping into its notch, pitched x0.80"
+ },
+ {
+  "output": "audio/reload/revolver_close.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder ticking round as it closes, pitched x1.20"
+ },
+ {
+  "output": "audio/reload/revolver_close.ogg",
+  "source": "metal/cuts/wws_blacksmith8217sanvil_cut02.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "the crane latching (steel), pitched x1.25",
+  "derived_from": "metal/wws_blacksmith8217sanvil.wav",
+  "cut_s": [
+   77.225,
+   77.555
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the loader's star and knob rattling as it rocks, pitched x0.70"
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "metal/ringing_light_metal_piece_on_hard_floor.wav",
+  "title": "Ringing light metal piece on hard floor.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+  "use": "the loader's alloy rim ticking as it rocks, pitched x0.55"
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "metal/ringing_light_metal_piece_on_hard_floor.wav",
+  "title": "Ringing light metal piece on hard floor.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+  "use": "the loader's alloy rim ticking as it rocks, pitched x0.60"
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the empty loader's hollow clack on the ground, pitched x1.40",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the loader bouncing, pitched x1.50",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the loader rocking on its rim, pitched x1.25",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the loader rocking on its rim, pitched x1.36",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_drop.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the loader rocking on its rim, pitched x1.61",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.40"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.41"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.42"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.43"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.44"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.45"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.46"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.47"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.48"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/keys_shaking_gs.wav",
+  "title": "Keys shaking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keys_shaking_(Gravity_Sound).wav",
+  "use": "the six cases sliding off the star (jingle), pitched x0.49"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the rod's strike click, pitched x0.60"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the cases rattling off the star, pitched x0.75"
+ },
+ {
+  "output": "audio/reload/revolver_eject.ogg",
+  "source": "metal/cuts/wws_blacksmith8217sanvil_cut02.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "the ejector rod and star struck (steel)",
+  "derived_from": "metal/wws_blacksmith8217sanvil.wav",
+  "cut_s": [
+   77.225,
+   77.555
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_insert.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "a nose ticking on the cylinder face, pitched x0.70"
+ },
+ {
+  "output": "audio/reload/revolver_insert.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the other noses ticking on the face, pitched x0.70"
+ },
+ {
+  "output": "audio/reload/revolver_insert.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the rounds wiggling into the chambers, pitched x1.10"
+ },
+ {
+  "output": "audio/reload/revolver_insert.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the loader's body meeting the cylinder face, pitched x1.50",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/mechanical_tack.wav",
+  "title": "Mechanical tack.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mechanical_tack.ogg",
+  "use": "the thumbpiece's latch click, pitched x0.80"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the latch's attack click, pitched x0.70"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.17"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.19"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.20"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.21"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.24"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.25"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the cylinder's free-spinning ticks, pitched x1.28"
+ },
+ {
+  "output": "audio/reload/revolver_open.ogg",
+  "source": "metal/cuts/wws_blacksmith8217sanvil_cut02.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "the crane's stop knock (steel), pitched x0.60",
+  "derived_from": "metal/wws_blacksmith8217sanvil.wav",
+  "cut_s": [
+   77.225,
+   77.555
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_pouch.ogg",
+  "source": "foley/pill_bottle_shake_once_gs.wav",
+  "title": "Pill bottle shake once (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pill_bottle_shake_once_(Gravity_Sound).wav",
+  "use": "the loader's six rounds shifting, pitched x0.90"
+ },
+ {
+  "output": "audio/reload/revolver_pouch.ogg",
+  "source": "wood/cuts/hollow_log_knocking_gs_cut03.wav",
+  "title": "Hollow log knocking (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hollow_log_knocking_(Gravity_Sound).wav",
+  "use": "the speedloader's polymer body knocking in the pocket, pitched x1.60",
+  "derived_from": "wood/hollow_log_knocking_gs.wav",
+  "cut_s": [
+   1.22,
+   1.31
+  ]
+ },
+ {
+  "output": "audio/reload/revolver_twist.ogg",
+  "source": "foley/metal_legs_guns_and_gizmos.wav",
+  "title": "Metal legs guns and gizmos.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_legs_guns_and_gizmos.ogg",
+  "use": "the detent's click, pitched x0.75"
+ },
+ {
+  "output": "audio/reload/revolver_twist.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the knob's detent click"
+ }
+]

@@ -1,0 +1,83 @@
+[
+ {
+  "output": "audio/reload/rpg_cap.ogg",
+  "source": "foley/mechanical_tack.wav",
+  "title": "Mechanical tack.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mechanical_tack.ogg",
+  "use": "the cap's pop off the fuze (0.108-0.178 s of the file, pitched x0.60)"
+ },
+ {
+  "output": "audio/reload/rpg_capland.ogg",
+  "source": "metal/ringing_light_metal_piece_on_hard_floor.wav",
+  "title": "Ringing light metal piece on hard floor.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+  "use": "the pull ring's tink (2.637-2.838 s of the file, pitched x0.40)"
+ },
+ {
+  "output": "audio/reload/rpg_clock.ogg",
+  "source": "foley/metal_rotary_knob.wav",
+  "title": "Metal rotary knob.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg",
+  "use": "the stud dropping into the notch (0.355-0.475 s of the file, pitched x0.70)"
+ },
+ {
+  "output": "audio/reload/rpg_cock.ogg",
+  "source": "foley/342706_spacejoe_lock_3_open_lock_3.wav",
+  "title": "342706 spacejoe lock-3-open-lock-3.wav",
+  "author": "SpaceJoe",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:342706_spacejoe_lock-3-open-lock-3.wav",
+  "use": "the hammer's settle tick (0.120-0.221 s of the file, pitched x0.50)"
+ },
+ {
+  "output": "audio/reload/rpg_cock.ogg",
+  "source": "foley/457456_rudmer_rotteveel_karabiner_click_02.wav",
+  "title": "457456 rudmer-rotteveel karabiner-click-02.wav",
+  "author": "Rudmer_Rotteveel",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:457456_rudmer-rotteveel_karabiner-click-02.wav",
+  "use": "the sear catching the hammer (1.076-1.157 s of the file, pitched x0.50)"
+ },
+ {
+  "output": "audio/reload/rpg_insert.ogg",
+  "source": "metal/metal_pole_hit_gs.wav",
+  "title": "Metal pole hit (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
+  "use": "the booster's tail on the muzzle rim (0.301-0.502 s of the file, pitched x1.30)"
+ },
+ {
+  "output": "audio/reload/rpg_safe.ogg",
+  "source": "foley/342706_spacejoe_lock_3_open_lock_3.wav",
+  "title": "342706 spacejoe lock-3-open-lock-3.wav",
+  "author": "SpaceJoe",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:342706_spacejoe_lock-3-open-lock-3.wav",
+  "use": "the detent snap (0.120-0.240 s of the file, pitched x0.45)"
+ },
+ {
+  "output": "audio/reload/rpg_seat.ogg",
+  "source": "foley/tight_door_lock_gs.wav",
+  "title": "Tight door lock (Gravity Sound).wav",
+  "author": "Gravity Sound",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tight_door_lock_(Gravity_Sound).wav",
+  "use": "the round's shoulder home in the muzzle (clunk) (0.330-0.631 s of the file, pitched x0.80)"
+ },
+ {
+  "output": "audio/reload/rpg_seat.ogg",
+  "source": "metal/wws_blacksmith8217sanvil.wav",
+  "title": "WWS Blacksmith8217sanvil.ogg",
+  "author": "Work With Sounds / La Fonderie",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg",
+  "use": "steel knock (damped anvil strike) (29.671-30.172 s of the file, pitched x0.55)"
+ }
+]
