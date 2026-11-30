@@ -18,13 +18,14 @@
 ## empty (run dry: prime the pump and relight the pilot) 3.4 s.
 ## Beats, in seconds (the same in both up to 2.40):
 ##   0.00-0.30  workspace: the muzzle lifts 0.22 rad, swings 0.25 rad right and the gun rolls right
-##              0.5 rad (top to the right: the canister's left side and the clamp lever turn to the
-##              support hand and out from behind the chamber), brought up and in 3-4 cm; the left
-##              hand leaves the front grip for the clamp lever.
-##   0.30-0.45  the fingers hook the lever's knob and flip it up and out: the clamp to -1.2 rad
-##              ("clamp" 0.40).
-##   0.45-0.70  the hand under the canister, its fingers round its right side; it turns it on its
-##              neck off the lugs, the front swinging out to the left ("twist" 0.50).
+##              0.5 rad (top to the right: the canister's lower-left face and the clamp lever turn to
+##              the support hand and out from behind the chamber), brought up and in 3-4 cm; the left
+##              hand opens off the front grip and leaves it for the clamp lever.
+##   0.30-0.45  the index pad under the lever's knob flips it up and out (the other fingers curled
+##              below the strap): the clamp to -1.2 rad ("clamp" 0.40).
+##   0.45-0.70  the palm on the canister's lower-left face, its fingers round under it to its right
+##              side, the thumb up its left; it turns it on its neck off the lugs, the front swinging
+##              out to the left ("twist" 0.50).
 ##   0.70-0.90  pulled back and down along the neck (6 cm back, 8 cm down) out of the socket
 ##              ("out" 0.72); the gun dips with the weight.
 ##   0.90       let go: the canister falls as one body (debris, mass 4), its sight glass showing
@@ -34,13 +35,15 @@
 ##              coupling at the unlocked turn.
 ##   1.75-2.00  pushed up and forward onto the neck ("in" 1.98: the seat, the fuel counts).
 ##   2.00-2.20  turned back onto the lugs, locked ("lock" 2.05: three ratchet clicks).
-##   2.20-2.40  the heel of the hand slams the clamp shut (dips 2.20-2.28; "shut" 2.35).
+##   2.20-2.40  off the canister, down and out past the open strap's loop, up along its outer face:
+##              the heel of the hand on it (2.30) swings it shut, turning with it ("shut" 2.35).
 ##   partial:   2.40-2.65 the hand back to the front grip; the pilot, starved while the canister
 ##              was off, flares as the line repressurises; the gun back to aim by 3.00.
-##   empty:     2.40-2.50 the hand to the primer knob (the gun turned a little further, its chamber's
-##              left rear toward the eyes, a little further out); two pump strokes (drawn back 5 cm, driven
-##              home: "prime" at 2.62 and 2.84, the drive home); 3.00 the pilot relights ("pilot"
-##              3.02); 3.00-3.40 the hand back to the front grip, the gun back to aim.
+##   empty:     2.40-2.50 the hand round the canister's left to the primer knob (the gun a little further
+##              out), the T-knob pinched from the side (thumb behind it, index in front, the palm
+##              toward the chamber); two pump strokes (drawn back 5 cm, driven home: "prime" at 2.62
+##              and 2.84, the drive home); 3.00 the pilot relights ("pilot" 3.02); 3.00-3.40 the hand
+##              back round the canister's left and under it to the front grip, the gun back to aim.
 ## A reload cut off after the seat (1.98) keeps the fuel; before it the old canister's fuel (if any)
 ## is lost with it only in the animation: the rig credits nothing, so the counts stay as they were.
 ## Sounds (audio/reload/flamer_*.wav, audio/reload_flamer.py): clamp, twist, out, land, pouch, in,
@@ -72,11 +75,13 @@ const PULL := 0.1               # m back along the neck: out of the socket (0.06
 const P_CLAMP := Vector3(-0.055, -0.085, -0.28)
 const LEVER := Vector3(-0.0207, -0.041, 0.0)        # the clamp lever's knob from its hinge (shut)
 const PRIMER_KNOB := Vector3(-0.07, -0.02, 0.104)   # the primer's T-knob (rest)
+const P_PRIMER := Vector3(-0.07, -0.02, 0.09)       # the primer plunger's node (rest)
 const STROKE := 0.05            # m: one pump stroke
+const GRIP_DOWN := Vector3(0.0, -0.969, 0.247)      # down the front grip's axis (it rakes 0.25 rad): the hand slides off its foot
 
 # beats (design seconds)
 const S_CLAMP := 0.40
-const S_GRAB := 0.47
+const S_GRAB := 0.52
 const S_OUT := 0.72
 const S_DROP := 0.90
 const S_POUCH := 1.15
@@ -85,6 +90,11 @@ const S_INDEX := 1.75
 const S_SEAT := 1.98
 const S_LOCK := 2.05
 const S_SLAM := 2.35
+const S_ON := 2.30              # the palm on the open strap's outer face (it starts to swing shut)
+const STRAP_C := Vector3(0.0, -0.118, -0.28)   # the strap ring's centre (shut, root space)
+const SLAM_PHI := -1.885        # rad round the ring (from +x, shut) where the heel of the hand meets it: its lower left
+const SLAM_F := [1.0, -0.2, -0.45, -0.45, 0.0, 0.3]   # (flat on the band: the ring and little fingers only a little round it)
+const SLAM_OFF := 0.0500        # the hand's palm point out from the ring's centre (the band's outer face 0.052: the palm skin on it)
 const S_P1 := 2.62              # the primer driven home (empty)
 const S_P2 := 2.84
 const S_LIGHT := 3.0            # the pilot relights (empty)
@@ -92,7 +102,7 @@ const S_LIGHT := 3.0            # the pilot relights (empty)
 # each sound: [contact second, its transient's offset into the file (s), volume dB, jolts the view]
 const SND := {
 	"clamp": [S_CLAMP, 0.0, -3.0, true],
-	"twist": [0.5, 0.02, -3.0, true],
+	"twist": [S_GRAB + 0.03, 0.02, -3.0, true],
 	"out": [S_OUT, 0.03, -3.0, true],
 	"pouch": [S_POUCH, 0.0, -8.0, false],
 	"in": [S_SEAT, 0.04, -3.0, true],
@@ -107,15 +117,24 @@ const LAND_VOL := -6.0
 
 # the workspace (camera-space offsets from the gun's place; euler: +x muzzle up, -z top to the right)
 const W_P := Vector3(-0.06, 0.035, 0.03)
+# (rolled top to the right: the canister's lower-left face and the clamp lever turn to the support hand
+# coming up from below-left, out from behind the chamber)
 const W_R := Vector3(0.22, -0.25, -0.5)
 # the pump (empty): the gun a little further out and up, its chamber's left rear toward the eyes
 const PUMP_P := Vector3(-0.02, 0.05, -0.07)
 const PUMP_R := Vector3(0.04, -0.22, -0.5)
 # the left forearm (camera space, from the fist toward the elbow) for each job
-const ARM_LEVER := Vector3(-0.4, -0.65, 0.65)
-const ARM_CAN := Vector3(-0.75, -0.55, 0.35)
-const ARM_SLAM := Vector3(-0.45, -0.8, 0.4)
+# (these three in the gun's own space, wrist -> elbow: the elbow out left of the gun and low, clear of
+# the shroud, the canister and the right hand; _arm turns them into the camera's frame)
+const ARM_LEVER := Vector3(-0.4, -0.8, 0.45)
+const ARM_CAN := Vector3(-0.75, -0.62, 0.25)      # (camera space)
+const ARM_SLAM := Vector3(-0.4, -0.85, 0.35)
 const ARM_PUMP := Vector3(-0.45, -0.75, 0.5)
+const ARM_LEVER_CAM := Vector3(-0.25, -0.9, 0.35)  # (camera space: the lever and the strap with the elbow down, the sleeve off the view's bottom edge)
+const LEV_N_CAM := Vector3(0.9, -0.25, -0.2)       # (camera space: the palm at the lever, toward the gun; the forearm lies in its plane)
+const SLAM_N_CAM := Vector3(0.95, -0.1, -0.2)      # (camera space: the palm on the strap, toward the gun)
+const ARM_SLAM_CAM := Vector3(-0.35, -0.88, 0.3)
+const ARM_WAY := Vector3(-0.55, -0.75, 0.35)     # (camera space: the waypoints round the canister, the elbow low, the sleeve off the view's bottom edge)
 
 
 static func length(r, d: Dictionary, empty: bool) -> float:
@@ -186,6 +205,42 @@ static func _seg(s: float, a: float, b: float) -> float:
 
 ## Fire `ev` (once per `key`) so that the moment `hit_at` seconds into it lands at design second
 ## `s_hit` (the reload's real length scales the timeline, never the sound).
+## Where pose p's grip point is (root space).
+static func _gp(p: Dictionary) -> Vector3:
+	return (p["pos"] as Vector3) + Basis(p["q"] as Quaternion) * (p["off"] as Vector3)
+
+
+## A move through waypoints `keys` (poses) from design second s0 to s1 as one continuous glide (no
+## stop at the waypoints; the speed set by the path's length), easing in over the first `a_in` of the
+## time and out over the last `a_out`.
+static func _glide(r, s: float, s0: float, s1: float, keys: Array, a_in: float = 0.3, a_out: float = 0.4) -> Dictionary:
+	if s <= s0:
+		return keys[0]
+	if s >= s1:
+		return keys[keys.size() - 1]
+	var acc := [0.0]
+	for i in range(1, keys.size()):
+		var a: Dictionary = keys[i - 1]
+		var b: Dictionary = keys[i]
+		var l := _gp(a).distance_to(_gp(b)) + (a["q"] as Quaternion).angle_to(b["q"]) * 0.04
+		acc.append(float(acc[i - 1]) + maxf(l, 0.001))
+	var x := clampf((s - s0) / (s1 - s0), 0.0, 1.0)
+	var vp := 1.0 / (1.0 - a_in * 0.5 - a_out * 0.5)
+	var u: float
+	if x < a_in:
+		u = vp * x * x / (2.0 * a_in)
+	elif x < 1.0 - a_out:
+		u = vp * (x - a_in * 0.5)
+	else:
+		u = 1.0 - vp * (1.0 - x) * (1.0 - x) / (2.0 * a_out)
+	var want: float = u * float(acc[acc.size() - 1])
+	for i in range(1, keys.size()):
+		if want <= float(acc[i]) or i == keys.size() - 1:
+			var k := clampf((want - float(acc[i - 1])) / maxf(float(acc[i]) - float(acc[i - 1]), 1e-6), 0.0, 1.0)
+			return r.hand_mix(keys[i - 1], keys[i], k)
+	return keys[keys.size() - 1]
+
+
 static func _snd(r, key: String, ev: String, s: float, s_hit: float, hit_at: float, vol: float, jolt: bool) -> void:
 	var k: float = r.reload_total / _design(r)
 	if r._once("snd_" + key, s * k >= s_hit * k - hit_at):
@@ -210,14 +265,14 @@ static func _can_x(rest: Transform3D, tw: float, pull: float, ex: Vector3 = Vect
 ## Where the canister is at design second s: [transform, shown].
 static func _can(r, rest: Transform3D, s: float) -> Array:
 	if s < S_DROP:
-		var tw: float = r._kf1(s, [[0.47, 0.0], [0.5, 0.06], [0.64, TWIST * 1.04], [0.7, TWIST]])
+		var tw: float = r._kf1(s, [[S_GRAB, 0.0], [S_GRAB + 0.03, 0.06], [0.66, TWIST * 1.04], [0.7, TWIST]])
 		var pull: float = r._kf1(s, [[0.7, 0.0], [0.74, 0.022], [0.86, PULL], [S_DROP, PULL + 0.01]])
 		var ex: Vector3 = r._kf(s, [[0.72, Vector3.ZERO], [S_DROP, Vector3(-0.004, -0.018, 0.006)]])
 		return [_can_x(rest, tw, pull, ex), true]
 	if s < S_BACK:
 		return [rest, false]
 	var ex2: Vector3 = r._kf(s, [[S_BACK, Vector3(-0.05, -0.2, 0.13)], [1.6, Vector3(-0.02, -0.06, 0.04)], [S_INDEX, Vector3.ZERO]])
-	var er2: Vector3 = r._kf(s, [[S_BACK, Vector3(-0.55, 0.2, 0.35)], [1.6, Vector3(-0.16, 0.05, 0.1)], [S_INDEX, Vector3.ZERO]])
+	var er2: Vector3 = r._kf(s, [[S_BACK, Vector3(-0.28, 0.1, 0.18)], [1.6, Vector3(-0.08, 0.03, 0.05)], [S_INDEX, Vector3.ZERO]])
 	var pull2: float = r._kf1(s, [[S_INDEX, PULL], [1.8, PULL], [1.93, 0.012], [S_SEAT, 0.0]])
 	var tw2: float = r._kf1(s, [[S_SEAT + 0.02, TWIST], [S_LOCK, TWIST * 0.8], [2.1, TWIST * 0.55], [2.15, TWIST * 0.25], [2.2, 0.0]])
 	return [_can_x(rest, tw2, pull2, ex2, er2), true]
@@ -228,7 +283,7 @@ static func _clamp_a(r, m: Dictionary, s: float) -> float:
 	var op: float = float(m.get("clamp_open", -1.2))
 	if s < 2.2:
 		return r._kf1(s, [[0.3, 0.0], [0.34, op * 0.12], [S_CLAMP, op * 0.92], [0.45, op], [2.2, op]])
-	return r._kf1(s, [[2.2, op], [2.28, op * 1.04], [S_SLAM - 0.01, op * 0.05], [S_SLAM, 0.0], [2.4, 0.0]])
+	return r._kf1(s, [[2.2, op], [S_ON, op * 1.04], [S_SLAM - 0.01, op * 0.05], [S_SLAM, 0.0], [2.4, 0.0]])
 
 
 ## A point on the clamp (given in its shut pose, root space) turned with it to angle a.
@@ -236,126 +291,29 @@ static func _on_clamp(p: Vector3, a: float) -> Vector3:
 	return P_CLAMP + Basis(Vector3.BACK, a) * (p - P_CLAMP)
 
 
-# ---- the hands: each posed by where its palm faces (gun root space) and where its forearm runs
-# (camera space, so it always comes up from below the view), a point of it put on a spot
-# (the same scheme as scripts/reloads/rpg.gd)
+# ---- the support hand: placed by its palm with the rig's helpers (r.hand_rest / hand_on / hand_pose /
+# hand_path / hand_apply), the canister held by its palm on its lower-left face, the digits aimed
+# round it (_can_pose)
 
-static func _frame_of(h: Node3D) -> Dictionary:
-	if h.has_meta("fl_frame"):
-		return h.get_meta("fl_frame")
-	var out := {"el": Vector3(0, -0.3, 1).normalized(), "n": Vector3(1, 0, 0), "palm": Vector3.ZERO, "thumb": Vector3.ZERO,
-		"index": Vector3.ZERO, "mid": Vector3.ZERO, "heel": Vector3.ZERO}
-	if h.has_meta("elbow"):
-		out["el"] = (h.get_meta("elbow") as Vector3).normalized()
-	if h.has_meta("hand_skel"):
-		var sk: Skeleton3D = h.get_meta("hand_skel")
-		Models.hand_open(sk, 0.0)
-		var wr: Vector3 = _bone(sk, "hand")
-		var k2: Vector3 = _bone(sk, "f2_1")
-		var k3: Vector3 = _bone(sk, "f3_1")
-		var k5: Vector3 = _bone(sk, "f5_1")
-		var t3: Vector3 = _tip(sk, 3)
-		var f := (k3 - wr).normalized()
-		var nn := f.cross(k5 - k2).normalized()
-		if nn.dot(t3 - k3) < 0.0:
-			nn = -nn
-		out["n"] = nn
-		out["palm"] = wr.lerp(k3, 0.6) + nn * 0.012
-		out["heel"] = wr.lerp(k3, 0.22) + nn * 0.014
-		out["thumb"] = _tip(sk, 1)
-		out["index"] = _tip(sk, 2)
-		out["mid"] = _tip(sk, 3).lerp(_tip(sk, 4), 0.5)
-	h.set_meta("fl_frame", out)
-	return out
+## Where _clear_hand looks (the grids are sampled as the gun is built).
+static func clear_parts() -> Array:
+	return ["mag", "clamp", "bolt", "body"]
 
 
-static func _bone(sk: Skeleton3D, b: String) -> Vector3:
-	return sk.transform * sk.get_bone_global_pose(sk.find_bone(b)).origin
-
-
-static func _tip(sk: Skeleton3D, f: int) -> Vector3:
-	var sd := String(sk.get_meta("side", "r"))
-	var js: Dictionary = Models._hr_cache["json"][sd]
-	var tp: Array = js["tips"][str(f)]
-	var h3: Vector3 = Models._hand_rig(sd)["heads"]["f%d_3" % f]
-	var g: Transform3D = sk.get_bone_global_pose(sk.find_bone("f%d_3" % f))
-	return sk.transform * (g * (Vector3(tp[0], tp[1], tp[2]) - h3))
-
-
-static func _sq(nn: Vector3, el: Vector3) -> Basis:
-	var z := nn.normalized()
-	var x := (el - z * el.dot(z)).normalized()
-	return Basis(x, z.cross(x), z)
-
-
-## A pose: the hand's basis and position (root space) so its `grip` point lands on `at`, the palm
-## facing `nw` (root), the forearm along `arm` (camera).
-## Fingers: [open 0..1, thumb, index, middle, ring, little curls past that (rad), thumb spread].
-static func _pose(r, h: Node3D, at: Vector3, grip: String, nw: Vector3, arm: Vector3, fingers: Array) -> Dictionary:
-	var fr: Dictionary = _frame_of(h)
-	var to_root: Basis = Basis.from_euler(r.r).inverse()
-	var b: Basis = _sq(to_root * arm, nw) * _sq(fr["el"], fr["n"]).inverse()
-	var off: Vector3 = fr[grip] if grip != "" else Vector3.ZERO
-	return {"pos": at - b * off, "q": b.get_rotation_quaternion(), "off": off, "f": fingers}
-
-
-static func _rest(m: Dictionary) -> Dictionary:
-	var rest: Transform3D = m["lh_rest"]
-	return {"pos": rest.origin, "q": rest.basis.get_rotation_quaternion(), "off": Vector3.ZERO, "f": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
-
-
-static func _mix(a: Dictionary, b: Dictionary, w: float) -> Dictionary:
-	w = clampf(w, 0.0, 1.0)
-	var fa: Array = a["f"]
-	var fb: Array = b["f"]
-	var f: Array = []
-	for i in fa.size():
-		f.append(lerpf(fa[i], fb[i], w))
-	var qa: Quaternion = a["q"]
-	var qb: Quaternion = b["q"]
-	var q := qa.slerp(qb, w)
-	var off: Vector3 = (a["off"] as Vector3).lerp(b["off"], w)
-	var at_a: Vector3 = (a["pos"] as Vector3) + Basis(qa) * off
-	var at_b: Vector3 = (b["pos"] as Vector3) + Basis(qb) * off
-	return {"pos": at_a.lerp(at_b, w) - Basis(q) * off, "q": q, "off": off, "f": f}
-
-
-static func _path(s: float, keys: Array) -> Dictionary:
-	if s <= float(keys[0][0]):
-		return keys[0][1]
-	for i in range(1, keys.size()):
-		if s < float(keys[i][0]):
-			var a: float = keys[i - 1][0]
-			var b: float = keys[i][0]
-			return _mix(keys[i - 1][1], keys[i][1], _ease((s - a) / maxf(b - a, 0.0001)))
-	return keys[keys.size() - 1][1]
-
-
-static func _apply(r, m: Dictionary, p: Dictionary) -> void:
-	var h: Node3D = m.get("lh")
-	if h == null:
-		return
-	var rest: Transform3D = m["lh_rest"]
-	var b := Basis(p["q"] as Quaternion)
-	var counter := Basis.from_euler(r.r - (r.anchor_r - r._pose_r))
-	r._hand(m, p["pos"], (rest.basis.inverse() * counter * b).get_euler(), "l")
-	var off: Vector3 = p["off"]
-	h.position = (p["pos"] as Vector3) + b * off - h.basis * off
-	if not h.has_meta("hand_skel"):
-		return
-	var sk: Skeleton3D = h.get_meta("hand_skel")
-	var f: Array = p["f"]
-	h.set_meta("open_w", -1.0)
-	Models.hand_open(sk, f[0])
-	for k in 5:
-		if absf(f[k + 1]) > 0.002 or (k == 0 and absf(f[6]) > 0.002):
-			Models.digit(sk, k + 1, f[k + 1], 1.0, f[6] if k == 0 else 0.0)
-
-
-## A camera-space point in the gun's root space (the gun at its anchor plus `dp`, turned by r.r).
-static func _cam2root(r, d: Dictionary, dp: Vector3, v: Vector3) -> Vector3:
-	var vm: float = (r.sway as Node3D).scale.x if r.get("sway") != null else 0.72
-	return Basis.from_euler(r.r).inverse() * (v - ((d["pos"] as Vector3) + dp)) / maxf(vm, 0.01)
+## A pose moved by `v` (root space), its fingers opened to `opn` (>= 0), its second hold eased to `hw`
+## (>= 0), its wrist relaxed to `w` (>= 0).
+static func _moved(p: Dictionary, v: Vector3, opn: float = -1.0, hw: float = -1.0, w: float = -1.0) -> Dictionary:
+	var o := p.duplicate()
+	o["pos"] = (p["pos"] as Vector3) + v
+	if opn >= 0.0:
+		var f: Array = (p["f"] as Array).duplicate()
+		f[0] = opn
+		o["f"] = f
+	if hw >= 0.0:
+		o["hw"] = hw
+	if w >= 0.0:
+		o["w"] = w
+	return o
 
 
 # ---- the timeline
@@ -452,65 +410,11 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 
 	# ---- the support hand
 	var lh: Node3D = m.get("lh")
-	if lh != null and m.has("lh_rest"):
-		var p_rest := _rest(m)
-		var p_off := p_rest.duplicate()
-		p_off["pos"] = (p_rest["pos"] as Vector3) + Vector3(-0.025, -0.03, 0.02)
-		p_off["f"] = [0.75, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-		# the thumb under the lever's knob, the palm turned up and in toward the gun
-		var knob: Vector3 = _on_clamp(P_CLAMP + LEVER, ca)
-		var lev_nw := Vector3(0.8, 0.5, 0.0).normalized()
-		var p_lev := _pose(r, lh, knob + Vector3(-0.008, -0.006, 0.0), "index", lev_nw, ARM_LEVER, [0.45, 0.1, 0.55, 0.4, 0.4, 0.45, 0.0])
-		var p_lev0 := _pose(r, lh, _on_clamp(P_CLAMP + LEVER, 0.0) + Vector3(-0.02, -0.03, 0.01), "index", lev_nw, ARM_LEVER, [0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-		# the palm under the canister, a little behind its middle, the fingers up round its right
-		var cb: Basis = cx.basis
-		var can_at: Vector3 = cx * Vector3(0.008, -CR - 0.004, 0.035)
-		var p_can := _pose(r, lh, can_at, "palm", cb * Vector3(-0.15, 1.0, 0.0), ARM_CAN, [0.3, 0.2, 0.35, 0.4, 0.45, 0.5, 0.0])
-		var p_can_open := p_can.duplicate()
-		p_can_open["f"] = [0.85, 0.0, -0.1, -0.1, -0.05, 0.0, 0.0]
-		# off for a fresh one (off screen)
-		var pouch: Vector3 = r.POUCH
-		var p_pouch := _pose(r, lh, pouch, "palm", Vector3(0.3, 1.0, 0.0), Vector3(-0.3, -0.9, 0.3), [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-		# the heel of the hand under the open strap's lower left, driving it up and in
-		var strap0 := Vector3(-0.036, -0.118 - 0.036, -0.28)
-		var sn := Basis(Vector3.BACK, ca) * Vector3(-0.7, -0.7, 0.0)
-		var p_slam := _pose(r, lh, _on_clamp(strap0, ca) + sn * 0.008, "heel", -sn, ARM_SLAM, [0.75, 0.0, -0.15, -0.15, -0.1, -0.05, 0.0])
-		var p: Dictionary
-		if s < S_GRAB:
-			p = _path(s, [[0.04, p_rest], [0.14, p_off], [0.27, p_lev0], [0.31, p_lev], [S_CLAMP + 0.04, p_lev], [S_GRAB, p_can]])
-			if s >= 0.31:
-				var w := _seg(s, S_CLAMP + 0.04, S_GRAB)
-				p = _mix(p_lev, p_can, w)
-		elif s < S_DROP:
-			p = p_can
-		elif s < S_BACK:
-			var p_let := p_can_open.duplicate()
-			p_let["pos"] = (p_can_open["pos"] as Vector3) + Vector3(-0.01, -0.03, 0.01)
-			p = _path(s, [[S_DROP, p_can], [0.95, p_let], [1.22, p_pouch], [1.3, p_pouch], [S_BACK, p_can]])
-			if s >= 1.3:
-				p = _mix(p_pouch, p_can, _seg(s, 1.3, S_BACK))
-		elif s < 2.2:
-			p = p_can
-		elif s < 2.4:
-			p = _mix(p_can, p_slam, _seg(s, 2.2, 2.27))
-		elif not empty:
-			p = _path(s, [[2.4, p_slam], [2.52, p_off], [2.65, p_rest]])
-		else:
-			var kn: Vector3 = (m["bolt_rest"] as Vector3) + (PRIMER_KNOB - Vector3(-0.07, -0.02, 0.09)) + Vector3(0.0, 0.0, maxf(r.bolt_hold, 0.0))
-			var p_pump := _pose(r, lh, kn + Vector3(0.0, 0.0, 0.014), "palm", Vector3(0.0, -0.15, -1.0), ARM_PUMP, [0.4, 0.2, 0.35, 0.4, 0.4, 0.45, 0.0])
-			var p_near := _pose(r, lh, kn + Vector3(-0.02, -0.03, 0.05), "palm", Vector3(0.0, -0.15, -1.0), ARM_PUMP, [0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-			if s < 2.95:
-				p = _path(s, [[2.4, p_slam], [2.45, p_near], [2.5, p_pump]])
-				if s >= 2.5:
-					p = p_pump
-			else:
-				p = _path(s, [[2.95, p_pump], [3.05, p_near], [3.28, p_off], [3.36, p_rest]])
-		_apply(r, m, p)
+	if lh != null and lh.has_meta("hand_skel"):
+		_support(r, m, s, empty, rest, cx, cv[1], ca)
 		if OS.has_environment("GP_FLMARK"):
-			_mark(root, "mk_lever", knob, Color(0, 1, 0))
-			_mark(root, "mk_can", can_at, Color(0, 0.4, 1))
-			_mark(root, "mk_strap", _on_clamp(strap0, ca), Color(1, 0, 1))
-			_mark(root, "mk_knob", (m["bolt_rest"] as Vector3) + (PRIMER_KNOB - Vector3(-0.07, -0.02, 0.09)) + Vector3(0.0, 0.0, maxf(r.bolt_hold, 0.0)), Color(1, 1, 0))
+			_mark(root, "mk_lever", _on_clamp(P_CLAMP + LEVER, ca), Color(0, 1, 0))
+			_mark(root, "mk_knob", _knob(r, m), Color(1, 1, 0))
 
 	# ---- impacts
 	if r._once("unplug", s >= S_OUT):
@@ -542,6 +446,160 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 			for i in at.size():
 				_snd(r, "%s%d" % [ev, i], ev, s, at[i], sp[1], sp[2], sp[3])
 	return [dp, dr]
+
+
+## The canister in the left hand (study_3 flamer R2), at `cx` (root space): the palm on its lower-left
+## face 37 deg off the bottom, facing its axis, the forearm from below-left; the index to little pads
+## laid round under it to its right side and the thumb up its left below the sight glass (each digit
+## aimed onto the surface, not a blind curl); `loose`: the fingers off it, open.
+static func _can_pose(r, m: Dictionary, cx: Transform3D, loose: bool = false, nb = null, aims: bool = true) -> Dictionary:
+	var cb: Basis = cx.basis if nb == null else nb
+	var at: Vector3 = cx * Vector3(-0.6 * (CR + 0.007), -0.8 * (CR + 0.007), -0.005)
+	var p: Dictionary = r.hand_pose(m, "l", at, "palm", (cb * Vector3(0.6, 0.8, 0.0)).normalized(), ARM_CAN,
+		[0.75] if loose else [0.0, 0.0, 0.3, 0.3, 0.1, 0.05], 1.0)
+	if loose or not aims:
+		return p
+	var angs := [20.0, 30.0, 34.0, 34.0]
+	var zf := [0.015, -0.005, -0.025, -0.045]
+	for i in 2:                     # (the ring and little fingers lie along under it)
+		var a := deg_to_rad(float(angs[i]))
+		var rr := CR + 0.011 + 0.004 * i
+		p = r.hand_with_aim(p, i + 2, cx * Vector3(sin(a) * rr, -cos(a) * rr, float(zf[i])), 0.85)
+	return r.hand_with_aim(p, 1, cx * Vector3(-(CR + 0.007), -0.008, -0.03), 0.7)
+
+
+## The hold with its fingers unwrapped off the grip by `k` (0..1): every joint of every finger
+## straightened together (the ring and little most: they reach furthest round), so the tips come away
+## round the grip's front, not across it; the thumb stays round its back.
+static func _unwrap(p: Dictionary, k: float) -> Dictionary:
+	var o := p.duplicate()
+	o["f"] = [0.0, 0.0, -0.8 * k, -0.9 * k, -1.1 * k, -1.2 * k, 0.0]
+	return o
+
+
+## A forearm direction given in the gun's own space (wrist -> elbow) in the camera's frame, as hand_pose takes it.
+static func _arm(r, m: Dictionary, v: Vector3) -> Vector3:
+	return (r._cam_to_root(m).inverse() * v).normalized()
+
+
+## The primer's T-knob where it is now (root space).
+static func _knob(r, m: Dictionary) -> Vector3:
+	return (m["bolt_rest"] as Vector3) + (PRIMER_KNOB - P_PRIMER) + Vector3(0.0, 0.0, maxf(r.bolt_hold, 0.0))
+
+
+## The support hand, beat by beat (study_3 flamer R1-R6): off the front grip, the index pad under the
+## clamp lever's knob flipping it up (the palm up, the other fingers curled below the strap); the
+## canister taken in its hold, turned off its lugs and pulled down along its neck, let go; to the
+## pouch and back with a fresh one, on, turned to lock; the palm flat on the strap's outer face
+## swinging it shut (turning with it); then back to the front grip below the canister, or on an
+## empty out round the canister's left to pinch the primer's T-knob from the side (thumb behind it,
+## index in front, the palm toward the chamber) for two strokes, and back the same way.
+static func _support(r, m: Dictionary, s: float, empty: bool, rest: Transform3D, cx: Transform3D, shown: bool, ca: float) -> void:
+	var p_rest: Dictionary = r.hand_rest(m, "l")
+	var p_off: Dictionary = _moved(p_rest, Vector3(-0.03, -0.035, 0.02), 0.7, -1.0, 0.6)
+	# the clamp lever: the index pad under its knob, the palm up, the other fingers curled below the strap
+	var knob: Vector3 = _on_clamp(P_CLAMP + LEVER, ca)
+	var lev_f := [0.2, -0.2, 0.0, 1.0, 1.05, 1.1]
+	# (the palm toward the gun as the eye sees it, the forearm hanging below it in the palm's plane, the
+	# fingers up: a palm turned down onto the knob would lay the forearm flat out across the view)
+	var lev_n: Vector3 = (r._cam_to_root(m) * LEV_N_CAM).normalized()
+	var p_lev: Dictionary = r.hand_pose(m, "l", knob + Vector3(-0.009, -0.014, 0.0), "index", lev_n, ARM_LEVER_CAM, lev_f, 1.0)
+	var p_lev0: Dictionary = r.hand_pose(m, "l", _on_clamp(P_CLAMP + LEVER, 0.0) + Vector3(-0.025, -0.03, 0.01), "index", lev_n, ARM_LEVER_CAM, [0.7], 1.0)
+	# the canister in the hand, wherever it is
+	var p_can: Dictionary = _can_pose(r, m, cx)
+	# off the canister's left, the palm in toward it, fingers half open (the way round it)
+	var p_side: Dictionary = r.hand_pose(m, "l", Vector3(-0.13, -0.19, -0.12), "palm", Vector3(1.0, 0.0, 0.0), ARM_WAY, [0.5], 1.0)
+	# the strap: the flat palm on its outer face, facing the gun as the eye sees it (in, a little down
+	# and forward) and pushing it shut: the strap rolls along the palm as it swings (the contact is
+	# wherever its outer face meets the palm's plane), so the hand never turns down onto it (which
+	# laid the forearm flat out across the view) and the forearm hangs below it
+	# (the heel of the hand on the strap's lower-left outer face, SLAM_PHI round the ring from its
+	# centre (shut): the strap's own outward normal there, turned with the strap to its angle ca, so
+	# the palm rides on it and turns with it as it swings shut; the forearm hangs below it)
+	var sdn0 := Vector3(cos(SLAM_PHI), sin(SLAM_PHI), 0.0)
+	var sdn: Vector3 = Basis(Vector3.BACK, ca) * sdn0      # (the strap's outward normal where the palm meets it)
+	var slam_f := SLAM_F
+	# (over the strap's last few degrees the heel of the hand comes onto the canister behind the band
+	# as well: eased out off the band by that much, never shoved off it by the backstop in a frame)
+	var p_slam: Dictionary = r.hand_pose(m, "l", _on_clamp(STRAP_C + sdn0 * (SLAM_OFF + 0.005 * smoothstep(-0.3, 0.0, ca)), ca), "palm", -sdn, ARM_SLAM_CAM, slam_f, 1.0)
+	var p: Dictionary
+	if s < S_GRAB:
+		var near_can: Dictionary = _moved(_can_pose(r, m, cx, true), Vector3(-0.02, -0.025, 0.0))
+		# (the fingers open off the grip first, then the hand leaves it: they wrap round its front)
+		# (the lever flipped, the hand drops off it and glides round under the canister onto it)
+		if s < S_CLAMP + 0.03:
+			p = r.hand_path(s, [[0.04, p_rest], [0.12, _moved(_unwrap(p_rest, 0.3), GRIP_DOWN * 0.05)],
+				[0.15, _moved(_unwrap(p_rest, 0.8), GRIP_DOWN * 0.065 + Vector3(-0.02, 0.0, 0.0))], [0.19, _moved(p_off, GRIP_DOWN * 0.03)], [0.27, p_lev0], [0.31, p_lev], [S_CLAMP + 0.03, p_lev]])
+		else:
+			# (in onto it along its palm's facing, the fingers already shaped round it)
+			var n_can: Vector3 = (cx.basis * Vector3(0.6, 0.8, 0.0)).normalized()
+			var in_can: Dictionary = _moved(_can_pose(r, m, cx, false, null, false), -n_can * 0.035)
+			# (first back off the knob, behind the open strap's band, which hangs down and out to the left
+			# across the way, then in onto the canister from behind the band)
+			# (on it a moment before it turns: the last of the glide's blend leaves the fingers half aimed)
+			p = _glide(r, s, S_CLAMP + 0.03, S_GRAB - 0.02, [p_lev, _moved(p_lev, Vector3(-0.02, -0.01, 0.03), 0.5), _moved(in_can, Vector3(0.0, 0.0, 0.015)), p_can], 0.3, 0.45) \
+				if s < S_GRAB - 0.02 else p_can
+	elif s < S_DROP:
+		p = p_can
+	elif s < S_BACK:
+		var fresh: Dictionary = _can_pose(r, m, _can(r, rest, S_BACK)[0])
+		var pouch: Dictionary = r.hand_pose(m, "l", r.POUCH, "palm", Vector3(0.3, 1.0, 0.0), Vector3(-0.3, -0.9, 0.3), [0.5], 1.0)
+		var cl: Transform3D = _can(r, rest, S_DROP - 0.001)[0]
+		var let: Dictionary = _can_pose(r, m, cl)
+		p = r.hand_path(s, [[S_DROP, let], [0.95, _moved(_can_pose(r, m, cl, true), Vector3(-0.015, -0.035, 0.01))], [1.22, pouch], [1.3, pouch],
+			[S_BACK - 0.05, _moved(_can_pose(r, m, _can(r, rest, S_BACK)[0], true), Vector3(-0.015, -0.03, 0.01))], [S_BACK, fresh]])
+	elif s < 2.2:
+		# (turning it back onto the lugs: the hand keeps the bearing it had on the turned canister, so the
+		# forearm stays out below the shroud as the canister comes square)
+		p = r.hand_mix(p_can, _can_pose(r, m, cx, false, _can_x(rest, TWIST * 0.6, 0.0).basis), smoothstep(S_SEAT, 2.1, s))
+	elif s < 2.4:
+		var let2: Dictionary = _can_pose(r, m, rest)
+		# (off the canister's side, out below the open strap's ring, then up onto its outer face)
+		# (one eased glide: off the canister's face, fingers opening, down and out below the open
+		# strap, then in onto its outer face along its normal as it starts to swing; no overshoot)
+		var ca_on: float = _clamp_a(r, m, S_ON)
+		var n_on: Vector3 = Basis(Vector3.BACK, ca_on) * Vector3(cos(SLAM_PHI), sin(SLAM_PHI), 0.0)
+		var on_strap: Dictionary = r.hand_pose(m, "l", _on_clamp(STRAP_C + Vector3(cos(SLAM_PHI), sin(SLAM_PHI), 0.0) * SLAM_OFF, ca_on), "palm", -n_on, ARM_SLAM_CAM, SLAM_F, 1.0)
+		# (out to the left behind the band first, then forward past its edge onto its face)
+		# (the fingers open as the palm lifts off the canister's face, straight out from its axis; the
+		# hand turned to the strap's facing well out from it, then in along the strap's normal)
+		var g2: Vector3 = _gp(let2)
+		var out_c: Vector3 = (g2 - Vector3(STRAP_C.x, STRAP_C.y, g2.z)).normalized()
+		var lift: Dictionary = _moved(let2, out_c * 0.026 + Vector3(0.0, 0.0, 0.035), 1.0)     # (and back: the fingertips, under the canister, out of the band's plane)
+		lift["f"] = (on_strap["f"] as Array).duplicate()     # (straightened as it lifts: no finger left hooked down)
+		# (then down and out past the band's hanging loop, forward beside it, and up along its outer
+		# face into place: the heel of the hand comes up under it, no hook out and back)
+		var below: Dictionary = _moved(on_strap, n_on * 0.04 + Vector3(0.0, -0.008, 0.0))
+		var below_back: Dictionary = _moved(on_strap, n_on * 0.06 + Vector3(0.0, -0.03, 0.09))
+		p = _glide(r, s, 2.2, S_ON, [let2, lift, below_back, below, on_strap], 0.3, 0.45) if s < S_ON else p_slam
+	elif not empty:
+		var gone: Dictionary = _moved(p_slam, Vector3(-0.035, -0.045, 0.0), 0.7)
+		var below: Dictionary = _moved(p_rest, GRIP_DOWN * 0.075 + Vector3(-0.05, 0.0, 0.0), 0.6, -1.0, 0.5)
+		p = r.hand_path(s, [[2.4, p_slam], [2.47, gone], [2.54, below], [2.59, _moved(_unwrap(p_rest, 0.8), GRIP_DOWN * 0.06 + Vector3(-0.01, 0.0, 0.0))], [2.62, _moved(_unwrap(p_rest, 0.3), GRIP_DOWN * 0.05)], [2.65, p_rest]])
+	else:
+		var kn := _knob(r, m)
+		var pinch_f := [0.0, 0.0, 0.0, 0.3, 1.2, 1.2]
+		var p_pump: Dictionary = r.hand_pose(m, "l", kn + Vector3(-0.036, -0.02, 0.0), "pinch", Vector3(1.0, 0.0, 0.0), ARM_PUMP, pinch_f, 1.0)
+		p_pump = r.hand_with_aim(r.hand_with_aim(p_pump, 1, kn + Vector3(-0.012, -0.008, 0.013), 0.7), 2, kn + Vector3(-0.024, -0.02, -0.012), 0.7)
+		var p_near: Dictionary = _moved(r.hand_pose(m, "l", kn, "pinch", Vector3(1.0, -0.1, 0.0), ARM_PUMP, [0.6], 1.0), Vector3(-0.03, -0.012, 0.0))
+		var p_side2: Dictionary = r.hand_pose(m, "l", Vector3(-0.12, -0.22, -0.10), "palm", Vector3(1.0, 0.0, 0.0), ARM_WAY, [0.5], 1.0)
+		var p_side3: Dictionary = r.hand_pose(m, "l", Vector3(-0.12, -0.24, -0.28), "palm", Vector3(1.0, 0.0, 0.0), ARM_WAY, [0.5], 1.0)
+		var below2: Dictionary = _moved(p_rest, GRIP_DOWN * 0.075 + Vector3(-0.035, 0.0, 0.0), 0.6, -1.0, 0.5)
+		if s < 2.95:
+			p = _glide(r, s, 2.4, 2.54, [p_slam, _moved(p_slam, Vector3(-0.04, -0.05, 0.0), 0.7), p_side, p_near, p_pump], 0.3, 0.4)
+		else:
+			p = _glide(r, s, 2.95, 3.3, [p_pump, p_near, p_side2, p_side3, below2, _moved(_unwrap(p_rest, 0.8), GRIP_DOWN * 0.06 + Vector3(-0.01, 0.0, 0.0))], 0.3, 0.4) if s < 3.3 \
+				else r.hand_path(s, [[3.3, _moved(_unwrap(p_rest, 0.8), GRIP_DOWN * 0.06 + Vector3(-0.01, 0.0, 0.0))], [3.33, _moved(_unwrap(p_rest, 0.3), GRIP_DOWN * 0.05)], [3.36, p_rest]])
+	r.hand_apply(m, p, true)
+	if s >= 2.25 and s < 2.42:
+		r._clear_hand(m, "l", ["clamp"], sdn)        # (the palm on the strap: off it along its outward normal only)
+	# the backstop: nothing of the hand inside the gun, the strap, the primer, or a canister it isn't
+	# holding by its hold
+	if not (p["pos"] as Vector3).is_equal_approx(p_rest["pos"]) or absf(float(p["f"][0])) > 0.01:
+		var parts: Array = ["body", "clamp", "bolt"]
+		if shown:
+			parts.append("mag")
+		r._clear_hand(m, "l", parts)
 
 
 ## The spent canister as one falling body: its shell, the stand-in glass showing what was left,

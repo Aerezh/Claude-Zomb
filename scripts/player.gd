@@ -31,6 +31,12 @@ var jolt_roll := 0.0      # a reload's jolt: the camera tips and rocks back on a
 var jolt_v := 0.0
 var shake := 0.0
 var shake_t := 0.0
+## A Shade's psychic hit gets its own violent shake (camera jitter plus a pitch/yaw/roll
+## twitch, dying out over PSY_SHAKE_TIME), kept apart from `shake` so gunfire can't cut it
+## short; a new hit restarts it rather than piling on. (No motion setting exists to respect.)
+const PSY_SHAKE_TIME := 0.5
+var psy_shake_t := 99.0          # seconds since a psychic hit last landed on us
+var psy_seed := Vector3.ZERO     # per hit: two jitter phases and the twitch's roll side (+-1)
 var cam_bob := 0.0
 var sprinting := false
 var mounted: Node = null
@@ -275,6 +281,9 @@ func _timed_process(delta: float) -> void:
 	shake = move_toward(shake, 0.0, delta * 2.5)
 	shake_t += delta * 30.0
 	var sh := Vector3(sin(shake_t * 1.3), sin(shake_t * 1.7 + 1.0), sin(shake_t * 0.9 + 2.0)) * shake * shake * 0.03
+	psy_shake_t += delta
+	var psy := _psy_shake()        # [rotation, camera offset]: zero unless a psychic hit just landed
+	sh += psy[0]
 	view_kick = view_kick.lerp(Vector2.ZERO, 1.0 - exp(-7.0 * delta))
 	# integrated in small steps so it stays stable even when a frame takes long
 	var jn := ceili(minf(delta, 0.25) / 0.008)
@@ -313,6 +322,8 @@ func _timed_process(delta: float) -> void:
 		rotation.y = yaw
 		head.rotation = Vector3(pitch + view_kick.x + sh.x, view_kick.y + sh.y, sh.z + sin(cam_bob) * 0.008 * bob_amt + jolt_roll)
 		head.position.y = 1.62 - absf(cos(cam_bob)) * 0.045 * bob_amt
+		if psy_shake_t < PSY_SHAKE_TIME + 0.1 or camera.position != Vector3.ZERO:   # only around a hit (or to settle back at 0)
+			camera.position = psy[1]
 
 	# health regen
 	if health < max_health and time - last_hurt > 4.0 and time > regen_block:
@@ -492,6 +503,8 @@ func psychic_hit(amount: float) -> void:
 	last_hurt = time
 	regen_block = time + 10.0
 	add_shake(0.35)
+	psy_shake_t = 0.0              # the violent 0.5 s psychic shake (_psy_shake); the hud warps the screen
+	psy_seed = Vector3(randf() * TAU, randf() * TAU, -1.0 if randf() < 0.5 else 1.0)
 	Sfx.play("hurt", -1.0, 0.1)
 	if Game.hud:
 		Game.hud.psychic()
@@ -500,6 +513,26 @@ func psychic_hit(amount: float) -> void:
 			_go_down()
 		else:
 			_die()
+
+
+## The psychic hit's shake: [rotation (pitch, yaw, roll) in radians, camera offset in metres].
+## Violent at the hit and still strong at 0.4 s, gone by PSY_SHAKE_TIME (envelope k(2-k)): a first twitch (the head
+## snapped back and rolled to one side) under fast, uneven jitter (~11-24 Hz).
+func _psy_shake() -> Array:
+	if psy_shake_t >= PSY_SHAKE_TIME:
+		return [Vector3.ZERO, Vector3.ZERO]
+	var t := psy_shake_t
+	var k := 1.0 - t / PSY_SHAKE_TIME
+	var env := k * (2.0 - k)       # held up through the half second, exactly 0 at its end
+	var a := psy_seed.x
+	var b := psy_seed.y
+	var j := Vector3(sin(t * 113.0 + a) + 0.6 * sin(t * 71.0 + b),
+			sin(t * 97.0 + b) + 0.6 * sin(t * 131.0 + a),
+			sin(t * 83.0 + a + b) + 0.6 * sin(t * 149.0 + a)) / 1.6
+	var tw := exp(-t * 12.0)
+	var rot := Vector3(j.x * 0.06 + 0.07 * tw, j.y * 0.055, j.z * 0.09 + psy_seed.z * 0.12 * tw) * env
+	var off := Vector3(sin(t * 89.0 + b) * 0.05, sin(t * 107.0 + a) * 0.04, 0.0) * env
+	return [rot, off]
 
 
 ## 0 up, 1 downed, 2 dead - sent to teammates.

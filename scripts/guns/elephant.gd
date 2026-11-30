@@ -150,6 +150,10 @@ static func _lp(p: Array, a: float) -> Vector3:
 static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var parts := WM._glb("res://assets/models/elephant.glb", Color(0.8, 0.8, 0.82), 0.4, 0.5, 0.12)
 	var root := WM.node(parent, Vector3.ZERO)
+	# the shooting hand's palm (gun space, as weapon_models._grip_palm finds it, set 4 mm further out
+	# and 6 mm lower: the ring finger then wraps the grip's front clear of the guard tang)
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.05865, -0.0586, 0.03846), "n": Vector3(-1, 0, 0),
+		"along": Vector3(0.0, -0.21689, -0.9762), "fore": Vector3(-0.38, 0.12, -1.0)})   # (the elbow a little out from the stock: the sleeve clear of the comb)
 	WM._baked(root, parts, "elephant_action")
 	var stock := WM._baked(root, parts, "elephant_stock")
 	stock.material_override = _wood(parts, "elephant_stock")
@@ -213,6 +217,12 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 		_round(held, parts, Vector3(x, 0, 0))
 	held.visible = false
 	root.set_meta("trigger", Vector3(0.0, -0.043, 0.0082))          # the front trigger's face (the index finger's pad)
+	# lowered (building, a menu, a minigame): held low and nearly level, turned in across the body, not
+	# rolled (the rig's shared POSE rolls a long gun right, which brings the right sleeve down on the stock)
+	root.set_meta("lowered_r", Vector3(-0.25, 0.3, 0.0))
+	root.set_meta("lowered_p", Vector3(0.02, -0.25, 0.08))
+	# sprinting: carried across the body, not rolled (the right sleeve clear of the stock)
+	root.set_meta("sprint_r", Vector3(-0.1, 0.5, 0.0))
 	var lh: Node3D = WM.hands(with_arms, root, RH, LH, false, RAKE, SUPPORT)
 	var mz := WM.node(hinge, Vector3(0.0, 0.012, -0.705) - PIN)
 	var ej := WM.node(root, Vector3(0.0, 0.017, -0.06))
@@ -221,3 +231,4 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 		"hinge": hinge, "ejectors": ejectors, "top_lever": lever, "top_lever_tilt": ltilt, "safety": saf, "cocks": cocks,
 		"breech_face": bface, "empties": empties, "lever_open": LEVER_OPEN, "extract_travel": EXTRACT_TRAVEL, "eject_travel": EJECT_TRAVEL, "safety_back": SAFETY_BACK,
 		"cock_out": COCK_OUT})
+

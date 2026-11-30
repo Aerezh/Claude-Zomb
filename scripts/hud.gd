@@ -64,6 +64,9 @@ const SHORT_NAMES := {"wood_wall": "Wood Wall", "sandbags": "Sandbags", "door": 
 var health_f := 1.0
 var hurt_flash := 0.0
 var psy_t := 99.0          # seconds since a Shade's psychic hit
+const PSY_WARP_TIME := 0.5 # ...the screen warps (post.gdshader psy_warp) for this long after it
+var psy_warp_t := 99.0     # the warp's own clock: frozen while paused, like the player's shake
+var psy_flash_t := 99.0    # seconds since a hit last got the warp's negative flashes
 var toast_t := 0.0
 var big_tw: Tween
 var title_t := 0.0
@@ -503,19 +506,25 @@ func _page_main() -> VBoxContainer:
 ## Choose a level for a solo game.
 func _page_maps() -> VBoxContainer:
 	var box := _page(true)
+	# (five maps: a wider, taller, tighter page, so every map and BACK fit on a 720p screen)
+	box.add_theme_constant_override("separation", 3)
+	var outer: Control = box.get_meta("outer")
+	outer.offset_left = -400
+	outer.offset_right = 400
+	outer.offset_top = -174      # (clear of the subtitle under the title at 720p)
 	var t := _label(16, Color(0.95, 0.8, 0.5))
 	t.text = "CHOOSE A MAP"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
 	for m in Game.MAPS:
 		var id: String = m["id"]
-		var b := _item(box, m["name"], func() -> void: get_parent().menu_solo(id), 24)
+		var b := _item(box, m["name"], func() -> void: get_parent().menu_solo(id), 21)
 		b.name = "map_" + id
-		var d := _label(14, Color(0.62, 0.6, 0.56))
+		var d := _label(13, Color(0.62, 0.6, 0.56))
 		d.text = m["desc"]
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		d.custom_minimum_size = Vector2(560, 0)
+		d.custom_minimum_size = Vector2(740, 0)
 		box.add_child(d)
 	_item(box, "BACK", func() -> void: show_page("main"), 16)
 	return box
@@ -895,6 +904,14 @@ func set_health(f: float) -> void:
 
 func psychic() -> void:
 	psy_t = 0.0
+	psy_warp_t = 0.0
+	# the warp's two negative flashes (0.1 s apart) at most once a second: a second Shade's hit
+	# right after gets the warp without them (keeps it under three flashes a second)
+	var flash := psy_flash_t >= 1.0
+	if flash:
+		psy_flash_t = 0.0
+	if post_mat:
+		post_mat.set_shader_parameter("psy_flash", 1.0 if flash else 0.0)
 
 
 func hurt(amount: float) -> void:
@@ -1119,12 +1136,20 @@ func _timed_process(delta: float) -> void:
 		var low := clampf((0.5 - health_f) * 1.6, 0.0, 0.8)
 		post_mat.set_shader_parameter("hurt", maxf(low, hurt_flash * 0.8))
 	psy_t += delta
+	psy_flash_t += delta
+	if not get_tree().paused:
+		psy_warp_t += delta
 	var tint := clampf(1.0 - psy_t / 3.0, 0.0, 1.0)                  # whole-screen purple: gone in 3 s
 	var veins := clampf(1.0 - psy_t / 10.0, 0.0, 1.0)                # bloodshot: fades over 10 s
 	veins = veins * (0.6 + 0.4 * veins)
 	if post_mat:
 		post_mat.set_shader_parameter("psy_tint", tint * tint)
 		post_mat.set_shader_parameter("psy_veins", veins)
+		if psy_warp_t < PSY_WARP_TIME + 0.1:     # only around a hit (the last write is 0)
+			var wk := clampf(1.0 - psy_warp_t / PSY_WARP_TIME, 0.0, 1.0)
+			# paused mid-warp: hide it behind the pause menu (it carries on from where it was on resume)
+			post_mat.set_shader_parameter("psy_warp", 0.0 if get_tree().paused else wk * (2.0 - wk))   # 1 at the hit, held up, 0 at 0.5 s
+			post_mat.set_shader_parameter("psy_warp_t", minf(psy_warp_t, PSY_WARP_TIME))
 	var bar := Color(0.6, 0.06, 0.04) if health_f > 0.35 or fmod(title_t, 0.6) < 0.3 else Color(0.95, 0.2, 0.1)
 	var blocked := 1.0 if psy_t < 10.0 else 0.0                      # slightly purple while regen is blocked
 	health_bar.color = bar.lerp(Color(0.55, 0.12, 0.65), 0.45 * blocked)

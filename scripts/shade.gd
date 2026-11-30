@@ -36,6 +36,7 @@ var _stare_host := 0.0           # host: time until the stare lands
 var stare_t := 0.0               # telepathic attack: time until the eyes flash
 var stare_len := 1.5
 var eye_t := 0.0                 # eyes blazing after the flash
+var _stare_snd: AudioStreamPlayer3D   # host: the stare charging (shiss), cut when the eyes flash, the stare is called off or the Shade dies
 var eye_mat: StandardMaterial3D  # this Shade's own eyes, so they can charge up
 var eye_meshes: Array = []
 const EYE_BASE := Color(2.0, 0.35, 3.6)
@@ -142,9 +143,30 @@ func begin_stare(delay: float) -> void:
 func eye_flash() -> void:
 	stare_t = 0.0
 	eye_t = 0.5
+	_cut_stare_snd()
 	var at := _eye_pos()
 	Fx.flash_light(at, Color(0.7, 0.2, 1.0), 6.0, 7.0, 0.3)
 	Sfx.play3d_pitched(Sfx.pick("sblink"), at, 4.0, 0.45, 0.05, 40.0)
+
+
+## The stare's charge (shiss) holds high up to the flash; it ends where the eyes flash (or where the
+## stare is called off), pulled away in 80 ms, so the flash lands on its own and no hiss is left
+## standing where the Shade was.
+func _cut_stare_snd() -> void:
+	if is_instance_valid(_stare_snd):
+		var sp := _stare_snd
+		var tw := sp.create_tween()
+		tw.tween_property(sp, "volume_db", sp.volume_db - 30.0, 0.08)
+		tw.tween_callback(sp.queue_free)
+	_stare_snd = null
+
+
+## Killed mid-stare (an afterburn tick can finish it during an ambush) or the world torn down: the
+## charge must not play on where the Shade stood. (The player lives under Game.world, not here.)
+func _exit_tree() -> void:
+	if is_instance_valid(_stare_snd) and _stare_snd.is_inside_tree():
+		_cut_stare_snd()
+	_stare_snd = null
 
 
 func _eye_pos() -> Vector3:
@@ -228,6 +250,7 @@ func host_tick(delta: float) -> void:
 				state = "perch"
 				victim = null
 				_stare_host = 0.0
+				_cut_stare_snd()
 				if stare_t > 0.0:
 					stare_t = 0.0
 					Net.shade_stare(e, 0.0)
@@ -309,7 +332,7 @@ func _try_ambush(p: Node3D) -> bool:
 			e._target_t = 5.0
 			begin_stare(d)
 			Net.shade_stare(e, d)
-			Sfx.play3d_pitched(Sfx.pick("shiss"), spot + Vector3.UP * 1.5, 2.0, 1.0, 0.08, 30.0)
+			_stare_snd = Sfx.play3d_pitched(Sfx.pick("shiss"), spot + Vector3.UP * 1.5, 2.0, 1.0, 0.08, 30.0)
 			return true
 	return false
 

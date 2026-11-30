@@ -36,11 +36,15 @@
 ##   flat 3.3), 5 (run dry) 3.99 s.
 ## Beats (s), each chamber's cycle from c = OPEN + i x PER, u its fraction:
 ##   0.00-0.29  the gun comes in toward the chest and the middle, turned muzzle-left and rolled right
-##              side up (+rz 0.75) so the gate faces the eye (a 2-frame dip first); the support hand
-##              peels off the wrap, its thumb onto the gate's top edge (0.00-0.06)
-##   0.06-0.16  the thumb flips the gate out and down on its hinge ("gate", 0.13); the cylinder is free
-##   0.16-0.36  the support hand forward to the ejector knob under the barrel, the forearm hanging below
-##              the view; the right index finger leaves the trigger and points along the frame
+##              side up (66 deg by 0.13) so the gate faces up (a 2-frame dip first); the support hand
+##              peels off the wrap down and left, comes over the gun's top side (it faces left) and
+##              hovers over the gate, palm down, its thumb reaching down onto the gate's top edge
+##   0.13-0.21  the thumb flips the gate out and down on its hinge ("gate", 0.19); the cylinder is free
+##   0.21-0.36  the support hand back over the top side, down round the left and forward under the
+##              barrel to the ejector knob, the forearm hanging below the view; the right index finger
+##              leaves the trigger and points along the frame
+##   (the support hand's whole way is laid in camera space from the gate - over the top side, below
+##   on the left, the belt off screen down left - so its forearm never crosses the shooting arm)
 ##   per chamber:
 ##     u 0.00-0.26  the right index rolls the cylinder to the next fired chamber, the short way round
 ##                  (it freewheels either way; the order of the fired chambers is the one with the
@@ -50,22 +54,33 @@
 ##                  its knock at 0.07 s, u 0.30) and pushes the case 39 mm out; clear of the chamber
 ##                  it swings out of the gate, rear first, and drops at u 0.38 (debris with the
 ##                  round's own material, a late "case" landing 0.45 s later)
-##     u 0.38-0.48  the rod eased home under the finger (the rod's knock at the end of "rod")
-##     u 0.47-0.70  the hand down to the belt (off screen, u 0.56-0.58) for one round, back up with it
-##                  pinched by the rim, the hand upright under the gate (its back to the eye, the
-##                  other three fingers tucked); the muzzle tips down so it goes in nose first
-##     u 0.70-0.86  the nose into the chamber, the round swung into line and slid home
-##     u 0.85-0.885 the thumb taps the rim flush: COMMIT +1 at 0.885 ("round": its tap at 0.11 s), a small kick
+##     u 0.38-0.45  the rod eased home under the finger (the rod's knock at the end of "rod")
+##     u 0.45-0.70  the hand down round the left to the belt (off screen, u 0.56-0.58) for one round,
+##                  back up round the left and over the gun's top side with it pinched by the case,
+##                  the hand over the gate palm down (the other three fingers tucked); the muzzle tips
+##                  down so it goes in nose first
+##     u 0.70-0.77  the nose into the chamber, the round swung into line
+##     u 0.77-0.885 the fingers let go, the hand rises a little and the thumb's pad behind the rim slides
+##                  it home and taps it flush: COMMIT +1 at 0.885 ("round": its tap at 0.11 s), a small kick
 ##     u 0.91-1.00  the hand away for the next knob stroke (overlapping the next turn)
 ##   after the last: +0.00-0.10 the thumb pushes the gate shut ("shut"); +0.08-0.19 the index nudges
 ##   the cylinder 18 deg into its stop notch (the click in "shut", 0.09 s in); +0.10-0.30 the hand
 ##   back on the wrap, the index back in the guard; the gun up to aim by the end (CLOSE 0.38).
 ## Interrupted (a weapon switch), the rounds already seated stay in (each is counted on its seat:
 ## the rig's _finish_reload tops up only what is still missing).
+## Round 2 (handclip probe): the support palm at the knob turned a little less palm-up and its forearm
+## hung steeper (never supinated past 90 deg as the muzzle tips up); with a shoulder stock the shooting
+## forearm takes only part of the hang (never less than keeps its elbow below the wrist); both hands back
+## on their holds take the rig's least hang; each hand gets its solved clearance shift (_shift).
+## Round 3: the belt pouch high on the hip (a shorter trip, the long legs to and from it given more of
+## the cycle); the round taken between the pads, settling into the pinch on the way up (the thumb was in
+## it); with a stock fitted the little finger curls in on the grip, and the stock's mount sits a little
+## up, forward and left on the butt (guns/finest.gd STOCK_SHIFT) so its pad clears the shooting forearm.
 ## Sounds: finest_gate, finest_turn, finest_rod, finest_case, finest_round, finest_shut
 ## (audio/reload_finest.py). The old finest_open/eject/load/close were the crane gun's.
 
 const Models = preload("res://scripts/weapon_models.gd")
+const RV = preload("res://scripts/reloads/revolver.gd")      # (its shift-table lookup)
 
 const OPEN := 0.36
 const PER := 0.65
@@ -76,16 +91,32 @@ const GATE_OPEN := -1.75
 const STROKE := 0.07                                 # the rod's full stroke
 const ROD_GAP := 0.031                               # rod travel before its tip meets a case mouth
 const CASE_LEN := 0.0535                             # the case (the round minus its bullet)
-const ARM_KNOB := Vector3(-0.3, -0.85, 0.45)       # the support forearm (camera space) at the knob, at the gate
-const ARM_GATE := Vector3(-0.15, -0.95, 0.3)
+const ARM_KNOB := Vector3(-0.5, -0.8, 0.3)          # the support forearm (camera space, wrist -> elbow) at the knob, at the gate
+const ARM_GATE := Vector3(-0.5, -0.78, 0.4)          # (from down on the left, the hand over the gun's top)
+const PALM_GATE_C := Vector3(0.15, -0.95, -0.25)     # (camera space) the palm down onto the gate (it faces up), a little forward and right
+const PALM_KNOB_R := Vector3(0.75, 0.15, 0.65)       # (root) under the barrel, palm back toward the shooter, turned toward the eye
+# (round 2: turned a little less palm-up, the forearm hanging steeper, so the forearm is never
+# supinated past its quarter turn as the muzzle tips up for the first stroke)
+const ARM_AT_KNOB := Vector3(-0.4, -0.85, 0.35)
+# the support hand's way round the gun (camera-space offsets from the gate, m): over the gun's top
+# side (it faces left, the gun rolled), below it on the left, and the belt (off screen)
+const WP_LEFT := Vector3(-0.075, 0.05, 0.03)
+const HOVER := Vector3(-0.015, 0.042, 0.01)          # (the palm over the thumb's work at the gate)
+const WP_OFF := Vector3(-0.09, -0.06, 0.06)           # (off the wrap first: down, left and back)
+const WP_LOW := Vector3(-0.1, -0.1, 0.02)
+const WP_BELT := Vector3(-0.15, -0.25, 0.1)         # (a pouch high on the hip, just out of view)
+const SIDE_AT := Vector3(-0.01, -0.07, -0.04)        # below the frame ahead of the trigger guard (root space)
 const PALM_GATE := Vector3(0.25, 0.1, -1.0)           # (camera space) the hand upright under the gate, back of it to the eye
+const PALM_PINCH := Vector3(-0.7, 0.0, -0.7)   # (root) behind and above the gate, the palm toward the muzzle and the gun
+const PALM_KNOB := Vector3(0.3, 0.3, 0.9)      # (root) under the barrel, the palm back toward the shooter
 const PINCH_OFF := Vector3(0.002, 0.002, 0.004)     # the pinch from a held round's rim
 const BELT := Vector3(-0.05, -0.33, 0.12)            # where the support hand takes rounds (root space, off screen)
 
 # the gun's work pose (camera-space offsets): in toward the chest and the middle, rolled right side up
 const W_P := Vector3(-0.05, 0.04, 0.03)
-const W_R := Vector3(-0.05, 0.25, 0.5)
+const W_R := Vector3(-0.1, 0.35, 1.15)              # (rolled right side up about 66 deg: the gate faces up)
 const TIP_UP := Vector3(0.15, 0.0, 0.0)              # added while punching (cases fall out of the gate)
+const LITTLE_EASE := 0.10                           # (the shooting little finger's ease with a stock fitted)
 const TIP_DOWN := Vector3(-0.12, 0.0, 0.05)          # added while loading (rounds go in nose first)
 
 
@@ -379,6 +410,60 @@ static func _gate_top(m: Dictionary, ga: float) -> Vector3:
 	return g.position + Basis(Vector3.BACK, ga) * Vector3(0.0015, 0.0215, 0.004)
 
 
+## The support hand's working poses (r.hand_pose: a grip point on a spot, the palm's facing in root
+## space, the forearm in camera space; fingers [open, thumb .. little, thumb spread]; wrist straight).
+static func _p_gate(r, m: Dictionary, at: Vector3) -> Dictionary:
+	# the hand over the gate from the left (the gun's top side), palm down and clear of the cylinder,
+	# the thumb reaching down: its pad on the gate's top edge
+	var p: Dictionary = r.hand_pose(m, "l", _cam_off(r, m, at, HOVER), "palm", r._cam_to_root(m) * PALM_GATE_C, ARM_GATE, [0.2, 0.0, 0.2, 0.3, 0.3, 0.3, 0.0], 1.0)
+	return r.hand_with_aim(p, 1, at, 0.6)
+
+
+static func _p_knob(r, m: Dictionary, knob_front: Vector3) -> Dictionary:
+	# below the barrel, palm up and back, the forearm from below; only the index finger's pad hooked
+	# over the crescent knob from the front (its middle phalanx below the housing): drawn back, it
+	# drives the rod in
+	return r.hand_pose(m, "l", knob_front + Vector3(0.004, -0.012, -0.006), "index", PALM_KNOB_R, ARM_AT_KNOB, [0.3, 0.4, 1.35, 1.0, 1.0, 1.0, 0.0], 1.0)
+
+
+static func _p_pinch(r, m: Dictionary, rim: Vector3) -> Dictionary:
+	# over the gate from the left, palm down: the round's case between the thumb and the index, the
+	# other three fingers tucked
+	return r.hand_pose(m, "l", rim + PINCH_OFF, "pinch", r._cam_to_root(m) * PALM_GATE_C, ARM_GATE, [0.3, 0.15, 0.45, 1.7, 1.7, 1.5, 0.0], 1.0)
+
+
+static func _p_seat(r, m: Dictionary, rim: Vector3) -> Dictionary:
+	# the hand up over the gate, the thumb's pad reaching down behind the rim, pushing it flush; the
+	# index lifted off the cylinder
+	var at: Vector3 = rim + Vector3(0.013, 0.006, 0.009)
+	var p: Dictionary = r.hand_pose(m, "l", _cam_off(r, m, at, HOVER), "palm", r._cam_to_root(m) * PALM_GATE_C, ARM_GATE, [0.25, 0.0, 0.45, 1.2, 1.2, 1.2, 0.0], 1.0)
+	return r.hand_with_aim(p, 1, at, 0.75)
+
+
+## A camera-space offset `off` (m) from root point `at`, in the root's space (the gun as turned now).
+static func _cam_off(r, m: Dictionary, at: Vector3, off: Vector3) -> Vector3:
+	var root: Node3D = m["root"]
+	if root.is_inside_tree() and r.camera != null:
+		return at + root.global_basis.inverse() * (r.camera.global_basis.orthonormalized() * off)
+	return at + Basis.from_euler(r.r).inverse() * off / 0.72
+
+
+## The support hand's palm at camera-space offset `off` from the gate, palm and forearm as over the
+## gate, fingers loose `open`.
+static func _p_way(r, m: Dictionary, gtop: Vector3, off: Vector3, open: float, arm: Vector3 = ARM_GATE) -> Dictionary:
+	return r.hand_pose(m, "l", _cam_off(r, m, gtop, off), "palm", r._cam_to_root(m) * PALM_GATE_C, arm, [open, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 1.0)
+
+
+static func _moved(p: Dictionary, by: Vector3) -> Dictionary:
+	var o := p.duplicate()
+	o["pos"] = (p["pos"] as Vector3) + by
+	return o
+
+
+static func clear_parts() -> Array:
+	return ["body", "cylinder"]
+
+
 static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	var root: Node3D = m["root"]
 	var plan: Array = r.reload_ev.get("plan", [])
@@ -402,27 +487,29 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 
 	# ---- the gun: into the work pose; per chamber, muzzle up to punch, down to load
 	var kp: Array = [[0.0, Vector3.ZERO], [0.05, Vector3(0.004, -0.006, 0.0)], [OPEN * 0.8, W_P]]
-	var kr: Array = [[0.0, Vector3.ZERO], [0.05, Vector3(-0.03, 0.0, -0.03)], [OPEN * 0.8, W_R]]
+	# (rolled right side up early, so the gate faces up before the support thumb reaches it)
+	var w_r: Vector3 = W_R
+	var kr: Array = [[0.0, Vector3.ZERO], [0.04, Vector3(-0.03, 0.0, 0.1)], [0.13, w_r]]
 	for i in n:
 		var c: float = OPEN + PER * i
-		kr.append([c + PER * 0.22, W_R + TIP_UP])
-		kr.append([c + PER * 0.42, W_R + TIP_UP * 0.9])
-		kr.append([c + PER * 0.62, W_R + TIP_DOWN])
-		kr.append([c + PER * 0.88, W_R + TIP_DOWN * 0.8])
+		kr.append([c + PER * 0.22, w_r + TIP_UP])
+		kr.append([c + PER * 0.42, w_r + TIP_UP * 0.9])
+		kr.append([c + PER * 0.62, w_r + TIP_DOWN])
+		kr.append([c + PER * 0.88, w_r + TIP_DOWN * 0.8])
 		kp.append([c + PER * 0.3, W_P + Vector3(0.0, 0.006, 0.0)])
 		kp.append([c + PER * 0.75, W_P + Vector3(0.0, -0.004, 0.006)])
-	kr.append([cs + 0.12, W_R * 0.8 + Vector3(0.05, 0.0, 0.0)])
+	kr.append([cs + 0.2, w_r * 0.8 + Vector3(0.05, 0.0, 0.0)])
 	kr.append([total - 0.02, Vector3.ZERO])
-	kp.append([cs + 0.12, W_P * 0.8])
+	kp.append([cs + 0.2, W_P * 0.8])
 	kp.append([total - 0.02, Vector3.ZERO])
 	var dp: Vector3 = r._kf(e, kp)
 	var dr: Vector3 = r._kf(e, kr)
 	r._pose_r = dr
 
 	# ---- the gate: flipped open by the support thumb, pushed shut by it at the end
-	var ga: float = GATE_OPEN * r._kf1(e, [[0.06, 0.0], [0.15, 1.0], [cs, 1.0], [cs + 0.1, 0.0]])
+	var ga: float = GATE_OPEN * r._kf1(e, [[0.13, 0.0], [0.21, 1.0], [cs, 1.0], [cs + 0.1, 0.0]])
 	gate.rotation.z = ga
-	_at(r, "gate", "gate", e, 0.13, 0.0, -3.0)
+	_at(r, "gate", "gate", e, 0.19, 0.0, -3.0)
 	_at(r, "shut", "shut", e, cs + 0.1, 0.0, -1.0)
 	if r._once("shut_kick", e >= cs + 0.1):
 		r.rv += Vector3(0.0, 0.1, -0.35)
@@ -457,9 +544,20 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 		_at(r, "turn%d" % i, "turn", e, c - 0.04, 0.0, -12.0, false)
 
 	# ---- the right hand: the index finger off the trigger, along the frame, rolling the cylinder
-	# (its forearm kept hanging down toward the body while the gun is turned in and rolled)
-	r._drop_forearm(m)
+	# (its forearm kept hanging down toward the body while the gun is turned in and rolled; with a
+	# shoulder stock fitted it hangs less, nearer the hold: hung right down, it went through the stock's
+	# mount behind the grip as the gun rolled)
 	var rh: Node3D = m.get("rh")
+	if int(r.upgrades[r.cur]["stock"]) > 0:
+		# (a little of the hang, never less than keeps the elbow below the wrist: hung right down as without
+		# a stock, the forearm went through the stock's pad as the gun rolled)
+		if rh != null:
+			rh.transform = m["rh_rest"]
+			r._hang(rh, PI, true, 0.35)
+	else:
+		r._drop_forearm(m, 0.7)
+	if rh != null:
+		rh.position += _shift(r, "r", e)
 	if rh != null and rh.has_meta("hand_skel"):
 		var rsk: Skeleton3D = rh.get_meta("hand_skel")
 		var out_w: float = r._kf1(e, [[0.1, 0.0], [0.3, 1.0], [cs + 0.14, 1.0], [cs + 0.3, 0.0]])
@@ -472,11 +570,16 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 		rh.set_meta("open_w", -1.0)
 		if out_w > 0.001:
 			Models.digit(rsk, 2, (-0.6 + 0.45 * flick) * out_w, 1.0)
+		# (with a shoulder stock the hand rides a few mm off its hold, clear of the stock's pad (the solved
+		# shift); the little finger on the grip's front curls in by as much, so it stays on the grip's
+		# skin instead of sinking into it)
+		if int(r.upgrades[r.cur]["stock"]) > 0 and out_w > 0.001:
+			Models.digit(rsk, 5, LITTLE_EASE * out_w, 1.0)
 
 	# ---- the ejector rod, the case it pushes out, the fresh round
 	var ejz := 0.0
 	if cyc >= 0 and cyc < n:
-		ejz = STROKE * r._kf1(u, [[0.2, 0.0], [0.36, 1.0], [0.39, 1.0], [0.48, 0.0]])
+		ejz = STROKE * r._kf1(u, [[0.2, 0.0], [0.36, 1.0], [0.39, 1.0], [0.45, 0.0]])
 	ej.position = Vector3(0.0, 0.0, ejz)
 	for i in n:
 		var c: float = OPEN + PER * i
@@ -507,62 +610,77 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 		ins = r._kf1(u, [[0.7, 0.0], [0.8, 0.55], [0.85, 0.94], [0.885, 1.0]])
 		rim = _round_rim(ins)
 
-	# ---- the support hand
+	# ---- the support hand (placed by its palm with the core toolkit; its wrist straightened while
+	# it works, the hold's bend back as it returns; r._clear_hand against the body and the cylinder
+	# as the backstop)
 	var lh: Node3D = m.get("lh")
 	if lh != null:
-		var p_rest: Array = _pose_rest(r, m)
 		var gtop: Vector3 = _gate_top(m, ga)
-		var p_gate := [gtop + Vector3(0.004, 0.0, 0.0), Vector3(-0.8, 0.3, -0.3), ARM_GATE, 0.2, -0.2, 0.3, "thumb"]
+		var p_rest: Dictionary = r.hand_rest(m, "l")
+		# (the way round: over the gun's top side, which faces left with the gun rolled, and below it on
+		# the left; the belt off screen down left. All in camera space from the gate, so the forearm
+		# always stays on the left of the shooting arm, never across it)
+		var p_left: Dictionary = _p_way(r, m, gtop, WP_LEFT, 0.4)
+		var p_low: Dictionary = _p_way(r, m, gtop, WP_LOW, 0.5, ARM_KNOB)
+		var p_gate: Dictionary = _p_gate(r, m, gtop + Vector3(0.006, 0.008, 0.0))
+		var p_pre: Dictionary = _p_knob(r, m, knob + Vector3(0.002, -0.02, -0.025))
 		var p := p_rest
 		if e < OPEN:
-			# off the wrap, the thumb up onto the gate's top edge and out with it, then forward to the knob
-			var p_knob0: Array = _pose_knob(knob)
-			if e < 0.06:
-				p = _mix(r, p_rest, p_gate, _ease(e / 0.06))
-			elif e < 0.16:
-				p = p_gate
-			else:
-				p = _mix(r, p_gate, [p_knob0[0] + Vector3(0.0, -0.02, -0.02), p_knob0[1], p_knob0[2], p_knob0[3], p_knob0[4], p_knob0[5], p_knob0[6]], _ease((e - 0.16) / (OPEN - 0.16)))
+			# off the wrap, over the gun's top side, the thumb onto the gate's top edge and out with it,
+			# then down round the left and forward under the barrel to the knob
+			var p_off: Dictionary = _moved(p_rest, _cam_off(r, m, Vector3.ZERO, WP_OFF))
+			p_off["f"] = [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+			p_off["w"] = 0.5
+			p = r.hand_path(e, [[0.0, p_rest], [0.04, p_off], [0.09, p_left], [0.13, p_gate], [0.21, p_gate], [0.25, p_left], [0.3, p_low], [OPEN, p_pre]])
 		elif cyc >= 0 and e < cs:
-			var c: float = OPEN + PER * cyc
-			var p_knob: Array = _pose_knob(knob + Vector3(0.0, 0.0, ejz))
-			var p_pre: Array = [knob + Vector3(0.002, -0.02, -0.025), p_knob[1], p_knob[2], p_knob[3], p_knob[4], p_knob[5], p_knob[6]]
+			var p_knob: Dictionary = _p_knob(r, m, knob + Vector3(0.0, 0.0, ejz))
+			var p_belt: Dictionary = r.hand_pose(m, "l", _cam_off(r, m, gtop, WP_BELT), "palm", r._cam_to_root(m) * Vector3(0.3, 0.2, -0.9), Vector3(-0.2, -0.95, 0.2), [0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 1.0)
 			if u < 0.2:
-				var from: Array = p_pre if cyc == 0 else _pose_seat(GATE_CH)
 				if cyc == 0:
-					p = _mix(r, p_pre, p_knob, _ease(u / 0.2))
+					p = r.hand_mix(p_pre, p_knob, _ease(u / 0.2))
 				else:
-					var mid: Array = _mix(r, _pose_seat(GATE_CH + Vector3(0.03, -0.03, -0.06)), p_pre, 0.5)
-					p = _mix(r, from, mid, _ease(u / 0.09)) if u < 0.09 else _mix(r, mid, p_knob, _ease((u - 0.09) / 0.11))
-			elif u < 0.47:
+					# (from the last seat back up, over the top side, down the left and under the barrel)
+					var p_sd: Dictionary = _p_seat(r, m, GATE_CH)
+					var p_up: Dictionary = _moved(p_sd, _cam_off(r, m, Vector3.ZERO, Vector3(-0.01, 0.03, 0.0)))
+					p = r.hand_path(u, [[0.0, p_sd], [0.04, p_up], [0.08, p_left], [0.12, p_low], [0.16, p_pre], [0.2, p_knob]])
+			elif u < 0.45:
 				p = p_knob
-			elif u < 0.56:
-				p = _mix(r, p_knob, _pose_belt(), _ease((u - 0.47) / 0.09))
-			elif u < 0.58:
-				p = _pose_belt()
 			elif u < 0.7:
-				var entry: Vector3 = rim
-				p = _mix(r, _pose_belt(), _pose_pinch(entry), _ease((u - 0.58) / 0.12))
-			elif u < 0.85:
-				p = _pose_pinch(rim)
+				# (down to the belt and back up with the round: the belt pouch high on the hip, so the trip is
+				# short, and the long legs to and from it get the most of the time)
+				var p_pa: Dictionary = _moved(_p_pinch(r, m, rim), _cam_off(r, m, Vector3.ZERO, Vector3(-0.01, 0.03, 0.0)))
+				if u < 0.58:
+					# (off the knob as the rod comes home: back off it first, then down round the left)
+					p = r.hand_path(u, [[0.45, p_knob], [0.485, p_pre], [0.525, p_low], [0.575, p_belt]])
+				else:
+					p = r.hand_path(u, [[0.58, p_belt], [0.625, p_low], [0.655, p_left], [0.68, p_pa], [0.7, _p_pinch(r, m, rim)]])
+			elif u < 0.77:
+				p = _p_pinch(r, m, rim)
 			elif u < 0.885:
-				p = _mix(r, _pose_pinch(rim), _pose_seat(rim), _ease((u - 0.85) / 0.035))
+				# (the nose in, the fingers let go and the thumb pushes it home from behind the rim)
+				p = r.hand_mix(_p_pinch(r, m, rim), _p_seat(r, m, rim), _ease((u - 0.77) / 0.04))
 			else:
-				p = _pose_seat(GATE_CH)
+				p = _p_seat(r, m, GATE_CH)
 		else:
-			# shut the gate with the thumb, back onto the wrap
-			var p_shut := [gtop + Vector3(0.006, 0.0, 0.0), Vector3(-0.8, 0.3, -0.3), ARM_GATE, 0.2, -0.1, 0.35, "thumb"]
-			if e < cs + 0.02:
-				p = _mix(r, _pose_seat(GATE_CH), p_shut, _ease((e - (cs - PER * 0.1)) / (PER * 0.1 + 0.02)))
-			elif e < cs + 0.1:
-				p = p_shut
-			else:
-				p = _mix(r, p_shut, p_rest, _ease((e - cs - 0.1) / 0.2))
-		_apply(r, m, p)
+			# shut the gate with the thumb, then back over the gun's top side and down onto the wrap
+			var p_shut: Dictionary = _p_gate(r, m, gtop + Vector3(0.006, 0.006, 0.0))
+			var s0: float = cs - PER * 0.1
+			var p_back: Dictionary = _moved(p_rest, _cam_off(r, m, Vector3.ZERO, Vector3(-0.035, -0.02, 0.02)))
+			p_back["f"] = [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+			p_back["w"] = 0.5
+			p = r.hand_path(e, [[s0, _p_seat(r, m, GATE_CH)], [s0 + 0.03, _moved(_p_seat(r, m, GATE_CH), _cam_off(r, m, Vector3.ZERO, Vector3(-0.01, 0.025, 0.0)))], [cs + 0.02, p_shut], [cs + 0.1, p_shut], [cs + 0.15, _moved(p_shut, _cam_off(r, m, Vector3.ZERO, Vector3(0.0, 0.035, 0.0)))], [cs + 0.18, p_left], [cs + 0.22, _p_way(r, m, gtop, Vector3(-0.09, -0.06, 0.05), 0.5)], [cs + 0.27, p_back], [cs + 0.32, p_rest]])
+		var away: float = (p["pos"] as Vector3).distance_to(p_rest["pos"])
+		r.hand_apply(m, p, true, ["body", "cylinder"] if away > 0.004 else [])
+		if away < 0.0005 and (p["q"] as Quaternion).angle_to(p_rest["q"]) < 0.002 and float(p["w"]) <= 0.0 \
+				and float(p["hw"]) <= 0.0 and (p["f"] as Array).all(func(x): return absf(x) < 0.001) \
+				and (p.get("aims", []) as Array).all(func(x): return float(x[3]) < 0.001):
+			r._hang(lh, PI, true, 0.0)          # (back on the wrap exactly: the rig's least hang, as every hold has)
+		lh.position += _shift(r, "l", e)
 		# the round rides in the pinch on its way up from the belt
 		if hold_live:
 			if u < 0.7:
-				var pin: Vector3 = lh.transform * _tip(m, 1).lerp(_tip(m, 2), 0.5)
+				# (taken from the belt between the pads, settling into the pinch on the way up)
+				var pin: Vector3 = lh.transform * _tip(m, 1).lerp(_tip(m, 2), lerpf(0.45, 0.1, smoothstep(0.58, 0.66, u)))
 				_place(live, pin - PINCH_OFF, _round_ax(0.0))
 			else:
 				_place(live, rim, _round_ax(ins))
@@ -616,6 +734,11 @@ static func _drop_case(r, case: Node3D, root: Node3D) -> void:
 
 static func reset(r, m: Dictionary) -> void:
 	var root: Node3D = m["root"]
+	# (the hands are back on their holds: the least forearm hang every hold has, from this frame on)
+	for hn in ["lh", "rh"]:
+		var h = m.get(hn)
+		if h is Node3D and (h as Node3D).has_meta("hand_skel") and (h as Node3D).is_inside_tree():
+			r._hang(h, PI, true, 0.0)
 	root.set_meta("cyl_turn", 0.0)
 	var cyl = m.get("cylinder")
 	var spin = m.get("spin")
@@ -627,3 +750,512 @@ static func reset(r, m: Dictionary) -> void:
 	if root.has_meta("fin_props"):
 		for pr in root.get_meta("fin_props"):
 			(pr as Node3D).visible = false
+
+
+# ---- round 2 (handclip): the solved clearance shifts
+
+## The solved clearance shift (m, gun root space) of hand `side` at `e` s into this reload: what the
+## hand still lacked of clearing the gun's parts and the other hand, measured frame by frame with
+## the hand-clip probe's own geometry and smoothed (r0tools/solve.py, mktab.py), a few mm at most.
+## Keyed by the reload's phase, so it fits however many chambers there are: the open (e), the first
+## chamber's cycle (1 + u), every later one (2 + u), the close (3 + s since it began).
+static func _shift(r, side: String, e: float) -> Vector3:
+	var n: int = int(r.reload_ev.get("n", 0))
+	if n <= 0:
+		return Vector3.ZERO
+	var cs: float = OPEN + PER * n
+	var k: float
+	if e < OPEN:
+		k = e
+	elif e < cs:
+		var i: int = int(floor((e - OPEN) / PER))
+		k = (1.0 if i == 0 else 2.0) + (e - OPEN - i * PER) / PER
+	else:
+		k = 3.0 + (e - cs)
+	var u: Dictionary = r.upgrades[r.cur]
+	var fitted: bool = int(u["grip"]) > 0 or int(u["stock"]) > 0
+	return RV.shift_at(SH_E_1 if fitted else SH_E_0, side, k)
+
+
+# ---- solved shifts BEGIN (r0tools/mktab.py: generated, do not edit by hand)
+const SH_E_0 := [
+	0.0000, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0166, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0333, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0500, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0666, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0833, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1000, 0.7, -0.4, 0.2, 0.2, 0.0, 0.0,
+	0.1166, 0.7, -0.4, 0.2, 0.6, 0.1, 0.0,
+	0.1333, 0.7, -0.4, 0.2, 1.3, 0.3, 0.0,
+	0.1500, 0.7, -0.4, 0.2, 0.6, 0.1, 0.0,
+	0.1666, 0.7, -0.4, 0.2, 0.2, 0.1, -0.0,
+	0.1833, 0.7, -0.4, 0.2, 0.2, 0.1, -0.1,
+	0.2000, 0.7, -0.4, 0.2, 0.3, 0.2, -0.1,
+	0.2166, 0.7, -0.4, 0.2, 0.1, 0.1, -0.1,
+	0.2333, 0.7, -0.4, 0.2, 0.1, 0.1, -0.0,
+	0.2500, 0.7, -0.4, 0.2, 0.0, 0.3, -0.0,
+	0.2666, 0.7, -0.4, 0.2, 0.0, 0.7, -0.0,
+	0.2833, 0.7, -0.4, 0.2, 0.0, 0.3, -0.0,
+	0.3000, 0.7, -0.4, 0.2, -0.1, 0.0, -0.0,
+	0.3166, 0.7, -0.4, 0.2, -0.3, -0.2, -0.0,
+	0.3333, 0.7, -0.4, 0.2, -0.8, -0.8, 0.0,
+	0.3500, 0.7, -0.4, 0.2, -1.8, -1.9, 0.0,
+	1.0102, 0.7, -0.4, 0.2, -0.8, -0.9, 0.0,
+	1.0359, 0.7, -0.4, 0.2, -0.5, -0.7, 0.1,
+	1.0616, 0.7, -0.4, 0.2, -0.8, -1.2, 0.2,
+	1.0871, 0.7, -0.4, 0.2, -1.7, -2.5, 0.4,
+	1.1128, 0.7, -0.4, 0.2, -2.9, -4.3, 0.7,
+	1.1385, 0.7, -0.4, 0.2, -2.9, -4.3, 0.7,
+	1.1641, 0.7, -0.4, 0.2, -2.9, -4.3, 0.7,
+	1.1897, 0.7, -0.4, 0.2, -2.9, -4.3, 0.7,
+	1.2154, 0.7, -0.4, 0.2, -2.9, -4.3, 0.7,
+	1.2410, 0.7, -0.4, 0.2, -3.0, -4.3, 0.7,
+	1.2667, 0.7, -0.4, 0.2, -3.1, -4.3, 0.5,
+	1.2924, 0.7, -0.4, 0.2, -3.4, -4.4, 0.1,
+	1.3179, 0.7, -0.4, 0.2, -3.9, -4.5, -0.5,
+	1.3436, 0.7, -0.4, 0.2, -4.5, -4.8, -1.1,
+	1.3693, 0.7, -0.4, 0.2, -4.7, -4.7, -1.4,
+	1.3948, 0.7, -0.4, 0.2, -4.9, -4.7, -1.6,
+	1.4205, 0.7, -0.4, 0.2, -4.9, -4.6, -1.7,
+	1.4462, 0.7, -0.4, 0.2, -4.9, -4.6, -1.8,
+	1.4717, 0.7, -0.4, 0.2, -4.9, -4.6, -1.8,
+	1.4974, 0.7, -0.4, 0.2, -2.4, -2.3, -0.7,
+	1.5231, 0.7, -0.4, 0.2, -1.2, -1.7, 0.4,
+	1.5487, 0.7, -0.4, 0.2, -2.1, -4.0, 2.8,
+	1.5744, 0.7, -0.4, 0.2, -5.2, -10.5, 7.9,
+	1.6001, 0.7, -0.4, 0.2, -5.2, -10.5, 7.9,
+	1.6256, 0.8, -0.4, 0.2, -1.9, -3.8, 2.9,
+	1.6513, 0.8, -0.6, 0.1, -0.5, -0.9, 0.7,
+	1.6770, 0.9, -0.9, 0.1, -0.1, -0.2, 0.2,
+	1.7025, 0.8, -1.2, 0.1, 0.0, -0.0, 0.3,
+	1.7282, 0.7, -1.6, 0.1, 0.1, 0.1, 1.1,
+	1.7539, 0.6, -2.4, 0.0, -0.0, 0.4, 2.9,
+	1.7794, 0.7, -1.8, -0.0, -0.3, 0.7, 6.6,
+	1.8051, 0.7, -1.5, -0.0, -0.1, 0.3, 2.9,
+	1.8308, 0.7, -1.4, 0.0, -0.1, 0.1, 1.0,
+	1.8564, 0.7, -1.4, 0.0, -0.0, 0.0, 0.2,
+	1.8821, 0.7, -1.4, 0.0, -0.0, 0.0, 0.0,
+	1.9077, 0.7, -1.4, 0.0, 0.0, 0.0, 0.0,
+	1.9333, 0.7, -1.4, 0.0, 0.0, 0.0, 0.0,
+	1.9590, 0.7, -1.6, 0.1, 0.0, 0.2, 0.0,
+	1.9847, 0.8, -1.9, 0.1, 0.1, 0.5, 0.0,
+	2.0102, 0.8, -2.1, 0.1, 0.2, 1.0, 0.0,
+	2.0102, 0.7, -2.2, 0.0, 0.2, 1.0, 0.0,
+	2.0102, 0.7, -2.2, 0.0, 0.2, 1.0, 0.0,
+	2.0102, 0.7, -2.2, 0.0, 0.2, 1.0, 0.0,
+	2.0359, 0.7, -2.2, 0.0, 0.1, 0.5, 0.0,
+	2.0359, 0.7, -2.2, 0.0, 0.0, 0.1, 0.0,
+	2.0359, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.0359, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.0616, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.0616, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.0616, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.0616, 0.7, -2.2, 0.0, -0.0, -0.0, -0.0,
+	2.0871, 0.7, -2.2, 0.0, -0.0, -0.0, -0.0,
+	2.0871, 0.7, -2.2, 0.0, -0.0, -0.0, -0.0,
+	2.0871, 0.7, -2.2, 0.0, -0.1, -0.0, -0.1,
+	2.0871, 0.7, -2.2, 0.0, -0.3, -0.0, -0.2,
+	2.1128, 0.7, -2.2, 0.0, -0.7, -0.1, -0.5,
+	2.1128, 0.7, -2.2, 0.0, -0.7, -0.1, -0.5,
+	2.1128, 0.7, -2.2, 0.0, -0.8, -0.1, -0.5,
+	2.1128, 0.7, -2.2, 0.0, -1.0, -0.1, -0.6,
+	2.1385, 0.7, -2.2, 0.0, -1.7, -0.3, -1.1,
+	2.1385, 0.7, -2.2, 0.0, -1.7, -0.3, -1.1,
+	2.1385, 0.7, -2.2, 0.0, -1.7, -0.3, -1.1,
+	2.1385, 0.7, -2.2, 0.0, -1.7, -0.3, -1.1,
+	2.1641, 0.7, -2.2, 0.0, -0.5, -0.2, -0.3,
+	2.1641, 0.7, -2.2, 0.0, -0.1, -0.2, -0.0,
+	2.1641, 0.7, -2.2, 0.0, -0.1, -0.3, 0.0,
+	2.1641, 0.7, -2.2, 0.0, -0.3, -0.9, 0.0,
+	2.1897, 0.7, -2.2, 0.0, -0.7, -2.0, 0.1,
+	2.1897, 0.7, -2.2, 0.0, -0.8, -2.1, 0.1,
+	2.1897, 0.7, -2.2, 0.0, -0.9, -2.7, 0.1,
+	2.1897, 0.7, -2.2, 0.0, -1.0, -2.9, 0.2,
+	2.2154, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2154, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2154, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2154, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2410, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2410, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2410, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2410, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2667, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2667, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2667, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2667, 0.7, -2.2, 0.0, -1.3, -3.7, 0.2,
+	2.2924, 0.7, -2.2, 0.0, -1.4, -3.7, 0.1,
+	2.2924, 0.7, -2.2, 0.0, -1.6, -3.8, -0.1,
+	2.2924, 0.7, -2.2, 0.0, -2.0, -4.0, -0.5,
+	2.2924, 0.7, -2.2, 0.0, -2.3, -4.0, -0.9,
+	2.3179, 0.7, -2.2, 0.0, -2.9, -4.4, -1.6,
+	2.3179, 0.7, -2.2, 0.0, -3.1, -4.0, -2.0,
+	2.3179, 0.7, -2.2, 0.0, -3.2, -3.9, -2.1,
+	2.3179, 0.7, -2.2, 0.0, -3.2, -3.9, -2.1,
+	2.3436, 0.7, -2.2, 0.0, -3.2, -3.9, -2.1,
+	2.3436, 0.7, -2.2, 0.0, -3.2, -3.9, -2.1,
+	2.3436, 0.7, -2.2, 0.0, -3.2, -3.9, -2.1,
+	2.3436, 0.7, -2.2, 0.0, -3.2, -3.9, -2.2,
+	2.3693, 0.7, -2.2, 0.0, -3.3, -4.0, -2.3,
+	2.3693, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.3693, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.3693, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.3948, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.3948, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.3948, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.3948, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4205, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4205, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4205, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4205, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4462, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4462, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4462, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4462, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4717, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4717, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4717, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4717, 0.7, -2.2, 0.0, -3.3, -3.9, -2.3,
+	2.4974, 0.7, -2.2, 0.0, -0.8, -1.0, -0.6,
+	2.4974, 0.7, -2.2, 0.0, -0.1, -0.1, -0.1,
+	2.4974, 0.7, -2.2, 0.0, -0.0, -0.0, -0.0,
+	2.4974, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.5231, 0.7, -2.2, 0.0, -0.0, -0.0, 0.0,
+	2.5231, 0.7, -2.2, 0.0, -0.0, -0.0, 0.0,
+	2.5231, 0.7, -2.2, 0.0, -0.0, -0.0, 0.0,
+	2.5231, 0.7, -2.2, 0.0, -0.1, -0.1, 0.1,
+	2.5487, 0.7, -2.2, 0.0, -0.2, -0.3, 0.3,
+	2.5487, 0.7, -2.2, 0.0, -0.2, -0.4, 0.3,
+	2.5487, 0.7, -2.2, 0.0, -0.5, -0.9, 0.8,
+	2.5487, 0.7, -2.2, 0.0, -1.9, -3.2, 2.9,
+	2.5744, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.5744, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.5744, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.5744, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.6001, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.6001, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.6001, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.6001, 0.7, -2.2, 0.0, -5.2, -8.8, 7.8,
+	2.6256, 0.7, -2.2, 0.0, -1.8, -3.1, 2.8,
+	2.6256, 0.7, -2.2, 0.0, -0.3, -0.7, 0.5,
+	2.6256, 0.7, -2.2, 0.0, 0.1, -0.1, -0.0,
+	2.6256, 0.7, -2.2, 0.0, 0.4, -0.3, -0.2,
+	2.6513, 0.7, -2.2, 0.0, 1.2, -0.8, -0.6,
+	2.6513, 0.7, -2.2, 0.0, 1.2, -0.8, -0.6,
+	2.6513, 0.7, -2.2, 0.0, 1.2, -0.8, -0.6,
+	2.6513, 0.7, -2.2, 0.0, 1.2, -0.8, -0.6,
+	2.6770, 0.7, -2.2, 0.0, 0.3, -0.2, -0.2,
+	2.6770, 0.7, -2.2, 0.0, 0.0, -0.0, -0.0,
+	2.6770, 0.7, -2.2, 0.0, 0.0, -0.0, -0.0,
+	2.6770, 0.7, -2.2, 0.0, 0.0, -0.0, 0.0,
+	2.7025, 0.7, -2.2, 0.0, 0.0, -0.0, 0.0,
+	2.7025, 0.7, -2.2, 0.0, 0.0, -0.0, 0.1,
+	2.7025, 0.7, -2.2, 0.0, 0.0, -0.0, 0.1,
+	2.7025, 0.7, -2.2, 0.0, 0.0, -0.0, 0.1,
+	2.7282, 0.7, -2.2, 0.0, 0.0, -0.1, 0.2,
+	2.7282, 0.7, -2.2, 0.0, 0.1, -0.0, 0.2,
+	2.7282, 0.7, -2.2, 0.0, 0.1, -0.0, 0.3,
+	2.7282, 0.7, -2.2, 0.0, 0.2, 0.1, 0.6,
+	2.7539, 0.7, -2.2, 0.0, 0.4, 0.3, 1.3,
+	2.7539, 0.7, -2.2, 0.0, 0.4, 0.3, 1.3,
+	2.7539, 0.7, -2.2, 0.0, 0.4, 0.3, 1.8,
+	2.7539, 0.7, -2.2, 0.0, 0.4, 0.3, 3.6,
+	2.7794, 0.7, -2.2, 0.0, 0.5, 0.3, 6.9,
+	2.7794, 0.7, -2.2, 0.0, 0.4, 0.3, 6.9,
+	2.7794, 0.7, -2.2, 0.0, 0.4, 0.3, 6.9,
+	2.7794, 0.7, -2.2, 0.0, 0.4, 0.3, 6.9,
+	2.8051, 0.7, -2.2, 0.0, 0.2, 0.1, 3.0,
+	2.8051, 0.7, -2.2, 0.0, 0.1, 0.0, 0.8,
+	2.8051, 0.7, -2.2, 0.0, 0.0, 0.0, 0.1,
+	2.8051, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8308, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8308, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8308, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8308, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8564, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8564, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8564, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8564, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8821, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8821, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8821, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.8821, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9077, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9077, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9077, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9077, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9333, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9333, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9333, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9333, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9590, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9590, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9590, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9590, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9847, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9847, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9847, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	2.9847, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.0066, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.0233, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.0400, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.0566, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.0733, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.0900, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.1066, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.1233, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.1400, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.1566, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.1733, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.1900, 0.7, -2.2, 0.0, 0.0, 0.0, 0.0,
+	3.2066, 0.7, -2.2, 0.0, 0.0, -0.0, 0.0,
+	3.2233, 0.7, -2.2, 0.0, 0.0, -0.0, 0.0,
+	3.2400, 0.9, -2.2, 0.0, -0.0, -0.0, 0.0,
+	3.2566, 1.2, -2.1, 0.0, -0.0, -0.1, -0.0,
+	3.2733, 1.0, -1.1, 0.1, -0.0, -0.2, -0.0,
+	3.2900, 0.9, -0.6, 0.2, -0.0, -0.7, -0.0,
+	3.3066, 0.8, -0.4, 0.2, -0.0, -1.5, -0.0,
+	3.3233, 0.9, -0.5, 0.2, -0.0, -0.7, -0.0,
+	3.3400, 1.2, -0.7, 0.3, -0.0, -0.2, -0.0,
+	3.3566, 2.2, -1.2, 0.7, -0.0, -0.1, -0.0]
+const SH_E_1 := [
+	0.0000, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0166, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0333, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0500, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0666, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.0833, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1000, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1166, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1333, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1500, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1666, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.1833, 0.7, -0.4, 0.2, 0.0, 0.0, 0.0,
+	0.2000, 0.7, -0.4, 0.2, 0.1, 0.0, 0.1,
+	0.2166, 0.7, -0.4, 0.2, 0.3, 0.0, 0.2,
+	0.2333, 0.7, -0.4, 0.2, 0.6, -0.0, 0.4,
+	0.2500, 0.7, -0.4, 0.2, 1.2, -0.0, 0.8,
+	0.2666, 0.7, -0.4, 0.2, 2.0, -0.0, 1.3,
+	0.2833, 0.7, -0.4, 0.2, 1.1, -0.0, 0.8,
+	0.3000, 0.7, -0.4, 0.2, 0.6, -0.1, 0.4,
+	0.3166, 0.7, -0.4, 0.2, 0.1, -0.2, 0.2,
+	0.3333, 0.7, -0.4, 0.2, -0.2, -0.3, 0.1,
+	0.3500, 0.7, -0.4, 0.2, -0.5, -0.6, 0.0,
+	1.0102, 0.7, -0.4, 0.2, -0.3, -0.3, 0.0,
+	1.0359, 0.7, -0.4, 0.2, -0.2, -0.2, 0.0,
+	1.0616, 0.7, -0.4, 0.2, -0.1, -0.1, 0.1,
+	1.0871, 0.7, -0.4, 0.2, -0.1, -0.2, 0.2,
+	1.1128, 0.7, -0.4, 0.2, -0.1, -0.4, 0.4,
+	1.1385, 0.7, -0.4, 0.2, -0.2, -0.7, 0.8,
+	1.1641, 0.7, -0.4, 0.2, -0.3, -1.2, 1.4,
+	1.1897, 0.7, -0.4, 0.2, -0.5, -1.8, 1.9,
+	1.2154, 0.7, -0.4, 0.2, -0.7, -2.4, 2.4,
+	1.2410, 0.7, -0.4, 0.2, -0.9, -2.7, 2.1,
+	1.2667, 0.7, -0.4, 0.2, -1.4, -2.8, 1.3,
+	1.2924, 0.7, -0.4, 0.2, -2.1, -3.0, 0.0,
+	1.3179, 0.7, -0.4, 0.2, -2.9, -3.2, -1.4,
+	1.3436, 0.7, -0.4, 0.2, -2.9, -3.0, -2.3,
+	1.3693, 0.7, -0.4, 0.2, -3.0, -3.1, -3.0,
+	1.3948, 0.7, -0.4, 0.2, -3.4, -3.4, -3.5,
+	1.4205, 0.7, -0.4, 0.2, -4.1, -4.0, -4.1,
+	1.4462, 0.7, -0.4, 0.2, -4.2, -4.0, -3.9,
+	1.4717, 0.7, -0.4, 0.2, -4.7, -3.9, -3.5,
+	1.4974, 0.7, -0.4, 0.2, -4.2, -2.4, -1.0,
+	1.5231, 0.7, -0.4, 0.2, -5.6, -1.3, 2.4,
+	1.5487, 0.7, -0.4, 0.2, -9.3, -0.5, 6.9,
+	1.5744, 0.7, -0.4, 0.2, -15.4, 0.0, 13.0,
+	1.6001, 0.7, -0.4, 0.2, -15.2, 0.2, 13.2,
+	1.6256, 0.8, -0.5, 0.2, -8.6, 0.2, 7.6,
+	1.6513, 0.9, -0.6, 0.1, -4.1, 0.1, 3.8,
+	1.6770, 1.1, -0.9, 0.0, -1.4, 0.1, 1.8,
+	1.7025, 1.5, -1.3, -0.2, 0.1, 0.1, 1.2,
+	1.7282, 2.3, -1.6, -0.4, 0.7, 0.4, 2.0,
+	1.7539, 0.8, -0.6, -0.0, 0.2, 1.2, 3.0,
+	1.7794, 0.3, 0.3, 0.1, -0.8, 2.2, 4.9,
+	1.8051, 0.2, 1.0, 0.2, -0.5, 1.3, 2.8,
+	1.8308, 0.3, 0.7, 0.1, -0.2, 0.7, 1.5,
+	1.8564, 0.3, 0.6, 0.1, -0.1, 0.3, 0.7,
+	1.8821, 0.4, 0.5, -0.0, -0.0, 0.1, 0.3,
+	1.9077, 0.6, 0.5, -0.2, -0.0, 0.1, 0.1,
+	1.9333, 1.0, 0.4, -0.7, 0.0, 0.0, 0.0,
+	1.9590, 1.6, 0.4, -1.3, 0.0, 0.1, 0.0,
+	1.9847, 2.3, 1.1, -2.1, 0.0, 0.1, 0.0,
+	2.0102, 2.0, 2.7, -2.0, 0.0, 0.2, 0.0,
+	2.0102, 1.7, 3.0, -1.7, 0.0, 0.2, 0.0,
+	2.0102, 1.6, 3.0, -1.7, 0.0, 0.2, 0.0,
+	2.0102, 1.6, 3.0, -1.7, 0.0, 0.2, 0.0,
+	2.0359, 1.6, 3.0, -1.7, 0.0, 0.1, 0.0,
+	2.0359, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0359, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0359, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0616, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0616, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0616, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0616, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0871, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0871, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0871, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.0871, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.1128, 1.6, 3.0, -1.7, 0.0, 0.0, 0.0,
+	2.1128, 1.6, 3.0, -1.7, -0.0, -0.0, 0.0,
+	2.1128, 1.6, 3.0, -1.7, -0.0, -0.0, 0.0,
+	2.1128, 1.6, 3.0, -1.7, -0.0, -0.0, 0.0,
+	2.1385, 1.6, 3.0, -1.7, -0.0, -0.0, 0.0,
+	2.1385, 1.6, 3.0, -1.7, -0.0, -0.1, 0.1,
+	2.1385, 1.6, 3.0, -1.7, -0.0, -0.1, 0.1,
+	2.1385, 1.6, 3.0, -1.7, -0.0, -0.1, 0.1,
+	2.1641, 1.6, 3.0, -1.7, -0.1, -0.2, 0.3,
+	2.1641, 1.6, 3.0, -1.7, -0.1, -0.2, 0.3,
+	2.1641, 1.6, 3.0, -1.7, -0.1, -0.3, 0.4,
+	2.1641, 1.6, 3.0, -1.7, -0.2, -0.6, 0.9,
+	2.1897, 1.6, 3.0, -1.7, -0.5, -1.2, 2.0,
+	2.1897, 1.6, 3.0, -1.7, -0.6, -1.4, 2.3,
+	2.1897, 1.6, 3.0, -1.7, -0.8, -2.1, 3.3,
+	2.1897, 1.6, 3.0, -1.7, -0.8, -2.2, 3.5,
+	2.2154, 1.6, 3.0, -1.7, -1.0, -2.6, 4.1,
+	2.2154, 1.6, 3.0, -1.7, -1.0, -2.6, 4.1,
+	2.2154, 1.6, 3.0, -1.7, -1.0, -2.6, 4.1,
+	2.2154, 1.6, 3.0, -1.7, -1.0, -2.6, 4.1,
+	2.2410, 1.6, 3.0, -1.7, -1.0, -2.7, 4.1,
+	2.2410, 1.6, 3.0, -1.7, -0.9, -2.7, 4.1,
+	2.2410, 1.6, 3.0, -1.7, -0.9, -2.8, 4.0,
+	2.2410, 1.6, 3.0, -1.7, -1.0, -2.8, 4.0,
+	2.2667, 1.6, 3.0, -1.7, -1.0, -2.9, 4.0,
+	2.2667, 1.6, 3.0, -1.7, -1.0, -3.0, 3.9,
+	2.2667, 1.6, 3.0, -1.7, -1.1, -3.0, 3.9,
+	2.2667, 1.6, 3.0, -1.7, -1.2, -3.2, 3.7,
+	2.2924, 1.6, 3.0, -1.7, -1.5, -3.5, 3.4,
+	2.2924, 1.6, 3.0, -1.7, -1.8, -3.7, 3.1,
+	2.2924, 1.6, 3.0, -1.7, -2.1, -4.1, 2.8,
+	2.2924, 1.6, 3.0, -1.7, -2.5, -4.3, 2.4,
+	2.3179, 1.6, 3.0, -1.7, -3.4, -4.8, 1.5,
+	2.3179, 1.6, 3.0, -1.7, -4.8, -5.9, 0.5,
+	2.3179, 1.6, 3.0, -1.7, -5.0, -5.8, 0.1,
+	2.3179, 1.6, 3.0, -1.7, -5.2, -5.9, -0.1,
+	2.3436, 1.6, 3.0, -1.7, -5.8, -6.1, -0.7,
+	2.3436, 1.6, 3.0, -1.7, -6.0, -6.0, -1.3,
+	2.3436, 1.6, 3.0, -1.7, -6.1, -5.8, -1.6,
+	2.3436, 1.6, 3.0, -1.7, -6.1, -5.8, -1.7,
+	2.3693, 1.6, 3.0, -1.7, -1.8, -1.6, -0.8,
+	2.3693, 1.6, 3.0, -1.7, -0.5, -0.4, -0.5,
+	2.3693, 1.6, 3.0, -1.7, -0.5, -0.4, -0.7,
+	2.3693, 1.6, 3.0, -1.7, -0.8, -1.0, -1.2,
+	2.3948, 1.6, 3.0, -1.7, -1.4, -2.1, -2.2,
+	2.3948, 1.6, 3.0, -1.7, -1.4, -2.1, -2.2,
+	2.3948, 1.6, 3.0, -1.7, -1.4, -2.1, -2.2,
+	2.3948, 1.6, 3.0, -1.7, -1.4, -2.2, -2.3,
+	2.4205, 1.6, 3.0, -1.7, -1.4, -2.5, -2.6,
+	2.4205, 1.6, 3.0, -1.7, -1.4, -2.9, -3.0,
+	2.4205, 1.6, 3.0, -1.7, -1.4, -2.9, -3.0,
+	2.4205, 1.6, 3.0, -1.7, -1.3, -2.9, -3.0,
+	2.4462, 1.6, 3.0, -1.7, -1.2, -3.1, -3.1,
+	2.4462, 1.6, 3.0, -1.7, -1.1, -3.4, -3.1,
+	2.4462, 1.6, 3.0, -1.7, -1.1, -3.4, -3.1,
+	2.4462, 1.6, 3.0, -1.7, -1.3, -3.2, -3.3,
+	2.4717, 1.6, 3.0, -1.7, -1.3, -2.3, -2.9,
+	2.4717, 1.6, 3.0, -1.7, -1.3, -2.0, -2.8,
+	2.4717, 1.6, 3.0, -1.7, -1.4, -1.9, -2.7,
+	2.4717, 1.6, 3.0, -1.7, -1.4, -1.9, -2.7,
+	2.4974, 1.6, 3.0, -1.7, -0.5, -0.5, -0.5,
+	2.4974, 1.6, 3.0, -1.7, -0.1, -0.0, -0.0,
+	2.4974, 1.6, 3.0, -1.7, -0.1, -0.0, 0.1,
+	2.4974, 1.6, 3.0, -1.7, -0.1, 0.0, 0.1,
+	2.5231, 1.6, 3.0, -1.7, -0.3, 0.0, 0.3,
+	2.5231, 1.6, 3.0, -1.7, -0.3, 0.0, 0.3,
+	2.5231, 1.6, 3.0, -1.7, -0.6, 0.0, 0.6,
+	2.5231, 1.6, 3.0, -1.7, -1.7, 0.1, 1.6,
+	2.5487, 1.6, 3.0, -1.7, -4.2, 0.3, 3.9,
+	2.5487, 1.6, 3.0, -1.7, -4.2, 0.3, 3.9,
+	2.5487, 1.6, 3.0, -1.7, -5.2, 0.4, 4.8,
+	2.5487, 1.6, 3.0, -1.7, -8.3, 0.6, 7.8,
+	2.5744, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.5744, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.5744, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.5744, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.6001, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.6001, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.6001, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.6001, 1.6, 3.0, -1.7, -13.9, 1.0, 13.0,
+	2.6256, 1.6, 3.0, -1.7, -6.9, 0.5, 6.4,
+	2.6256, 1.6, 3.0, -1.7, -2.1, 0.2, 1.9,
+	2.6256, 1.6, 3.0, -1.7, -0.4, 0.0, 0.4,
+	2.6256, 1.7, 3.0, -1.8, -0.1, 0.0, 0.1,
+	2.6513, 1.8, 2.9, -1.9, -0.0, 0.0, 0.0,
+	2.6513, 1.8, 2.8, -1.9, -0.0, -0.0, 0.0,
+	2.6513, 1.9, 2.7, -1.9, 0.0, -0.0, 0.0,
+	2.6513, 2.3, 2.4, -1.9, 0.0, -0.0, 0.0,
+	2.6770, 2.8, 2.0, -2.0, 0.0, -0.1, 0.0,
+	2.6770, 3.0, 1.8, -1.9, 0.0, -0.1, 0.0,
+	2.6770, 3.0, 1.8, -1.9, 0.0, -0.1, 0.0,
+	2.6770, 3.1, 1.6, -1.9, 0.1, -0.1, -0.0,
+	2.7025, 2.1, 0.4, -1.1, 0.2, -0.1, -0.1,
+	2.7025, 1.6, -0.7, -0.5, 0.5, -0.1, -0.5,
+	2.7025, 1.4, -1.0, -0.3, 0.5, -0.1, -0.5,
+	2.7025, 1.4, -1.0, -0.3, 0.9, -0.1, -0.5,
+	2.7282, 1.4, -0.5, -0.4, 2.0, -0.2, -0.5,
+	2.7282, 1.4, 0.2, -0.5, 2.3, 0.1, -0.4,
+	2.7282, 1.2, 0.6, -0.5, 2.3, 0.3, -0.3,
+	2.7282, 0.9, 1.2, -0.5, 2.3, 1.0, -0.1,
+	2.7539, 0.6, 2.1, -0.5, 0.9, 1.6, 0.1,
+	2.7539, 0.5, 2.1, -0.4, 0.4, 1.8, 0.1,
+	2.7539, 0.6, 2.1, -0.5, 0.1, 1.8, 0.5,
+	2.7539, 1.0, 1.7, -0.8, -0.6, 1.7, 2.0,
+	2.7794, 1.3, 0.7, -1.0, -1.7, 2.0, 4.6,
+	2.7794, 1.4, 0.3, -1.1, -1.8, 1.7, 4.7,
+	2.7794, 1.4, 0.5, -1.2, -1.8, 1.7, 4.7,
+	2.7794, 1.7, 1.2, -1.5, -1.8, 1.8, 4.7,
+	2.8051, 2.4, 2.7, -2.3, -0.8, 1.0, 2.4,
+	2.8051, 1.5, 2.8, -1.8, -0.2, 0.3, 0.8,
+	2.8051, 1.2, 3.0, -1.6, -0.1, 0.1, 0.2,
+	2.8051, 0.9, 3.2, -1.3, -0.0, 0.0, 0.1,
+	2.8308, 0.6, 3.4, -1.0, -0.0, 0.0, 0.0,
+	2.8308, 0.4, 3.4, -0.7, -0.0, 0.0, 0.0,
+	2.8308, 0.2, 3.4, -0.6, -0.0, 0.0, 0.0,
+	2.8308, 0.2, 3.4, -0.6, 0.0, 0.0, 0.0,
+	2.8564, 0.4, 3.6, -0.7, 0.0, 0.0, 0.0,
+	2.8564, 0.5, 3.6, -0.9, 0.0, 0.0, 0.0,
+	2.8564, 0.5, 3.6, -0.9, 0.0, 0.0, 0.0,
+	2.8564, 0.6, 3.6, -0.9, 0.0, 0.0, 0.0,
+	2.8821, 0.6, 3.6, -1.0, 0.0, 0.0, 0.0,
+	2.8821, 0.6, 3.6, -1.0, 0.0, 0.0, 0.0,
+	2.8821, 0.7, 3.7, -1.1, 0.0, 0.0, 0.0,
+	2.8821, 0.7, 3.7, -1.1, 0.0, 0.0, 0.0,
+	2.9077, 0.6, 2.6, -1.0, 0.0, 0.0, 0.0,
+	2.9077, 0.6, 2.3, -0.9, 0.0, 0.0, 0.0,
+	2.9077, 0.6, 2.3, -0.9, 0.0, 0.0, 0.0,
+	2.9077, 0.5, 2.3, -0.9, 0.0, 0.0, 0.0,
+	2.9333, 0.3, 2.0, -0.8, 0.0, 0.0, 0.0,
+	2.9333, 0.3, 1.9, -0.8, 0.0, 0.0, 0.0,
+	2.9333, 0.5, 1.9, -1.0, 0.0, 0.0, 0.0,
+	2.9333, 1.4, 1.7, -1.6, 0.0, 0.0, 0.0,
+	2.9590, 2.7, 1.6, -2.8, 0.0, 0.0, 0.0,
+	2.9590, 2.8, 1.3, -2.8, 0.0, 0.0, 0.0,
+	2.9590, 2.7, 1.4, -2.8, 0.0, 0.0, 0.0,
+	2.9590, 2.6, 2.0, -2.7, 0.0, 0.0, 0.0,
+	2.9847, 1.3, 3.1, -1.5, 0.0, 0.0, 0.0,
+	2.9847, 0.8, 3.4, -1.1, 0.0, 0.0, 0.0,
+	2.9847, 0.8, 3.4, -1.1, 0.0, 0.0, 0.0,
+	2.9847, 0.9, 3.3, -1.2, 0.0, 0.0, 0.0,
+	3.0066, 1.0, 3.2, -1.4, 0.0, 0.0, 0.0,
+	3.0233, 1.0, 2.6, -1.2, 0.0, 0.0, 0.0,
+	3.0400, 1.0, 2.4, -1.1, 0.0, 0.0, 0.0,
+	3.0566, 1.0, 2.4, -1.0, 0.0, 0.0, 0.0,
+	3.0733, 1.0, 2.4, -1.0, 0.0, 0.0, 0.0,
+	3.0900, 1.0, 2.4, -1.0, 0.0, 0.0, 0.0,
+	3.1066, 1.0, 2.4, -1.0, 0.0, 0.0, 0.0,
+	3.1233, 1.0, 2.4, -1.0, -0.0, 0.0, 0.0,
+	3.1400, 1.0, 2.4, -1.0, -0.0, 0.0, 0.0,
+	3.1566, 1.0, 2.4, -1.0, -0.0, -0.0, 0.0,
+	3.1733, 1.0, 2.4, -1.0, -0.0, -0.0, 0.0,
+	3.1900, 1.0, 2.4, -1.0, -0.0, -0.0, 0.0,
+	3.2066, 1.0, 2.4, -1.0, -0.1, -0.0, 0.0,
+	3.2233, 1.1, 2.3, -1.1, -0.2, -0.1, 0.0,
+	3.2400, 1.2, 2.2, -1.1, -0.4, -0.2, 0.1,
+	3.2566, 1.4, 2.0, -1.0, -0.7, -0.4, 0.1,
+	3.2733, 1.0, 0.5, -0.2, -0.4, -0.6, 0.1,
+	3.2900, 0.9, -0.1, 0.1, -0.3, -1.0, 0.1,
+	3.3066, 1.0, -0.4, 0.1, -0.3, -1.6, 0.1,
+	3.3233, 1.4, -0.8, -0.1, -0.1, -0.9, 0.1,
+	3.3400, 2.6, -1.6, 0.1, -0.1, -0.5, 0.0,
+	3.3566, 5.2, -2.9, 1.0, -0.0, -0.3, 0.0]
+# ---- solved shifts END

@@ -100,6 +100,19 @@ static func _finish(parts: Dictionary, name: String, kind: String) -> ShaderMate
 static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var parts := WM._glb("res://assets/models/rpg7.glb", Color(0.85, 0.85, 0.87), 0.4, 0.5, 0.12)
 	var root := WM.node(parent, Vector3.ZERO)
+	# the holds, solved for this launcher's grips (scratchpad g2tools/cg.sh candidates, the probe's own
+	# measure): the left hand a closed fist round the rear grip, its palm on the grip's left side, the
+	# fingers round its front, the thumb round its back (its tip just past the middle of the back, short
+	# of the right forearm, which passes just right of this grip); the forearm up from a low elbow in
+	# front of the chest, out to the left of the right arm
+	root.set_meta("support_palm", {"knuckle": Vector3(-0.040, -0.028, 0.104), "n": Vector3(1, 0, 0), "along": Vector3(0, 0, -1),
+		"fore": Vector3(0.55, 0.3, -0.78), "pose": "grip", "thumb": Vector3(0.004, -0.035, 0.146)})
+	# the right hand round the trigger grip: its web under the trigger housing (below the hammer), the
+	# palm on the grip's right side tipped a little open at the top (the housing is narrower than the
+	# grip), the thumb round the back onto the left side below the hammer
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.055, -0.054, -0.048), "n": Vector3(-0.97, 0.25, 0.0),
+		"along": Vector3(0.0, 0.3, -0.95), "fore": Vector3(-0.45, 0.3, -1.0)})
+	root.set_meta("rh_thumb", Vector3(-0.020, -0.072, -0.002))
 	WM._baked(root, parts, "rpg7_body")          # tube, chamber, blast cone, sights, trigger housing, bracket, bands
 	var wd := WM._baked(root, parts, "rpg7_wood")  # the heat shields and both grips' scales
 	wd.material_override = _finish(parts, "rpg7_wood", "wood")
@@ -131,6 +144,12 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	# the right hand round the trigger grip (raked 9.5 deg forward); the left round the rear grip
 	var left := _g(0.0, -80.0, 287.0)
 	root.set_meta("front_grip", 0.0)
+	# lowered (building, a menu, a minigame): held low and nearly level, turned in across the body, not
+	# rolled (the rig's shared POSE rolls a long gun right, which brings the right sleeve down on the stock)
+	root.set_meta("lowered_r", Vector3(-0.25, 0.3, 0.0))
+	root.set_meta("lowered_p", Vector3(0.02, -0.25, 0.08))
+	# sprinting: carried across the body, not rolled (the right sleeve clear of the stock)
+	root.set_meta("sprint_r", Vector3(-0.1, 0.5, 0.0))
 	var lh: Node3D = WM.hands(false, root, RH, left, false, -0.16)      # (the metas the rig and avatars read)
 	if with_arms:
 		lh = _arms(root, RH, left, -0.16)
@@ -139,29 +158,9 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 		"hammer": ham, "lens_cover": cov, "hammer_cock": HAMMER_COCK, "cover_open": COVER_OPEN, "cap_off": CAP_OFF})
 
 
-## The player's forearms and hands, as weapon_models.gd arms() builds a rifle hold (the right fist
-## round the trigger grip, the index pad on the trigger), but with the left fist closed round the
-## REAR grip, its forearm rising from a low elbow in from the left (LH_FORE), the hold arms()
-## has no case for. The fingers close on the gun's own surface as everywhere else.
+## The player's forearms and hands: weapon_models.gd arms() with this gun's own solved support
+## hold (WM.HOLD_SPECS["rpg"] or the root meta "support_palm": the left hand's palm dict round the
+## rear grip, pose "grip"), the right fist round the trigger grip with its index pad on the trigger.
 static func _arms(root: Node3D, right: Vector3, left: Vector3, rake: float) -> Node3D:
-	var grip_up := Vector3(0, cos(rake), -sin(rake))
-	var grid := {"lazy": [root, [right, left, right + Vector3(-0.024, -0.01, -0.02)], 0.13]}
-	var rh := WM.node(root, right)
-	root.set_meta("rh_node", rh)
-	var trig: Vector3 = root.get_meta("trigger")
-	var rt: Transform3D = WM._real_hand(rh, "r", Vector3.ZERO, grip_up, Vector3(-0.25, 0.12, -1.0), "rifle",
-		[[2, trig - right, 0.75, 1.0, 0.5]], grid, {}, trig.y + 0.007)
-	rh.set_meta("elbow", rt.origin)
-	var lh := WM.node(root, left)
-	# the palm flat on the grip's left side, the middle knuckle at its front-left edge, the open
-	# fingers running forward round its front (they then close on the wood), the thumb up
-	var palm := {"knuckle": LH_KNUCKLE, "n": Vector3(1.0, 0.0, 0.0), "along": LH_ALONG, "fore": LH_FORE}
-	var lt: Transform3D = WM._real_hand(lh, "l", Vector3.ZERO, -Vector3(0, cos(LH_RAKE), -sin(LH_RAKE)), palm["fore"], "grip", [], grid, palm)
-	# wristwatch with a faint green face, on the left wrist (as arms() does)
-	var wdat: Dictionary = WM._hand_data("l")
-	var wp: Vector3 = lt * ((wdat["wrist"] as Vector3) * 0.94)
-	var wdir: Vector3 = (lt.basis * (wdat["wrist"] as Vector3)).normalized()
-	var watch := WM.seg(lh, wp - wdir * 0.012, wp + wdir * 0.012, 0.031, 0.031, Art.mat("blued", Color.WHITE, 2, 1.2), 12)
-	watch.name = "watch"
-	lh.set_meta("elbow", lt.origin)
-	return lh
+	return WM.arms(root, right, left, false, rake, "")
+

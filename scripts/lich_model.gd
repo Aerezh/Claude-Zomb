@@ -442,7 +442,7 @@ func build() -> void:
 	light.name = "AuraLight"
 	light.light_color = LC.GREEN
 	light.light_energy = 2.2
-	light.omni_range = 9.0 if str(Game.get("map_id")) == "mine" else 8.0
+	light.omni_range = 9.0 if str(Game.get("map_id")) in ["mine", "slaughterhouse"] else 8.0   # --- slaughter: as dark as the mine
 	light.omni_attenuation = 1.2
 	light.shadow_enabled = false
 	light.light_volumetric_fog_energy = 0.8

@@ -92,6 +92,22 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var lp := WM._akp(585, 481)
 	root.set_meta("trigger", Vector3(0.0, -0.052, 0.03))          # the trigger blade's face (the index finger's pad)
 	lp.x = -0.215                      # halfway along the handguard, held from underneath
+	# the hands' holds solved for this gun (weapon_models arms(): see HOLD_SPECS): the shooting palm a
+	# touch lower and further back on the grip, its thumb round the grip's back onto its left side
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.05014, -0.08233, 0.04947), "n": Vector3(-0.99357, 0.04331, 0.10460),
+		"along": Vector3(-0.10856, -0.10243, -0.98880), "fore": Vector3(-0.25, 0.12, -1.0)})
+	root.set_meta("rh_thumb", Vector3(-0.02418, -0.06434, 0.09860))
+	# the support hand as HOLD_SPECS has it, its forearm turned 6 deg about the palm's normal (the
+	# wrist 35 deg ulnar instead of 41: inside its 40 deg limit)
+	root.set_meta("support_palm", {"knuckle": Vector3(0.0161, -0.0547, -0.2039), "n": Vector3(0.5589, 0.6935, 0.4546),
+		"along": Vector3(0.7987, -0.3027, -0.52), "fore": Vector3(0.57982, 0.08146, -0.81120), "thumb": Vector3(-0.03, 0.006, -0.27)})
+	# the reload's second hold (scripts/reloads/ak.gd), baked with the gun's: "mag" the fresh magazine
+	# (the palm low on its left side, the fingers up round its front spine, the metacarpals 50 deg up
+	# from the bore, the thumb on its rear face; mag space)
+	root.set_meta("extra_holds", [
+		{"name": "mag", "side": "l", "node": mag, "pose": "cradle",
+			"palm": {"knuckle": Vector3(-0.045, -0.12, -0.035), "n": Vector3(1.0, 0.0, 0.0), "along": Vector3(0.0, 0.76604, -0.64279),
+				"fore": Vector3(0.2577, 0.85258, -0.45476)}, "thumb": Vector3(-0.006, -0.09, 0.065)}])
 	var lh: Node3D = WM.hands(with_arms, root, Vector3(0.0, rh.y, rh.x), Vector3(-0.012, lp.y, lp.x), false, 0.0, "underhand")
 	var mz := WM._akp(12, 501)
 	var ej := WM._akp(940, 482)

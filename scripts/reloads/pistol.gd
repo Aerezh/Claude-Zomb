@@ -51,8 +51,9 @@
 ##   0.00-0.26  The gun comes into the workspace: 9 cm closer, 5.5 higher, 7 toward the middle, canted
 ##              21 deg, muzzle up 7 deg, turning about the firing grip.
 ##   0.00-0.30  The support hand comes off the grip and goes down to the pouch (off screen).
-##   0.04-0.08  The trigger finger straightens along the frame. The shooting thumb comes
-##              down over the release.
+##   0.04-0.10  The trigger finger straightens along the frame (the middle finger eased off the
+##              guard with it). The shooting thumb comes down over the release, the gun turning a
+##              few degrees further in the hand so it reaches without leaving the grip.
 ##   0.11       The thumb presses it (r_pistol_release).
 ##   0.12       The magazine falls free. It scrapes out of the mouth (r_pistol_out) and
 ##              clears the grip about 0.15 s later, then drops as a body. It lands about
@@ -63,10 +64,13 @@
 ##   0.60       Its top is under the well, tipped back onto the back of the mouth.
 ##   0.66       Into the well (r_pistol_enter).
 ##   0.76       Pushed in all but the last 16 mm.
-##   0.76-0.83  The fingers come off; the hand drops 14 mm, palm flat under the base pad.
+##   0.76-0.78  The hand slides straight down the magazine's axis until the fingers are off its
+##              bottom, then they open and the palm turns flat under the base pad (0.78-0.82, the
+##              wrist straightening), a finger's width under it.
 ##   0.86       SEAT: the palm heel drives it home (r_pistol_seat; the gun kicks up).
-##   partial    0.88-1.12 the hand goes back onto the grip (r_pistol_grip); the gun is back
-##              out by 1.17.
+##   partial    0.88-1.12 the hand rebounds off the pad, drops away and comes back round the
+##              shooting hand from below-left, fingers open, closing last (r_pistol_grip); the
+##              gun is back out by 1.17.
 ##   empty      0.88-0.99 the thumb goes up over the slide stop's pad. 0.99-1.02 the thumb
 ##              pushes it DOWN. 1.005 r_pistol_drop: the lever's click, then the slide.
 ##              1.05 the slide is home and the gun jolts. 0.92-1.32 the hand goes back onto
@@ -115,20 +119,21 @@ const HOLD_N := Vector3(0.6, 0.75, 0.2)
 const HOLD_F := Vector3(0.0, 0.55, -0.85)
 const HOLD_AT := Vector3(0.0, -0.07, 0.008)
 const HOLD_FING := [0.3, -0.1, 0.9, 1.0, 1.0]     # each digit's curl on its hold (thumb .. little)
-# ... and the seat: the palm turned flat up under the base pad, the fingers loose
-const SEAT_N := Vector3(0.35, 0.92, 0.15)
-const SEAT_F := Vector3(0.0, 0.3, -0.95)
-const SEAT_FING := [0.1, -0.15, 0.3, 0.35, 0.35]
+# ... and the seat: the palm flat under the base pad (its skin on the pad's floor), the fingers
+# loose and pointing forward under the trigger guard, the forearm down and back: the heel drives it
+const SEAT_SKIN := Vector3(0.0, -0.068, 0.006)
+const ARM_SEAT := Vector3(0.05, -0.6, 0.8)      # (camera space, wrist -> elbow)
+const SEAT_F := [0.1, 0.1, -0.1, -0.15, -0.25, -0.3, 0.0]   # (the toolkit's fingers: open, thumb .. little, spread)
 
 # The shooting hand's digits, as (curl, spread) on its hold (rad), measured against the
 # parts: the thumb's tip over the release button, pressing it, over the slide stop's pad,
 # pushing it down; the trigger finger straight along the frame's right side above the guard.
 const TH_OVER_REL := Vector3(0.13, 0.15, 0.0)
-const TH_PRESS := Vector3(0.17, 0.0, 0.0)
+const TH_PRESS := Vector3(0.17, 0.12, 0.0)
 const TH_OVER_STOP := Vector3(0.0, 0.2, 0.0)
 const TH_ON_STOP := Vector3(0.04, 0.15, 0.0)
 const TH_STOP_DOWN := Vector3(0.08, 0.1, 0.0)
-const INDEX_OFF := Vector2(-0.15, 0.25)
+const INDEX_OFF := Vector2(-0.15, 0.0)
 
 
 static func length(r, d: Dictionary, empty: bool) -> float:
@@ -225,7 +230,9 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	var w_r := Vector3(0.12, 0.2, -0.37)
 	var p_keys := [[0.0, Vector3.ZERO], [0.04, Vector3(0.0, -0.004, 0.0)], [0.26, w_p], [S_ALIGN, w_p + Vector3(0.0, -0.004, 0.003)],
 		[S_SEAT - 0.03, w_p + Vector3(0.0, -0.006, 0.0)], [S_SEAT + 0.04, w_p + Vector3(0.0, 0.004, 0.0)]]
-	var r_keys := [[0.0, Vector3.ZERO], [0.04, Vector3(-0.02, 0.0, 0.03)], [0.26, w_r], [S_ALIGN, w_r + Vector3(0.03, 0.0, -0.03)],
+	# (S_THUMB..S_PRESS: the gun shifted a few degrees further in the hand so the thumb reaches the
+	# release without leaving the grip)
+	var r_keys := [[0.0, Vector3.ZERO], [0.04, Vector3(-0.02, 0.0, 0.03)], [S_PRESS, Vector3(0.025, 0.064, -0.2)], [0.26, w_r], [S_ALIGN, w_r + Vector3(0.03, 0.0, -0.03)],
 		[S_SEAT - 0.03, w_r + Vector3(0.0, 0.0, -0.02)], [S_SEAT + 0.05, w_r + Vector3(0.04, 0.0, 0.0)]]
 	if not empty:
 		p_keys.append([end - 0.03, Vector3.ZERO])
@@ -333,70 +340,81 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	return [dp, dr]
 
 
-## The support hand: off the grip to the pouch; the fresh magazine up into the well, base pad
-## in the palm and fingers round its front; the fingers off and the palm under the pad,
-## driving it home; back round the shooting hand.
+## The support hand: off the grip to the pouch; the fresh magazine up into the well, base pad in
+## the palm and fingers round its front (placed by its palm's measured frame, HAND_N/HAND_F/PALM_H,
+## the hold's wrist); then (the core toolkit, the wrist straightened while it works, the hold's bend
+## back as it returns) the fingers off and the palm flat under the pad, driving it home; back round
+## the shooting hand from below, the fingers open, closing last.
 static func _support(r, m: Dictionary, s: float, end: float, fx: Transform3D, rest: Transform3D) -> void:
-	var lh: Node3D = m["lh"]
 	var rest_h: Vector3 = (m["lh_rest"] as Transform3D).origin
-	var sk: Skeleton3D = lh.get_meta("hand_skel") if lh.has_meta("hand_skel") else null
 	var empty: bool = r.reload_empty
 	var back0: float = S_SEAT + 0.03
 	var back1: float = end - 0.08 if not empty else 1.32
 	var axis := rest.basis.y.normalized()
-	var hp := rest_h
-	var want := Basis.IDENTITY
-	var w_att := 0.0
-	var opn := 0.0
 	var fing := [0.0, 0.0, 0.0, 0.0, 0.0]          # each digit's extra curl (thumb .. little)
-	var take := _on_mag(_take_x(r, rest), HOLD_N, HOLD_F, HOLD_AT)
 	if s < S_TAKE:
 		# off the grip, down to the pouch (off screen), the fresh magazine gripped
 		# (down and out first, so the opening fingers come off the shooting hand's, not up
 		# across the gun)
-		hp = r._kf(s, [[0.0, rest_h], [0.05, rest_h + Vector3(-0.018, -0.035, 0.012)], [0.12, rest_h + Vector3(-0.045, -0.13, 0.05)],
+		var take := _on_mag(_take_x(r, rest), HOLD_N, HOLD_F, HOLD_AT)
+		var hp: Vector3 = r._kf(s, [[0.0, rest_h], [0.05, rest_h + Vector3(-0.018, -0.035, 0.012)], [0.12, rest_h + Vector3(-0.045, -0.13, 0.05)],
 			[S_POUCH - 0.02, take.origin], [S_TAKE, take.origin]])
-		opn = r._kf1(s, [[0.0, 0.0], [0.03, 0.05], [0.1, 0.55], [0.24, 0.7], [S_POUCH - 0.02, 0.7], [S_POUCH + 0.02, 0.0]])
+		var opn: float = r._kf1(s, [[0.0, 0.0], [0.03, 0.05], [0.1, 0.55], [0.24, 0.7], [S_POUCH - 0.02, 0.7], [S_POUCH + 0.02, 0.0]])
 		# (held in the gun's own space as it leaves, as it was on the grip: countering the
 		# gun's cant from the first frame would swing the fingers up across the slide)
-		w_att = 1.0
-		want = Basis.IDENTITY.slerp(take.basis, smoothstep(0.06, S_POUCH - 0.02, s))
+		var want := Basis.IDENTITY.slerp(take.basis, smoothstep(0.06, S_POUCH - 0.02, s))
 		var g := smoothstep(S_POUCH - 0.02, S_POUCH + 0.03, s)
 		for f in 5:
 			fing[f] = float(HOLD_FING[f]) * g
-	elif s < S_PUSHED:
-		# up and into the well, the base pad in the palm, the index up its front
+		_place(r, m, hp, want, 1.0, opn, fing)
+		return
+	if s < S_PUSHED:
+		# up and into the well, the base pad in the palm, the index up its front (rolling off the
+		# front strap's lower edge as the magazine rises, clear of the shooting hand's fingers)
 		var x := _on_mag(fx, HOLD_N, HOLD_F, HOLD_AT)
-		hp = x.origin
-		want = x.basis
-		w_att = 1.0
+		var ui := smoothstep(S_ENTER, S_PUSHED - 0.02, s)
 		for f in 5:
 			fing[f] = float(HOLD_FING[f])
-	elif s < back0:
-		# the fingers come off, the hand drops a finger's width and turns its palm up under
-		# the base pad; the heel drives the pad home
-		var u := smoothstep(S_PUSHED, S_DIP, s)
+		fing[1] = lerpf(float(HOLD_FING[1]), 0.2, ui)
+		fing[2] = lerpf(float(HOLD_FING[2]), 1.2, ui)
+		_place(r, m, x.origin, x.basis, 1.0, 0.0, fing)
+		return
+	var p: Dictionary
+	if s < back0:
+		# the fingers come off first, the hand drops a finger's width with its palm turning flat
+		# under the base pad; the heel drives the pad home
+		# (first straight down the magazine's axis, the fingers still round it, until they are off its
+		# bottom; then they open and the palm turns flat under the pad)
+		var slide: float = 0.028 * smoothstep(S_PUSHED, S_PUSHED + 0.022, s)
+		var u := smoothstep(S_PUSHED + 0.022, S_DIP + 0.01, s)
+		var uf := smoothstep(S_PUSHED + 0.008, S_PUSHED + 0.024, s)
+		var f0 := [0.0, HOLD_FING[0], 0.2, 1.2, HOLD_FING[3], HOLD_FING[4], 0.0]
+		var f: Array = []
+		for i in 7:
+			f.append(lerpf(float(f0[i]), float(SEAT_F[i]), uf))
+		f[0] += 0.35 * sin(PI * u)           # (spread open as the hand turns under the pad)
+		var x := _on_mag(Transform3D(fx.basis, fx.origin - axis * slide), HOLD_N, HOLD_F, HOLD_AT)
+		_place(r, m, x.origin, x.basis, 1.0, f[0], f.slice(1, 6))
+		var a: Dictionary = _pose_now(r, m, f)
 		var dip: float = r._kf1(s, [[S_PUSHED, 0.0], [S_DIP, 0.014], [S_SEAT - 0.03, 0.002], [S_SEAT, 0.0]])
-		var seat_x := Transform3D(fx.basis, fx.origin - axis * dip)
-		var a := _on_mag(fx, HOLD_N, HOLD_F, HOLD_AT)
-		var b := _on_mag(seat_x, SEAT_N, SEAT_F, HOLD_AT)
-		hp = a.origin.lerp(b.origin, u)
-		want = a.basis.slerp(b.basis, u)
-		w_att = 1.0
-		for f in 5:
-			fing[f] = lerpf(float(HOLD_FING[f]), float(SEAT_FING[f]), u)
+		var b: Dictionary = _p_seat(r, m, Transform3D(fx.basis, fx.origin - axis * dip), f)
+		p = r.hand_mix(a, b, u)
 	else:
-		# off the base pad (a small rebound), back round the shooting hand
-		var x1 := _on_mag(rest, SEAT_N, SEAT_F, HOLD_AT)
-		hp = r._kf(s, [[back0, x1.origin], [back0 + 0.07, x1.origin + Vector3(-0.012, -0.025, 0.008)],
-			[back1 - 0.05, rest_h + Vector3(-0.006, -0.01, 0.004)], [back1, rest_h]])
-		var u := smoothstep(back0, back1 - 0.04, s)
-		want = x1.basis.slerp(Basis.IDENTITY, u)
-		w_att = 1.0 - u
-		opn = r._kf1(s, [[back0, 0.0], [back0 + 0.07, 0.5], [back1 - 0.06, 0.35], [back1, 0.0]])
-		var g := 1.0 - smoothstep(back0, back0 + 0.07, s)
-		for f in 5:
-			fing[f] = float(SEAT_FING[f]) * g
+		# off the base pad (a small rebound), down and out, back round the shooting hand from below
+		# with the fingers open, closing last
+		var p_rest: Dictionary = r.hand_rest(m, "l")
+		var p_s: Dictionary = _p_seat(r, m, rest, SEAT_F)
+		p = r.hand_path(s, [[back0, p_s], [back0 + 0.07, _p_with(p_s, Vector3(-0.012, -0.025, 0.008), [0.5, 0, 0, 0, 0, 0, 0], 0.8)],
+			[back1 - 0.06, _p_with(p_rest, Vector3(-0.024, -0.012, 0.004), [0.45, 0, 0, 0, 0, 0, 0], 0.3)],
+			[back1 - 0.025, _p_with(p_rest, Vector3(-0.01, -0.008, -0.01), [0.25, 0, 0, 0, 0, 0, 0], 0.05)], [back1, p_rest]])
+	r.hand_apply(m, p, true)
+
+
+## The support hand placed the measured-frame way: its fist at `hp` turned `want` (gun space),
+## held in the gun's space by `w_att`, the fingers opened `opn` and each digit curled `fing`.
+static func _place(r, m: Dictionary, hp: Vector3, want: Basis, w_att: float, opn: float, fing: Array) -> void:
+	var lh: Node3D = m["lh"]
+	var sk: Skeleton3D = lh.get_meta("hand_skel") if lh.has_meta("hand_skel") else null
 	r._hand(m, hp, _att(r, want, w_att))
 	if w_att > 0.0:
 		# the rig may have turned the hand about its fist (the forearm toward the body): put
@@ -417,6 +435,33 @@ static func _support(r, m: Dictionary, s: float, end: float, fx: Transform3D, re
 			r._hand_open(lh, opn)
 
 
+## The support hand's pose as it is placed now, in the toolkit's form (its hand bone in gun space,
+## the hold's wrist, fingers `f`), to blend from.
+static func _pose_now(r, m: Dictionary, f: Array) -> Dictionary:
+	var lh: Node3D = m["lh"]
+	var sk: Skeleton3D = lh.get_meta("hand_skel")
+	var x: Transform3D = lh.transform * sk.transform * sk.get_bone_global_pose(sk.find_bone("hand"))
+	var o: Dictionary = r.hand_rest(m, "l")
+	o["q"] = x.basis.orthonormalized().get_rotation_quaternion()
+	o["pos"] = x.origin
+	o["f"] = f
+	return o
+
+
+## The palm flat under the base pad of the magazine at `mx`, facing up its axis.
+static func _p_seat(r, m: Dictionary, mx: Transform3D, f: Array) -> Dictionary:
+	return r.hand_pose(m, "l", mx * SEAT_SKIN, "palm", mx.basis.y.normalized(), ARM_SEAT, f, 1.0)
+
+
+## Pose p moved by `by` (gun space), with fingers `f` and the wrist relaxed `w`.
+static func _p_with(p: Dictionary, by: Vector3, f: Array, w: float) -> Dictionary:
+	var o := p.duplicate()
+	o["pos"] = (p["pos"] as Vector3) + by
+	o["f"] = f
+	o["w"] = w
+	return o
+
+
 ## Where the fresh magazine is as the hand takes it out of the pouch (gun space).
 static func _take_x(r, rest: Transform3D) -> Transform3D:
 	var fp := _fresh(r, S_TAKE)
@@ -433,9 +478,16 @@ static func _shooting_hand(r, rh: Node3D, s: float, end: float, empty: bool) -> 
 		keys.append_array([[S_SEAT + 0.03, Vector3.ZERO], [S_STOP, TH_OVER_STOP], [S_DROP - 0.03, TH_ON_STOP], [S_DROP, TH_STOP_DOWN],
 			[S_DROP + 0.05, TH_STOP_DOWN], [S_DROP + 0.17, Vector3.ZERO]])
 	var th: Vector3 = r._kf(s, keys)
-	WM.digit(sk, 1, th.x, 1.0, th.y)
-	var off: float = r._kf1(s, [[0.0, 0.0], [0.06, 1.0], [end - 0.16, 1.0], [end - 0.03, 0.0]])
+	if th.length() > 0.001:
+		WM.digit(sk, 1, th.x, 1.0, th.y)
+	else:
+		WM.hand_open(sk, 0.0)        # (the thumb exactly as its hold has it)
+	# (and the middle finger eased a touch off the trigger guard's left side with it, while the support
+	# hand is away: out after the support hand has left, back before it returns)
+	var back1: float = end - 0.08 if not empty else 1.32
+	var off: float = r._kf1(s, [[0.04, 0.0], [0.1, 1.0], [back1 - 0.1, 1.0], [back1 - 0.04, 0.0]])
 	WM.digit(sk, 2, INDEX_OFF.x * off, 1.0, INDEX_OFF.y * off)
+	WM.digit(sk, 3, -0.22 * off, 1.0)
 
 
 ## The old magazine as one falling body (in the world's materials, not the viewmodel's).

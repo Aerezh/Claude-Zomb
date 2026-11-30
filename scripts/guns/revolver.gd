@@ -21,9 +21,14 @@
 ## one), 35.8 wide (the cylinder), 2" barrel, 6 rounds, 22 oz.
 ##
 ## Moving parts (each its own mesh, its origin at its real pivot):
-##   bolt / "hammer"  the hammer: origin at its pivot pin. Cocks by turning about X:
-##                    rotation.x = HAMMER_COCK (positive: the spur back and down). (The rig
-##                    still slides the "bolt" back along +Z a little on each shot.)
+##   "hammer"         the hammer: origin at its pivot pin. Cocks by turning about X:
+##                    rotation.x = HAMMER_COCK (positive: the spur back and down). Its mesh
+##                    hangs under an inner kick node that _Kick turns as the shot's "bolt" kicks.
+##   bolt             an empty node at the hammer's pivot: the rig slides it back along +Z on
+##                    each shot (up to 0.06 m); _Kick turns the hammer by it instead (the double
+##                    action's hammer back KICK rad as the trigger breaks, falling as it returns;
+##                    and the trigger with it), so nothing slides out through the frame into the
+##                    shooting hand's web. Root meta "hammer_free" = true stops it.
 ##   "trigger"        the trigger: origin at its pin. Turns about X: rotation.x =
 ##                    TRIGGER_PULL (negative: the blade back) for a full double-action pull.
 ##   "latch"          the cylinder release thumbpiece on the frame's left, behind the window
@@ -59,6 +64,37 @@ const TRIGGER_PULL := -0.32         # rad about X: the blade fully back
 const LATCH_TRAVEL := 0.003         # m along -Z: the thumbpiece pushed forward
 const CRANE_OPEN := 1.5             # rad about Z: the crane swung fully out (left)
 const STROKE := 0.019               # m along +Z: the ejector rod's stroke (about 3/4", an estimate)
+# the hands (gun space; palm dicts as WeaponModels._palm_xf: knuckle = the middle knuckle, n the way
+# the palm's skin faces, along wrist -> knuckles, fore elbow -> wrist)
+const RH_PALM := {"knuckle": Vector3(0.04327, -0.05529, 0.00735), "n": Vector3(-0.9617, -0.2683, 0.0567),
+	"along": Vector3(-0.0316, -0.097, -0.9948), "fore": Vector3(-0.2712, 0.0184, -0.9842)}
+# (in the crane's own space, opened: the cylinder's centre is at (0.0105, 0.0127, 0.0209) there)
+const CYL_PALM := {"knuckle": Vector3(-0.0366, -0.0016, 0.0129), "n": Vector3(0.9181, 0.3963, 0.0),
+	"along": Vector3(0.3963, -0.9181, 0.0), "fore": Vector3(0.3857, -0.8936, -0.2297)}
+const CYL_THUMB := Vector3(0.011, 0.0338, 0.0089)
+# (in the loader's space: its axis along Z, the knob behind at +Z)
+const LOADER_PALM := {"knuckle": Vector3(0.0, 0.026, 0.04), "n": Vector3(0.0, 0.0, -1.0),
+	"along": Vector3(0.0, 1.0, 0.0), "fore": Vector3(0.0, 0.95, -0.3)}
+const LOADER_THUMB := Vector3(-0.018, -0.004, 0.002)
+const KICK := 0.3                   # rad: the hammer's swing back on a shot's kick (its spur stays
+                                    # clear of the shooting thumb on the frame's left and of the web)
+
+
+## The shot's kick: the rig slides the "bolt" (an empty at the hammer's pivot) back; this turns
+## the hammer and the trigger by it instead.
+class _Kick extends Node3D:
+	var bolt: Node3D
+	var bolt_z := 0.0
+	var hammer: Node3D
+	var trig: Node3D
+	var root: Node3D
+
+	func _process(_dt: float) -> void:
+		if not is_instance_valid(bolt) or not is_instance_valid(root) or root.get_meta("hammer_free", false):
+			return
+		var k := smoothstep(0.0, 0.03, clampf(bolt.position.z - bolt_z, 0.0, 0.07))
+		hammer.rotation.x = KICK * k
+		trig.rotation.x = TRIGGER_PULL * 0.6 * k
 
 
 static func _p(px: float, py: float, x: float = 0.0) -> Vector3:
@@ -117,12 +153,24 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	for k in 6:
 		var a := PI * 0.5 + k * TAU / 6.0
 		rounds.append(_round(ej, Vector3(cos(a) * CHR, sin(a) * CHR, seat), brass, lead, nickel))
-	# the hammer (the rig's "bolt"): its node at the pivot pin; cocks about X
+	# the hammer on its pivot pin (cocks about X), its mesh under the kick node; the rig's "bolt"
+	# an empty there
+	var hammer := WM.node(root, _p(826, 228))
+	var hk := WM.node(hammer, Vector3.ZERO)
+	WM._baked(hk, parts, "r357_hammer")
 	var b := WM.node(root, _p(826, 228))
-	WM._baked(b, parts, "r357_hammer")
-	# the trigger on its pin: turns about X
+	# the trigger on its pin: turns about X (its blade under the kick node)
 	var trig := WM.node(root, _p(690, 372))
-	WM._baked(trig, parts, "r357_trigger")
+	var tk := WM.node(trig, Vector3.ZERO)
+	WM._baked(tk, parts, "r357_trigger")
+	var kick := _Kick.new()
+	kick.name = "r357_kick"
+	kick.bolt = b
+	kick.bolt_z = b.position.z
+	kick.hammer = hk
+	kick.trig = tk
+	kick.root = root
+	root.add_child(kick)
 	# the cylinder release on the frame's left, behind the window a little below the axis: slides
 	# along -Z (forward) by LATCH_TRAVEL
 	var latch := WM.node(root, _p(812, 256, -0.013))
@@ -141,9 +189,27 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var grip_c := _p(940, 440)
 	var rake := atan2(140.0, 430.0)
 	root.set_meta("trigger", Vector3(0.0, -0.04, -0.014))          # the trigger blade's face (the index finger's pad)
+	# the shooting hand rolled a little over the top of the grip (its thumb lies on the frame's left
+	# behind the cylinder, clear of the hammer's arc, the web under the spur; handclip study_0)
+	root.set_meta("rh_palm", RH_PALM)
 	var lh: Node3D = WM.hands(with_arms, root, grip_c, grip_c + Vector3(-0.02, 0.0, -0.02), true, rake, "revolver")
+	if with_arms:
+		# the reload's second holds, solved on the gun as the reload has it (baked with the holds):
+		# "cyl" the support hand holding the gun by the swung-out cylinder (palm under it, the
+		# fingers up its inner side into the frame window, the thumb over its outer side); "loader"
+		# the shooting hand on the speedloader by its body (the knob in the palm)
+		crane.rotation.z = CRANE_OPEN
+		loader.position = Vector3(0.25, 0.0, 0.0)
+		loader.visible = true
+		WM._extra_holds(root, {}, [
+			{"name": "cyl", "side": "l", "node": crane, "pose": "underhand", "palm": CYL_PALM, "thumb": CYL_THUMB},
+			{"name": "loader", "side": "r", "node": loader, "pose": "grip", "palm": LOADER_PALM, "thumb": LOADER_THUMB,
+				"aims": [[4, Vector3(0.009, 0.0175, 0.007), 0.8, 1.0, 0.6], [5, Vector3(0.016, 0.011, 0.007), 0.8, 1.0, 0.6]]}])
+		crane.rotation.z = 0.0
+		loader.position = Vector3.ZERO
+		loader.visible = false
 	return WM._result(root, b, WM.node(root, _p(193, 160)), WM.node(root, _p(710, 200)), null, fs,
 		_p(300, 250), _p(1020, 700),
 		{"spin": cyl, "crane": crane, "ejector": ej, "rounds": rounds, "loader": loader, "lh": lh, "scale": 1.0,
-		"seat": seat, "stroke": STROKE, "hammer": b, "trigger": trig, "latch": latch, "knob": knob,
+		"seat": seat, "stroke": STROKE, "hammer": hammer, "trigger": trig, "hammer_kick": hk, "trigger_kick": tk, "latch": latch, "knob": knob,
 		"hammer_cock": HAMMER_COCK, "trigger_pull": TRIGGER_PULL, "latch_travel": LATCH_TRAVEL, "crane_open": CRANE_OPEN})

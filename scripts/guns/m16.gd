@@ -170,6 +170,27 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var rh := WM._akp(712, 268)
 	var lp := WM._akp(318, 181)          # well out along the handguard
 	root.set_meta("trigger", Vector3(0.0, -0.064, 0.04))          # the trigger blade's face (the index finger's pad)
+	# the hands' holds solved for this gun (weapon_models arms(): see HOLD_SPECS): the shooting palm
+	# a touch lower and further in on the A1 grip, its forearm a little further out (the little finger
+	# off the grip's back, the sleeve off the stock); the support forearm a little higher
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.0459, -0.0787, 0.0663), "n": Vector3(-1.0, 0.0, 0.0),
+		"along": Vector3(0.0, -0.19767, -0.98027), "fore": Vector3(-0.36, 0.12, -1.0)})
+	root.set_meta("support_palm", {"knuckle": Vector3(0.019, -0.044, -0.28), "n": Vector3(0.5731, 0.7048, 0.4181),
+		"along": Vector3(0.7506, -0.2467, -0.6129), "fore": Vector3(0.555, 0.25, -0.823), "thumb": Vector3(-0.03, 0.012, -0.36)})
+	# the reload's second holds (scripts/reloads/m16.gd), baked with the gun's: "mag" the fresh
+	# magazine in the USMC way (the palm under the floorplate, the index finger up its front, the
+	# thumb along its left side), "well" the support hand on the magwell (the palm on its left side,
+	# the fingers round its front, the thumb up on the bolt catch's upper paddle: the empty reload's
+	# thumb press)
+	root.set_meta("extra_holds", [
+		{"name": "mag", "side": "l", "node": mag, "pose": "underhand",
+			"palm": {"knuckle": Vector3(-0.0112, -0.1364, -0.0479), "n": Vector3(0.4009, 0.8721, 0.2807),
+				"along": Vector3(-0.005, 0.3084, -0.9512), "fore": Vector3(0.4494, 0.799, -0.3995)},
+			"thumb": Vector3(-0.016, -0.09, -0.01), "aims": [[2, Vector3(0.0, -0.07, -0.045), 0.7, 1.0, 0.6]]},
+		{"name": "well", "side": "l", "node": root, "pose": "grip",
+			"palm": {"knuckle": Vector3(-0.042, -0.09, -0.055), "n": Vector3(1.0, 0.0, 0.0), "along": Vector3(0.0, 0.6, -0.8),
+				"fore": Vector3(0.303, 0.8081, -0.5051)},
+			"thumb": Vector3(-0.027, -0.016, 0.004)}])
 	var lh: Node3D = WM.hands(with_arms, root, Vector3(0.0, rh.y, rh.x), Vector3(-0.01, lp.y, lp.x), false, 0.5, "cclamp")
 	var mz := WM._akp(18, 178)
 	var ej := WM._akp(640, 186)

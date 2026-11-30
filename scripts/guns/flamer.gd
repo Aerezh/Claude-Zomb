@@ -1,3 +1,4 @@
+extends Node3D
 ## THE BRAZIER (DEFS index 11, model "flamer"): a war-relic heavy flamethrower of this game's own
 ## design, in a grimdark gothic-industrial style: blackened riveted iron and dull brass, a glowing
 ## ignition chamber pierced with lancet windows, a skull boss, a finned flame tube in a pierced
@@ -245,9 +246,23 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var pilot := _pilot(root)
 	root.set_meta("trigger", Vector3(0.0, -0.092, 0.025))          # the trigger blade's face (the index finger's pad)
 	root.set_meta("front_grip", 0.25)                              # the left hand closes round the front grip like a pistol grip
+	# the shooting hand's hold solved for this grip (weapon_models arms()): the palm a touch further out
+	# and lower on the grip, its thumb round the grip's back onto its left side (not over the top)
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.05397, -0.11197, 0.04326), "n": Vector3(-1.0, 0.0, 0.0),
+		"along": Vector3(0.0, -0.09971, -0.99502), "fore": Vector3(-0.2063, 0.2581, -1.0)})
+	root.set_meta("rh_thumb", Vector3(-0.03388, -0.11426, 0.09487))
 	var lh: Node3D = WM.hands(false, root, RH, LH, false, RAKE, "")     # (the metas the rig and avatars read)
 	if with_arms:
 		lh = _arms(root, RH, LH, RAKE)
+	# its own lowered and sprint carries (weapon_rig): held at a lower angle and turned less across
+	# the body, so both forearms stay within their twist, below the wrists and out of the view's middle
+	root.set_meta("lowered_r", Vector3(-0.25, 0.3, 0.0))
+	root.set_meta("lowered_p", Vector3(0.02, -0.25, 0.08))
+	root.set_meta("sprint_r", Vector3(-0.1, 0.35, 0.0))
+	# (a guard node: claims the contact grids' worker tasks when the gun leaves the tree)
+	var guard = load("res://scripts/guns/flamer.gd").new()
+	guard.name = "grid_guard"
+	root.add_child(guard)
 	return WM._result(root, primer, WM.node(root, Vector3(0, 0, -0.80)), WM.node(root, Vector3(0, -0.07, 0.0)), can, fs,
 		Vector3(0, -0.052, -0.58), Vector3(0, -0.02, 0.17), {"lh": lh, "canister": can, "primer": primer,
 		"clamp": clamp, "pilot": pilot["node"], "pilot_mats": pilot["mats"], "chamber_glow": [core, panes], "nozzle_throat": throat,
@@ -256,27 +271,30 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 		"trigger_pull": TRIGGER_PULL, "primer_stroke": PRIMER_STROKE})
 
 
-## The player's forearms and hands, as weapon_models.gd arms() builds a rifle hold for the right
-## fist round the rear grip (the index pad on the trigger), with the left fist closed round the
-## front vertical grip by its palm, as scripts/guns/rpg.gd does: the shared front-grip hold leaves
-## the fingers open below this grip. The fingers close on the gun's own surface as everywhere else.
+## The player's forearms and hands: weapon_models.gd arms() with this gun's own solved support
+## hold (WM.HOLD_SPECS["flamer"] or the root meta "support_palm": the left hand's palm dict round the
+## front grip, pose "grip"), the right fist round the trigger grip with its index pad on the trigger.
 static func _arms(root: Node3D, right: Vector3, left: Vector3, rake: float) -> Node3D:
-	var grip_up := Vector3(0, cos(rake), -sin(rake))
-	var grid := {"lazy": [root, [right, left, right + Vector3(-0.024, -0.01, -0.02)], 0.13]}
-	var rh := WM.node(root, right)
-	root.set_meta("rh_node", rh)
-	var trig: Vector3 = root.get_meta("trigger")
-	var rt: Transform3D = WM._real_hand(rh, "r", Vector3.ZERO, grip_up, Vector3(-0.25, 0.12, -1.0), "rifle",
-		[[2, trig - right, 0.75, 1.0, 0.5]], grid, {}, trig.y + 0.007)
-	rh.set_meta("elbow", rt.origin)
-	var lh := WM.node(root, left)
-	var palm := {"knuckle": LH_KNUCKLE, "n": Vector3(1.0, 0.0, 0.0), "along": LH_ALONG, "fore": LH_FORE}
-	var lt: Transform3D = WM._real_hand(lh, "l", Vector3.ZERO, -Vector3(0, cos(FRAKE), -sin(FRAKE)), palm["fore"], "grip", [], grid, palm)
-	# wristwatch with a faint green face, on the left wrist (as arms() does)
-	var wdat: Dictionary = WM._hand_data("l")
-	var wp: Vector3 = lt * ((wdat["wrist"] as Vector3) * 0.94)
-	var wdir: Vector3 = (lt.basis * (wdat["wrist"] as Vector3)).normalized()
-	var watch := WM.seg(lh, wp - wdir * 0.012, wp + wdir * 0.012, 0.031, 0.031, Art.mat("blued", Color.WHITE, 2, 1.2), 12)
-	watch.name = "watch"
-	lh.set_meta("elbow", lt.origin)
-	return lh
+	return WM.arms(root, right, left, false, rake, "")
+
+
+## The contact grids the rig samples on worker threads as the gun is built (weapon_rig
+## _start_grids, for this gun's reload's _clear_hand): any still unclaimed when the gun leaves the
+## tree (the game quitting before a reload has used them) is waited for and kept, so no worker task
+## outlives the scripts (an unclaimed task's callable freed at engine shutdown aborts the game).
+static func claim_grids(root: Node) -> void:
+	if root == null:
+		return
+	var ns: Array = [root]
+	ns.append_array(root.find_children("*", "", true, false))
+	for n: Node in ns:
+		for k in n.get_meta_list():
+			var j = n.get_meta(k)
+			if j is Dictionary and (j as Dictionary).has("task") and (j as Dictionary).has("out"):
+				WorkerThreadPool.wait_for_task_completion(j["task"])
+				var g = (j["out"] as Array)[0]
+				n.set_meta(k, g if g is Dictionary else {})
+
+
+func _exit_tree() -> void:
+	claim_grids(get_parent())

@@ -78,11 +78,28 @@ const PRESS := -0.25      # the action release pushed up (rad), from the builder
 
 # the gun's pose while loading the tube (camera-space offsets): rolled over to the support hand,
 # muzzle up, brought in, so the loading port under the receiver faces the hand and the eye
-const TUBE_P := Vector3(-0.045, 0.055, 0.03)
-const TUBE_R := Vector3(0.2, 0.26, -1.1)
+const TUBE_P := Vector3(-0.035, 0.05, 0.03)
+const TUBE_R := Vector3(0.2, 0.3, -0.8)       # (a 46 deg roll, turned in 17: the port faces the hand and the eye)
 
-# where the support hand takes shells from (root space): a belt caddy just below the view
-const CADDY := Vector3(-0.07, -0.26, 0.06)
+# where the support hand takes shells from: a belt caddy at the left hip, below the view (camera
+# space, from the hand's hold)
+const CADDY_CAM := Vector3(-0.16, -0.27, 0.27)
+# the support hand with a shell (root space): its palm's facing and its forearm (wrist -> elbow),
+# carrying it up and pushing it up the port (palm up under the receiver, the fingers pointing to its
+# right, the thumb forward along the tube; the forearm in from below and to the left)
+const N_CARRY := Vector3(0.0, 0.95, 0.3)
+const ARM_CARRY := Vector3(-0.4, -0.6, 0.7)
+const N_PORT := Vector3(0.0, 0.866, 0.5)
+const ARM_PORT := Vector3(-0.011, -0.46, 0.888)
+const THUMB_UP := 0.45                    # the thumb's curl and spread pushing a shell
+const THUMB_SPREAD := 0.0
+const FOLD := 1.3                    # the fingers folded under the receiver while the thumb pushes
+const RELEASE_TAB := Vector3(0.0, -0.05, 0.048)   # the action release's tab, inside the guard opening's front top (root)
+const SHORT := 0.02                  # m the shell's head stops short of the tube's mouth
+const PAD := 0.009                        # the thumb pad's centre behind the shell's head face
+const PAD_LOW := Vector3(0.0, -0.011, 0.0)   # ... on the rim's lower half (toward the port), the thumb low in the slot
+const OUT_OF_PORT := Vector3(0.0, -0.065, -0.005)   # the thumb straight down out of the port
+const F_REACH := [0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
 
 ## Real mm (X right, Y up from the bore, Z back from the bolt face) -> the gun's frame (as the builder).
@@ -98,90 +115,114 @@ static func length(r, d: Dictionary, empty: bool) -> float:
 static func begin(r, m: Dictionary, d: Dictionary) -> void:
 	r.reload_ev["empty"] = r.reload_empty        # (reload_empty is cleared once the rack chambers one)
 	r.reload_ev["n"] = maxi(int(r.shell_plan), 1)
-	_local_frame(m)
 
 
-# ---- the support hand
+# ---- the support hand: placed by its palm and its thumb's pad (the rig's r.hand_pose / hand_apply)
 
-## The support hand's own axes at its hold (its node's space): the way its fingers point (wrist to
-## the middle knuckle) and its palm's normal. Cached.
-static func _local_frame(m: Dictionary) -> Array:
-	var lh: Node3D = m.get("lh")
-	if lh == null or not lh.has_meta("hand_skel"):
-		return [Vector3(1, 0, 0), Vector3(0, 1, 0)]
-	if lh.has_meta("sg_frame"):
-		return lh.get_meta("sg_frame")
-	var sk: Skeleton3D = lh.get_meta("hand_skel")
-	Models.hand_open(sk, 0.0)
-	var wr: Vector3 = sk.transform * sk.get_bone_global_pose(sk.find_bone("hand")).origin
-	var k2: Vector3 = sk.transform * sk.get_bone_global_pose(sk.find_bone("f2_1")).origin
-	var k3: Vector3 = sk.transform * sk.get_bone_global_pose(sk.find_bone("f3_1")).origin
-	var k5: Vector3 = sk.transform * sk.get_bone_global_pose(sk.find_bone("f5_1")).origin
-	var f := (k3 - wr).normalized()
-	var n := f.cross(k5 - k2).normalized()
-	if n.y < 0.0:
-		n = -n
-	var out := [f, n]
-	lh.set_meta("sg_frame", out)
-	return out
+## The parts the support hand is kept out of (their surface grids are sampled as the gun is built).
+static func clear_parts() -> Array:
+	return ["body", "bolt", "held"]
 
 
-static func _frame(f: Vector3, n: Vector3) -> Basis:
-	var x := f.normalized()
-	var z := x.cross(n).normalized()
-	return Basis(x, z.cross(x), z)
+## A pose of the support hand: its grip point `grip` on `at` (root space), the palm's skin facing
+## `n_root` (root space), the forearm (wrist -> elbow) along `arm_root` (root space), fingers `f`
+## [open, thumb, index, middle, ring, little, thumb spread], the wrist relaxed by `w`.
+static func _pose(r, m: Dictionary, at: Vector3, grip: String, n_root: Vector3, arm_root: Vector3, f: Array, w: float = 1.0) -> Dictionary:
+	var arm_cam: Vector3 = r._cam_to_root(m).inverse() * arm_root.normalized()
+	return r.hand_pose(m, "l", at, grip, n_root.normalized(), arm_cam, f, w)
 
 
-## A fingertip (1 thumb, 2 index...) where it is now, in the hand node's space.
-static func _tip(m: Dictionary, f: int) -> Vector3:
-	var lh: Node3D = m["lh"]
-	var sk: Skeleton3D = lh.get_meta("hand_skel")
-	var js: Dictionary = Models._hr_cache["json"]["l"]
-	var tp: Array = js["tips"][str(f)]
-	var h3: Vector3 = Models._hand_rig("l")["heads"]["f%d_3" % f]
-	var g: Transform3D = sk.get_bone_global_pose(sk.find_bone("f%d_3" % f))
-	return sk.transform * (g * (Vector3(tp[0], tp[1], tp[2]) - h3))
+## The hold's pose moved by `off` (root space) with the fingers `f`.
+static func _rest_off(r, m: Dictionary, off: Vector3, f: Array, w: float = 0.0) -> Dictionary:
+	var p: Dictionary = r.hand_rest(m, "l").duplicate()
+	p["pos"] = (p["pos"] as Vector3) + off
+	p["f"] = f
+	p["w"] = w
+	return p
 
 
-## The support hand turned so its fingers point along `fw` and its palm faces `nw` (root space),
-## its fingers posed, then moved so its `grip` point lands on `at`: "thumb" (the thumb's tip, on a
-## shell's head; `pw` blends it toward the pinch), "pinch" (between the thumb and the index tips)
-## or "" (the node itself at `at`).
-## Turned through the rig's _hand (rot on its hold), so the forearm still hangs toward the body.
-static func _hold(r, m: Dictionary, at: Vector3, fw: Vector3, nw: Vector3, open: float, thumb: float, fingers: float, grip: String, pw: float = 0.0) -> void:
-	var lh: Node3D = m.get("lh")
-	if lh == null:
+## A pose moved by `off` (root space).
+static func _moved(p: Dictionary, off: Vector3) -> Dictionary:
+	var q := p.duplicate()
+	q["pos"] = (p["pos"] as Vector3) + off
+	return q
+
+
+## Where the support hand takes shells from: the belt caddy at the left hip, below the view (camera
+## space from the hand's hold, in the gun's root space as the gun is turned now).
+static func _caddy(r, m: Dictionary) -> Vector3:
+	return (m["lh_rest"] as Transform3D).origin + r._cam_to_root(m) * CADDY_CAM
+
+
+## The hand at the caddy: open, the palm toward the body, the forearm hanging.
+static func _p_caddy(r, m: Dictionary) -> Dictionary:
+	var c2r: Basis = r._cam_to_root(m)
+	return _pose(r, m, _caddy(r, m), "pinch", c2r * Vector3(0.7, 0.3, 0.2), c2r * Vector3(-0.15, -0.95, 0.25), F_REACH)
+
+
+## The hand carrying a shell whose head face is at `head`, its axis (head -> crimp) `ax`: palm up
+## under it, the shell lying along the curled index and middle fingers, the thumb's pad on the head
+## (the pad's centre a pad's radius behind the face). `k` 0 carrying .. 1 pushing it up the port:
+## the palm turned up toward the receiver's belly, the fingers folding into the palm under it.
+static func _p_shell(r, m: Dictionary, head: Vector3, ax: Vector3, k: float, fold: float) -> Dictionary:
+	var n: Vector3 = N_CARRY.lerp(N_PORT, k)
+	var arm: Vector3 = ARM_CARRY.lerp(ARM_PORT, k)
+	# (the thumb bent up off the palm, 45 mm above it and 50 to its side: the pad reaches up into the port
+	# while the palm stays under the receiver's belly)
+	var f := [lerpf(0.15, 0.1, fold), THUMB_UP, lerpf(0.75, FOLD, fold), lerpf(0.75, FOLD, fold), lerpf(0.9, FOLD, fold), lerpf(0.9, FOLD, fold), THUMB_SPREAD]
+	return _pose(r, m, head - ax.normalized() * PAD + PAD_LOW, "thumb", n, arm, f)
+
+
+## The thumb's skin (its two outer phalanges, sampled every 2 mm) kept THUMB_GAP off the slide, the
+## receiver and (while it is carried) the shell: the whole hand moved straight down out of the port,
+## the way the thumb leaves it, by as little as that takes (4 mm at most).
+const THUMB_GAP := 0.002
+static func _keep_thumb(r, m: Dictionary, with_held: bool) -> void:
+	var h: Node3D = m.get("lh")
+	if h == null or not h.has_meta("hand_skel"):
 		return
-	var lf: Array = _local_frame(m)
-	var want: Basis = _frame(fw, nw) * _frame(lf[0], lf[1]).inverse()
-	var counter := Basis.from_euler(r.r - (r.anchor_r - r._pose_r))
-	var rest_b: Basis = (m["lh_rest"] as Transform3D).basis
-	var rot: Vector3 = (rest_b.inverse() * counter * want).get_euler()
-	r._hand(m, at, rot)
-	_fingers(m, open, thumb, fingers)
-	if grip != "" and lh.has_meta("hand_skel"):
-		var a: Vector3 = _tip(m, 1)
-		if grip == "pinch":
-			pw = 1.0
-		if pw > 0.0:
-			a = a.lerp(a.lerp(_tip(m, 2), 0.5), pw)
-		lh.position = at - lh.transform.basis * a
-
-
-## The support hand's fingers: opened (0 its hold .. 1 open), then the thumb and the fingers
-## curled on top (radians past that; negative straightens).
-static func _fingers(m: Dictionary, open: float, thumb: float, fingers: float) -> void:
-	var lh: Node3D = m.get("lh")
-	if lh == null or not lh.has_meta("hand_skel"):
-		return
-	var sk: Skeleton3D = lh.get_meta("hand_skel")
-	lh.set_meta("open_w", -1.0)              # (so the rig's _hand_open sets them again next frame)
-	Models.hand_open(sk, open)
-	if absf(thumb) > 0.001:
-		Models.digit(sk, 1, thumb, 1.0)
-	if absf(fingers) > 0.001:
-		for f in [2, 3, 4, 5]:
-			Models.digit(sk, f, fingers, 1.0)
+	var sk: Skeleton3D = h.get_meta("hand_skel")
+	var root: Node3D = m["root"]
+	var bolt: Node3D = m["bolt"]
+	var items := [[root, r._body_grid(m, [bolt])], [bolt, Models.part_grid(bolt)]]
+	var held: Node3D = m.get("held")
+	if with_held and held != null and held.visible:
+		items.append([held, Models.part_grid(held)])
+	var live := []
+	for it in items:
+		var pn: Node3D = it[0]
+		var grid: Dictionary = it[1]
+		if grid.is_empty():
+			continue
+		var px := Transform3D.IDENTITY
+		var n: Node = pn
+		while n != null and n != root:
+			px = (n as Node3D).transform * px
+			n = n.get_parent()
+		live.append([px, grid])
+	var down := Vector3(0.0, -1.0, 0.0)
+	var moved := 0.0
+	for k in 3:
+		var pts: PackedVector3Array = Models._flesh_pts(sk, ["f1_2", "f1_3"], h.transform * sk.transform, [], 0.0, 0.002)[0]
+		var need := 0.0
+		for lv in live:
+			var px: Transform3D = lv[0]
+			var grid: Dictionary = lv[1]
+			var bb: AABB = (grid["aabb"] as AABB).grow(THUMB_GAP + 0.003)
+			var lp: PackedVector3Array = px.affine_inverse() * pts
+			for q in lp:
+				if not bb.has_point(q):
+					continue
+				var pr := Models._probe(grid, q, 0.01)
+				if pr.w >= THUMB_GAP:
+					continue
+				var nrm: Vector3 = (px.basis * Vector3(pr.x, pr.y, pr.z)).normalized()
+				need = maxf(need, (THUMB_GAP - pr.w) / maxf(nrm.dot(down), 0.35))
+		need = minf(need, 0.004 - moved)
+		if need < 0.0002:
+			break
+		h.position += down * need
+		moved += need
 
 
 # ---- sounds
@@ -218,7 +259,9 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	var back_t: float = tail_t + RACK_IN if empty else total - 0.03   # the hand back on the pump
 	(m["held"] as Node3D).visible = false
 	# the gun: rolled over to the support hand while it loads, then back up (to rack it, run dry)
-	var w: float = r._kf1(e, [[0.0, 0.0], [LEAD, 1.0], [tail_t, 1.0], [back_t, 0.0]])
+	# (it rolls back up as soon as the last shell is in, so it is level before the support hand is back
+	# on the pump: a hand returning to a rolled gun would swing its forearm up into the view)
+	var w: float = r._kf1(e, [[0.0, 0.0], [LEAD, 1.0], [tail_t - PER * 0.3, 1.0], [back_t - 0.05, 0.0]])
 	var dp: Vector3 = TUBE_P * w
 	var dr: Vector3 = TUBE_R * w
 	var lift := 0.0
@@ -236,8 +279,19 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 		dp += res[1] * w
 		# count the shell in as its rim snaps past the latch (the click is 0.06 s into "shell")
 		r._load_shells(d, mini(i + (1 if u >= 0.7 - 0.06 / PER else 0), n), r.reloading)
+	# the firing hand keeps the grip (finger off the trigger) while the gun is rolled over: its forearm
+	# hangs toward the body about the wrist
+	if w > 0.01 and m.get("rh") != null:
+		r._drop_forearm(m, 0.7 * w)
+	elif m.get("rh") != null:
+		(m["rh"] as Node3D).transform = m["rh_rest"]
+		r._lift_forearm(m)
 	if empty:
 		var rk: Array = _rack(r, m, e, tail_t, back_t)
+		if e >= back_t and m.get("lh") != null:
+			# (the hand rides the pump: placed again now that the rack has set this frame's stroke)
+			var rest: Transform3D = m["lh_rest"]
+			(m["lh"] as Node3D).transform = Transform3D(rest.basis, rest.origin + Vector3(0.0, 0.0, maxf(r.bolt_hold, 0.0)))
 		dp += rk[0]
 		dr += rk[1]
 		lift = maxf(lift, rk[2])
@@ -248,69 +302,74 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	return [dp, dr]
 
 
-## Partial: the support hand lets go of the pump (it stays forward: the action is locked) and drops
-## to the shells on the belt while the gun rolls over.
+## The support hand lets go of the pump (it stays forward: the action is locked), off it downward,
+## and down to the shells on the belt while the gun rolls over.
 static func _lead(r, m: Dictionary, e: float) -> void:
 	if m.get("lh") == null:
 		return
-	var rest_h: Vector3 = (m["lh_rest"] as Transform3D).origin
-	var hp: Vector3 = r._kf(e, [[0.02, rest_h], [0.12, rest_h + Vector3(-0.02, -0.06, 0.05)], [LEAD, CADDY]])
-	var lf: Array = _local_frame(m)
-	var fw: Vector3 = r._kf(e, [[0.04, lf[0]], [LEAD, Vector3(0.2, -0.4, -1.0)]])
-	var nw: Vector3 = r._kf(e, [[0.04, lf[1]], [LEAD, Vector3(0.2, 1.0, -0.3)]])
-	_hold(r, m, hp, fw, nw, smoothstep(0.02, 0.14, e) * 0.6, 0.0, 0.0, "")
+	var p: Dictionary = r.hand_path(e, [[0.02, r.hand_rest(m, "l")], [0.11, _rest_off(r, m, Vector3(0.0, -0.045, 0.02), [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.5)],
+		[LEAD, _p_caddy(r, m)]])
+	r.hand_apply(m, p, true, ["body", "bolt"])
 
 
 ## One shell into the tube through the loading port: u 0..1 through the cycle (past 1: the tail
 ## after the last). Returns [the carrier's lift, a gun offset].
 static func _tube_cycle(r, m: Dictionary, u: float, i: int, last: bool, e: float, tail_t: float, back_t: float) -> Array:
 	var lh: Node3D = m.get("lh")
-	var rest_h: Vector3 = (m["lh_rest"] as Transform3D).origin if lh != null else Vector3.ZERO
 	# the shell's head along the way: up from below, its nose into the port ahead of the carrier,
 	# levelled under the lifted carrier, thumbed forward until its rim snaps past the latches
 	var mouth := _g(0.0, -29.5, -12.0)
 	var level := _g(0.0, -29.5, 52.0)
-	var keys_h := [[0.3, _g(-25.0, -118.0, 95.0)], [0.38, _g(0.0, -90.0, 88.0)], [0.47, _g(0.0, -48.0, 68.0)], [0.53, level], [0.7, mouth]]
+	var home: Vector3 = mouth + Vector3(0.0, 0.0, SHORT)     # (the rim just past the latches: the thumb's tip at the port's front end)
+	var keys_h := [[0.3, _g(-25.0, -118.0, 95.0)], [0.38, _g(0.0, -90.0, 88.0)], [0.47, _g(0.0, -48.0, 68.0)], [0.53, level], [0.7, home]]
 	var keys_a := [[0.3, 0.6], [0.38, 0.5], [0.47, 0.18], [0.53, 0.0]]
 	var lift: float = LIFT * r._kf1(u, [[0.38, 0.0], [0.47, 1.0], [0.72, 1.0], [0.76, 0.0]]) if u < 1.0 else 0.0
-	# the hand: palm up behind the shell, the fingers under its hull, the thumb on its head
-	var f_cad := Vector3(0.2, -0.4, -1.0)
-	var n_cad := Vector3(0.2, 1.0, -0.3)
-	var f_up := Vector3(0.0, 0.45, -0.9)
-	var n_up := Vector3(0.0, 0.9, 0.45)
-	var f_in := Vector3(0.0, 0.05, -1.0)
-	var n_in := Vector3(0.1, 1.0, 0.05)
-	var held_on := u >= 0.06 and u < 0.7
+	var held_on := u >= 0.1 and u < 0.7
+	var tilt: float = r._kf1(u, keys_a)
+	var ax := Vector3(0.0, sin(tilt), -cos(tilt))          # the shell's axis, head -> crimp
+	var caddy: Vector3 = _caddy(r, m) if lh != null else Vector3.ZERO
+	var head: Vector3 = r._kf(u, keys_h) if u >= 0.3 else r._kf(u, [[0.06, caddy], [0.3, keys_h[0][1]]])
 	if lh != null:
-		if u < 0.3:
-			var hp: Vector3 = r._kf(u, [[0.0, CADDY], [0.06, CADDY], [0.3, keys_h[0][1]]])
-			_hold(r, m, hp, r._kf(u, [[0.06, f_cad], [0.3, f_up]]), r._kf(u, [[0.06, n_cad], [0.3, n_up]]),
-				r._kf1(u, [[0.0, 0.6], [0.06, 0.3]]), r._kf1(u, [[0.06, 0.0], [0.3, 0.1]]), r._kf1(u, [[0.0, 0.0], [0.06, 0.6]]), "thumb" if u >= 0.06 else "", 1.0)
+		var p: Dictionary
+		if u < 0.04:
+			p = _p_caddy(r, m)
 		elif u < 0.7:
-			_hold(r, m, r._kf(u, keys_h), r._kf(u, [[0.38, f_up], [0.53, f_in]]), r._kf(u, [[0.38, n_up], [0.53, n_in]]),
-				0.3, r._kf1(u, [[0.38, 0.1], [0.53, -0.2], [0.7, -0.4]]), r._kf1(u, [[0.38, 0.6], [0.53, 0.3]]), "thumb",
-				r._kf1(u, [[0.3, 1.0], [0.47, 0.0]]))
-		elif u < 1.0 and not last:
-			var hp: Vector3 = r._kf(u, [[0.7, mouth], [0.78, mouth + Vector3(0.0, -0.05, 0.04)], [1.0, CADDY]])
-			_hold(r, m, hp, r._kf(u, [[0.7, f_in], [1.0, f_cad]]), r._kf(u, [[0.7, n_in], [1.0, n_cad]]),
-				r._kf1(u, [[0.7, 0.3], [0.78, 0.6]]), r._kf1(u, [[0.7, -0.4], [0.8, 0.0]]), r._kf1(u, [[0.7, 0.4], [0.8, 0.0]]), "thumb" if u < 0.78 else "")
+			# taken from the caddy (palm up, the shell on the fingers, the thumb on its head), up to the
+			# port, the crimp in first, levelled under the carrier and thumbed up the tube
+			var k: float = smoothstep(0.3, 0.5, u)
+			var fold: float = smoothstep(0.45, 0.62, u)
+			p = _p_shell(r, m, head, ax, k, fold)
+			if u < 0.16:
+				p = r.hand_mix(_p_caddy(r, m), p, smoothstep(0.04, 0.16, u))
 		else:
-			# the last one in: back onto the pump, the fingers closing round it
-			var s: float = tail_t - PER * 0.3          # (u 0.7 of the last cycle)
-			var lf: Array = _local_frame(m)
-			var hp: Vector3 = r._kf(e, [[s, mouth], [s + 0.05, mouth + Vector3(0.0, -0.05, 0.04)], [back_t - 0.05, rest_h + Vector3(0.0, -0.012, 0.0)], [back_t, rest_h]])
-			if e > back_t:
-				hp = rest_h + Vector3(0.0, 0.0, maxf(r.bolt_hold, 0.0))   # on the pump (the rack moves it)
-			_hold(r, m, hp, r._kf(e, [[s, f_in], [back_t - 0.05, lf[0]]]), r._kf(e, [[s, n_in], [back_t - 0.05, lf[1]]]),
-				r._kf1(e, [[s, 0.3], [s + 0.05, 0.6], [back_t - 0.05, 0.5], [back_t, 0.0]]), r._kf1(e, [[s, -0.4], [s + 0.08, 0.0]]),
-				r._kf1(e, [[s, 0.4], [s + 0.08, 0.0]]), "thumb" if e < s + 0.05 else "")
+			# the thumb comes straight down out of the port (the fingers still folded), then the hand goes
+			# back down to the caddy for the next one, or (the last) back onto the pump from below
+			var p_in: Dictionary = _p_shell(r, m, home, Vector3(0, 0, -1), 1.0, 1.0)
+			var p_out: Dictionary = _moved(p_in, OUT_OF_PORT)
+			if u < 1.0 and not last:
+				p = r.hand_path(u, [[0.7, p_in], [0.78, p_out], [1.0, _p_caddy(r, m)]])
+			else:
+				var s: float = tail_t - PER * 0.3          # (u 0.7 of the last cycle)
+				var under: Dictionary = _rest_off(r, m, Vector3(0.0, -0.075, 0.055), [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.6)
+				var near: Dictionary = _rest_off(r, m, Vector3(0.0, -0.045, 0.02), [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.2)
+				p = r.hand_path(e, [[s, p_in], [s + 0.05, p_out], [s + 0.12, under], [back_t - 0.05, near], [back_t, r.hand_rest(m, "l")]])
+		if e >= back_t and (u >= 1.0 or last):
+			# on the pump: its hold, carried rigidly with the pump's stroke
+			var rest: Transform3D = m["lh_rest"]
+			lh.transform = Transform3D(rest.basis, rest.origin + Vector3(0.0, 0.0, maxf(r.bolt_hold, 0.0)))
+			r._restore_hold(lh)
+		else:
+			r.hand_apply(m, p, true, ["body", "bolt"])
+		if u >= 0.38 and u < 0.78:
+			# (the thumb's tip kept under the slide and off the shell: down out of the port)
+			r._clear_hand(m, "l", ["bolt"], Vector3(0.0, -1.0, 0.0), 0.01)
+			if held_on:
+				r._clear_hand(m, "l", ["held"], -ax, 0.012)
+			# (and the thumb's own skin kept a hair off the slide, the receiver and the shell: the hand's sparse
+			# clearance samples miss an edge between them)
+			_keep_thumb(r, m, held_on)
 	if held_on:
-		if u >= 0.3:
-			var tilt: float = r._kf1(u, keys_a)
-			_shell(m, r._kf(u, keys_h), Vector3(0.0, sin(tilt), -cos(tilt)))
-		elif lh != null:
-			# pinched by its head on the way up
-			_shell(m, lh.transform * _tip(m, 1).lerp(_tip(m, 2), 0.5), r._kf(u, [[0.06, Vector3(0.0, -0.3, -1.0)], [0.3, Vector3(0.0, sin(0.6), -cos(0.6))]]))
+		_shell(m, head, ax)
 	# the latches: pushed aside by the rim as it passes, snapping back in behind it
 	var flick: float = r._kf1(u, [[0.62, 0.0], [0.68, 1.0], [0.7, 0.0]]) if u < 1.0 else 0.0
 	var ll: Node3D = m.get("latch_l")
@@ -337,7 +396,8 @@ static func _rack(r, m: Dictionary, e: float, tail_t: float, back_t: float) -> A
 	if rh != null and rh.has_meta("hand_skel") and k > -0.12:
 		var rsk: Skeleton3D = rh.get_meta("hand_skel")
 		Models.hand_open(rsk, 0.0)
-		Models.digit(rsk, 2, -0.55 * reach, 1.0)
+		# (its pad onto the release's tab at the front top of the guard opening)
+		r.hand_aim(m, "r", 2, RELEASE_TAB, reach, 0.6)
 	var rel: Node3D = m.get("release")
 	if rel != null:
 		rel.rotation.x = PRESS * r._kf1(k, [[-0.04, 0.0], [0.0, 1.0], [0.05, 1.0], [0.08, 0.0]])
@@ -362,10 +422,11 @@ static func _rack(r, m: Dictionary, e: float, tail_t: float, back_t: float) -> A
 	if ll != null and k > 0.0:
 		ll.rotation.y = -float(m.get("latch_in", 0.06)) * r._kf1(k, [[0.07, 0.0], [0.1, 1.0], [0.16, 1.0], [0.2, 0.0]])
 	# the gun: stays up and level for the stroke, pulled into the shoulder, jolted at the lock
-	var dp: Vector3 = r._kf(k, [[-0.1, Vector3.ZERO], [0.0, Vector3(-0.015, 0.012, 0.0)], [0.12, Vector3(-0.012, 0.01, 0.012)],
-		[0.23, Vector3(-0.015, 0.008, -0.006)], [0.32, Vector3(-0.01, 0.006, 0.0)], [0.55, Vector3.ZERO]])
-	var dr: Vector3 = r._kf(k, [[-0.1, Vector3.ZERO], [0.0, Vector3(0.06, 0.06, -0.1)], [0.12, Vector3(0.08, 0.05, -0.08)],
-		[0.23, Vector3(0.03, 0.05, -0.08)], [0.32, Vector3(0.04, 0.04, -0.05)], [0.55, Vector3.ZERO]])
+	# (low and only a little canted: higher or rolled further, the support forearm rides up into the view)
+	var dp: Vector3 = r._kf(k, [[-0.1, Vector3.ZERO], [0.0, Vector3(-0.012, 0.0, 0.0)], [0.12, Vector3(-0.01, -0.002, 0.012)],
+		[0.23, Vector3(-0.012, -0.004, -0.006)], [0.32, Vector3(-0.008, -0.002, 0.0)], [0.55, Vector3.ZERO]])
+	var dr: Vector3 = r._kf(k, [[-0.1, Vector3.ZERO], [0.0, Vector3(0.01, 0.02, -0.01)], [0.12, Vector3(0.05, 0.04, -0.03)],
+		[0.23, Vector3(0.01, 0.04, -0.03)], [0.32, Vector3(0.02, 0.03, -0.02)], [0.55, Vector3.ZERO]])
 	return [dp, dr, lift]
 
 
@@ -383,3 +444,4 @@ static func reset(r, m: Dictionary) -> void:
 	if held != null:
 		held.visible = false
 		held.transform = Transform3D.IDENTITY
+

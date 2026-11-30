@@ -84,7 +84,7 @@ from scipy.signal import resample_poly, lfilter, butter, sosfiltfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, "ps2_manifest.json")
-DIRS = ["guns", "reload", "zombie", "screams", "ambience", "forest", "factory", "mine", "sfx", "flamer", "lich", "helios"]  # --- lich; helios: the Helios's sub layer (helios_sub.py)
+DIRS = ["guns", "reload", "zombie", "screams", "ambience", "forest", "factory", "mine", "sfx", "flamer", "lich", "helios", "slaughter"]  # --- lich; helios: the Helios's sub layer (helios_sub.py); slaughter: the slaughterhouse (slaughterhouse_el.py)
 NEVER = ["laser/*"]          # the Helios firing sound (and radiation.gd's hum): never re-mastered
 RATE = 32000                 # the container rate of every mastered file
 CHAIN_VERSION = 2            # 1: VAG at 32 kHz (before the remake); 2: storage-rate chain
@@ -117,14 +117,21 @@ STORE = [
     ("mine/howl_*", 16000), ("mine/creak_*", 16000), ("mine/whisper_*", 16000),
     ("mine/*", 22050),                   # wind_loop, drip_*, pebble_*, rockfall_near_*
     ("helios/*", 16000),                # the Helios's sub roar layer (audio/helios_sub.py): all under ~900 Hz
+    ("flamer/flamer_ignite", 32000),     # the Brazier's start-up: a hero exception (its metal sizzle reaches 13 kHz as the
+                                         # reference start-up's; flamer.py REASONS["flamer_ignite store"])
     ("flamer/*", 24000),                 # THE BRAZIER flamethrower (audio/flamer.py): hero sounds, like the guns
+    ("slaughter/squeal_near_*", 22050),  # the slaughterhouse (audio/slaughterhouse_el.py): the near squeal keeps its edge
+    ("slaughter/squeal_*", 16000), ("slaughter/grunt_*", 16000), ("slaughter/creak_*", 16000),
+    ("slaughter/flies_swarm_loop", 16000), ("slaughter/flies_loop", 16000), ("slaughter/lamp_buzz_loop", 16000),
+    ("slaughter/*", 22050),              # bed_loop, chain_*, drip_*, machine_*, ice_*, step_tile_*, step_grate_*
     ("*", 32000),                        # anything else: the old behaviour (32 kHz)
 ]
 
 # Files Godot loops (loop = true): processed cyclically.
 LOOPS = {"sfx/wind", "sfx/embers", "sfx/flies", "ambience/furnace_loop", "factory/factory_loop",
          "factory/blast_hum", "factory/crucible", "forest/forest_wind", "mine/wind_loop", "reload/sawbow_whirr",
-         "flamer/flamer_loop", "helios/helios_sub_loop"}
+         "flamer/flamer_loop", "flamer/flamer_ghosts", "helios/helios_sub_loop",
+         "slaughter/bed_loop", "slaughter/flies_swarm_loop", "slaughter/flies_loop", "slaughter/lamp_buzz_loop"}   # (flamer_ghosts: the Brazier's 28 s ghost layer, stereo)
 
 # The container the game loads (game_ext): one-shots are 16-bit PCM .wav (no decoder to set up when
 # they play: see the chain, step 5). Ogg stays for the loops (long, and each started once) and for the

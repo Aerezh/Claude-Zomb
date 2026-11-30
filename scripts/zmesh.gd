@@ -193,12 +193,15 @@ static func material(which: String) -> ShaderMaterial:
 			m.set_shader_parameter("tint", Color(0.38, 0.37, 0.4))
 			m.set_shader_parameter("roughness", 0.5)
 		"live":
-			# the players' living skin
-			m.set_shader_parameter("albedo_tex", load("res://assets/zombies/live_albedo.png"))
-			m.set_shader_parameter("normal_tex", load("res://assets/zombies/live_normal.png"))
-			m.set_shader_parameter("roughness", 0.68)
-			m.set_shader_parameter("specular", 0.28)
-			m.set_shader_parameter("contrast", 1.1)
+			# the players' living skin (tools/zbuild/live_texture.py): the body atlas smoothed
+			# to its large forms (the bake's pore normals read as fuzz), and the hands and
+			# forearms carry the first-person hands' painted skin; set like "hands" so the two match
+			m.set_shader_parameter("albedo_tex", load("res://assets/zombies/player_albedo.png"))
+			m.set_shader_parameter("normal_tex", load("res://assets/zombies/player_normal.png"))
+			m.set_shader_parameter("normal_depth", 1.0)
+			m.set_shader_parameter("roughness", 0.6)
+			m.set_shader_parameter("specular", 0.3)
+			m.set_shader_parameter("contrast", 1.0)
 			m.set_shader_parameter("wet", 0.0)          # living skin: no wet-flesh sheen
 		"hands":
 			# the first-person hands' own skin (tools/zbuild/hand_texture.py): smooth, with

@@ -98,6 +98,9 @@ class _Stop extends Node3D:
 			round_node.visible = not locked
 
 
+const RH_PALM := {"knuckle": Vector3(0.04051, -0.01887, 0.01107), "n": Vector3(-0.9803, -0.1973, 0.0056),
+	"along": Vector3(0.0101, -0.0781, -0.9969), "fore": Vector3(-0.2198, 0.0506, -0.9958)}
+
 static func _p(px: float, py: float, x: float = 0.0) -> Vector3:
 	var q := WM._akp(px, py)
 	return Vector3(x, q.y, q.x)
@@ -150,6 +153,10 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	# hands: on the grip itself, raked with it
 	var rh := _p(1490, 680)
 	root.set_meta("trigger", _p(1092, 484))         # the trigger blade's face (the index finger's pad)
+	# the shooting hand's palm (gun space, WeaponModels._palm_xf: knuckle = the middle knuckle, n the
+	# way the palm's skin faces, along wrist -> knuckles, fore elbow -> wrist): high on the
+	# backstrap, the fingers round the front strap clear of the support fingers (handclip study_0)
+	root.set_meta("rh_palm", RH_PALM)
 	var lh: Node3D = WM.hands(with_arms, root, rh, Vector3(-0.02, rh.y + 0.005, rh.z - 0.025), true, RAKE)
 	var mz := _p(321, 300)                          # the muzzle's crown, on the bore
 	var ej := _p(1100, 190, 0.014)                  # the ejection port (right side)

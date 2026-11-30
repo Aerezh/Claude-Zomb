@@ -916,6 +916,18 @@ def export_hands(path, pos, uv, src, skin_tris, bi, piv, V_open, joint_open, W):
     # the grip's angles per finger joint (curl_fingers' ANG): the fist the game held before
     ANG = {1: (0.35, 0.45, 0.4), 2: (0.85, 1.0, 0.6), 3: (1.15, 1.35, 0.85), 4: (1.2, 1.4, 0.9), 5: (1.25, 1.4, 0.9)}
     out["grip"] = {"f%d_%d" % (f, k): ANG[f][k - 1] for f in range(1, 6) for k in range(1, 4)}
+    # the hands' own texture UVs (hand_texture.py's uv_hand) only depend on these UVs and
+    # triangles: keep them when those haven't changed, or the game falls back to the body skin
+    try:
+        old = json.load(open(path))
+    except (OSError, ValueError):
+        old = {}
+    for sd in ("l", "r"):
+        o = old.get(sd, {})
+        if "uv_hand" in o and o.get("uv") == out[sd]["uv"] and o.get("tris") == out[sd]["tris"]:
+            out[sd]["uv_hand"] = o["uv_hand"]
+        else:
+            print("hands: %s side has no uv_hand: run hand_texture.py (then live_texture.py)" % sd)
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print("hands:", path, len(out["l"]["pos"]) // 3, "+", len(out["r"]["pos"]) // 3, "verts")
 

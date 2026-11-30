@@ -1,57 +1,57 @@
 {
  "sblink_0": {
-  "Mmax": -17.05,
+  "Mmax": -15.69,
   "L_ref": -15.21,
   "metric": "Mmax (brief section 3, E2, E1 Lbar)",
-  "peak": -3.49
+  "peak": -3.09
  },
  "sblink_1": {
-  "Mmax": -15.57,
+  "Mmax": -14.53,
   "L_ref": -14.12,
   "metric": "Mmax (brief section 3, E2, E1 Lbar)",
-  "peak": -1.87
+  "peak": -2.12
  },
  "sblink_2": {
-  "Mmax": -15.65,
+  "Mmax": -14.31,
   "L_ref": -13.64,
   "metric": "Mmax (brief section 3, E2, E1 Lbar)",
-  "peak": -2.57
+  "peak": -2.15
  },
  "shiss_0": {
-  "Mmax": -9.95,
+  "Mmax": -10.04,
   "L_ref": -10.09,
-  "metric": "Mmax (brief section 3, E2)",
-  "peak": -1.06
- },
- "shiss_1": {
-  "Mmax": -9.64,
-  "L_ref": -9.66,
-  "metric": "Mmax (brief section 3, E2)",
-  "peak": -0.24
- },
- "swhisper_0": {
-  "Mmax": -14.42,
-  "L_ref": -14.7,
-  "metric": "Mmax (brief section 3, E2)",
-  "peak": -1.08
- },
- "swhisper_1": {
-  "Mmax": -14.49,
-  "L_ref": -15.69,
-  "metric": "Mmax (brief section 3, E2)",
-  "peak": -2.07
- },
- "swhisper_2": {
-  "Mmax": -13.54,
-  "L_ref": -13.19,
   "metric": "Mmax (brief section 3, E2)",
   "peak": -0.51
  },
+ "shiss_1": {
+  "Mmax": -9.82,
+  "L_ref": -9.66,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -0.74
+ },
+ "swhisper_0": {
+  "Mmax": -14.78,
+  "L_ref": -14.7,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -2.24
+ },
+ "swhisper_1": {
+  "Mmax": -14.86,
+  "L_ref": -15.69,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -2.37
+ },
+ "swhisper_2": {
+  "Mmax": -13.88,
+  "L_ref": -13.19,
+  "metric": "Mmax (brief section 3, E2)",
+  "peak": -1.78
+ },
  "swhisper_3": {
-  "Mmax": -14.04,
+  "Mmax": -13.48,
   "L_ref": -12.9,
   "metric": "Mmax (brief section 3, E2)",
-  "peak": -1.61
+  "peak": -1.04
  },
  "zdeath_0": {
   "Mmax": -14.25,

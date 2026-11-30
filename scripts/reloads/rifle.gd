@@ -16,7 +16,9 @@
 ##   empty: the follower has tripped the bolt lock and the bolt (and the op-rod handle with
 ##         it) is held open. The factory M14 lock is no release: the bolt is sent home by
 ##         pulling the op-rod handle slightly to the rear (the lock drops) and letting it fly,
-##         never riding it forward. Here the support hand does it over the top of the receiver.
+##         never riding it forward. Here the firing hand does it (the support hand keeps hold of the
+##         seated magazine): the study's other accepted way, the support hand over the top, put
+##         the left forearm across the whole view.
 ##   (Research: scratchpad research/rifle.json; the FAL's left-thumb hold-open release was
 ##   its first choice, but the M14's own way is the handle, and the gun is an M14.)
 ##
@@ -38,13 +40,14 @@
 ##              gun bobs up
 ##   1.30       the tug
 ##   partial  1.36-1.68 the hand back to the handguard (pat); the gun back by 1.94
-##   empty    1.36-1.50 the hand up and over the receiver, the fingers hooked down the
-##              right side ahead of the op-rod handle, the gun rolled back the other way
-##              (the right side up)
+##   empty    1.32-1.50 the right hand off the grip up to the op-rod handle (palm in on the
+##              receiver's right side, middle and ring fingers hooked ahead of its lug), the
+##              gun rolled back the other way (the right side up); the left hand stays on
+##              the seated magazine
 ##            1.50-1.56 drawn back 8 mm past the lock, which drops (pull)
-##            1.58  let go: the hand springs open and up; 1.605 the bolt and rod slam home
-##              (home), a jolt
-##            1.63-1.92 the hand back over to the handguard (pat); the gun back by 2.34
+##            1.58  let go: the hand flicks out of the handle's way; 1.605 the bolt and rod
+##              slam home (home), a jolt; 1.80 the right hand back on the grip
+##            1.62-1.92 the left hand off the mag back to the handguard (pat); the gun back by 2.34
 ## The bolt never moves in the partial reload. reset() puts back the fresh magazine, the
 ## latch paddle, the bolt lock, the magazine's rounds and the digits it bends; the rig does
 ## the hands, the magazine and the bolt (held open again if the reload is cut off empty).
@@ -66,21 +69,31 @@ const S_POUCH := 0.70           # the fresh mag out of the pouch
 const S_HOOK := 1.06            # its front lug into the front catch
 const S_SEAT := 1.22            # rocked back onto the latch: the clack
 const S_TUG := 1.30
-const S_GRAB := 1.50            # empty: the handle hooked from over the top
-const S_PULL := 1.56            # ... drawn back off the bolt lock (it drops)
-const S_LET := 1.58             # ... let go
-const S_HOME := 1.605           # ... the bolt and op rod slammed home
+const S_GRAB := 1.70            # empty: the handle hooked from over the top
+const S_PULL := 1.76            # ... drawn back off the bolt lock (it drops)
+const S_LET := 1.78             # ... let go
+const S_HOME := 1.805           # ... the bolt and op rod slammed home
 const OVER := 0.008             # the pull past the bolt lock (m)
 
-# the support hand round a mag (mag space: the grip's centre on the mag's left face, the
-# palm on it, the fingers round its front, the wrist down and back), and its turn there
-const GRIP_C := Vector3(0.004, -0.075, 0.03)
-const GRIP_E := Vector3(0.61, -0.35, 0.0)
-const CREST := Vector3(0.012, 0.052, 0.0)    # the rest hold's grip centre (the handguard's) from the hand's origin
-# the hand over the receiver's top, its fingers hooked down the right side in front of the
-# op-rod handle (gun space, the handle pulled OVER past the lock): its origin and turn
-const RACK_P := Vector3(0.0306, -0.018, -0.1348)
-const RACK_E := Vector3(0.0716, -0.918, -0.824)
+# empty: the rack is the support hand's, over the top (the firing hand keeps its grip): its "hook"
+# (the inside of the middle and ring fingers' middle joints) over and just in front of the op-rod
+# handle's lug (from the bolt node, closed), the palm down on the receiver's top, the forearm back
+# down to the left (camera space), the fingers [open, thumb .. little] curled down round its right
+# side; RK_BACK it is back on the fore-end
+const RK_AT := Vector3(0.03, 0.064, -0.024)
+const RK_N := Vector3(0.15, -0.99, 0.0)
+const RK_ARM := Vector3(-0.4, -0.75, 0.5)
+const RK_F := [0.0, 0.2, 0.6, 1.0, 1.0, 0.9]
+const RK_BACK := 2.2
+const L_OFF_P := 1.36           # the support hand lets go of the seated mag
+const L_OFF_E := 1.36           # (empty: the same, on its way to the rack)
+const L_ON := 0.36              # partial: back on the handguard this long after
+const MAG_LOOSE := [0.0, 0.0, 0.03, -0.05, 0.1, 0.1]   # rad per digit: the mag hold's fingertips eased off its faces
+
+
+## Where reload scripts' _clear_hand looks (the grids are sampled as the gun is built).
+static func clear_parts() -> Array:
+	return ["mag", "body"]
 
 
 static func length(r, d: Dictionary, empty: bool) -> float:
@@ -105,7 +118,9 @@ static func _fresh(m: Dictionary) -> Node3D:
 	var f = m.get("rifle_fresh")
 	if f == null or not is_instance_valid(f):
 		var mag: Node3D = m["mag"]
+		var g: Dictionary = WM.part_grid(mag)          # (the same mesh: the same surface, in its own frame)
 		f = mag.duplicate()
+		f.set_meta("contact_grid", g)
 		(m["root"] as Node3D).add_child(f)
 		m["rifle_fresh"] = f
 	return f
@@ -158,19 +173,106 @@ static func _mag_xf(m: Dictionary, pose: Array) -> Transform3D:
 	return Transform3D(rest.basis * Basis(Vector3.RIGHT, float(pose[0])), rest.origin + (pose[1] as Vector3))
 
 
-## Where the support hand holds a magazine at `xf`: [origin, basis] (gun space).
-static func _grip(xf: Transform3D) -> Array:
-	var b: Basis = xf.basis * Basis.from_euler(GRIP_E)
-	return [xf * GRIP_C - b * CREST, b]
+## Pose p moved by v (gun space), its fingers loosened to `opn` (0 the hold .. 1 open) if given.
+static func _moved(p: Dictionary, v: Vector3, opn: float = -1.0) -> Dictionary:
+	var o := p.duplicate()
+	o["pos"] = (p["pos"] as Vector3) + v
+	if opn >= 0.0:
+		var f: Array = (p["f"] as Array).duplicate()
+		f[0] = opn
+		o["f"] = f
+	return o
 
 
-## Put the support hand at `pos` turned to `b` in the gun's own space (the rig turns a
-## reload's hand against the gun's pose to keep the forearm hanging; a hand on a part
-## goes with the gun, so take that back out).
-static func _place(r, m: Dictionary, pos: Vector3, b: Basis) -> void:
-	var counter: Vector3 = r.r - (r.anchor_r - r._pose_r)
-	var rest: Basis = (m["lh_rest"] as Transform3D).basis.orthonormalized()
-	r._hand(m, pos, (rest.inverse() * Basis.from_euler(counter) * b).get_euler())
+## The support hand off the seated mag at s0 and back onto the handguard L_ON later: it stays in
+## the mag hold while its fingers open off the mag (anim() bends them), comes away down and out
+## to the left, forward under the fore-end (clear of its belly) and up onto the hold.
+static func _off_mag(r, m: Dictionary, s: float, s0: float, hrest: Dictionary) -> Dictionary:
+	var on: Dictionary = r.hand_on(m, "l", m["mag_rest"], "mag")
+	var eased := _moved(on, Vector3(0.0, -0.003, -0.007))
+	return r.hand_path(s, _vfg_snap(m, [[s0, on], [s0 + 0.03, eased], [s0 + 0.08, eased], [s0 + 0.13, _moved(on, Vector3(-0.022, -0.03, 0.0))],
+		[s0 + L_ON - 0.11, _moved(hrest, Vector3(-0.026, -0.046, 0.01), 0.45)], [s0 + L_ON - 0.05, _moved(hrest, Vector3(-0.008, -0.014, 0.004), 0.3)], [s0 + L_ON, hrest]]))
+
+
+## Pose p with no second hold, the fingers opened well off the hold (between two items: free air).
+static func _free(p: Dictionary) -> Dictionary:
+	var o := p.duplicate()
+	o["hold"] = ""
+	o["hw"] = 0.0
+	o["f"] = [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+	return o
+
+
+## Digit f's middle and end joints straightened `a` rad (1, 0.8 of it): its tip lifts off what it
+## wraps without the finger swinging about its knuckle (which, round a magazine's or a grip's
+## front, would sweep it through the item).
+static func _unwrap(sk: Skeleton3D, f: int, a: float) -> void:
+	if absf(a) < 0.0005:
+		return
+	var axes: Dictionary = WM._hand_rig(String(sk.get_meta("side", "l")))["axes"]
+	for k in [[2, 1.0], [3, 0.8]]:
+		var bn := "f%d_%d" % [f, k[0]]
+		var bi := sk.find_bone(bn)
+		sk.set_bone_pose_rotation(bi, sk.get_bone_pose_rotation(bi) * Quaternion(axes[bn], -a * float(k[1])))
+
+
+## On the gunsmith's vertical foregrip (the support hand's hold is the baked "vfg" one) a path's keys
+## near the hold become the hand just off the post: let go and taken again in a single frame (the
+## fingers uncurled 0.9 rad from round the post, out to its left), never part way; keys within 6 cm
+## of the hold become that pose too, so the hand comes and goes from the left, clear of the post.
+static func _vfg_snap(m: Dictionary, keys: Array) -> Array:
+	if not m.has("lh_main") or (m["lh_main"] as Transform3D).is_equal_approx(m["lh_rest"]):
+		return keys
+	var rest: Dictionary = keys[0][1] if float(keys[0][1]["hw"]) == 0.0 and (keys[0][1]["f"] as Array).all(func(x): return absf(x) < 0.0001) else keys[keys.size() - 1][1]
+	var off := rest.duplicate()
+	off["pos"] = (rest["pos"] as Vector3) + Vector3(-0.045, 0.0, 0.0)
+	off["f"] = [0.0, -0.2, -0.9, -0.9, -0.9, -0.9, 0.0]
+	var out := []
+	for i in keys.size():
+		var k: Array = keys[i]
+		var pd: Dictionary = k[1]
+		var near := (pd["pos"] as Vector3).distance_to(rest["pos"]) < 0.06 and float(pd["hw"]) == 0.0
+		var is_rest := near and (pd["pos"] as Vector3).distance_to(rest["pos"]) < 0.0005 and (pd["f"] as Array).all(func(x): return absf(x) < 0.0001)
+		if is_rest:
+			if i > 0:
+				out.append([float(k[0]) - 0.03, off])
+			out.append(k)
+			if i == 0:
+				out.append([float(k[0]) + 0.03, off])
+		elif near:
+			out.append([k[0], off])
+		elif float(pd["hw"]) > 0.0 and float(pd["hw"]) < 0.85:
+			# (off a magazine: its fingers stay near its own hold, not blended toward the post's)
+			var o3 := pd.duplicate()
+			o3["hw"] = 0.85
+			out.append([k[0], o3])
+		elif (pd["pos"] as Vector3).distance_to(rest["pos"]) < 0.1 and float(pd["hw"]) == 0.0:
+			# (a little further out to the left: the open fingers pass the post on its left)
+			var o2 := pd.duplicate()
+			o2["pos"] = (pd["pos"] as Vector3) + Vector3(-0.03, 0.0, 0.0)
+			out.append([k[0], o2])
+		else:
+			out.append(k)
+	return out
+
+
+## Pose p with its second hold (the mag grip) only `hw` of the way in: the fingers off the mag.
+static func _eased(p: Dictionary, hw: float) -> Dictionary:
+	var o := p.duplicate()
+	o["hw"] = hw
+	return o
+
+
+## Digit f curled `curl` rad further from where it is now (1, 0.8, 0.6 of it over its joints).
+static func _bend(sk: Skeleton3D, f: int, curl: float) -> void:
+	if absf(curl) < 0.0005:
+		return
+	var axes: Dictionary = WM._hand_rig(String(sk.get_meta("side", "l")))["axes"]
+	var ks := [1.0, 0.8, 0.6]
+	for k in 3:
+		var bn := "f%d_%d" % [f, k + 1]
+		var bi := sk.find_bone(bn)
+		sk.set_bone_pose_rotation(bi, sk.get_bone_pose_rotation(bi) * Quaternion(axes[bn], curl * float(ks[k])))
 
 
 static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
@@ -193,13 +295,13 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	else:
 		# the rack: rolled back the other way, the right side and the handle up to the eye
 		var k_p := Vector3(-0.03, 0.01, 0.03)
-		var k_r := Vector3(-0.02, 0.2, 0.18)
+		var k_r := Vector3(0.03, 0.15, 0.1)
 		dp = r._kf(s, [[0.0, Vector3.ZERO], [0.05, Vector3(0.0, 0.004, 0.0)], [0.24, w_p], [S_DROP, w_p + Vector3(0.0, 0.006, 0.0)],
 			[S_POUCH, w_p], [S_SEAT, w_p + Vector3(0.0, 0.008, 0.0)], [S_TUG + 0.06, w_p], [S_GRAB, k_p], [S_LET, k_p + Vector3(0.0, 0.0, 0.006)],
 			[S_HOME + 0.08, k_p], [T - 0.06, Vector3.ZERO]])
 		dr = r._kf(s, [[0.0, Vector3.ZERO], [0.05, Vector3(0.03, 0.0, 0.03)], [0.24, w_r], [S_DROP, w_r + Vector3(0.03, 0.0, 0.0)],
 			[S_POUCH, w_r + Vector3(0.0, 0.0, -0.03)], [S_SEAT, w_r + Vector3(0.04, 0.0, 0.0)], [S_TUG + 0.06, w_r], [S_GRAB, k_r],
-			[S_LET, k_r + Vector3(0.0, -0.02, 0.03)], [S_HOME + 0.08, k_r], [T - 0.06, Vector3.ZERO]])
+			[S_LET, k_r + Vector3(0.0, 0.0, -0.03)], [S_HOME + 0.08, k_r], [T - 0.06, Vector3.ZERO]])
 	r._pose_r = dr
 	dp += _pivot(d, dr)
 	# ---- the magazines
@@ -248,68 +350,93 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 			r.rv += Vector3(0.45, -0.12, 0.3)
 		if lock != null:
 			lock.rotation = Vector3(r._kf1(s, [[S_PULL - 0.025, float(m.get("lock_up", 0.35))], [S_PULL - 0.01, 0.0]]), 0.0, 0.0)
-	# ---- the support hand
-	var rest_h: Vector3 = (m["lh_rest"] as Transform3D).origin
-	var rest_b: Basis = (m["lh_rest"] as Transform3D).basis.orthonormalized()
-	var g_old := _grip(old_xf)
-	var g_new := _grip(fresh_xf)
-	var hp := rest_h
-	var hb := rest_b
-	var opn := 0.0
-	var pouch_b := Basis.from_euler(Vector3(-0.6, 0.2, 0.3))
-	if s < S_REACH:
-		# off the handguard, down and back round the mag
-		var g0 := _grip(_mag_xf(m, [0.0, Vector3.ZERO]))
-		var u: float = r._kf1(s, [[0.02, 0.0], [S_REACH, 1.0]])
-		hp = r._kf(s, [[0.02, rest_h], [0.11, rest_h.lerp(g0[0], 0.55) + Vector3(-0.025, -0.045, 0.0)], [S_REACH, g0[0]]])
-		hb = rest_b.slerp(g0[1], u)
-		opn = r._kf1(s, [[0.02, 0.0], [0.08, 0.6], [0.16, 0.5], [S_REACH, 0.0]])
-	elif s < S_DROP:
-		hp = g_old[0]
-		hb = g_old[1]
-	elif s < S_POUCH + 0.04:
-		# let go and away to the pouch
-		var at: Array = _grip(_mag_xf(m, _old_pose(S_DROP, r)))
-		hp = r._kf(s, [[S_DROP, at[0]], [S_DROP + 0.06, (at[0] as Vector3) + Vector3(-0.01, -0.035, 0.005)], [S_POUCH, r.POUCH]])
-		hb = (at[1] as Basis).slerp(pouch_b, r._kf1(s, [[S_DROP, 0.0], [S_POUCH, 1.0]]))
-		opn = r._kf1(s, [[S_DROP, 0.0], [S_DROP + 0.04, 0.6], [S_POUCH - 0.04, 0.4], [S_POUCH, 0.0]])
-	elif s < S_TUG + 0.06:
-		# the fresh mag in the hand, up to the well, hooked, rocked back, tugged
-		hp = g_new[0] if s < S_SEAT else (_grip(mag.transform)[0] as Vector3)
-		hb = g_new[1] if s < S_SEAT else (_grip(mag.transform)[1] as Basis)
+	# ---- the support hand, placed by its palm (the rig's hand toolkit): off the wood, round the
+	# old mag (its baked "mag" hold: the palm on the mag's left face, the fingers round its front,
+	# the thumb on the latch paddle behind it), strips it, to the pouch, the fresh mag in the same
+	# hold, up into the catch, rocked home, tugged; then back under the fore-end onto the hold
+	var hrest: Dictionary = r.hand_rest(m, "l")
+	var seat_x: Transform3D = mag.transform if s >= S_SEAT else fresh_xf
+	var p: Dictionary
+	if s < S_DROP:
+		var on0: Dictionary = r.hand_on(m, "l", m["mag_rest"], "mag")
+		# (one long move from just off the handguard to just off the mag: no stop part way)
+		p = r.hand_path(s, _vfg_snap(m, [[0.0, hrest], [0.04, _moved(hrest, Vector3(-0.008, -0.022, 0.0), 0.45)],
+			[0.16, _eased(_moved(on0, Vector3(-0.024, -0.03, 0.008), 0.55), 0.4)], [0.185, _eased(_moved(on0, Vector3(-0.008, -0.006, 0.002), 0.3), 0.8)], [S_REACH, on0]]))
+		if s >= S_REACH:
+			p = r.hand_on(m, "l", old_xf, "mag")
+	elif s < S_POUCH - 0.02:
+		# let go and away to the pouch (off screen), where the fresh one is taken
+		var at: Dictionary = r.hand_on(m, "l", _mag_xf(m, _old_pose(S_DROP, r)), "mag")
+		var take: Dictionary = r.hand_on(m, "l", _mag_xf(m, _fresh_pose(S_POUCH - 0.02, r, hard)), "mag")
+		p = r.hand_path(s, [[S_DROP, at], [S_DROP + 0.06, _eased(_moved(at, Vector3(-0.016, -0.04, 0.006), 0.6), 0.2)],
+			[S_POUCH - 0.07, _eased(_moved(take, Vector3(0.0, -0.03, 0.02), 0.5), 0.3)], [S_POUCH - 0.02, take]])
+	elif s < (L_OFF_E if empty else L_OFF_P):
+		p = r.hand_on(m, "l", seat_x, "mag")
 	elif not empty:
-		var g2 := _grip(rest)
-		hp = r._kf(s, [[S_TUG + 0.06, g2[0]], [1.46, (g2[0] as Vector3) + Vector3(-0.02, -0.03, -0.04)], [1.62, rest_h + Vector3(0.0, -0.012, 0.006)], [1.68, rest_h]])
-		hb = (g2[1] as Basis).slerp(rest_b, r._kf1(s, [[S_TUG + 0.06, 0.0], [1.6, 1.0]]))
-		opn = r._kf1(s, [[S_TUG + 0.06, 0.0], [1.42, 0.5], [1.62, 0.3], [1.68, 0.0]])
+		# off the mag, down and forward under the fore-end (clear of its belly), up onto the hold
+		p = _off_mag(r, m, s, L_OFF_P, hrest)
 	else:
-		# up and over the receiver's top, the fingers hooked down the right side in front of the
-		# op-rod handle; drawn back, let go (the hand springs open and up), back to the handguard
-		var g2 := _grip(rest)
-		var rb := Basis.from_euler(RACK_E)
-		var at := RACK_P + Vector3(0.0, 0.0, pull - OVER)
-		hp = r._kf(s, [[S_TUG + 0.06, g2[0]], [1.43, RACK_P + Vector3(-0.05, -0.01, 0.02)], [S_GRAB - 0.02, at + Vector3(0.0, 0.006, -0.004)], [S_GRAB, at],
-			[S_LET, at], [S_LET + 0.05, at + Vector3(-0.012, 0.018, 0.004)], [1.74, Vector3(-0.04, -0.012, -0.24)],
-			[1.86, rest_h + Vector3(0.0, -0.012, 0.006)], [1.92, rest_h]])
-		if s < S_LET:
-			hb = (g2[1] as Basis).slerp(rb, r._kf1(s, [[S_TUG + 0.06, 0.0], [S_GRAB - 0.02, 1.0]]))
-		else:
-			hb = rb.slerp(rest_b, r._kf1(s, [[S_LET + 0.05, 0.0], [1.86, 1.0]]))
-		opn = r._kf1(s, [[S_TUG + 0.06, 0.0], [1.42, 0.55], [S_GRAB - 0.03, 0.45], [S_GRAB, 0.0], [S_LET, 0.0], [S_LET + 0.03, 0.75], [1.8, 0.35], [1.92, 0.0]])
-	_place(r, m, hp, hb)
+		# empty: the rack: the fingers open off the seated mag, the hand out to the left and up
+		# beside the receiver, over its top palm down; the fingers curl down its right side in
+		# front of the handle's lug, draw it back off the bolt lock and let go (the hand lifts off
+		# as it flies home); then out to the left, down past the fore-end's side and up onto it
+		var on2: Dictionary = r.hand_on(m, "l", m["mag_rest"], "mag")
+		var br: Vector3 = m["bolt_rest"]
+		var k0: Dictionary = r.hand_pose(m, "l", br + RK_AT + Vector3(0.0, 0.0, STROKE), "hook", RK_N, RK_ARM, RK_F, 1.0)
+		var k1: Dictionary = r.hand_pose(m, "l", br + RK_AT + Vector3(0.0, 0.0, STROKE + OVER), "hook", RK_N, RK_ARM, RK_F, 1.0)
+		var back := RK_BACK
+		# (first eased 7 mm forward and 3 mm down along the mag, its fingers off its front face, then
+		# opened)
+		p = r.hand_path(s, [[L_OFF_E, on2], [L_OFF_E + 0.03, _moved(on2, Vector3(0.0, -0.003, -0.007))], [L_OFF_E + 0.07, _moved(on2, Vector3(0.0, -0.003, -0.007))], [L_OFF_E + 0.11, _free(_moved(on2, Vector3(-0.05, -0.012, 0.008)))],
+			[L_OFF_E + 0.19, r.hand_mix(_free(_moved(on2, Vector3(-0.085, 0.14, 0.0))), _moved(k0, Vector3(-0.1, 0.0, -0.01), 0.8), 0.35)], [S_GRAB - 0.08, _moved(k0, Vector3(-0.06, 0.03, -0.01), 0.8)],
+			[S_GRAB - 0.04, _moved(k0, Vector3(-0.015, 0.04, -0.01), 0.8)], [S_GRAB - 0.015, _moved(k0, Vector3(0.0, 0.008, -0.006), 0.3)], [S_GRAB, k0],
+			[S_PULL, k1], [S_LET, k1], [S_LET + 0.04, _moved(k1, Vector3(-0.012, 0.04, 0.0), 0.8)], [S_LET + 0.13, _moved(k1, Vector3(-0.12, 0.05, -0.06), 0.6)]]
+			+ _vfg_snap(m, [[back - 0.2, _moved(hrest, Vector3(-0.1, -0.03, 0.0), 0.6)], [back - 0.1, _moved(hrest, Vector3(-0.026, -0.046, 0.01), 0.45)],
+			[back - 0.04, _moved(hrest, Vector3(-0.008, -0.014, 0.004), 0.3)], [back, hrest]]))
+	r.hand_apply(m, p, true)
 	var lh: Node3D = m["lh"]
-	if lh != null:
-		r._hand_open(lh, opn)
-		var sk: Skeleton3D = lh.get_meta("hand_skel") if lh.has_meta("hand_skel") else null
-		if sk != null:
-			# the thumb squeezes the paddle forward
-			if s > S_LATCH - 0.08 and s < 0.48:
-				WM.digit(sk, 1, 0.45 * r._kf1(s, [[S_LATCH - 0.05, 0.0], [S_LATCH, 1.0], [S_ROCK, 1.0], [0.44, 0.0]]), 1.0)
-	# ---- the firing hand: the trigger finger off the trigger, straight along the receiver
+	var sk: Skeleton3D = lh.get_meta("hand_skel") if lh != null and lh.has_meta("hand_skel") else null
+	if sk != null:
+		# on a magazine: the fingers eased off its faces (the hold sits snug); letting go of the
+		# seated one, they open off it before the hand moves away
+		var loose: float = float(p["hw"]) if p["hold"] == "mag" else 0.0
+		var l_off: float = L_OFF_E if empty else L_OFF_P
+		# (eased 7 mm forward along the mag first, its fingers off its front face; then they open,
+		# straightened at the knuckles more than at the outer joints, so they swing forward off it
+		# instead of being dragged through it as the hand leaves to the left; the thumb lifts; only
+		# while the hand is still in the mag's hold: hw then fades to the next pose's own fingers)
+		var opn: float = r._kf1(s, [[l_off + 0.03, 0.0], [l_off + 0.08, 1.0]]) * loose if s > l_off else 0.0
+		for f in range(2, 6):
+			_unwrap(sk, f, float(MAG_LOOSE[f]) * loose)
+			_bend(sk, f, -0.8 * opn)
+			_unwrap(sk, f, -0.4 * opn)
+		_bend(sk, 1, -0.3 * opn)
+		# the thumb squeezes the paddle forward
+		if s > S_LATCH - 0.08 and s < 0.48:
+			_bend(sk, 1, 0.1 * r._kf1(s, [[S_LATCH - 0.05, 0.0], [S_LATCH, 1.0], [S_ROCK, 1.0], [0.44, 0.0]]))
+		# the backstop: nothing of the hand inside the gun or a magazine
+		if not (p["pos"] as Vector3).is_equal_approx(hrest["pos"]) or float(p["hw"]) > 0.0:
+			# (all at once, so a push out of one part never drives the hand into another; the
+			# magazine the hand holds by its baked hold is left out once the grip is fully on it)
+			var held: Node3D = fresh if fresh.visible else mag
+			var parts: Array = ["body"]
+			for it: Node3D in [mag, fresh]:
+				if it.visible and (it != held or float(p["hw"]) < 0.99):
+					parts.append(it)
+			r._clear_hand(m, "l", parts)
+	# ---- the trigger springs forward as the finger leaves it (a reload begun mid-pull)
+	var tg = m.get("trigger")
+	if tg is Node3D:
+		(tg as Node3D).rotation.x = lerpf((tg as Node3D).rotation.x, 0.0, clampf(s / 0.06, 0.0, 1.0))
+	# ---- the firing hand keeps its grip throughout (the rack is the support hand's): the trigger
+	# finger off the trigger, lifted to the front of the guard
 	var rh: Node3D = m.get("rh")
 	if rh != null and rh.has_meta("hand_skel"):
+		rh.transform = m["rh_rest"]
 		var off: float = r._kf1(s, [[0.0, 0.0], [0.12, 1.0], [T - 0.25, 1.0], [T - 0.08, 0.0]])
-		WM.digit(rh.get_meta("hand_skel"), 2, -0.35, off)
+		# (lifted off the blade and down to the front of the guard: straightened any further,
+		# it would rise into the safety and the stock's underside)
+		WM.digit(rh.get_meta("hand_skel"), 2, -0.07, off, -0.15)
 	# ---- the old mag falls away
 	if r._once("drop", s >= S_DROP):
 		var vel: Vector3 = r.player.velocity + root.global_basis.orthonormalized() * Vector3(0.0, -0.6, -0.3)
@@ -337,9 +464,9 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	if empty:
 		_snd(r, "pull", s, S_PULL, 0.03, -5.0, false)
 		_snd(r, "home", s, S_HOME, 0.025, -1.0)
-		_snd(r, "pat", s, 1.92, 0.0, -9.0, false)
+		_snd(r, "pat", s, RK_BACK, 0.0, -9.0, false)
 	else:
-		_snd(r, "pat", s, 1.68, 0.0, -9.0, false)
+		_snd(r, "pat", s, L_OFF_P + L_ON, 0.0, -9.0, false)
 	return [dp, dr]
 
 

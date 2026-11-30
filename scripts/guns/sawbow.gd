@@ -265,7 +265,17 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	w.name = "draw"
 	w.set("_m", extra)
 	root.add_child(w)
+	# its own lowered and sprint carries (weapon_rig POSE): the long stock held nearly level and not
+	# rolled (the shared pose's roll brings the right sleeve down into the stock)
+	root.set_meta("lowered_r", Vector3(-0.25, 0.3, -0.08))
+	root.set_meta("lowered_p", Vector3(0.02, -0.25, 0.08))
+	root.set_meta("sprint_r", Vector3(-0.1, 0.5, 0.0))
 	root.set_meta("trigger", Vector3(0.0, -0.033, 0.0))          # the trigger blade's face (the index finger's pad)
+	# the shooting hand's hold solved for this thumbhole grip (weapon_models arms()): the palm a touch further
+	# out and back on the grip, its thumb through the thumbhole onto the stock's left side
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.05017, -0.06668, 0.00644), "n": Vector3(-1.0, -0.16476, -0.06219),
+		"along": Vector3(0.0, -0.05301, -0.99859), "fore": Vector3(-0.33837, 0.17914, -1.0)})
+	root.set_meta("rh_thumb", Vector3(-0.02822, -0.06851, 0.10433))
 	var lh: Node3D = WM.hands(with_arms, root, RH, lh_pos)
 	extra["lh"] = lh
 	# the bolt: an empty where the latch's claws are (the rig slides it back on a shot; nothing on a crossbow recoils)
@@ -273,6 +283,29 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	bolt.name = "bolt"
 	return WM._result(root, bolt, WM.node(root, Vector3(0, 0.03, -0.42)), WM.node(root, Vector3(0, 0.03, -0.2)), blade, fs,
 		Vector3(0, -0.059, -0.3), Vector3(0, -0.06, 0.28), extra)
+
+
+## The contact grids the rig samples on worker threads as the gun is built (weapon_rig
+## _start_grids, for scripts/reloads/sawbow.gd's _clear_hand): any still unclaimed when the gun
+## leaves the tree (the game quitting before a reload has used them, or a body grid sampled for a
+## set of parts no reload asks for) is waited for and kept, so no worker task outlives the scripts
+## (an unclaimed task's callable freed at engine shutdown aborts the game on quit).
+static func claim_grids(root: Node) -> void:
+	if root == null:
+		return
+	var ns: Array = [root]
+	ns.append_array(root.find_children("*", "", true, false))
+	for n: Node in ns:
+		for k in n.get_meta_list():
+			var j = n.get_meta(k)
+			if j is Dictionary and (j as Dictionary).has("task") and (j as Dictionary).has("out"):
+				WorkerThreadPool.wait_for_task_completion(j["task"])
+				var g = (j["out"] as Array)[0]
+				n.set_meta(k, g if g is Dictionary else {})
+
+
+func _exit_tree() -> void:
+	claim_grids(get_parent())
 
 
 func _process(delta: float) -> void:

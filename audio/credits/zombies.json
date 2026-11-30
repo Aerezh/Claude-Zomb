@@ -1,45 +1,57 @@
 [
  {
   "output": "audio/zombie/sblink_0.ogg",
-  "source": "voice/cuts/monster_growls_2_cut06.wav",
-  "title": "Monster growls 2.ogg",
+  "source": "impacts/dull_thud.wav",
+  "title": "Dull thud.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dull_thud.ogg",
+  "use": "the flesh's thud: pitched to 0.56-0.66x, band-passed 100-700 Hz"
+ },
+ {
+  "output": "audio/zombie/sblink_0.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
   "author": "stilgar",
   "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Monster_growls_2.ogg",
-  "use": "reversed throb layer, pitched -30 %",
-  "derived_from": "voice/monster_growls_2.wav",
-  "cut_s": [
-   17.07,
-   18.465
-  ]
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "bone snaps: single snaps pitched to 0.55-0.8x, band-passed 500-7000 Hz"
  },
  {
   "output": "audio/zombie/sblink_1.ogg",
-  "source": "voice/cuts/monster_growls_2_cut04.wav",
-  "title": "Monster growls 2.ogg",
+  "source": "impacts/dull_thud.wav",
+  "title": "Dull thud.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dull_thud.ogg",
+  "use": "the flesh's thud: pitched to 0.56-0.66x, band-passed 100-700 Hz"
+ },
+ {
+  "output": "audio/zombie/sblink_1.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
   "author": "stilgar",
   "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Monster_growls_2.ogg",
-  "use": "reversed throb layer, pitched -30 %",
-  "derived_from": "voice/monster_growls_2.wav",
-  "cut_s": [
-   25.525,
-   26.69
-  ]
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "bone snaps: single snaps pitched to 0.55-0.8x, band-passed 500-7000 Hz"
  },
  {
   "output": "audio/zombie/sblink_2.ogg",
-  "source": "voice/cuts/monster_growls_cut04.wav",
-  "title": "Monster growls.ogg",
+  "source": "impacts/dull_thud.wav",
+  "title": "Dull thud.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dull_thud.ogg",
+  "use": "the flesh's thud: pitched to 0.56-0.66x, band-passed 100-700 Hz"
+ },
+ {
+  "output": "audio/zombie/sblink_2.ogg",
+  "source": "wood/breaking_spaghetti.wav",
+  "title": "Breaking spaghetti.ogg",
   "author": "stilgar",
   "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Monster_growls.ogg",
-  "use": "reversed throb layer, pitched -30 %",
-  "derived_from": "voice/monster_growls.wav",
-  "cut_s": [
-   25.13,
-   26.615
-  ]
+  "page": "https://commons.wikimedia.org/wiki/File:Breaking_spaghetti.ogg",
+  "use": "bone snaps: single snaps pitched to 0.55-0.8x, band-passed 500-7000 Hz"
  },
  {
   "output": "audio/zombie/shiss_0.ogg",
@@ -48,16 +60,25 @@
   "author": "U.S. Fish and Wildlife Service (federal work)",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
-  "use": "hiss texture, high-passed (9.200-10.350 s of the file)"
+  "use": "breath texture through the stitched lips, band-limited, a moving formant (9.200-10.650 s of the file)"
  },
  {
   "output": "audio/zombie/shiss_0.ogg",
-  "source": "voice/dragon_wheeze.wav",
-  "title": "Dragon wheeze.ogg",
-  "author": "gregoryweir",
+  "source": "voice/alligatorhiss.wav",
+  "title": "Alligatorhiss.ogg",
+  "author": "U.S. Fish and Wildlife Service (federal work)",
   "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Dragon_wheeze.ogg",
-  "use": "throat wheeze at the onset, pitched +25 %"
+  "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+  "use": "the sibilant top of the forced breath: band-passed 6-9.5 kHz (7.400-8.850 s of the file)"
+ },
+ {
+  "output": "audio/zombie/shiss_0.ogg",
+  "source": "voice/heavy_breathing_2.wav",
+  "title": "Heavy breathing 2.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg",
+  "use": "the voices pouring in (the excitation of their whispers)"
  },
  {
   "output": "audio/zombie/shiss_1.ogg",
@@ -66,16 +87,25 @@
   "author": "U.S. Fish and Wildlife Service (federal work)",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
-  "use": "hiss texture, high-passed (5.600-6.900 s of the file)"
+  "use": "breath texture through the stitched lips, band-limited, a moving formant (5.600-7.100 s of the file)"
  },
  {
   "output": "audio/zombie/shiss_1.ogg",
-  "source": "voice/dragon_wheeze.wav",
-  "title": "Dragon wheeze.ogg",
-  "author": "gregoryweir",
+  "source": "voice/alligatorhiss.wav",
+  "title": "Alligatorhiss.ogg",
+  "author": "U.S. Fish and Wildlife Service (federal work)",
   "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Dragon_wheeze.ogg",
-  "use": "throat wheeze at the onset, pitched +25 %"
+  "page": "https://commons.wikimedia.org/wiki/File:Alligatorhiss.ogg",
+  "use": "the sibilant top of the forced breath: band-passed 6-9.5 kHz (11.000-12.500 s of the file)"
+ },
+ {
+  "output": "audio/zombie/shiss_1.ogg",
+  "source": "voice/heavy_breathing_2.wav",
+  "title": "Heavy breathing 2.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg",
+  "use": "the voices pouring in (the excitation of their whispers)"
  },
  {
   "output": "audio/zombie/swhisper_0.ogg",
@@ -84,7 +114,7 @@
   "author": "ezwa",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg",
-  "use": "the whisperers' breath (their excitation through moving vowel formants) and the breath under them"
+  "use": "the taken minds' breath (the excitation of their whispers through moving vowel formants)"
  },
  {
   "output": "audio/zombie/swhisper_1.ogg",
@@ -93,7 +123,7 @@
   "author": "ezwa",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg",
-  "use": "the whisperers' breath (their excitation through moving vowel formants) and the breath under them"
+  "use": "the taken minds' breath (the excitation of their whispers through moving vowel formants)"
  },
  {
   "output": "audio/zombie/swhisper_2.ogg",
@@ -102,7 +132,7 @@
   "author": "ezwa",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg",
-  "use": "the whisperers' breath (their excitation through moving vowel formants) and the breath under them"
+  "use": "the taken minds' breath (the excitation of their whispers through moving vowel formants)"
  },
  {
   "output": "audio/zombie/swhisper_3.ogg",
@@ -111,7 +141,7 @@
   "author": "ezwa",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg",
-  "use": "the whisperers' breath (their excitation through moving vowel formants) and the breath under them"
+  "use": "the taken minds' breath (the excitation of their whispers through moving vowel formants)"
  },
  {
   "output": "audio/zombie/zdeath_0.ogg",

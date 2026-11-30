@@ -112,7 +112,25 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var safe := WM.node(root, P_SAFE)
 	WM._baked(safe, parts, "ar7_safety")
 	safe.rotation.x = SAFE_FIRE
-	root.set_meta("trigger", Vector3(0.0, -0.058, -0.004))      # the trigger blade's face (the index finger's pad)
+	# the hands' holds solved for this gun (weapon_models arms(): see HOLD_SPECS): the shooting palm a
+	# touch lower, further out and back on the grip, its thumb round the grip's back (under the stock's
+	# wrist) onto its left side; the trigger finger's pad aimed a touch further forward on the blade
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.050, -0.08517, 0.02882), "n": Vector3(-1.0, 0.0, 0.0),
+		"along": Vector3(0.0, -0.10367, -0.99461), "fore": Vector3(-0.33, 0.08, -1.0)})
+	root.set_meta("rh_thumb", Vector3(-0.03, -0.075, 0.12))
+	# the shooting palm's seat, hand-tuned after the bake: the bake's own seat left the thumb's middle
+	# 1.9 mm in the stock wrist. tools/bake_hands.gd writes this over the solved "rifle:r:rifle:seat"
+	# (the fingers stay as solved), so a rebake keeps it
+	root.set_meta("baked_seat", {"rifle:r:rifle:seat": Vector3(0.0021, -0.0016, 0.0011)})
+	root.set_meta("trigger", Vector3(0.0, -0.058, -0.0055))
+	# the reload's second hold (scripts/reloads/rifle.gd), baked with the gun's: "mag" a magazine in
+	# the support hand, the M14 way: the palm on its left face low down, the fingers up round its
+	# front (the metacarpals 50 deg up from the bore), the thumb behind it with its pad under the
+	# latch paddle's tip (mag space), the forearm from below and behind
+	root.set_meta("extra_holds", [
+		{"name": "mag", "side": "l", "node": mag, "pose": "cradle",
+			"palm": {"knuckle": Vector3(-0.039, -0.115, 0.0), "n": Vector3(1.0, 0.0, 0.0), "along": Vector3(0.0, 0.76604, -0.64279),
+				"fore": Vector3(0.2577, 0.77367, -0.56915)}, "thumb": Vector3(0.0, -0.0625, 0.0885)}])
 	var lh: Node3D = WM.hands(with_arms, root, Vector3(0.0, -0.075, 0.07), Vector3(-0.012, -0.055, -0.34), false, 0.0, "cclamp")
 	return WM._result(root, b, WM.node(root, Vector3(0, 0.008, -0.63)), WM.node(root, Vector3(0.01, 0.022, -0.09)), mag, fs,
 		Vector3(0, -0.035, -0.31), Vector3(0, -0.025, 0.37), {"lh": lh, "rock": true,

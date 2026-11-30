@@ -1,3 +1,4 @@
+extends Node3D
 ## The HELIOS LASER (DEFS index 9, model "laser"): a fictional prototype energy rifle with a
 ## swappable capacitor cell. No real gun stands behind it, so it is built from real hardware
 ## of the kind it would be made from, modelled in Blender by tools/blender/helios.py
@@ -114,8 +115,51 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var tm := WM._baked(trig, parts, "helios_trigger")
 	tm.material_override = _finish(parts, "helios_trigger", Color(1.15, 1.15, 1.15), 0.7, 0.3, 0.3)
 	root.set_meta("trigger", Vector3(0.0, -0.044, 0.022))          # the trigger blade's face (the index finger's pad)
+	# the shooting hand's hold solved for this grip (weapon_models arms()): the palm a little lower and further
+	# out on the grip, its thumb round the grip's back below the stock bar onto its left side
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.07026, -0.08824, 0.04681), "n": Vector3(-1.0, -0.01243, 0.14621),
+		"along": Vector3(0.0, -0.08304, -0.99655), "fore": Vector3(-0.21503, 0.14947, -1.0)})
+	root.set_meta("rh_thumb", Vector3(-0.01137, -0.09255, 0.11162))
+	# the reload's second hold (scripts/reloads/laser.gd), baked with the gun's: "cell" the cell held as a
+	# cordless-tool pack is (study_3 laser R1): the palm under its exposed lower third, the fingers up its
+	# right side, the thumb up its left side and forward onto the latch paddle's front face (cell space)
+	root.set_meta("extra_holds", [
+		{"name": "cell", "side": "l", "node": bat, "pose": "underhand",
+			"palm": {"knuckle": Vector3(0.0237, -0.0568, -0.0164), "n": Vector3(0.3969, 0.7903, 0.4668),
+				"along": Vector3(0.8254, -0.0848, -0.5582), "fore": Vector3(0.637, 0.220, -0.663)},
+			"thumb": Vector3(-0.004, -0.022, -0.074)}])
 	var lh: Node3D = WM.hands(with_arms, root, Vector3(0.0, -0.068, 0.08), Vector3(-0.004, -0.04, -0.3), false, 0.0, "cclamp")
+	# its own sprint carry (weapon_rig POSE): turned less across the body, so both forearms stay within
+	# their twist, below the wrists and out of the view's middle (lowered: the rig's shared pose, whose
+	# roll keeps the support elbow below its wrist)
+	root.set_meta("sprint_r", Vector3(-0.1, 0.5, 0.0))
+	# (a guard node: claims the contact grids' worker tasks when the gun leaves the tree)
+	var guard = load("res://scripts/guns/laser.gd").new()
+	guard.name = "grid_guard"
+	root.add_child(guard)
 	return WM._result(root, b, WM.node(root, Vector3(0, 0.0, -0.46)), WM.node(root, Vector3(0, -0.07, -0.06)), bat, fs,
 		Vector3(0, -0.05, -0.25), Vector3(0, -0.02, 0.32), {"glow": glow, "lh": lh, "battery": win,
 		"cell": bat, "charge": b, "cell_latch": latch, "trigger": trig,
 		"latch_open": LATCH_OPEN, "trigger_pull": TRIGGER_PULL})
+
+
+## The contact grids the rig samples on worker threads as the gun is built (weapon_rig
+## _start_grids, for this gun's reload's _clear_hand): any still unclaimed when the gun leaves the
+## tree (the game quitting before a reload has used them) is waited for and kept, so no worker task
+## outlives the scripts (an unclaimed task's callable freed at engine shutdown aborts the game).
+static func claim_grids(root: Node) -> void:
+	if root == null:
+		return
+	var ns: Array = [root]
+	ns.append_array(root.find_children("*", "", true, false))
+	for n: Node in ns:
+		for k in n.get_meta_list():
+			var j = n.get_meta(k)
+			if j is Dictionary and (j as Dictionary).has("task") and (j as Dictionary).has("out"):
+				WorkerThreadPool.wait_for_task_completion(j["task"])
+				var g = (j["out"] as Array)[0]
+				n.set_meta(k, g if g is Dictionary else {})
+
+
+func _exit_tree() -> void:
+	claim_grids(get_parent())

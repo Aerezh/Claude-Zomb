@@ -4,8 +4,9 @@ Zombie and Shade vocals, remade in the PS2 style (brief section 2.G): processed 
 at the core (recorded growls, groans and grunts, pitched by playback rate, layered two or three deep,
 saturated, voiced for a TV with chest at 80-250 Hz and an edge at 1-4 kHz), short barks instead of
 5 s drones, dry (the game's Spu/Cave room is added live), mono. Synthesis only where the library has
-nothing: the Shade's blink pop and drone, the whisperers' vowel formants (excited by a recorded
-breath), the throat fry layers and a few bubbles.
+nothing: the Shade (its thump, grunt, hum, stare and the minds it carries: the ghost toolkit of
+flamer.py, the heavy guns' overload, lich.py's sub-voice and skull), the whisperers' vowel formants (excited by a recorded breath), the throat fry layers and a
+few bubbles.
 
 Writes UNMASTERED 48 kHz mono .ogg files to audio/zombie/ (ps2.py masters them later at store 22050:
 this generator never masters its own outputs), audio/credits/zombies.json and audio/zombie_levels.json.
@@ -58,24 +59,71 @@ THE SOUNDS (group, count, who plays it -> what it is now)
                 pulses) with a gurgle (stephan's wet slime smacks pitched -40 %, band-passed, their
                 onsets softened, plus a few synthetic bubbles); the rattle is low-passed at 2.5 kHz AFTER
                 the groan's drive, so no smack reaches 4-10 kHz.
-  sblink_0..2   the Shade's blink pop (0 dB, 45 m, both ends of every blink), its eye flash at pitch
-                0.45 (+4 dB), the sacrifice box's swallow at 0.55 (+2 dB). 1.05-1.3 s: a displaced-air
-                pop (a 4 ms crack and a falling thump that ends at 200-230 Hz) running straight into an
-                inhuman throb (a reversed, level-flattened stilgar growl started on its loud part and a
-                ring-modulated harmonic drone with a weak fundamental, pulsed at 6-8.5 Hz, the pulse
-                fading in over the first 0.25 s so the throb holds under the decaying pop). One attack:
-                no hole after the pop, no second hit. At 0.45x the pulse slows to 3-4 Hz and the body sits
-                at 90-250 Hz (<80 Hz 1-8 %): a deep pulse, not a rumble.
-  swhisper_0..3 the sacrifice box whispering (pitch 0.6-0.7, -8/-2 dB) and the Shade's idle voice
-                (pitch 1.0, -3 dB, 45 m). 1.5-2.15 s garbled half-speech: two whisperers (ezwa's recorded
-                heavy breathing, level-flattened, through moving vowel formants; sibilants; plosives
-                band-limited to 1.5-6 kHz at about the voiced level; random syllables, no words), one
-                played backwards, over a recorded breath; high-passed at 300 Hz, 2-6 kHz kept so the
-                0.6-0.7x copies stay whispery.
-  shiss_0..1    the Shade's stare/lunge hiss (+2 dB, 30 m). 1.1-1.2 s: a synthetic throat hiss (shaped
-                noise with throat formants at 2.6/4.6/7 kHz and a 19-23 Hz flutter) over the alligator
-                hiss and gregoryweir's dragon wheeze pitched +25 %, rounded by a tanh drive (the old hiss
-                is dense; the drive replaces a 3-4 dB limiter pass that flattened the onset).
+  THE SHADE (Nov 22 remake, body and mind: the new PS2 style of flamer.py / lich.py / the heavy guns; synthesis
+  and four credited PD recordings, the alligator hiss used twice; see THE SHADE section in the code).
+  Why: the Nov 18 files were thin next to
+  that style (sblink 25-80 Hz -31..-38 dBFS and D_tv 0.2-0.4: on a TV the blink and the eye flash were a pop
+  and a hum; shiss a front-loaded hiss gone before the flash). Now: the blink is a creature's body (the guns'
+  weight and overload) with the psychic tear grafted in (the 500-4k band +1.9..3.9 dB at 0.1-0.3 s, the flash
+  12-19 % at 250-2k), the whisper the minds it has taken (it stays a whisper at the box's 0.6-0.7x), the stare
+  a charge held to the flash with an alligator's top. The other zombie groups are untouched (bit-identical).
+  sblink_0..2   the Shade's blink (0 dB, 45 m, both ends of every blink: two variants at once), its eye flash
+                at pitch 0.45 (+4 dB), the sacrifice box's swallow at 0.55 (+2 dB). 0.95-1.3 s: a body torn
+                out of space and shoved back in. An air crack (0.7 ms) and a pressure shove (150-900 Hz);
+                thick bone snapping (stilgar's snapping spaghetti pitched to 0.55-0.8x, three snaps in 40 ms)
+                and a rattle of bony clicks while the x-ray skeleton shows (to 0.17 s); the deep body thud: a
+                saturated falling sine (1.75x -> 86-94 Hz, held 90 ms, t60 0.3-0.36 s, 14 dB into an
+                asymmetric tanh: its harmonics reach a TV) under a low-mid flesh knock (gregoryweir's dull
+                thud pitched to 0.56-0.66x and high-passed at 100 Hz, plus body modes at 118-430 Hz, all
+                above the thump's end so nothing beats against it: the recording's own 41-51 Hz boom would
+                land at 25-30 Hz, a rumble no TV plays and the same waveform in every variant, so the two
+                blinks heard at once beat); space torn and the minds torn through it from 60-85 ms (its
+                place, its level and the AGC dip's time differ per variant): three short cries (a
+                man's, a woman's, a child's formant voice, period-doubled) dissolving inside a burst whose
+                spectrum is pulled apart by a growing +-300-450 Hz frequency shift, a zipper comb and a
+                crackle of rips, given a throat's bite and driven dense; the creature itself, a grunt through
+                its sewn lips ("mmph": a nasal formant voice at 84-98 Hz falling, period-doubled with fry, a
+                sub-voice an octave down, a hollow skull comb, the lips' antiresonance, its overdriven
+                harmonics as the 1.2-5 kHz edge; high-passed at 125 Hz so the sub band is the thump's alone);
+                one muffled heartbeat (lub-dub 0.22 s apart, 80-600 Hz, at 0.31-0.36 s); a dragged-air tail
+                (noise sinking 3 kHz -> 420 Hz, swelling once at 0.3-0.4 s, an irregular 15 -> 7 Hz flutter).
+                The held body: the low band hard-clipped 9 dB under its peak and the first 0.24 s flat-topped
+                5 dB (the guns' overload), the camcorder AGC pump (3.5-4.5 dB: the tail swells back), and after
+                the mix rule a last 2.5 dB flat-top (shade_shape). High-passed at 35 Hz (4th order): under
+                0.2 % of the power is below 30 Hz, so the weight is the thump and its harmonics (25-80 Hz
+                -26.6..-29.6 dBFS and 80-250 Hz -15.5..-17.7 in the loudest 400 ms, D_tv 1.9-2.5), and at
+                0.45x / 0.55x at most 4 % lands under 30 Hz. The end pitch is chosen for the pitched
+                uses: at 0.45x the thump ends at 39-42 Hz (the flamer's 38.5 Hz), the snaps become heavy
+                cracks, the tear a 0.2-3.4 kHz rip with low moaning in it and the heartbeat a slow 0.49 s
+                double beat; at 0.55x the thump ends at 47-52 Hz.
+  swhisper_0..3 the Shade's idle voice (1.0, -2/-3 dB, 40-45 m) and the sacrifice box (0.6-0.7, -8/-2 dB).
+                1.55-2.05 s: the minds it has taken speaking inside your head. 3-5 whisperers per file
+                (ezwa's recorded breath through moving vowel formants; formant shifts 0.95-1.28: men,
+                women, children), half of them reversed, each made a ghost (doubled 6-16 cents off and
+                12-35 ms late, a <1.2 Hz frequency-shifted copy, dark when quiet and bright at its
+                crests); "close" ones dry and bright with a mouth's proximity at 420 Hz and quicker
+                syllables, "far" ones dull and thin arriving out of their own reversed reverb (the swell
+                stops 25 ms into the voice: no tail); "pressed" ones with narrower formants and a strained
+                half-voice under the breath. One mind surfaces: a breathy voiced "ah-oh" rising 2-4
+                semitones and dissolving. One or two wet clicks of lips at your ear. Under it all, at
+                -15..-17 dB, its own hum through the stitches: a tuneless "mm - mmm - mm" phrase at
+                98-126 Hz (60-88 Hz in the box), high-passed at 95 Hz, lightly driven. The breath's air
+                (5.5-9 kHz) is the cluster's own sibilance through an exciter. Dry, mono.
+  shiss_0..1    the stare charging (+2 dB, 30 m; it starts on the arrival blink's frame, the eyes flash
+                0.7-1.4 s later). 1.4-1.45 s: a strained breath forced out through the nose and the stitched
+                lips (a nasal fricative "hnnn" whose formants rise with the strain, the threads fluttering
+                at 17 -> 30 Hz, air whistling through two or three stitch gaps, clenched teeth behind them,
+                the alligator hiss as texture through a moving formant and its 6-9.5 kHz top as air
+                whistling out between the stitches), within 4-6 dB of its climax by 50 ms, sagging as the
+                breath runs out (-7..-8 dB at 0.3 s), then the pressure building: the breath surging with
+                each beat of a quickening heartbeat (1.4 -> 4 beats/s), a steady sub rising 48 -> 54 Hz (one
+                partial and its locked 2nd, out of every drive), 3-4 whisperers pouring in (half reversed)
+                and two voices rising a fifth out of their own reversed reverb with a crack, an ear-ring
+                climbing 3.4 -> 4.7 kHz, a strained hum through the stitches rising 100 -> 145 Hz; the
+                climax from ~0.9 s held to 1.3-1.36 s, then a 0.12 s release. Rounded by a 4 dB asymmetric
+                drive. shade.gd keeps the player and pulls it away (-30 dB in 80 ms) when the eyes flash or the
+                stare is called off (_cut_stare_snd), so the flash lands on its own: the charge holds high up to
+                it, and in Godot the stare (+2) and the flash (+4) both hit the +3 dB max_db clamp close up.
 
 THE CHAIN (master_shape, every file): band fit to the brief's windows (a smooth zero-phase EQ, flat
 per band with soft steps at the edges, at most 6 dB, judged on the chain's in-memory preview), trim
@@ -86,7 +134,8 @@ swells limited to the row's crest100 (tame_onset), a second band fit of at most 
 rule on the exact mastered preview (fx.match_ref; the peak window and the end rule re-checked: a peak
 over the window is limited, one under it gets one light onset sharpening).
 
-TARGETS MISSED ON PURPOSE (ps2check on mastered copies; every HARD check passes on all 31 files):
+TARGETS MISSED ON PURPOSE (ps2check on mastered copies; every HARD check passes on all 31 files but the
+<80 Hz cap of the Shade's shiss, missed on purpose: see THE SHADE (Nov 22) below):
   - reverb "dry" (most files flagged): the check counts any >= 6 dB rise of the 10 ms envelope after
     t20 as an echo bump; here they are syllables, glottal-fry, growl and rattle pulses and the Shade's
     throb pulse. No file carries a baked room or a discrete echo.
@@ -100,8 +149,21 @@ TARGETS MISSED ON PURPOSE (ps2check on mastered copies; every HARD check passes 
     zsnarl_1 80-250 28 % and 2-6k 7 % (10-28 / 8-20; monster_growls cut06 is the darkest growl);
     swhisper_2 >6k 3 % (5-15; the recorded breath has little above 6 kHz, more air turned it to hiss).
   - edge misses of a few ms or tenths of a dB, left as they are: zshriek_0 t20 about 920 ms (900),
-    attack of a snarl/pain bark a few ms under 10 / 5 ms where the recording hits at once, sblink
-    crest100 8.0-8.9 (8-13) after E1's lower full-range level, zdeath_1 crest100 about 13 (9-13).
+    attack of a snarl/pain bark a few ms under 10 / 5 ms where the recording hits at once, zdeath_1
+    crest100 about 13 (9-13).
+  - THE SHADE (Nov 22) breaks its brief rows on purpose, to the new style the user approved (the 2026-11-22
+    study, section 4: weight, overload, a held body, a voice made of layers), as the heavy guns did:
+    sblink (its <80 Hz share 4.4-4.6 %, inside the HARD cap of 15 %: the weight is the 86-94 Hz thump,
+    80-250 Hz 39-42 %) crest100 7.4-8.2 (8-13: the held, flat-topped body, within 6 dB for 117-136 ms),
+    and at 0.45x the eye flash is a strike with a 39-42 Hz floor (<80 26-31 %, 80-250 52-55 %, 250-2k
+    12-19 %), not the old 80-160 Hz hum; its kurtosis (4.6-4.7 in the loudest 400 ms; the heavy guns
+    2.0-2.7) is that of a 1 s pop whose held body is 0.12-0.14 s (2.6-2.7 at 0.45x); shiss <80 Hz 5-6 %
+    (HARD cap 0.5 %: the steady
+    pressure sub and the heartbeat), 80-250 13 % (3), 250-2k 36 % (10-30), >6k 4.5-5.8 % (15-35), centroid
+    2.0-2.1 kHz (3-6 k), attack 160-180 ms and t20/tail40 short (the stare CHARGES: its climax is 0.9-1.36 s
+    in, where the eyes flash, then a 0.12 s release); swhisper 80-250 6-7.4 % (<= 5: its hum through the
+    stitches) and >6k 3.1-5.9 % (5-15: the ghost voices are dark when quiet). "dry": the heartbeats, the
+    throb, the rips and the AGC swell read as echo bumps; no Shade file carries a room.
   - 1-4 kHz spectral flatness (not a brief target, an independent check's tell): most creature files
     now -5 to -12 dB (old remake -3.2 to -4.5); zshriek_0, zroar_1, the snarls and zmoan_0 sit at -4.5
     to -5.7 because the brief's 2-6 kHz windows tilt the spectrum: the source recordings alone, EQ'd
@@ -111,19 +173,27 @@ TARGETS MISSED ON PURPOSE (ps2check on mastered copies; every HARD check passes 
 
 SOURCES (lib/; every use is listed per output in audio/credits/zombies.json)
   stilgar (PD): monster_growls, monster_growls_2, male_pain_grunts, man_grunts_like_pig, beast_laughter
-  gregoryweir (PD): zombie_moan, dragon_wheeze;  U.S. Fish and Wildlife Service (PD): alligatorhiss
+  gregoryweir (PD): zombie_moan;  U.S. Fish and Wildlife Service (PD): alligatorhiss (the Shade's stare)
   Shizhao (CC BY 3.0): bear_growl;  stephan (PD): piercing_shriek, slime_wet_smacking
-  ezwa (PD): heavy_breathing_2 (the whisperers' breath)
+  ezwa (PD): heavy_breathing_2 (the whisperers' breath, the Shade's taken minds)
+  stilgar (PD): breaking_spaghetti (the Shade's bone snaps);  gregoryweir (PD): dull_thud (its flesh thud)
+  U.S. Fish and Wildlife Service (PD): alligatorhiss also gives the stare's forced breath its texture and top
   nick121087 (CC0): demonic woman scream;  UncleSigmund (CC0): "ahhh" yell (both wordless)
 The synthetic fry voice is the formant model of screams.py's render_voice, copied below (_render_voice)
-so this generator does not depend on a module it does not own.
+so this generator does not depend on a module it does not own. The Shade's voices use flamer.py's ghost
+voice (gvoice, fshift, spectral, preverb, dissolve), copied below for the same reason, with closed-mouth
+(nasal) vowels added; its thump, overload and preclip follow guns.py, its sub-voice and skull lich.py.
 
-LEVELS: each file meets the brief's mix rule against the file it replaces (E2: Mmax; sblink E1 on
-Lbar, about 1.5-1.9 dB lower full-range Mmax than the bass-heavy old blinks). OFFSET holds deliberate
-settings (dB re parity) for swhisper: the old files span 2.8 dB (Mmax -12.9 .. -15.7), more than the
-brief's 2 dB group spread allows; the settings pull the group in (the measured result is in
-zombie_levels.json). zombie_levels.json (the old integrated-loudness targets) is superseded by the mix
-rule and is rewritten here as a record of the new levels.
+LEVELS: each file meets the brief's mix rule against the file it replaces (E2: Mmax; sblink E1 on Lbar:
+with its weight back, D 2.4-2.8, its full-range Mmax is -15.5 / -14.1 / -14.0, 0.0-0.3 dB from the Nov
+18 remake's). The Shade's files go through shade_shape: master_shape, the blink's last flat-top, and
+their peak as the game loads it (.wav) kept at or under -0.25 dBFS (ps2.py would trim it to -0.10, the
+edge of the peak window; the stare at parity lands there). OFFSET holds deliberate settings (dB re
+parity) for swhisper: the old files span 2.8 dB (Mmax -12.9 .. -15.7), more than the brief's 2 dB group
+spread allows; the settings pull the group in (the measured result is in zombie_levels.json); and
+sblink_0 +0.6 dB (E1 on the remade blinks' own D spreads the three by 2.2 dB; pulled in to 1.5).
+zombie_levels.json (the old integrated-loudness targets) is superseded by the mix rule and is rewritten
+here as a record of the new levels.
 """
 import json
 import os
@@ -143,7 +213,6 @@ GROUPS = {"zmoan": 6, "zsnarl": 4, "zshriek": 3, "zroar": 2, "zpain": 4, "zdeath
           "sblink": 3, "swhisper": 4, "shiss": 2}
 LEVELS = os.path.join(fx.AUDIO, "zombie_levels.json")
 cr = fx.Credits("zombies")
-
 
 
 # ------------------------------------------------------------------ sources
@@ -501,7 +570,8 @@ def release(y, sec=0.25, depth_db=50.0):
 # Deliberate offsets from exact parity (settings, dB, inside the +-1.5 dB window; the mastered result
 # lands within about 0.3 dB of them): the old swhisper files span 2.8 dB (Mmax -12.9 .. -15.7), more
 # than the brief's 2 dB group spread allows; these pull them in.
-OFFSET = {"zombie/swhisper_0": 0.2, "zombie/swhisper_1": 1.0, "zombie/swhisper_2": -0.5, "zombie/swhisper_3": -0.6}
+OFFSET = {"zombie/swhisper_0": 0.2, "zombie/swhisper_1": 1.0, "zombie/swhisper_2": -0.5, "zombie/swhisper_3": -0.6,
+          "zombie/sblink_0": 0.6}   # the remade blink: E1 on the new D spreads the three by 2.2 dB; pulled in
 
 
 CREST_MAX = {"zmoan": 14, "zsnarl": 13, "zshriek": 12, "zroar": 12, "zpain": 12, "zdeath": 13, "sblink": 13,
@@ -805,48 +875,6 @@ def zdeath(i, rng):
     return y
 
 
-def sblink(i, rng):
-    out = "sblink_%d" % i
-    dur = [1.3, 1.45, 1.2][i]
-    n = fx.n_(dur, SR)
-    t = np.arange(n) / SR
-    # the pop: a crack, a falling thump (it ends at 200 Hz, so the 0.45x eye flash stays a pulse at
-    # 90 Hz and up instead of a sub rumble), a band of displaced air
-    crack = fx.highpass(fx.noise(0.004, SR, "white", rng), SR, 1500) * fx.decay(0.004, SR, 0.003)
-    f_th = [200, 200, 230][i] + [380, 380, 470][i] * np.exp(-np.arange(fx.n_(0.5, SR)) / ([0.04, 0.04, 0.028][i] * SR))
-    thump = fx.tone(f_th, 0.5, SR) * fx.decay(0.5, SR, [0.42, 0.6, 0.4][i])
-    air = fx.bandpass(fx.noise(0.18, SR, "pink", rng), SR, 300, 1800) * fx.decay(0.18, SR, 0.12)
-    pop = fx.mix([(crack, 0, -4), (thump, 0, 0), (air, 0, -5)], SR)
-    # the throb: a reversed growl and a ring-modulated drone, chopped by a pulse
-    g = src(["voice/cuts/monster_growls_2_cut06", "voice/cuts/monster_growls_2_cut04", "voice/cuts/monster_growls_cut04"][i],
-            out, "reversed throb layer, pitched -30 %")
-    g = g[::-1]
-    # reversed, the growl opens on its own quiet tail: start it where it is already loud, so the throb
-    # is there from the pop on (a quiet opening left a hole after the pop and then a second attack)
-    ge0 = fx.follow(g, SR, 5.0, 60.0)
-    g = g[max(0, int(np.argmax(ge0 >= 0.4 * np.max(ge0))) - fx.n_(0.01, SR)):]
-    g = fx.pitch(g, 0.7)
-    g = fx.bandpass(fx.pad(g, n), SR, 180, 2500)
-    # level-flattened (a slow AGC): the throb's shape comes from the pulse and the body envelope,
-    # not from the growl's own swells
-    ge = fx.follow(g, SR, 5.0, 60.0)
-    g = g / np.maximum(ge, 0.08 * np.max(ge))
-    f0 = [150, 130, 175][i] * (1 - 0.18 * t / dur)
-    drone = fx.harmonic(f0, dur, SR, [0.1, 1, 0.6, 0.45, 0.35, 0.25, 0.15, 0.1]) * (0.62 + 0.38 * fx.tone([37, 43, 31][i], dur, SR))
-    pr = [7.0, 6.0, 8.5][i]
-    pulse = 0.5 + 0.5 * (0.5 + 0.5 * np.cos(2 * np.pi * pr * (t - [0.08, 0.035, 0.035][i]))) ** 2
-    # the pulse fades in over the first 0.25 s: right after the pop the throb holds (a trough there,
-    # under the decaying pop, read as a gap and a second hit)
-    pulse = 1 - (1 - pulse) * np.clip((t - 0.05) / 0.2, 0, 1)
-    body_env = np.clip(t / 0.015, 0, 1) * np.exp(-t / [0.36, 0.4, 0.33][i]) * (1 - t / dur) ** 1.5
-    throb = (fx.mix([(g / (np.max(np.abs(g)) + 1e-12), 0, 0), (drone, 0, -3)], SR)[:n]) * pulse * body_env
-    hiss = fx.bandpass(fx.noise(dur, SR, "pink", rng), SR, 2000, 6000, order=2) * body_env * pulse
-    y = fx.mix([(pop, 0, [10, 6, 11][i]), (throb, 0.02, -2), (hiss / (np.max(np.abs(hiss)) + 1e-12), 0.02, -16)], SR, dur=dur)
-    y = fx.eq(y, SR, [("hp", 130, 2), ("peak", 180, 2, 0.8), ("peak", 900, 2, 0.8), ("lp", 7000)])
-    y = fx.saturate(y, 6, "tanh", mix=0.4)
-    return y
-
-
 _BREATH = {}
 
 
@@ -938,43 +966,866 @@ def _whisperer(dur, rng, f_shift=1.0, exc=None):
     return y / (np.max(np.abs(y)) + 1e-12)
 
 
+# ------------------------------------------------------------------ THE SHADE (body and mind)
+# The Shade is a telepath with its mouth sewn shut. Its three sounds are built from that:
+#   sblink   the blink as a body torn out of space and shoved back in: an air crack and a shove, its bones
+#            snapping (the x-ray skeleton shows), a saturated body thud, the place ripping apart with the
+#            minds it carries torn through it (short voices that dissolve), its grunt through the
+#            stitches, one heartbeat and dragged air; overloaded like the heavy guns.
+#   swhisper the minds it has taken, speaking inside your head: 3-5 doubled whisperers (men, women,
+#            children), close and far, pressed and breathy, half reversed, one voice surfacing and
+#            dissolving, over its own hum through the stitches.
+#   shiss    the stare charging: a strained breath forced through clenched, sewn lips (a nasal
+#            fricative, the threads fluttering, air whistling through the stitch gaps), a strained hum,
+#            then the pressure building to the flash: a quickening heartbeat, a rising steady sub,
+#            voices pouring in and an ear-ring climbing.
+# The ghost toolkit (gvoice, fshift, spectral, preverb, dissolve) is copied from flamer.py (the
+# Brazier's ghost layer, which the user approved), as this file copies screams.render_voice: this
+# generator does not import modules it does not own. Nothing here is shared with the zombie groups.
+
+from scipy.signal import hilbert as _hilbert, istft as _istft, lfilter as _lfilter, stft as _stft  # noqa: E402
+
+
+def _n(t):
+    return int(round(t * SR))
+
+
+def _norm(x):
+    return x / (np.max(np.abs(x)) + 1e-12)
+
+
+def _gsn(n, rate, rng):
+    """Slowly wandering noise in [-1, 1] (jitter, drift, shimmer)."""
+    k = max(2, int(n / SR * rate) + 2)
+    return np.interp(np.linspace(0, k - 1, n), np.arange(k), rng.uniform(-1, 1, k))
+
+
+def _gkeys(t, kt, kv, log=False):
+    """Smoothstep interpolation of key values kv at key times kt."""
+    v = np.log(np.asarray(kv, float)) if log else np.asarray(kv, float)
+    j = np.clip(np.searchsorted(kt, t, side="right") - 1, 0, len(kt) - 2)
+    u = np.clip((t - kt[j]) / np.maximum(kt[j + 1] - kt[j], 1e-9), 0, 1)
+    s = u * u * (3 - 2 * u)
+    y = v[j] + (v[j + 1] - v[j]) * s
+    return np.exp(y) if log else y
+
+
+def _greson(x, Ft, Bt, B=64):
+    """A two-pole resonator whose centre Ft and bandwidth Bt (per block of B samples) move."""
+    out = np.zeros(len(x))
+    z = np.zeros(2)
+    for j, i in enumerate(range(0, len(x), B)):
+        Fq = min(Ft[min(j, len(Ft) - 1)], 0.45 * SR)
+        r = np.exp(-np.pi * Bt[min(j, len(Bt) - 1)] / SR)
+        b1 = 2 * r * np.cos(2 * np.pi * Fq / SR)
+        b2 = -r * r
+        o, z = _lfilter([1 - b1 - b2], [1, -b1, -b2], x[i:i + B], zi=z)
+        out[i:i + B] = o
+    return out
+
+
+# vowel formants (Hz) and bandwidths (flamer.py's GV) plus the closed mouth: "m" and "n" are a nasal
+# murmur (a strong low resonance, the upper formants weak and wide: the sound leaves through the nose)
+SGV = {
+    "u": ([330, 760, 2300, 3200, 4100], [60, 90, 150, 220, 300]),
+    "o": ([470, 840, 2450, 3300, 4200], [70, 100, 160, 230, 300]),
+    "O": ([600, 930, 2500, 3300, 4200], [80, 110, 160, 240, 300]),
+    "a": ([730, 1150, 2550, 3400, 4300], [90, 120, 170, 250, 320]),
+    "@": ([540, 1300, 2450, 3350, 4250], [80, 120, 170, 250, 320]),
+    "e": ([520, 1750, 2550, 3450, 4350], [80, 120, 170, 250, 320]),
+    "i": ([310, 2200, 2950, 3600, 4500], [60, 120, 170, 250, 320]),
+    "m": ([250, 1050, 2200, 3200, 4200], [110, 380, 420, 480, 520]),
+    "n": ([280, 1250, 2350, 3300, 4300], [120, 360, 400, 460, 520]),
+}
+
+
+def gvoice(keys, rng, fs=1.0, bws=1.0, tp=0.42, tn=0.16, jit=0.012, vib=(5.2, 0.02), pd=0.0, fry=None,
+           cracks=(), sob=None, tail=0.35, hp=90.0, vt=None):
+    """One formant voice (flamer.py's gvoice). keys: [(t, f0, amp, vowel, breath)] (smoothstep between
+    them). fs scales the formants (1.0 a man, ~1.2 a woman or a child), bws their bandwidths. tp/tn:
+    the glottal pulse's open and closing phase (small = pressed). pd: period doubling. fry: [(t0, t1,
+    amp)] vocal-fry pulses. cracks: [(t, dur, ratio)]. sob: (rate, depth, t0). vt: the vowel table
+    (SGV; the blink's grunt uses BODY_GV). Unit peak."""
+    kt = np.array([k[0] for k in keys], float)
+    n = _n(kt[-1] + tail)
+    t = np.arange(n) / SR
+    f0 = _gkeys(t, kt, [k[1] for k in keys], log=True)
+    amp = np.clip(_gkeys(t, kt, [k[2] for k in keys]), 0, None)
+    br = np.clip(_gkeys(t, kt, [k[4] for k in keys]), 0, None)
+    vr, vd = vib
+    rate = vr * (1 + 0.15 * _gsn(n, 1.3, rng))
+    depth = vd * (0.4 + 1.1 * 0.5 * (1 + _gsn(n, 1.7, rng)))
+    d0 = rng.uniform(0.1, 0.5)
+    vibr = 1 + depth * np.sin(2 * np.pi * np.cumsum(rate) / SR + rng.uniform(0, 6.3)) * np.clip((t - d0) / 0.5, 0, 1)
+    f0 = f0 * vibr * (1 + 0.02 * _gsn(n, 2.5, rng)) * (1 + jit * _gsn(n, 170.0, rng))
+    for c0, cl, ratio in cracks:
+        w = np.clip(np.minimum((t - c0) / 0.012, (c0 + cl - t) / 0.012), 0, 1)
+        f0 = f0 * ratio ** w
+    ph = np.cumsum(f0 / SR)
+    if pd > 0:
+        q = ph / 2.0
+        u = q % 1.0
+        d = pd * 0.08 * (0.5 + 0.5 * _gsn(n, 2.0, rng)) * np.clip(amp, 0, 1)
+        h1 = (1 + d) / 2
+        ph = 2 * np.floor(q) + np.where(u < h1, u / h1, 1 + (u - h1) / (1 - h1))
+    p = ph % 1.0
+    cyc = np.floor(ph).astype(np.int64)
+    g = np.where(p < tp, 0.5 * (1 - np.cos(np.pi * p / tp)), np.where(p < tp + tn, np.cos(np.pi * (p - tp) / (2 * tn)), 0.0))
+    src_ = np.diff(g, prepend=0.0) * SR / np.maximum(f0, 40.0) * 0.08
+    shim = 1 + 0.14 * _gsn(n, 70.0, rng)
+    rough = 1 - pd * 0.6 * (cyc % 2) * np.clip(amp, 0, 1) * (0.5 + 0.5 * _gsn(n, 1.5, rng))
+    env = amp.copy()
+    if sob is not None:
+        sr_, sd, s0 = sob
+        env = env * (1 - sd * np.clip((t - s0) / 0.4, 0, 1) * (0.5 + 0.5 * np.cos(2 * np.pi * np.cumsum(sr_ * (1 + 0.2 * _gsn(n, 1.0, rng))) / SR)))
+    exc = src_ * shim * rough * env
+    asp = fx.bandpass(rng.standard_normal(n), SR, 450, 7000, 2) * (0.3 + 0.7 * g)
+    exc = exc + asp * br * 0.45
+    if fry:
+        imp = np.zeros(n)
+        for a0, a1, fa in fry:
+            tt = a0
+            while tt < a1:
+                tt += rng.uniform(1 / 70, 1 / 35)
+                i = _n(tt)
+                if i < n:
+                    w = min(1.0, (tt - a0) / 0.3, (a1 - tt) / 0.3)
+                    imp[i] += fa * max(w, 0) * rng.uniform(0.5, 1.0)
+        exc = exc + np.convolve(imp, np.hanning(9), "same") * 0.9
+    vt = SGV if vt is None else vt
+    fk = np.array([vt[k[3]][0] for k in keys], float) * fs
+    bk = np.array([vt[k[3]][1] for k in keys], float) * bws
+    y = exc
+    for i_f in range(5):                                  # five formants in cascade
+        y = _greson(y, _gkeys(t[::64], kt, fk[:, i_f]), _gkeys(t[::64], kt, bk[:, i_f]))
+    y = np.diff(y, prepend=0.0)                           # lip radiation
+    if hp:
+        y = fx.highpass(y, SR, hp, 2)
+    fade = np.clip((n - np.arange(n)) / _n(0.05), 0, 1)
+    return _norm(y * fade)
+
+
+def fshift(y, hz):
+    """Frequency shift (single-sideband): every partial moved by hz; hz may be an array (a moving shift)."""
+    a = _hilbert(np.concatenate([y, np.zeros(_n(0.2))]))[:len(y)]
+    hz = np.broadcast_to(np.asarray(hz, float), (len(y),))
+    return np.real(a * np.exp(2j * np.pi * np.cumsum(hz) / SR))
+
+
+def spectral(y, rng, cents=(6.0, 16.0), dbl=-4.0, shift=(0.3, 1.2), sdb=-11.0, bright=5200.0, dark=1100.0):
+    """A voice made a ghost (flamer.py): doubled by itself a few cents off and 12-35 ms late, a faint
+    copy frequency-shifted under 1.2 Hz, dark when quiet and bright at its crest."""
+    c = rng.uniform(*cents) * rng.choice([-1, 1])
+    d = fx.pitch(y, 2 ** (c / 1200.0))
+    k = _n(rng.uniform(0.012, 0.035))
+    d = np.r_[np.zeros(k), d, np.zeros(len(y))][:len(y)]
+    y = y + fx.undb(dbl) * d + fx.undb(sdb) * fshift(y, rng.uniform(*shift) * rng.choice([-1, 1]))
+    e = fx.rms_env(y, SR, 60.0)
+    w = np.clip(e / (e.max() + 1e-12), 0, 1) ** 0.8
+    return w * fx.lowpass(y, SR, bright, 2) + (1 - w) * fx.lowpass(y, SR, dark, 2)
+
+
+def preverb(y, db=-7.0, rt60=1.3):
+    """The voice arriving out of its own reverb, reversed (wet only, all of it BEFORE the onset);
+    returns (swell, lead s)."""
+    r = fx.spu_reverb(y[::-1], SR, rt60=rt60, predelay_ms=20.0, wet_db=0.0, damp_hz=2500.0, lp_hz=5000.0,
+                      hp_hz=250.0, dry=False)
+    r = r[::-1]
+    k = len(r) - len(y)                           # the swell is cut 25 ms into the voice: no wet tail on it
+    r = r[:k + _n(0.025)]
+    r[k:] *= np.cos(0.5 * np.pi * np.arange(len(r) - k) / max(1, len(r) - k))
+    return fx.undb(db) * r, k / SR
+
+
+def dissolve(x, t_start, rng, fc_end=1500.0):
+    """From t_start the sound comes apart (flamer.py): magnitudes smear, phases scatter, the top closes,
+    a flutter quickens 9 -> 23 Hz."""
+    nper, hop = 2048, 256
+    f, tt, X = _stft(x, SR, nperseg=nper, noverlap=nper - hop)
+    M, P = np.abs(X), np.angle(X)
+    p = np.clip((tt - t_start) / max(tt[-1] - t_start, 1e-3), 0, 1)
+    Ms = M.copy()
+    for j in range(1, len(tt)):
+        a = 0.93 * p[j]
+        Ms[:, j] = (1 - a) * M[:, j] + a * Ms[:, j - 1]
+    scatter = rng.uniform(size=M.shape) < p[None, :] ** 0.7
+    P2 = np.where(scatter, rng.uniform(-np.pi, np.pi, M.shape), P)
+    fc = 8000.0 * (fc_end / 8000.0) ** p
+    Ms = Ms / np.sqrt(1 + (f[:, None] / fc[None, :]) ** 4)
+    _, y = _istft(Ms * np.exp(1j * P2), SR, nperseg=nper, noverlap=nper - hop)
+    y = fx.pad(y, len(x))
+    t = np.arange(len(y)) / SR
+    q = np.clip((t - t_start) / max(len(y) / SR - t_start, 1e-3), 0, 1)
+    fl = 1 - 0.45 * q * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(9 + 14 * q) / SR))
+    return y * fl * (1 - q) ** 1.2
+
+
+def odrive(x, drive_db, bias=0.3, over=4):
+    """The era's overload: asymmetric tanh, 4x oversampled, the asymmetry's DC drift taken out
+    (high-pass 22 Hz), peak kept."""
+    from scipy.signal import resample_poly
+    pk = np.max(np.abs(x)) + 1e-12
+    u = resample_poly(x / pk * fx.undb(drive_db), over, 1)
+    w = np.tanh(u + bias) - np.tanh(bias)
+    w = fx.pad(resample_poly(w, 1, over), len(x))
+    w = fx.highpass(w, SR, 22.0, 2)
+    return w * pk / (np.max(np.abs(w)) + 1e-12)
+
+
+def steady_sub(dur, f_a, f_b, env, second_db=-7.0):
+    """The held pressure (flamer's lesson): ONE steady partial gliding slowly f_a -> f_b with its 2nd
+    locked to it in phase, no modulation, never driven. env: the level curve (len n)."""
+    n = _n(dur)
+    t = np.arange(n) / SR
+    f = f_a * (f_b / f_a) ** np.clip(t / dur, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(ph) + fx.undb(second_db) * np.sin(2 * ph)
+    return y * fx.pad(env, n)
+
+
+def heartbeat(n, times, rng, f=(105.0, 62.0), lub_db=0.0, dub_db=-3.0, gap=0.2, tick_db=-8.0):
+    """Muffled heartbeat double-thumps ("lub-dub") at the given times: a falling sine 105 -> 62 Hz
+    with a 60 ms decay, band-limited to 60-600 Hz (the chest, not the sub), and a short driven tick."""
+    y = np.zeros(n)
+    for k, t0 in enumerate(times):
+        g = gap[k] if hasattr(gap, "__len__") else gap
+        for dt, db_ in ((0.0, lub_db), (g, dub_db)):
+            d = 0.14
+            m = _n(d)
+            tt = np.arange(m) / SR
+            fr = f[1] + (f[0] - f[1]) * np.exp(-tt / 0.03)
+            th = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.clip(tt / 0.004, 0, 1) * np.exp(-tt / 0.045)
+            th = odrive(th, 9.0, 0.3)
+            tk = fx.bandpass(rng.standard_normal(_n(0.02)), SR, 180, 900, 2) * np.exp(-np.arange(_n(0.02)) / (0.004 * SR))
+            th = th + fx.undb(tick_db) * fx.pad(_norm(tk), m)
+            i = _n(t0 + dt)
+            if i >= n:
+                continue
+            q = min(m, n - i)
+            y[i:i + q] += th[:q] * fx.undb(db_) * rng.uniform(0.85, 1.0)
+    return fx.lowpass(fx.highpass(y, SR, 55, 2), SR, 650, 2)
+
+
+def ear_ring(dur, f_a, f_b, rng, beat=(4.0, 7.0), jit=0.004):
+    """A psychic ringing in the ears: a narrow tone bending f_a -> f_b, jittered (never ruler-straight),
+    with a twin a few Hz away so it throbs, wrapped in a thread of band noise."""
+    n = _n(dur)
+    t = np.arange(n) / SR
+    f = f_a * (f_b / f_a) ** (t / dur) * (1 + jit * _gsn(n, 23.0, rng)) * (1 + 0.006 * _gsn(n, 3.0, rng))
+    b = rng.uniform(*beat)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.8 * np.sin(2 * np.pi * np.cumsum(f + b) / SR + rng.uniform(0, 6))
+    nz = _greson(rng.standard_normal(n), f[::64], np.full(len(f[::64]), 60.0))
+    return _norm(y / 2 + 0.35 * _norm(nz))
+
+
+def skull_comb(x, ms, fb, rng, wander=0.12, rate=2.0):
+    """A hollow skull: a feedback comb (ms, fb) whose delay wanders +-wander (the resonance never sits
+    still, so it draws no straight line), fractional delay by linear interpolation."""
+    n = len(x)
+    d = ms * 1e-3 * SR * (1 + wander * _gsn(n, rate, rng))
+    y = np.zeros(n + 1)
+    xs = np.asarray(x, float)
+    for k in range(n):
+        p = k - d[k]
+        j = int(p)
+        v = 0.0
+        if j >= 0:
+            f = p - j
+            v = y[j] * (1 - f) + y[j + 1] * f
+        y[k] = xs[k] + fb * v
+    return y[:n]
+
+
+def lip_click(rng, f=(1800.0, 3400.0, 5200.0)):
+    """A wet click of lips (or of stitches pulling) right at your ear: a tick through three short
+    resonances."""
+    fr = [q * rng.uniform(0.85, 1.15) for q in f]
+    ex = np.zeros(_n(0.012))
+    ex[0], ex[1], ex[2] = 1.0, -0.4, 0.2
+    y = fx.modes(ex, SR, fr, [0.004, 0.003, 0.002], gains=[rng.uniform(0.5, 1.0) for _ in fr])
+    return _norm(y)
+
+
+def closed_hum(dur, f_a, f_b, rng, vowel="m", pd=0.5, fry_amp=0.7, press=(0.3, 0.1), skull=(3.0, 0.4), lp=1400.0,
+               amp_keys=None, f_mul=None, vib=0.008):
+    """The Shade's own voice: a hum through a mouth sewn shut (a nasal murmur, pressed, period-doubled,
+    with fry), in a hollow skull (a comb at skull[0] ms, feedback skull[1]); the upper formants muffled."""
+    if amp_keys is None:
+        amp_keys = [(0.0, 0.0), (0.06, 1.0), (dur * 0.7, 0.85), (dur, 0.0)]
+    kt = [a for a, _ in amp_keys]
+    f_mul = f_mul or [1.0] * len(amp_keys)
+    # the murmur shifts between "m" and "n" (the tongue moving behind the stitches) and the skull's
+    # size wobbles a little, so no resonance sits still
+    vw = [vowel[k % len(vowel)] for k in range(len(amp_keys))]
+    keys = [(a, f_a * (f_b / f_a) ** (a / dur) * fm, v, w, 0.12) for ((a, v), fm), w in zip(zip(amp_keys, f_mul), vw)]
+    y = gvoice(keys, rng, fs=rng.uniform(0.94, 1.06), bws=1.5, tp=press[0], tn=press[1], jit=0.022, vib=(rng.uniform(4.0, 5.5), vib),
+               pd=pd, fry=[(0.0, kt[-1], fry_amp)] if fry_amp else None, tail=0.05, hp=60.0)
+    y = fx.lowpass(y, SR, lp, 2)
+    if skull:
+        y = skull_comb(y, skull[0], skull[1], rng)
+    return _norm(fx.pad(y, _n(dur)))
+
+
+def mind_whisperer(dur, rng, f_shift=1.0, exc=None, bw=2.2, rate=(5.0, 8.0), pressed=0.0):
+    """One of the taken minds whispering (zombies.py's _whisperer, with the formant bandwidth and the
+    syllable rate set per voice): a breath through moving vowel formants, sibilants and plosives.
+    pressed > 0 narrows the formants and adds a faint strained voicing under the breath."""
+    n = _n(dur)
+    nz = fx.noise(dur, SR, "white", rng) if exc is None else fx.pad(exc, n)
+    vow = ["a", "o", "u", "e", "i"]
+    plan, tt = [], rng.uniform(0.0, 0.05)
+    while tt < dur - 0.12:
+        ln = 1.0 / rng.uniform(*rate) * rng.uniform(0.7, 1.2)
+        plan.append((tt, ln, vow[rng.integers(len(vow))], ["s", "sh", "t", "k", "h", "f", "", ""][rng.integers(8)]))
+        tt += ln + rng.uniform(0.01, 0.07)
+    F = np.zeros((4, n))
+    B = np.zeros((4, n))
+    amp = np.zeros(n)
+    for (s0, ln, v, c) in plan:
+        i0, i1 = _n(s0), min(n, _n(s0 + ln))
+        fv, bv = VOWELS[v]
+        for k in range(4):
+            F[k, i0:i1] = fv[k] * f_shift
+            B[k, i0:i1] = bv[k] * bw
+        k = i1 - i0
+        if k > 4:
+            amp[i0:i1] = np.sin(np.pi * np.arange(k) / k) ** 1.4 * rng.uniform(0.55, 1.0)
+    y = np.zeros(n)
+    for k, g in enumerate([1.0, 0.8, 0.45, 0.3]):
+        Ft = np.maximum(fx.lowpass(F[k], SR, 25, zero_phase=True), 200)
+        Bt = np.maximum(fx.lowpass(B[k], SR, 25, zero_phase=True), 90)
+        y += _greson(nz, Ft[::64], Bt[::64]) * g
+    if pressed > 0:
+        # a strained half-voice under the breath (the whisper of someone forcing words out)
+        f0 = (110.0 if f_shift < 1.08 else 190.0) * rng.uniform(0.9, 1.1)
+        pk = np.zeros(n)
+        tt = 0.0
+        while tt < dur:
+            tt += 1.0 / (f0 * (1 + 0.08 * rng.standard_normal()))
+            i = _n(tt)
+            if i < n:
+                pk[i] = rng.uniform(0.4, 1.0)
+        vz = np.zeros(n)
+        for k, g in enumerate([1.0, 0.7, 0.35]):
+            Ft = np.maximum(fx.lowpass(F[k], SR, 25, zero_phase=True), 200)
+            vz += _greson(pk, Ft[::64], np.full(len(Ft[::64]), 120.0)) * g
+        y = y / (np.std(y) + 1e-12) + pressed * vz / (np.std(vz) + 1e-12)
+    y = y * fx.lowpass(amp, SR, 40, zero_phase=True)
+    pkv = np.max(np.abs(y)) + 1e-12
+    for (s0, ln, v, c) in plan:
+        if not c:
+            continue
+        cd = {"s": 0.09, "sh": 0.1, "t": 0.025, "k": 0.03, "h": 0.06, "f": 0.07}[c]
+        band = {"s": (4500, 9500), "sh": (1800, 5000), "t": (2000, 6000), "k": (1500, 4000), "h": (700, 3500), "f": (2500, 9000)}[c]
+        b = fx.bandpass(fx.noise(cd, SR, "white", rng), SR, band[0], band[1], order=2)
+        if c in "tk":
+            b = fx.lowpass(fx.highpass(b, SR, 1500, order=2), SR, 6000, order=2)
+        b = b * (fx.decay(cd, SR, cd * 1.2, attack=0.004)[:len(b)] if c in "tk" else np.sin(np.pi * np.arange(len(b)) / len(b)))
+        lvl = {"s": 1.1, "sh": 0.9, "t": 0.9, "k": 0.8, "h": 0.4, "f": 0.6}[c] * pkv / (np.max(np.abs(b)) + 1e-12)
+        i0 = _n(max(0.0, s0 - cd * 0.7))
+        m = min(len(b), n - i0)
+        y[i0:i0 + m] += b[:m] * lvl * 0.55
+    return _norm(y)
+
+
+def spectral_tear(dur, rng, split_hz=380.0, zip_ms=(0.25, 5.0), rip_rate=(180.0, 1100.0), voices=None):
+    """Space ripping open: a burst whose spectrum is torn in two (one copy frequency-shifted up, one
+    down, the split growing to split_hz: the colours of the shockwave pulled apart), dragged through a
+    zipper comb whose delay sweeps zip_ms, and a crackle of tiny rips quickening then thinning out."""
+    n = _n(dur)
+    t = np.arange(n) / SR
+    base = fx.bandpass(rng.standard_normal(n), SR, 500, 7500, 2)
+    if voices is not None:
+        base = _norm(base) + 0.9 * _norm(fx.pad(voices, n))
+    k = split_hz * (1 - np.exp(-t / (dur * 0.35)))
+    torn = fshift(base, k) + fshift(base, -k)
+    d_ms = zip_ms[0] * (zip_ms[1] / zip_ms[0]) ** np.clip(t / dur, 0, 1)
+    idx = np.arange(n) - d_ms * 1e-3 * SR
+    zipped = torn + 0.85 * np.interp(idx, np.arange(n), torn, left=0.0)
+    rips = np.zeros(n)
+    tt = 0.0
+    while tt < dur:
+        u = tt / dur
+        r = rip_rate[0] + (rip_rate[1] - rip_rate[0]) * np.sin(np.pi * min(u * 1.6, 1.0)) ** 0.7
+        tt += rng.exponential(1.0 / max(r, 1.0))
+        i = _n(tt)
+        if i < n - 40:
+            rips[i] += rng.uniform(-1, 1) * (1 - u) ** 0.6
+    rips = fx.bandpass(np.convolve(rips, np.hanning(5), "same"), SR, 1200, 8000, 2)
+    y = _norm(zipped) + 0.7 * _norm(rips)
+    e = np.clip(t / 0.003, 0, 1) * np.exp(-t / (dur * 0.28))
+    return _norm(y * e)
+
+
+# ---- the body (the blink's parts: its flesh, bones and throat; guns.py's overload)
+
+# the closed mouth for the blink's grunt: the nasal murmur with a strong, narrow first resonance (the
+# upper ones broad and weak; the lips' antiresonance is added by sewn()) and "N", the throat pressed
+BODY_GV = dict(SGV)
+BODY_GV.update({
+    "m": ([260, 1000, 2200, 3100, 4000], [70, 320, 380, 420, 480]),
+    "n": ([280, 1250, 2350, 3250, 4150], [75, 300, 360, 400, 460]),
+    "N": ([320, 1450, 2450, 3350, 4250], [90, 260, 330, 380, 440]),
+})
+
+
+def sewn(y, anti=(900.0, 1.6), lp=1900.0, gap=None):
+    """A voice through a mouth sewn shut: the lips' antiresonance (a deep notch, the nasal 'm'), the
+    muffling of closed flesh (low-pass), and optionally the stitches' gaps (narrow resonances where
+    the air and a little brightness escape: [(Hz, Q, dB)])."""
+    z = fx.peak(y, SR, anti[0], -14.0, q=anti[1])
+    z = fx.lowpass(z, SR, lp, 2)
+    if gap:
+        for f, q, g in gap:
+            z = z + fx.undb(g) * fx.resonator(y, SR, f, q=q)
+    return z
+
+
+def skull(y, ms=3.0, fb=0.4, wet=0.4):
+    """lich.py's hollow skull: a short feedback comb (2.6-3.4 ms) added under the voice."""
+    return y + wet * fx.comb(y, SR, ms, fb)
+
+
+def subvoice(keys, rng, ratio=0.5, **kw):
+    """lich.py's sub-voice: the same performance an octave down, darker vowel, rougher."""
+    dark = {"a": "O", "o": "u", "@": "o", "e": "@", "i": "e", "N": "n"}
+    k2 = [(t, f0 * ratio, a, dark.get(v, v), b * 0.5) for (t, f0, a, v, b) in keys]
+    return gvoice(k2, rng, **kw)
+
+
+def body_thump(dur, f0, f1, tau, t60, drive_db=14.0, bias=0.18, lp=420.0, hold_s=0.0):
+    """The guns' saturated falling sine (heavy_parts' sub): f0 -> f1 Hz, driven into an asymmetric tanh
+    so its 2nd-5th harmonics reach a TV, low-passed at ~420 Hz; held flat for hold_s, then decaying.
+    SHORT on purpose: two blinks play at once at different pitches and a long sub tail would beat."""
+    n = _n(dur)
+    t = np.arange(n) / SR
+    f = f1 + (f0 - f1) * np.exp(-t / tau)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    g = fx.undb(drive_db)
+    s = np.tanh(g * (s + bias)) - np.tanh(g * bias)
+    s = s - fx.lowpass(s, SR, 18.0, 2)                    # the bias's DC step out
+    s = fx.lowpass(s, SR, lp, 2)
+    e = np.exp(-6.9078 * np.maximum(t - hold_s, 0) / t60) * np.clip(t / 0.0015, 0, 1)
+    return _norm(s * e)
+
+
+def lub_dub(rng, f0=1.0, level=(0.0, -3.0), gap=0.22):
+    """One heartbeat: two muffled chest knocks 80-600 Hz (modes of a body cavity, a short thud), `gap`
+    s apart, the second weaker and a little higher. Not on the sub."""
+    out = np.zeros(_n(gap + 0.35))
+    for k, (lv, fm) in enumerate(zip(level, (1.0, 1.12))):
+        ex = fx.lowpass(fx.noise(0.006, SR, "white", rng), SR, 900, 2) * fx.decay(0.006, SR, 0.006)
+        fr = [f * f0 * fm * rng.uniform(0.96, 1.04) for f in (92, 148, 225, 330, 470)]
+        m = fx.modes(ex, SR, fr, [0.09, 0.07, 0.05, 0.035, 0.025], gains=[1, .8, .55, .35, .2], dur=0.3)
+        th = fx.lowpass(fx.noise(0.3, SR, "pink", rng), SR, 300, 2) * fx.decay(0.3, SR, 0.06, attack=0.001)
+        y = np.tanh(2.2 * _norm(_norm(m) + 0.5 * _norm(th)))
+        y = fx.highpass(fx.lowpass(y, SR, 600, 2), SR, 80, 2)
+        i = _n(k * gap)
+        out[i:i + len(y)] += fx.undb(lv) * _norm(y)[:len(out) - i]
+    return out
+
+
+def bone_click(rng, lo=900.0, hi=4400.0, t60=(0.03, 0.018, 0.01)):
+    """lich.py's bony click: a 1-sample tick through three short, slightly random resonances."""
+    fr = sorted(rng.uniform(lo, hi, 3))
+    ex = np.zeros(_n(max(t60) * 1.3) + 8)
+    ex[0], ex[1] = 1.0, -0.6
+    return _norm(fx.modes(ex, SR, fr, [t * rng.uniform(0.8, 1.25) for t in t60], gains=list(rng.uniform(0.6, 1.0, 3))))
+
+
+def _hit(x, at, length, pre=0.003):
+    """`length` s of recording x starting just before its strongest sample within 15 ms of `at`."""
+    a, b = _n(max(0.0, at - 0.015)), _n(at + 0.015)
+    i = a + int(np.argmax(np.abs(x[a:b])))
+    y = x[max(0, i - _n(pre)):max(0, i - _n(pre)) + _n(length)]
+    return fx.fade_out(fx.fade_in(y, SR, 0.4), SR, min(30.0, length * 300))
+
+
+SNAPS = [1.176, 1.243, 1.977, 2.158, 2.219, 2.281, 2.398, 2.462, 2.527, 3.512]   # breaking_spaghetti's snaps (s)
+
+
+def _clip_os(x, lo, hi, os_=4):
+    """Hard clip at (lo, hi), 4x oversampled (guns.py)."""
+    from scipy.signal import resample_poly
+    u = resample_poly(x, os_, 1)
+    return fx.pad(resample_poly(np.clip(u, lo, hi), 1, os_), len(x))[:len(x)]
+
+
+def overload(y, low_db=9.0, top_db=3.0, until_s=0.16, split=220.0):
+    """The heavy guns' mic/preamp overload, on the held body only (to until_s, faded out over 40 ms):
+    the band under `split` into an asymmetric hard clip low_db under its own peak (square-ish, fuzzy,
+    its energy kept), then everything into a flat-topped clip top_db under the peak. Peak kept."""
+    pk = np.max(np.abs(y)) + 1e-12
+    lb = fx.lowpass(y, SR, split, 2, zero_phase=True)
+    hb = y - lb
+    c = (np.max(np.abs(lb)) + 1e-12) * fx.undb(-low_db)
+    lbc = _clip_os(lb, -c * 0.8, c)
+    lbc = lbc * np.sqrt(np.mean(lb ** 2) / (np.mean(lbc ** 2) + 1e-20))
+    z = hb + lbc
+    z = z * pk / (np.max(np.abs(z)) + 1e-12)
+    c2 = pk * fx.undb(-top_db)
+    z = _clip_os(z, -c2 * 1.05, c2 * 0.95)
+    z = z * pk / (np.max(np.abs(z)) + 1e-12)
+    w = np.clip((_n(until_s + 0.04) - np.arange(len(y))) / _n(0.04), 0, 1)
+    return w * z + (1 - w) * y
+
+
+def preclip(y, db):
+    """guns.py's preamp: a flat-topped hard clip db under the peak (a little asymmetric, 4x
+    oversampled), only up to the sound's -20 dB point (the tail is untouched)."""
+    m = np.asarray(y, float)
+    pk = np.max(np.abs(m)) + 1e-12
+    c = pk * fx.undb(-db)
+    z = _clip_os(m, -c * 1.06, c * 0.94)
+    e = 20 * np.log10(fx.rms_env(m, SR, 5.0) + 1e-12)
+    ip = int(np.argmax(e))
+    i20 = ip + int(np.argmax(e[ip:] < e[ip] - 20))
+    w = np.clip((i20 - np.arange(len(m))) / (.01 * SR), 0, 1)
+    return w * z + (1 - w) * m
+
+
+def _wav_peak(y, rel):
+    """The peak (dBFS) of y as the game will load it: written as build() writes it, mastered by
+    ps2.master to the 16-bit .wav the game loads (master_shape judges an Ogg preview, whose
+    decoded peak can sit 0.1-0.3 dB under the .wav's)."""
+    import shutil
+    import tempfile
+    import soundfile as sf
+    d = tempfile.mkdtemp(dir=fx._tmpdir())
+    try:
+        a, b = os.path.join(d, "render.ogg"), os.path.join(d, "mastered.wav")
+        fx.write(a, y, SR, check=False)
+        fx.ps2.master(a, rel=rel + ".ogg", out=b)
+        x, _ = sf.read(b, always_2d=True)
+        return 20 * np.log10(np.max(np.abs(x)) + 1e-12)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def shade_shape(y, rel, group, flat_db=0.0):
+    """master_shape (the band windows, crest, trimming and the mix rule), then for the blink the
+    preamp's last word as on the heavy guns: the matched sound flat-topped flat_db (to its -20 dB
+    point) and its level re-judged (gain only, on the exact mastered preview). Last, the peak as the
+    game loads it (.wav) kept at or under -0.25 dBFS (ps2.py would otherwise trim it to -0.1 exactly,
+    the edge of the brief's window): the peaks limited by the excess and the level matched again."""
+    y, rep = master_shape(y, rel, group)
+    gap = rep.get("crest_gap", 0.0)
+    if flat_db:
+        y = preclip(fx.normalize(y, -1.0), flat_db)
+        y, rep = _settle(y, rel)
+    for _ in range(3):
+        over = _wav_peak(y, rel) + 0.25
+        if over <= 0:
+            break
+        y = fx.limit(y, SR, fx.peak_db(y) - over - 0.05, release_ms=40, lookahead_ms=1.5)
+        y, rep = _settle(y, rel)
+    rep["crest_gap"] = gap
+    return y, rep
+
+
+# The Shade's band windows (% of power <80 / 80-250 / 250-2k / 2-6k / >6k), the new style (the
+# 2026-11-22 study, section 4) in place of the brief's 2.G rows; the misses of the brief's rows are
+# written in TARGETS MISSED ON PURPOSE. The blink's <80 window only bounds the 35-80 Hz skirt (its thump
+# ends at 86-94 Hz, above the band): a wider window had the fit lift a sub-30 Hz rumble into the weight.
+SHADE_BANDS = {
+    "sblink": [(0, 6), (25, 45), (20, 45), (2, 8), (0, 1.5)],
+    "swhisper": [(0, 0.5), (3, 8), (35, 50), (30, 45), (4, 12)],
+    "shiss": [(1.5, 6), (5, 15), (25, 40), (30, 45), (5, 15)],
+}
+BANDS.update(SHADE_BANDS)
+
+
+def sblink(i, rng):
+    """The blink: a body torn out of space and shoved back in (see THE SHADE above)."""
+    out = "sblink_%d" % i
+    dur = [1.2, 1.32, 1.12][i]
+    n = _n(dur)
+    f_end = [90.0, 86.0, 94.0][i]                 # the thump's end pitch: 0.45x -> 39-42 Hz, 0.55x -> 47-52 Hz
+    # 1. the air crack (a 0.7 ms full-band click) and the pressure shove (a low-passed noise slam)
+    crack = fx.highpass(fx.noise(0.0007, SR, "white", rng), SR, 1200, 2)
+    crack = fx.pad(crack * np.hanning(len(crack) + 2)[1:-1], _n(0.004))
+    shove = fx.bandpass(fx.noise(0.012, SR, "pink", rng), SR, 150, 900, 2) * fx.decay(0.012, SR, 0.009, attack=0.0004)
+    # 2. bones: stilgar's snapping spaghetti (PD) pitched down into thick bone, three snaps in the first
+    #    40 ms, and a quick rattle of bony clicks while the x-ray skeleton flashes (0.02-0.17 s)
+    sp = src("wood/breaking_spaghetti", out, "bone snaps: single snaps pitched to 0.55-0.8x, band-passed 500-7000 Hz")
+    snaps = np.zeros(_n(0.3))
+    picks = rng.choice(len(SNAPS), 3, replace=False)
+    for k, (at, g, p) in enumerate(zip([0.0, rng.uniform(0.012, 0.02), rng.uniform(0.026, 0.04)], [0, -5, -8],
+                                       [rng.uniform(0.55, 0.65), rng.uniform(0.65, 0.8), rng.uniform(0.6, 0.75)])):
+        s = fx.pitch(_hit(sp, SNAPS[picks[k]], 0.07), p)
+        s = fx.bandpass(s, SR, 500, 7000, 2)
+        place_at = _n(at)
+        snaps[place_at:place_at + len(s)] += fx.undb(g) * _norm(s)[:len(snaps) - place_at]
+    rattle = np.zeros(_n(0.3))
+    tt = rng.uniform(0.018, 0.03)
+    while tt < 0.17:
+        c = bone_click(rng)
+        j = _n(tt)
+        rattle[j:j + len(c)] += c[:len(rattle) - j] * fx.undb(rng.uniform(-9, 0))
+        tt += rng.uniform(0.014, 0.032)
+    # 3. the deep body thud: the saturated sub thump (falling to f_end, held 90 ms, t60 0.3-0.36 s) under
+    #    the flesh's low-mid knock (gregoryweir's dull thud (PD) pitched down and high-passed at 100 Hz,
+    #    body modes 118-430 Hz, all over the thump's end pitch so nothing beats against it)
+    sub = body_thump(0.6, f_end * 1.75, f_end, 0.032, [0.32, 0.36, 0.30][i], drive_db=14.0, hold_s=0.09)
+    dt = src("impacts/dull_thud", out, "the flesh's thud: pitched to 0.56-0.66x, band-passed 100-700 Hz")
+    # the recording's own 41-51 Hz boom lands at 25-30 Hz once pitched down: a rumble a TV cannot play,
+    # the same waveform in every variant (two variants play at once, so it beat): cut under 100 Hz
+    dth = fx.lowpass(fx.highpass(fx.pitch(_hit(dt, 0.051, 0.3), FLESH_PITCH[i]), SR, 100, 4), SR, 700, 2)
+    ex = fx.lowpass(fx.noise(0.005, SR, "white", rng), SR, 1200, 2) * fx.decay(0.005, SR, 0.005)
+    fr = [f * rng.uniform(0.95, 1.05) for f in (118, 165, 232, 320, 430)]
+    knock = fx.modes(ex, SR, fr, [0.16, 0.12, 0.08, 0.05, 0.035], gains=[1, .85, .6, .4, .25], dur=0.5)
+    flesh = np.tanh(2.5 * _norm(_norm(knock) + 0.7 * fx.pad(_norm(dth), len(knock))))
+    # 4. the creature itself: a grunt through the sewn lips ("mmph"), f0 falling 95 -> 74 Hz, period
+    #    doubled with fry, its sub-voice an octave down, a hollow skull, muffled by the closed flesh
+    h0 = [92.0, 84.0, 98.0][i]
+    hk = [(0.0, h0 * 0.9, 0.0, "m", 0.15), (0.03, h0 * 1.05, 1.0, "N", 0.1), (0.24, h0, 0.95, "N", 0.08),
+          (0.5, h0 * 0.86, 0.45, "n", 0.1), (dur - 0.25, h0 * 0.8, 0.0, "m", 0.05)]
+    hv = gvoice(hk, rng, fs=0.95, bws=1.3, tp=0.34, tn=0.1, jit=0.035, vib=(4.0, 0.01), pd=0.7,
+                fry=[(0.2, dur - 0.25, 0.8)], tail=0.25, vt=BODY_GV)
+    hs = subvoice(hk, rng, 0.5, fs=0.9, bws=1.2, tp=0.24, tn=0.08, jit=0.05, vib=(3.0, 0.0), pd=0.4, tail=0.25, hp=45.0,
+                  vt=BODY_GV)
+    grunt = skull(_norm(hv) + fx.undb(-8) * _norm(hs), [3.0, 2.7, 3.3][i], 0.4)
+    grunt = sewn(grunt, anti=(950, 1.4), lp=3000, gap=[(2700, 8, -20)])
+    grunt = fx.saturate(_norm(grunt), 8.0, "asym")
+    # its 1.4-6 kHz bite is its own overdriven harmonics (edge()), as on every creature voice here
+    grunt = _norm(grunt) + fx.undb(-1.0) * edge(hv, drive=20.0, src_band=(150, 900), lo=1200, hi=5000, f=(1400, 2600))
+    # the sub band is the thump's alone (the flamer's lesson): the grunt's fundamental and its jittery,
+    # period-doubled sub-voice would beat against the thump's 86-94 Hz end (a "broken woofer")
+    grunt = fx.highpass(grunt, SR, 125, 4)
+    # 5. the dragged-air tail: air dragged after the body through the hole it tore, a band of noise
+    #    sinking 3 kHz -> 420 Hz, swelling once (0.3-0.4 s) and tearing (an irregular 15 -> 7 Hz flutter)
+    dl = dur - 0.04
+    nz = fx.noise(dl, SR, "pink", rng)
+    fc = np.geomspace(3000, 420, _n(dl)) * (1 + 0.12 * _gsn(_n(dl), 6.0, rng))
+    drag = fx.sweep(nz, SR, fc, q=1.6, mode="bp")
+    td = np.arange(len(drag)) / SR
+    fl = 1 - 0.4 * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(np.interp(td, [0, dl], [15, 7])) / SR + _gsn(len(td), 9.0, rng)))
+    swl = rng.uniform(0.3, 0.4)
+    denv = np.clip(td / 0.05, 0, 1) * (0.35 + 0.65 * np.exp(-((td - swl) / 0.1) ** 2)) * np.exp(-td / 0.5)
+    drag = drag * fl * denv
+    # 6. one heartbeat (lub-dub, 80-600 Hz, 0.22 s apart), not on the sub
+    hb = lub_dub(rng, [1.0, 0.93, 1.06][i], gap=0.22)
+    # 7. space torn and the minds torn through it (the psychic candidate's tear): three short voices
+    #    (a man's, a woman's, a child's) crying out and dissolving, shredded inside a burst whose spectrum
+    #    is pulled apart by a growing +-300-450 Hz frequency shift (the colours of the shockwave), a
+    #    zipper comb and a crackle of rips; its rip given a throat's bite (edge())
+    vs = np.zeros(_n(0.7))
+    for k, (fs, f0) in enumerate([(1.0, 210.0), (1.18, 380.0), (1.27, 520.0)]):
+        f0 = f0 * rng.uniform(0.9, 1.12)
+        v1 = ["a", "e", "O"][(i + k) % 3]
+        keys = [(0.0, f0 * 0.85, 0.0, v1, 0.4), (0.03, f0 * 1.06, 1.0, v1, 0.2), (0.22, f0 * 0.8, 0.7, "@", 0.3),
+                (0.45, f0 * 0.55, 0.0, "u", 0.4)]
+        v = gvoice(keys, rng, fs=fs, tp=0.3, tn=0.1, jit=0.03, vib=(6.0, 0.03), pd=0.5, tail=0.1)
+        v = dissolve(fx.pad(v, _n(0.7)), 0.1, rng, fc_end=1200.0)
+        vs += fx.pad(_norm(v), len(vs)) * fx.undb([0, -3, -5][k])
+    tear = spectral_tear([0.55, 0.6, 0.5][i], rng, split_hz=[380, 300, 450][i], voices=vs)
+    tear = _norm(tear + 0.6 * edge(tear, drive=14.0))
+    tear = odrive(tear, 8.0, 0.2)                 # driven dense, so its rips thicken the held body, not its peak
+    # the mix (dB re each layer's peak)
+    t_hb = [0.33, 0.36, 0.31][i]
+    y = fx.mix([(sub, 0.0, 0.0), (flesh, 0.0, -3.0), (shove, 0.0, -4.0), (crack, 0.0, -6.0), (snaps, 0.001, -4.0),
+                (tear, TEAR_AT[i], TEAR_DB[i]), (rattle, 0.0, -11.0), (grunt, 0.02, -3.0), (_norm(drag), 0.03, -9.0),
+                (hb, t_hb, -6.0)], SR, dur=dur)
+    # the held body: the low band hard-clipped 9 dB under its peak and the first 0.24 s flat-topped 5 dB
+    y = overload(y, low_db=9.0, top_db=5.0, until_s=0.24)
+    # the camcorder AGC (guns.py): the gain sinks after the held body and climbs back, so the tail
+    # swells back against its decay instead of falling along a straight line
+    tt = np.arange(len(y)) / SR
+    ta = 0.2 + AGC_SHIFT[i]
+    y = y * fx.undb(-[4.0, 4.5, 3.5][i] * np.clip((tt - ta) / 0.03, 0, 1) * np.exp(-np.maximum(tt - ta - 0.03, 0) / 0.28))
+    y = fx.highpass(y, SR, 35, 4)
+    return y
+
+
+TEAR_DB = [-2.5, -3.2, -1.8]          # the tear's level and place, the AGC dip's time and the flesh's
+TEAR_AT = [0.07, 0.085, 0.06]         # pitch per variant: the two blinks heard at once never share
+AGC_SHIFT = [0.0, 0.02, -0.015]       # one envelope
+FLESH_PITCH = [0.6, 0.56, 0.66]
+
+
 def swhisper(i, rng):
+    """The minds it has taken (see THE SHADE above)."""
     out = "swhisper_%d" % i
-    dur = [1.9, 2.2, 1.6, 2.0][i]
-    bx, spans = breath_bursts(out, "the whisperers' breath (their excitation through moving vowel formants) and the breath under them")
-    a = _whisperer(dur, rng, [1.0, 1.08, 0.94, 1.0][i], exc=breath_bed(dur, rng, bx, spans))
-    b = _whisperer(dur * 0.9, rng, [1.12, 0.96, 1.05, 1.15][i], exc=breath_bed(dur * 0.9, rng, bx, spans))[::-1]
-    br = fx.pad(breath_bed(dur, rng, bx, spans), fx.n_(dur, SR))
-    br = fx.bandpass(br, SR, 700, 6000) * np.sin(np.pi * np.clip(np.arange(len(br)) / len(br), 0, 1)) ** 0.8
-    y = fx.mix([(a, 0, 0), (b, [0.12, 0.2, 0.08, 0.15][i], -9), (br / (np.max(np.abs(br)) + 1e-12), 0, -20)], SR)
-    y = fx.eq(y, SR, [("hp", 300, 4), ("peak", 3000, 3, 0.8), ("hs", 5500, [6, 6, 11, 6][i]), ("lp", 9500)])
-    y = y * np.linspace(1.0, [0.55, 0.42, 0.55, 0.55][i], len(y))
-    y = swell(y, 0.12, 0.25, lo=0.25)
+    dur = [1.9, 2.15, 1.65, 2.0][i]
+    n = _n(dur)
+    bx, spans = breath_bursts(out, "the taken minds' breath (the excitation of their whispers through moving vowel formants)")
+    # the voices: (formant shift, start s, length s, reversed, gain dB, close?, pressed)
+    plans = [
+        [(1.0, 0.0, 1.5, False, 0, True, 0.0), (1.2, 0.2, 1.6, True, -3, False, 0.0), (0.95, 0.6, 1.3, False, -4, False, 0.5),
+         (1.28, 0.05, 1.0, True, -6, False, 0.0), (1.1, 0.95, 0.95, True, -5, True, 0.0)],
+        [(1.15, 0.0, 1.2, False, 0, True, 0.4), (1.0, 0.35, 1.5, True, -3, False, 0.0), (1.27, 0.9, 1.1, False, -6, True, 0.0),
+         (0.96, 0.1, 0.9, True, -7, False, 0.0), (1.1, 1.1, 0.95, True, -8, False, 0.0)],
+        [(0.97, 0.0, 1.3, True, -1, True, 0.0), (1.22, 0.1, 1.5, False, 0, False, 0.3), (1.08, 0.5, 1.15, True, -4, False, 0.0),
+         (1.27, 0.85, 0.8, False, -6, True, 0.0)],
+        [(1.25, 0.0, 1.3, False, -1, True, 0.0), (1.0, 0.2, 1.5, False, 0, False, 0.5), (1.15, 0.55, 1.2, True, -5, False, 0.0),
+         (0.95, 1.0, 0.9, True, -7, False, 0.0)],
+    ][i]
+    bus = np.zeros(n)
+    for fs, st, ln, rev, g, close, prs in plans:
+        ln = min(ln, dur - st)
+        w = mind_whisperer(ln, rng, fs, exc=breath_bed(ln, rng, bx, spans), bw=1.6 if prs else 2.2,
+                           rate=(5.5, 8.5) if close else (4.0, 6.5), pressed=prs)
+        if rev:
+            w = w[::-1]
+        w = spectral(w, rng, bright=7000.0 if close else 4200.0, dark=1800.0 if close else 1100.0)
+        if close:
+            # in your ear: the proximity of a mouth at the ear (low-mids up), the breath's air up
+            w = fx.eq(w, SR, [("hp", 260, 2), ("peak", 420, 3, 0.8), ("peak", 3200, 3, 0.9)])
+        else:
+            # further off, deeper in the head: dull, thinner, arriving out of its own reversed reverb
+            w = fx.eq(w, SR, [("hp", 450, 2), ("lp", 3600, 2)])
+            sw, lead = preverb(w, db=-10.0, rt60=0.9)
+            k0 = _n(st) - _n(lead)                       # the swell ends where the voice begins
+            sw = sw[max(0, -k0):] / (np.max(np.abs(w)) + 1e-12)
+            pos = max(0, k0)
+            m = min(len(sw), n - pos)
+            bus[pos:pos + m] += sw[:m] * fx.undb(g)
+        a = _n(st)
+        m = min(len(w), n - a)
+        bus[a:a + m] += _norm(w)[:m] * fx.undb(g)
+    # one mind surfacing: a breathy voiced "ah/oh" rising 2-4 semitones, then dissolving
+    f0 = [140.0, 245.0, 300.0, 175.0][i]
+    t0 = [0.75, 0.55, 0.4, 0.9][i]
+    sd = 0.75
+    keys = [(0.0, f0, 0.0, "a", 0.8), (0.12, f0 * 1.02, 0.7, "a", 0.6), (0.45, f0 * 2 ** ([3, 2, 4, 3][i] / 12), 1.0, "o", 0.6),
+            (sd, f0 * 2 ** ([3, 2, 4, 3][i] / 12) * 0.94, 0.3, "u", 0.7)]
+    sv = gvoice(keys, rng, fs=[1.0, 1.18, 1.26, 1.05][i], tp=0.5, tn=0.18, jit=0.02, vib=(5.0, 0.02), pd=0.2, tail=0.25)
+    sv = spectral(dissolve(fx.pad(sv, _n(sd + 0.3)), 0.35, rng, fc_end=1800.0), rng)
+    sv = fx.highpass(sv, SR, 200, 2)
+    # its own hum through the stitches, 100-130 Hz (the box's 0.6-0.7x keeps it at 60-90 Hz), far under
+    # (a tuneless phrase hummed behind the stitches: "mm - mmm - mm", sagging and lifting)
+    ph = [[(0.0, 0.0, 1.0), (0.3, 0.9, 1.0), (0.55, 0.35, 0.94), (0.8, 1.0, 1.06), (1.25, 0.8, 0.97), (1.45, 0.3, 0.9), (dur, 0.6, 0.92)],
+          [(0.0, 0.0, 1.0), (0.4, 1.0, 1.05), (0.9, 0.7, 0.95), (1.1, 0.25, 0.9), (1.45, 1.0, 1.08), (dur, 0.3, 0.94)],
+          [(0.0, 0.0, 0.95), (0.25, 0.8, 1.0), (0.6, 1.0, 1.06), (0.85, 0.3, 0.97), (1.15, 0.9, 1.02), (dur, 0.4, 0.9)],
+          [(0.0, 0.0, 1.0), (0.35, 0.7, 0.97), (0.7, 1.0, 1.05), (1.0, 0.4, 0.95), (1.4, 0.9, 1.0), (dur, 0.3, 0.92)]][i]
+    hum = closed_hum(dur, [118.0, 108.0, 126.0, 112.0][i], [104.0, 98.0, 110.0, 100.0][i], rng, vowel="mnm", pd=0.45,
+                     fry_amp=0.6, skull=(3.1, 0.3), lp=1300.0, amp_keys=[(a, v) for a, v, _ in ph],
+                     f_mul=[m for _, _, m in ph], vib=0.015)
+    hum = fx.highpass(hum, SR, 95, 4)
+    hum = odrive(hum, 5.0, 0.25)
+    voiced = fx.mix([(sv, t0, -7)], SR, dur=dur)
+    voiced = odrive(voiced + 1e-9, 4.0, 0.25)
+    # the breath's air: the whispers' own 5-9 kHz (their sibilance, an exciter off the cluster)
+    air = fx.highpass(odrive(fx.highpass(bus, SR, 2500, 2), 12.0, 0.0), SR, 5500, 4)
+    # one or two wet clicks of lips at your ear (the closest mind): the accents the peak window wants
+    clicks = fx.mix([(lip_click(rng), tc, gc) for tc, gc in [[(0.42, 0), (1.18, -3)], [(0.7, -2)], [(0.33, 0), (0.98, -4)],
+                                                               [(0.6, -1), (1.45, -4)]][i]], SR, dur=dur)
+    y = fx.mix([(_norm(bus), 0, 0), (_norm(air), 0, -2), (voiced, 0, 0), (hum, 0, [-16, -17, -15, -16][i]),
+                (clicks, 0, 7)], SR, dur=dur)
+    y = fx.eq(y, SR, [("hp", 90, 4), ("peak", 3000, 2, 0.8), ("lp", 9500)])
+    y = y * np.linspace(1.0, 0.7, len(y))
+    y = swell(y, 0.1, 0.25, lo=0.3)
     return y
 
 
 def shiss(i, rng):
+    """The stare charging (see THE SHADE above): it starts under the arrival pop, is high by ~0.7 s and
+    holds to ~1.1 s, so the eye flash (0.7-1.4 s after it) lands on its peak."""
     out = "shiss_%d" % i
-    dur = [1.15, 1.3][i]
-    n = fx.n_(dur, SR)
+    dur = [1.45, 1.5][i]
+    n = _n(dur)
     t = np.arange(n) / SR
-    nz = fx.noise(dur, SR, "white", rng)
-    h = fx.formants(fx.highpass(nz, SR, 1800, order=4), SR, [(2600, 700, 4), (4600, 1100, 6), (7000, 1800, 3)])
-    a_t = [0.04, 0.05][i]
-    ov = [0.25, 0.45][i]            # the onset's overshoot (shiss_0 lighter: a denser body needs no limiting)
-    e = np.clip(t / a_t, 0, 1) ** 2 * ((1 - ov) + ov * np.exp(-t / 0.08)) * np.exp(-np.maximum(t - 0.45, 0) / 0.22)
-    e *= 1 + 0.18 * np.sin(2 * np.pi * [23, 19][i] * t)          # a throat flutter
-    h = h * e
-    al = src("voice/alligatorhiss", out, "hiss texture, high-passed", [9.2, 5.6][i], [9.2, 5.6][i] + dur)
-    al = fx.highpass(fx.pad(al, n), SR, 1500, order=4) * np.clip(t / 0.05, 0, 1) * np.exp(-t / 0.5)
-    wz = src("voice/dragon_wheeze", out, "throat wheeze at the onset, pitched +25 %")
-    wz = fx.highpass(fx.pitch(wz, 1.25), SR, 900)
-    y = fx.mix([(h / np.max(np.abs(h)), 0, 0), (al / (np.max(np.abs(al)) + 1e-12), 0, -8), (wz, 0, -6)], SR, dur=dur + 0.05)
-    # noise peaks 11-12 dB over its RMS; the reference hiss is denser than that, so the noise is
-    # rounded by a tanh drive here (a hot, grainy hiss) instead of a limiter pass at the end
-    y = fx.saturate(y, [8, 6][i], "tanh")
-    y = fx.eq(y, SR, [("hp", 700, 4), ("lp", 9800)])
+    rise = np.clip((t - 0.25) / 0.5, 0, 1) ** 1.4                         # the charge: 0 at 0.25 s, 1 at 0.75 s
+    hold_end = [1.3, 1.36][i]
+    fall = np.clip((dur - t) / (dur - hold_end), 0, 1) ** 1.5
+    # the heartbeat's times first: the pressure behind the lips surges with each beat
+    beats, tb = [], [0.2, 0.17][i]
+    while tb < hold_end:
+        beats.append(tb)
+        tb += 1.0 / (1.4 + 2.6 * np.clip((tb - 0.15) / 0.8, 0, 1))
+    surge = np.ones(n)
+    for b in beats:
+        k = _n(b)
+        m = n - k
+        tt_ = np.arange(m) / SR
+        surge[k:] += 0.35 * np.clip(tt_ / 0.03, 0, 1) * np.exp(-tt_ / 0.12)
+    # 1. the strained breath forced through the nose and the stitched lips: a nasal fricative ("hnnn"),
+    #    formants rising with the strain, the threads fluttering (irregular 17 -> 30 Hz), air whistling
+    #    through the gaps between the stitches
+    nz = rng.standard_normal(n)
+    F1 = 300 * (1 + 0.45 * rise) * (1 + 0.08 * _gsn(n, 4.0, rng))
+    F2 = 1250 * (1 + 0.35 * rise) * (1 + 0.06 * _gsn(n, 3.0, rng))
+    F3 = 2600 * (1 + 0.2 * rise) * (1 + 0.04 * _gsn(n, 2.0, rng))
+    nas = (_greson(nz, F1[::64], np.full(len(F1[::64]), 340.0)) * 0.8 + _greson(nz, F2[::64], np.full(len(F2[::64]), 520.0)) * 0.9
+           + _greson(nz, F3[::64], np.full(len(F3[::64]), 700.0)) * 0.6)
+    hi = fx.bandpass(rng.standard_normal(n), SR, 2500, 7500, 2)           # clenched teeth: the hiss behind the lips
+    flut = np.zeros(n)
+    tt = 0.0
+    while tt < dur:
+        r = (17.0 + 13.0 * rise[min(_n(tt), n - 1)]) * (1 + 0.25 * rng.standard_normal())
+        tt += 1.0 / max(r, 8.0)
+        i0 = _n(tt)
+        if i0 < n:
+            flut[i0] = rng.uniform(0.5, 1.0)
+    flut = np.convolve(flut, np.hanning(_n(0.022)), "same")
+    flut = 0.5 + 0.5 * flut / (np.max(flut) + 1e-12)
+    leaks = np.zeros(n)
+    for f_l in [2450.0, 3300.0, 4150.0][: 2 + i]:
+        fl = f_l * (1 + 0.035 * _gsn(n, 4.0, rng)) * (1 + 0.08 * rise)
+        gate_ = np.clip(0.5 + 1.5 * _gsn(n, 3.0, rng), 0, 1)
+        leaks += _greson(rng.standard_normal(n), fl[::64], np.full(len(fl[::64]), 45.0)) * gate_
+    al = src("voice/alligatorhiss", out, "breath texture through the stitched lips, band-limited, a moving formant",
+             [9.2, 5.6][i], [9.2, 5.6][i] + dur)
+    al = fx.bandpass(fx.pad(al, n), SR, 1200, 6000, 2)
+    al = _greson(al, (2000 * (1.6 ** (t / dur)))[::64], np.full(len(t[::64]), 900.0))
+    # (from the body candidate) its sibilant top, 6-9.5 kHz: the air whistling out between the stitches,
+    # opening with the strain and fluttering with the threads
+    al_hi = fx.bandpass(src("voice/alligatorhiss", out, "the sibilant top of the forced breath: band-passed 6-9.5 kHz",
+                            [7.4, 11.0][i], [7.4, 11.0][i] + dur), SR, 6000, 9500, 2)
+    al_hi = fx.pad(al_hi, n) * (0.4 + 0.6 * rise) * flut
+    # forced out at once (within 3 dB of the climax by ~70 ms), sagging as the breath runs out
+    # (-5 dB by 0.35 s), then driven back up by the charge
+    ident_env = np.clip((t - 0.02) / 0.05, 0, 1) ** 1.5 * (0.5 + 1.5 * np.exp(-np.maximum(t - 0.1, 0) / 0.15))
+    ident_env = ident_env * (1 + 0.9 * rise) * fall
+    breath = (_norm(nas) + 0.55 * _norm(hi) * (0.4 + 0.6 * rise) + 0.35 * _norm(leaks) + 0.45 * _norm(al)) * flut * ident_env * surge
+    # the strained hum through the stitches: rising with the strain, pressed, period-doubled
+    hum = closed_hum(dur, [104.0, 96.0][i], [150.0, 140.0][i], rng, vowel="nmnm", pd=0.6, fry_amp=0.9, press=(0.26, 0.08),
+                     skull=(2.8, 0.3), lp=1800.0, amp_keys=[(0.0, 0.0), (0.08, 0.7), (0.3, 0.55), (0.8, 1.0), (dur, 0.6)])
+    hum = odrive(hum * fall, 8.0, 0.3)
+    # 2. the charge: a quickening heartbeat (1.4 -> 4 beats/s), the steady sub rising (48 -> 54 Hz),
+    #    voices pouring in (a whisper cluster, half reversed, and two voices rising out of their own
+    #    reversed reverb), an ear-ring climbing 3.4 -> 4.4 kHz
+    hb = heartbeat(n, beats, rng, gap=[0.42 / (1.4 + 2.6 * np.clip((b - 0.15) / 0.8, 0, 1)) for b in beats], dub_db=-4.0)
+    hb = hb * (0.35 + 0.65 * rise) * fall
+    sub_e = (0.15 + 0.85 * rise) * np.clip((t - 0.1) / 0.3, 0, 1) * fall
+    sub = steady_sub(dur, 48.0, 54.0, sub_e, second_db=-6.0)
+    bx, spans = breath_bursts(out, "the voices pouring in (the excitation of their whispers)")
+    clus = np.zeros(n)
+    for k, (fs, st, rev) in enumerate([(1.0, 0.25, False), (1.2, 0.35, True), (1.27, 0.5, False), (0.95, 0.45, True)][:3 + i]):
+        ln = dur - st
+        w = mind_whisperer(ln, rng, fs, exc=breath_bed(ln, rng, bx, spans), rate=(7.0, 11.0), pressed=0.4 if k % 2 else 0.0)
+        w = w[::-1] if rev else w
+        w = spectral(w, rng, bright=6500.0, dark=1200.0)
+        clus[_n(st):_n(st) + len(w)] += _norm(w)[:n - _n(st)] * fx.undb(-2.0 * k)
+    clus = fx.highpass(clus, SR, 400, 2) * rise * fall
+    vv = np.zeros(n)
+    for k, (fs, f0) in enumerate([(1.0, 165.0), (1.2, 290.0)]):
+        f0 = f0 * rng.uniform(0.94, 1.06)
+        keys = [(0.0, f0, 0.0, "u", 0.5), (0.35, f0 * 1.06, 0.7, "o", 0.35), (0.7, f0 * 2 ** (5 / 12), 1.0, "a", 0.3),
+                (0.9, f0 * 2 ** (7 / 12), 1.0, "a", 0.25)]
+        v = gvoice(keys, rng, fs=fs, tp=0.3, tn=0.1, jit=0.025, vib=(5.6, 0.03), pd=0.5, tail=0.1,
+                   cracks=[(rng.uniform(0.55, 0.8), rng.uniform(0.06, 0.12), 2 ** (rng.uniform(2, 4) / 12))])
+        v = spectral(v, rng)
+        sw, lead = preverb(v, db=-8.0, rt60=1.0)
+        st = 0.3 + 0.08 * k
+        vfull = fx.mix([(sw, max(0.0, st - lead)), (v, st)], SR, dur=dur)
+        vv += _norm(vfull) * fx.undb(-3 * k)
+    vv = fx.highpass(vv, SR, 250, 2) * fall
+    ring = ear_ring(dur, [3400, 3600][i], [4400, 4700][i], rng) * (rise ** 1.5) * fall
+    al_hi = _norm(al_hi) * ident_env / (np.max(ident_env) + 1e-12)
+    y = fx.mix([(breath, 0, 0), (hum, 0, -12), (hb, 0, -7), (sub, 0, -15), (clus, 0, -4), (vv, 0, -3), (ring, 0, -16),
+                (al_hi, 0, HISS_AIR_DB[i])], SR, dur=dur)
+    y = odrive(y, 4.0, 0.2)
+    y = fx.eq(y, SR, [("hp", 30, 2), ("lp", 9600)])
     return y
+
+
+SHADE_FLAT = {"sblink": 2.5, "swhisper": 0.0, "shiss": 0.0}   # the Shade: shade_shape (dB of the blink's last
+                                                               # flat-top; every Shade file's .wav peak kept
+                                                               # <= -0.25 dBFS); the other groups: master_shape
+
+
+HISS_AIR_DB = [-9.0, -5.0]
 
 
 BUILDERS = {"zmoan": zmoan, "zsnarl": zsnarl, "zshriek": zshriek, "zroar": zroar, "zpain": zpain,
@@ -987,7 +1838,10 @@ def build(group, i):
         # sustained voices run out of breath over their last 0.4 s (a dB-linear fall), not a cliff
         y = tailoff(y, 0.4, 36, 1.3)
     rel = "zombie/%s_%d" % (group, i)
-    y, rep = master_shape(y, rel, group)
+    if group in SHADE_FLAT:
+        y, rep = shade_shape(y, rel, group, SHADE_FLAT[group])
+    else:
+        y, rep = master_shape(y, rel, group)
     fx.write(os.path.join(OUT, "%s_%d.ogg" % (group, i)), y, SR)
     return rep
 

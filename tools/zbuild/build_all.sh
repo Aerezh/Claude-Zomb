@@ -19,6 +19,8 @@ cp "$TMP"/*.zmesh "$TMP"/*.json "$TMP"/skin_*.png "$TMP"/cloth_*.png "$TMP"/clot
 # (then refresh the levels-of-detail cache:  GP_LODCACHE=1 godot --headless --path . --script tools/lodcache.gd)
 # the first-person hands' own skin texture and UVs (needs survivor_hands.json in place)
 python3 "$HERE/hand_texture.py"
+# the players' smooth skin, from the body bake and the hands' own skin (needs both in place)
+python3 "$HERE/live_texture.py"
 # where the zombies' faces can be ruined (needs walker.zmesh in place)
 python3 "$HERE/face_masks.py"
 echo "wrote $OUT"

@@ -45,6 +45,7 @@ const MAPS := [
 	{"id": "forest", "name": "DARK FOREST", "desc": "Deep snow and black pines. A cabin, an abandoned camp, a frozen pond. You won't see them coming."},
 	{"id": "foundry", "name": "THE FOUNDRY", "desc": "A dead steelworks that never went cold. Furnaces and molten iron in the hall, and around it a maze of low, crooked corridors."},
 	{"id": "mine", "name": "COAL MINE", "desc": "A worked-out seam far underground. Winding, timbered tunnels and dead ends, pitch black. Bring a light."},
+	{"id": "slaughterhouse", "name": "THE SLAUGHTERHOUSE", "desc": "A pig slaughterhouse shut down with everything still inside. Rotting pens, a kill floor awash with blood, a freezer with no light at all, and the pit. Bring a light."},
 ]
 var map_id := "compound"
 var pending_start := ""

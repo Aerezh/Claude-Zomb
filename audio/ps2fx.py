@@ -1492,6 +1492,21 @@ def _refs():
 
 
 REF_ALIAS = {"sfx/step": "sfx/hit"}      # a new sound inherits the reference of the call it takes over
+# --- slaughter: the slaughterhouse's sounds (audio/slaughterhouse_el.py) are new; each takes its level from the
+# closest existing file (the relative mix is then set by sfx.gd's SLAUGHTER_GROUPS volumes)
+for _i in range(6):
+    REF_ALIAS["slaughter/squeal_far_%d" % _i] = "mine/howl_%d" % (_i % 4)
+for _i in range(4):
+    REF_ALIAS.update({"slaughter/grunt_%d" % _i: "zombie/zmoan_%d" % _i, "slaughter/chain_%d" % _i: "mine/creak_%d" % _i,
+                      "slaughter/creak_%d" % _i: "mine/creak_%d" % _i, "slaughter/drip_%d" % _i: "mine/drip_%d" % _i,
+                      "slaughter/step_tile_%d" % _i: "sfx/hit", "slaughter/step_grate_%d" % _i: "sfx/hit"})
+for _i in range(3):
+    REF_ALIAS.update({"slaughter/squeal_near_%d" % _i: "zombie/zshriek_%d" % _i,      # (one reference per group where
+                      "slaughter/machine_%d" % _i: "ambience/clank_0",                 # the references span > 2 dB)
+                      "slaughter/ice_%d" % _i: "mine/pebble_2"})
+REF_ALIAS.update({"slaughter/bed_loop": "mine/wind_loop", "slaughter/flies_swarm_loop": "sfx/flies",
+                  "slaughter/lamp_buzz_loop": "sfx/flies", "slaughter/flies_loop": "sfx/flies"})   # (flies_loop: the carcass flies, slaughterhouse_el.py)
+# --- /slaughter
 
 
 def _relkey(rel):

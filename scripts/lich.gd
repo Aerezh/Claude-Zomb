@@ -295,6 +295,10 @@ func _visual_roof(p: Vector3, fl: float) -> float:
 	if Game.map_id == "mine" or Game.map_id == "foundry":
 		fl = minf(fl, 0.0)
 	# --- /lich
+	# --- slaughter: every floor there is at y 0 (over the pit the floor ray finds the pile 8 m down)
+	if Game.map_id == "slaughterhouse":
+		fl = 0.0
+	# --- /slaughter
 	match Game.map_id:
 		"mine":
 			var m := _map()
@@ -312,6 +316,13 @@ func _visual_roof(p: Vector3, fl: float) -> float:
 			if absf(p.x) > 46.0 or absf(p.z) > 36.0:
 				return fl + LC.VISUAL_ROOF["foundry_works"]
 			return fl + LC.VISUAL_ROOF["foundry_hall"]
+		# --- slaughter: lamps, rails and the pit's hoist beam, by where it is (the map knows)
+		"slaughterhouse":
+			var sm := _map()
+			if sm != null and sm.has_method("lich_roof_key"):
+				var k: String = sm.lich_roof_key(p)
+				return fl + float(LC.VISUAL_ROOF[k]) if k != "" else INF
+		# --- /slaughter
 	return INF
 
 
@@ -854,6 +865,10 @@ func _floor_at(p: Vector3) -> float:
 	var h := _ray(Vector3(p.x, p.y + 1.0, p.z), Vector3(p.x, p.y - 4.0, p.z))
 	if h.is_empty():
 		return INF
+	# --- slaughter: never down into the corpse pit (its goals are on the walkways at y 0)
+	if Game.map_id == "slaughterhouse":
+		return maxf((h.position as Vector3).y, 0.0)
+	# --- /slaughter
 	return (h.position as Vector3).y
 
 
@@ -928,7 +943,7 @@ func _move(delta: float, c: float) -> void:
 	# --- lich (FIXER): the visual roofs (the mine's timber caps, the foundry's pipes) checked every frame
 	# along its flight, without rays: the ahead probes follow the path's next corner and missed a tunnel
 	# mouth it reached at a sprint from the mine's chamber (hood 1 m into the caps, T7)
-	if state == "roam" and hv.length() > 0.2 and (Game.map_id == "mine" or Game.map_id == "foundry"):
+	if state == "roam" and hv.length() > 0.2 and (Game.map_id == "mine" or Game.map_id == "foundry" or Game.map_id == "slaughterhouse"):   # --- slaughter
 		var hd := hv.normalized()
 		for dd in [0.8, 1.6, 2.6, 3.8]:
 			var vr := _visual_roof(pos + hd * dd, floor_y)
@@ -1006,6 +1021,10 @@ func _heights(pos: Vector3) -> void:
 		var fh := _ray(ch, ch + Vector3.DOWN * 12.0)
 		if not fh.is_empty() and (fh.position as Vector3).y < pos.y + 0.6:
 			floor_y = (fh.position as Vector3).y
+			# --- slaughter: over the pit the floor is the walkway level, not the pile
+			if Game.map_id == "slaughterhouse":
+				floor_y = maxf(floor_y, 0.0)
+			# --- /slaughter
 		roof_y = _roof_at(pos, floor_y, ch.y)
 		var low: bool = roof_y - floor_y - LC.ROOF_MARGIN - LC.HEIGHT < _band()[0]
 		stoop_goal = 1.0 if low else 0.0

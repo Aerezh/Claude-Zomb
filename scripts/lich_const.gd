@@ -77,12 +77,20 @@ const MIN_PLAYER_DIST := 6.0          # never closer (horizontal) to any player
 const STANDOFF := [9.0, 16.0]         # from its focus player, open ground (FIXER: was 10-20: at a median 16-17 m it was a green smudge)
 const STANDOFF_TIGHT := [7.0, 12.0]   # under a roof lower than 6 m (FIXER: was 7-14)
 const BANDS := {                      # hem height above the floor [min, max] where the sky is open
-	"compound": [3.0, 5.5], "forest": [3.0, 5.0], "foundry": [1.8, 3.0], "mine": [0.8, 3.6]}
+	"compound": [3.0, 5.5], "forest": [3.0, 5.0], "foundry": [1.8, 3.0], "mine": [0.8, 3.6],
+	"slaughterhouse": [1.4, 3.0]}   # --- slaughter
 const VISUAL_ROOF := {                # height above the floor of things it must not pass through that don't collide
 	"mine_tunnel": 2.35,              #   timber caps (2.6, cracked ones sag to ~2.4)
 	"mine_chamber": 5.9,
 	"foundry_works": 3.5,             #   pipes and cables under the 4.2 m ceiling
-	"foundry_hall": 5.0}              #   steam mains from 5.4 m, the crane hook block
+	"foundry_hall": 5.0,               #   steam mains from 5.4 m, the crane hook block
+	# --- slaughter: the slaughterhouse (keys from its map's lich_roof_key(p); every floor at y 0)
+	"slaughter_hall": 4.6,             #   the pens' dish lamps and their cables from 4.9 m
+	"slaughter_kill": 5.5,             #   the kill floor's dish lamps hang to 5.8 m
+	"slaughter_rail": 3.1,             #   within 1.2 m of a meat rail: rails at 3.4-4.8, trolleys and hooks under them
+	"slaughter_pit": 6.5,              #   the hoist beam across the pit at 7.0 m
+	"slaughter_scald": 4.4}            #   the scald room's lamps at 4.8 m
+	# --- /slaughter
 
 # ---- coordination
 const REPLAN := 1.0                   # roles and goals refreshed this often

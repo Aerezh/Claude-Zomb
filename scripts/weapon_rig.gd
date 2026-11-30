@@ -168,6 +168,33 @@ const SHELL_TAIL := 0.3
 const POUCH := Vector3(-0.06, -0.36, 0.1)   # where the left hand goes for fresh ammo (root space, off screen)
 var switching := 0.0
 const SWITCH_T := 0.46
+## The shared carry poses: camera-space offsets added to the gun's anchor (position, m; rotation, euler
+## rad), the lowered one (building, a menu, a minigame, mounted), the sprint carry, and the switch's
+## holster (the gun going) and draw (the next one coming up). Each turns the gun only as far as the
+## forearms, rigid from the hold, can follow: a gun pitched muzzle-down lifts both elbows (they run
+## back from the hands), a roll to the left lifts the right one and to the right the left one, so the
+## pitch stays small, a roll balances the elbows, and the rest of "lowered" / "drawn from below" is
+## carried by the position; whatever an elbow still rises the hang (_hang, HANG_Y) takes at the wrist.
+## A gun may give its own as root metas of the same name ("lowered_p", "sprint_r", "draw_p", ...).
+## Long guns: lowered at the hip, muzzle down and in across the body, rolled right (the support
+## elbow, which can't take a turn at its wrist, down); sprinting swung across the chest; drawn up from
+## below the right hip, holstered rolling away to the right.
+const POSE := {
+	"lowered_p": Vector3(0.02, -0.27, 0.08), "lowered_r": Vector3(-0.2, 0.3, 0.2),
+	"sprint_p": Vector3(-0.045, -0.055, 0.035), "sprint_r": Vector3(-0.1, 0.5, 0.12),
+	"holster_p": Vector3(0.06, -0.36, 0.1), "holster_r": Vector3(-0.12, -0.2, -0.25),
+	"draw_p": Vector3(-0.03, -0.36, 0.12), "draw_r": Vector3(-0.15, 0.25, 0.2),
+}
+## Handguns (root meta "pistol"): both hands on one short grip whose shooting forearm runs back level
+## from it (nothing to spare at that wrist: bent further, the heel of the hand goes into the magazine's
+## base): held low, canted in and rolled left (the shooting elbow down) with hardly any pitch; the
+## sprint carry turned in, not down; drawn up from low, holstered dropping away rolled to the left.
+const POSE_HG := {
+	"lowered_p": Vector3(0.0, -0.26, 0.06), "lowered_r": Vector3(-0.1, 0.2, -0.25),
+	"sprint_p": Vector3(-0.05, -0.07, 0.03), "sprint_r": Vector3(0.0, 0.45, -0.12),
+	"holster_p": Vector3(0.06, -0.36, 0.1), "holster_r": Vector3(0.0, -0.1, -0.3),
+	"draw_p": Vector3(-0.03, -0.36, 0.12), "draw_r": Vector3(-0.05, 0.2, -0.25),
+}
 var _was_floor := true
 var _fall_v := 0.0
 var _strafe := 0.0
@@ -382,6 +409,8 @@ func _model(i: int) -> Dictionary:
 	var u: Dictionary = upgrades[i]
 	if int(u["grip"]) > 0 or int(u["stock"]) > 0:
 		refresh_attachments(i)
+	else:
+		_start_grids(m)
 	if m["mag"] != null and mags[i] == 0 and (DEFS[i]["model"] == "rpg" or DEFS[i]["model"] == "sawbow"):
 		(m["mag"] as Node3D).visible = false          # (as _restore_mag leaves an unloaded launcher)
 	if OS.has_environment("GP_BUILDTIME"):
@@ -411,6 +440,24 @@ func _prebuild_step() -> void:
 		want = _index_of("sawbow")
 	if want >= 0 and want < models.size() and models[want] == null:
 		_model(want)
+
+
+## The contact grids gun m's reload will want for _clear_hand, started on worker threads (the
+## reload script's optional `static func clear_parts() -> Array`: part names as _clear_hand takes
+## them, "body" for the gun minus its moving items). Called as the gun is built and when its
+## attachments change; a part no list names gets its grid on its first _clear_hand instead.
+func _start_grids(m: Dictionary) -> void:
+	var rs = _reload_script(String((m["root"] as Node3D).get_meta("model", "")))
+	var want: Array = rs.clear_parts() if rs != null and rs.has_method("clear_parts") else []
+	var nodes := []
+	for p in want:
+		if String(p) != "body" and m.get(String(p)) is Node3D:
+			nodes.append(m[String(p)])
+	for p in want:
+		if String(p) == "body":
+			_body_grid(m, nodes, true)
+		elif m.get(String(p)) is Node3D:
+			Models.part_grid_start(m[String(p)])
 
 
 func _index_of(model: String) -> int:
@@ -621,38 +668,71 @@ func upgrade(i: int, kind: String) -> void:
 	refresh_attachments(i)
 
 
-## Rebuilds the visible grip / stock attachment meshes on weapon i.
+## Rebuilds the visible grip / stock attachment meshes on weapon i (Models.ATTACH: how each gun
+## takes them), and fits the support hand to them: on a vertical foregrip it holds the grip (its
+## baked "vfg<level>" hold becomes the hand's hold and m["lh_rest"] its rest; m["lh_main"] keeps
+## the hold without one); a hand stop or an unheld post leaves the hold as it is.
 func refresh_attachments(i: int, m: Dictionary = {}) -> void:
 	if m.is_empty():
 		if models[i] == null:
 			return          # not built yet: _model() puts them on when it is
 		m = models[i]
+	var spec: Dictionary = Models.attach_spec(DEFS[i]["model"])
 	var gm: Node3D = m["grip_mount"]
 	var sm: Node3D = m["stock_mount"]
-	for c in gm.get_children():
-		c.queue_free()
-	for c in sm.get_children():
+	# a hand stop rides on its part (a pump gun's pump, a double rifle's fore-end)
+	if spec["grip"] == "stop" and spec.has("on") and m.get(spec["on"]) is Node3D and gm.get_parent() != m[spec["on"]]:
+		gm.get_parent().remove_child(gm)
+		(m[spec["on"]] as Node3D).add_child(gm)
+		gm.transform = Transform3D(Basis(), spec["at"])
+	for c in gm.get_children() + sm.get_children():
+		c.get_parent().remove_child(c)
 		c.queue_free()
 	var g := int(upgrades[i]["grip"])
 	var s := int(upgrades[i]["stock"])
-	var gmat := [null, Art.mat("gunmetal", Color(0.5, 0.5, 0.5), 2, 3.0), Art.mat("olive", Color.WHITE, 2, 3.0), Art.mat("metal", Color.WHITE, 2, 3.0)]
-	if g > 0:
-		Models.part(gm, Vector3(0.026, 0.06 + g * 0.008, 0.03), Vector3(0, -0.035, 0), gmat[g], Vector3(-0.15 * (g - 1), 0, 0))
-		Models.part(gm, Vector3(0.03, 0.012, 0.06), Vector3(0, -0.002, 0), gmat[g])
-		if g == 3:
-			for x in [-0.012, 0.012]:
-				Models.part(gm, Vector3(0.008, 0.008, 0.08), Vector3(x, -0.07, -0.02), gmat[3], Vector3(0.5, 0, 0))
-		if m == models[i]:
-			_vmify(gm)
-	if s > 0:
-		var smat: Material = Art.mat("gunmetal", Color.WHITE, 2, 3.0) if s < 3 else Art.mat("metal", Color(0.9, 0.85, 0.7), 2, 3.0)
-		Models.part(sm, Vector3(0.012, 0.012, 0.12), Vector3(0.016, 0.0, 0.05), smat)
-		Models.part(sm, Vector3(0.012, 0.012, 0.12), Vector3(-0.016, 0.0, 0.05), smat)
-		Models.part(sm, Vector3(0.045, 0.085, 0.022), Vector3(0, -0.01, 0.11), Art.mat("cloth", Color(0.3, 0.3, 0.3), 2, 3.0) if s >= 2 else smat)
-		if s >= 2:
-			Models.part(sm, Vector3(0.035, 0.018, 0.08), Vector3(0, 0.03, 0.05), Art.mat("cloth", Color(0.3, 0.3, 0.3), 2, 3.0))
-		if m == models[i]:
-			_vmify(sm)
+	Models.grip_parts(gm, g, spec["grip"])
+	Models.stock_parts(sm, s, spec["stock"])
+	if m == models[i]:
+		_vmify(gm)
+		_vmify(sm)
+	_fit_support(m, g, spec)
+	# (the grids of the parts they hang on are stale now)
+	Models.part_grid_drop(gm, m["root"])
+	Models.part_grid_drop(sm, m["root"])
+	_start_grids(m)
+
+
+## The support hand on its hold for the grip fitted (see refresh_attachments).
+func _fit_support(m: Dictionary, g: int, spec: Dictionary) -> void:
+	var lh: Node3D = m.get("lh")
+	var sk := _skel(lh)
+	if sk == null or not m.has("lh_rest"):
+		return
+	if not m.has("lh_main"):
+		m["lh_main"] = m["lh_rest"]
+	var name := "vfg%d" % g if spec["grip"] == "vfg" and g > 0 else ""
+	if name != "" and not Models.has_hold(sk, name):
+		name = ""
+	if String(sk.get_meta("hold_name", "")) == name and m.has("lh_fit"):
+		return
+	m["lh_fit"] = true
+	Models.use_hold(sk, name)
+	sk.set_meta("wrist_turn", Quaternion.IDENTITY)
+	lh.set_meta("open_w", 0.0)
+	if name == "":
+		m["lh_rest"] = m["lh_main"]
+	else:
+		var gm: Node3D = m["grip_mount"]
+		var gx := gm.transform
+		var n: Node = gm.get_parent()
+		while n != null and n != m["root"]:
+			gx = (n as Node3D).transform * gx
+			n = n.get_parent()
+		m["lh_rest"] = Models.hold_node_xf(lh, gx, name)
+	lh.transform = m["lh_rest"]
+	for k in ["fl_frame"]:
+		if lh.has_meta(k):
+			lh.remove_meta(k)
 
 
 func _tier_tracer(t: Dictionary) -> Material:
@@ -691,6 +771,14 @@ func add_land(v: float) -> void:
 func add_jump() -> void:
 	pv.y -= 0.25
 	rv.x += 0.6
+
+
+## One of the shared carry poses (POSE), or the gun's own (its root meta of that name).
+func _pose(m: Dictionary, k: String) -> Vector3:
+	var root: Node3D = m.get("root")
+	if root == null:
+		return POSE[k]
+	return root.get_meta(k, POSE_HG[k] if root.get_meta("pistol", false) else POSE[k])
 
 
 func set_lowered(b: bool) -> void:
@@ -777,8 +865,11 @@ func _timed_process(delta: float) -> void:
 	if _sprint_k > 0.0:
 		var sk := _sprint_k * _sprint_k * (3.0 - 2.0 * _sprint_k)
 		var run := sin(bob_t)
-		anchor_p += (Vector3(-0.045, -0.055, 0.035) + Vector3(run * 0.022, -absf(cos(bob_t)) * 0.03, 0.0)) * sk
-		ar += (Vector3(-0.32, 0.72, 0.34) + Vector3(absf(cos(bob_t)) * 0.06, run * 0.07, run * 0.1)) * sk
+		# (a gun may give its own sprint carry, root metas "sprint_p" / "sprint_r")
+		var s_p := _pose(m, "sprint_p")
+		var s_r := _pose(m, "sprint_r")
+		anchor_p += (s_p + Vector3(run * 0.022, -absf(cos(bob_t)) * 0.03, 0.0)) * sk
+		ar += (s_r + Vector3(absf(cos(bob_t)) * 0.06, run * 0.07, run * 0.1)) * sk
 	anchor_p += _fl_push_p          # the flamer's roar shoves the gun back into you
 	bolt_hold = -1.0
 	if reloading > 0.0:
@@ -788,22 +879,20 @@ func _timed_process(delta: float) -> void:
 	if switching > 0.0:
 		# holster then draw: the gun drops away rolling out to the right, the next one
 		# swings up from below with its muzzle low and settles with a small overshoot
-		var hp := Vector3(0.06, -0.36, 0.1)
-		var hr := Vector3(-0.95, -0.25, -0.55)
 		if switching > SWITCH_T * 0.5:
 			var u := 1.0 - (switching - SWITCH_T * 0.5) / (SWITCH_T * 0.5)
 			var e := u * u
-			anchor_p += hp * e
-			ar += hr * e
+			anchor_p += _pose(m, "holster_p") * e
+			ar += _pose(m, "holster_r") * e
 		else:
 			var u := 1.0 - switching / (SWITCH_T * 0.5)
 			var c1 := 1.7
 			var e := 1.0 + (c1 + 1.0) * pow(u - 1.0, 3.0) + c1 * pow(u - 1.0, 2.0)   # ease out with an overshoot
-			anchor_p += Vector3(-0.03, -0.36, 0.12) * (1.0 - e)
-			ar += Vector3(-0.9, 0.35, 0.4) * (1.0 - e)
+			anchor_p += _pose(m, "draw_p") * (1.0 - e)
+			ar += _pose(m, "draw_r") * (1.0 - e)
 	elif lowered or player.mounted != null or player.in_minigame or player.in_menu:
-		anchor_p += Vector3(0.0, -0.38, 0.12)
-		ar += Vector3(-1.0, 0.0, 0.3)
+		anchor_p += _pose(m, "lowered_p")
+		ar += _pose(m, "lowered_r")
 	anchor_r = ar
 
 	# ---- inertia from body acceleration (in camera space)
@@ -836,6 +925,8 @@ func _timed_process(delta: float) -> void:
 	sway.position = p
 	sway.rotation = r
 	aim_dev = r - anchor_r
+	if reloading <= 0.0:
+		_hold_hang(m, delta)
 	bolt_v += (-bolt * 500.0 - bolt_v * 28.0) * delta
 	bolt = clampf(bolt + bolt_v * delta, 0.0, 0.07)
 	var bn: Node3D = m["bolt"]
@@ -879,6 +970,7 @@ func _timed_process(delta: float) -> void:
 			(models[cur]["flash"] as Node3D).visible = false
 			cur = switch_to
 			(models[cur]["root"] as Node3D).visible = true
+			_hold_hang(models[cur], 0.0)       # (its forearms as the rule has them from its first frame in view)
 			Sfx.play("click", -6.0)
 	if reloading > 0.0:
 		reloading -= delta
@@ -1166,6 +1258,19 @@ func _hitscan(from: Vector3, dir: Vector3, dmg: float, force: float, pierce: int
 				Fx.impact(pos, hit.normal, "metal")
 		elif c.is_in_group("buildable"):
 			Fx.impact(pos, hit.normal, c.mat_kind)
+		elif c.has_meta("pig") or c.has_meta("pigs") or c.has_meta("pig_pile"):
+			# a pig carcass (the slaughterhouse): a bullet wound and fresh blood where it hit
+			# (PigCarcass caps the wounds per carcass; cosmetic, this peer only)
+			if PigCarcass.on_shot(c, pos, hit.normal, dir, force):
+				# a spray, and a small splat on the floor under it (not Fx.blood: its splatter
+				# ray stops on the carcass's own collider and laid a metre-wide decal over the body)
+				Fx.particles(pos, -dir + Vector3.UP * 0.2, Color(0.45, 0.02, 0.02), 4, 3.0, 35.0, 0.6, 0.06)
+				Fx.particles(pos, dir, Color(0.4, 0.02, 0.02), 3, 4.0, 25.0, 0.7, 0.07)
+				var fl := Game.raycast(pos, pos + Vector3.DOWN * 2.5, Game.L_WORLD, [c.get_rid()])
+				if not fl.is_empty() and fl.normal.y > 0.7 and not (fl.collider.has_meta("pig") or fl.collider.has_meta("pigs") or fl.collider.has_meta("pig_pile")):
+					Fx.decal(fl.position, fl.normal, "blood", randf_range(0.3, 0.55))
+			else:
+				Fx.impact(pos, hit.normal, "dirt")     # (the collider's empty corner: no hole in the air)
 		else:
 			Fx.impact(pos, hit.normal, "dirt")
 			Fx.decal(pos, hit.normal, "hole", 0.1 if force < 15.0 else 0.25)
@@ -1313,6 +1418,8 @@ func _beam_update(delta: float, want: bool) -> void:
 					Game.hud.hitmarker(true, res.get("head", false))
 			elif c is RigidBody3D:
 				c.apply_impulse(dir * 0.6, end - c.global_position)
+			elif (c.has_meta("pig") or c.has_meta("pigs")) and PigCarcass.on_beam(c, end, hit.normal):
+				pass                                   # (a burn on the carcass itself)
 			else:
 				Fx.decal(end, hit.normal, "scorch", 0.12)
 		# sparks spitting off where it burns: a tight spray that arcs straight back down onto the spot
@@ -1433,6 +1540,13 @@ var _fl_drift := 0.0
 var _fl_log := OS.has_environment("GP_FLAME") or "--flamelog" in OS.get_cmdline_user_args()
 var _fl_snd_log := OS.has_environment("GP_SNDLOG")
 var _fl_env_log := OS.has_environment("GP_FLENV")
+# the ghost layer under the roar (flamer_ghosts: audio/flamer.py GHOST_PLAYBACK): its own 28 s loop on its own player
+const FLAME_GHOST_DB := 0.34      # re the loop: x 0.8 x 1.3 = x 1.04, the user's "lower the ghosts by 20%" then "raise by 30%" (flamer.py GHOST_PLAY_DB)
+const FLAME_GHOST_LEN := 28.0
+var ghost_player: AudioStreamPlayer
+var _fl_ghost_tw: Tween
+var _fl_ghost_out := false        # the ghosts are fading out (a release, running dry): not "on" any more
+var _fl_ghost_pos := -1.0         # where they last stopped (the walking cursor), < 0: never played
 
 
 func _build_flame() -> void:
@@ -1446,6 +1560,9 @@ func _build_flame() -> void:
 	for ap in [ign_player, loop_player, stop_player, rumble_player]:
 		(ap as AudioStreamPlayer).bus = "SFX"
 		add_child(ap)
+	ghost_player = AudioStreamPlayer.new()
+	ghost_player.bus = "SFX"
+	add_child(ghost_player)
 	if _fl_log:
 		rumble_player.finished.connect(func() -> void: print("FLAME roar end t=%.3f c=%.3f state=%s" % [_fl_now(), flame_charge, FL_NAMES[flame_state]]))
 	# the relief vents either side of the ignition chamber: jets of steam and gas while it builds
@@ -1565,6 +1682,68 @@ func _fl_play(ap: AudioStreamPlayer, nm: String, from: float = 0.0, vol: float =
 	ap.volume_db = vol
 	ap.pitch_scale = 1.0
 	ap.play(from)
+
+
+## The ghost layer (flamer_ghosts) on its own player, the loop's bus, FLAME_GHOST_DB under the loop. It
+## starts with the fire (an ignition, a relight) from a walking cursor (random the first time, then 2-7 s
+## on from where it last stopped), fading up from -40 dB over 0.6 s (0.3 s on a relight; a relight while
+## it still fades out fades back up from where it is, no seek).
+func _fl_ghost_start(relight: bool) -> void:
+	if ghost_player == null:
+		return
+	if _fl_ghost_tw != null and _fl_ghost_tw.is_valid():
+		_fl_ghost_tw.kill()
+	_fl_ghost_out = false
+	var from_db := -40.0
+	if ghost_player.playing:
+		from_db = ghost_player.volume_db
+	else:
+		var pos := randf() * FLAME_GHOST_LEN if _fl_ghost_pos < 0.0 else fposmod(_fl_ghost_pos + randf_range(2.0, 7.0), FLAME_GHOST_LEN)
+		_fl_play(ghost_player, "flamer_ghosts", pos, -40.0)
+		if not ghost_player.playing:
+			return
+	_fl_ghost_tw = create_tween()
+	_fl_ghost_tw.tween_method(_fl_ghost_vol, db_to_linear(from_db), db_to_linear(FLAME_GHOST_DB), 0.3 if relight else 0.6) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _fl_ghost_vol(a: float) -> void:
+	ghost_player.volume_db = linear_to_db(maxf(a, 0.0001))
+
+
+## The ghosts sink away: released (the slap, t 0.8) 10 dB down in 40 ms (off the slap's peak), then 30 dB
+## more by 0.8 s; run dry (t 0.3) 40 dB down in 0.3 s; then they stop and keep their place.
+func _fl_ghost_release(t: float) -> void:
+	if ghost_player == null or not ghost_player.playing or _fl_ghost_out:
+		return
+	if _fl_ghost_tw != null and _fl_ghost_tw.is_valid():
+		_fl_ghost_tw.kill()
+	if get_tree().paused:
+		_fl_ghost_end()
+		return
+	_fl_ghost_out = true
+	var v := ghost_player.volume_db
+	_fl_ghost_tw = create_tween()
+	if t > 0.5:
+		_fl_ghost_tw.tween_property(ghost_player, "volume_db", v - 10.0, 0.04)
+		_fl_ghost_tw.tween_property(ghost_player, "volume_db", v - 40.0, t - 0.04)
+	else:
+		_fl_ghost_tw.tween_property(ghost_player, "volume_db", v - 40.0, t)
+	_fl_ghost_tw.tween_callback(_fl_ghost_end)
+
+
+## An abort or a pause: the ghosts stop at once (keeping their place).
+func _fl_ghost_stop() -> void:
+	if _fl_ghost_tw != null and _fl_ghost_tw.is_valid():
+		_fl_ghost_tw.kill()
+	_fl_ghost_end()
+
+
+func _fl_ghost_end() -> void:
+	_fl_ghost_out = false
+	if ghost_player != null and ghost_player.playing:
+		_fl_ghost_pos = ghost_player.get_playback_position()
+		ghost_player.stop()
 
 
 ## The start-up on its own player. Resumed mid-charge (after a vent) it fades in over 15 ms and
@@ -1744,6 +1923,8 @@ func _flame_abort(silent: bool = false) -> void:
 		Sfx.play("flamer_vent", linear_to_db(clampf(flame_charge, 0.25, 1.0)), 0.03)
 		_fl_vent_t = 0.6
 	loop_player.stop()
+	if silent or not (_fl_ghost_out and _fl_dry_net > 0.0):
+		_fl_ghost_stop()                         # (an abort or a pause: the ghosts stop at once; but the reload that follows running dry lets their 0.3 s fade finish)
 	if silent:
 		stop_player.stop()
 		_fl_stop_t = -1.0
@@ -1756,6 +1937,12 @@ func _flame_abort(silent: bool = false) -> void:
 ## last belch and a puff of black smoke; the stop sound's envelope gutters the rest.
 func _flame_cut(snd: String) -> void:
 	loop_player.stop()
+	if snd == "flamer_stop":
+		_fl_ghost_release(0.8)                   # the slap: the voices sink back under its ring and the rumble
+	elif snd == "flamer_dry":
+		_fl_ghost_release(0.3)
+	else:
+		_fl_ghost_stop()
 	flame_fx.stop()
 	flame_fx.puff_smoke(_fl_from + _fl_dir * 0.3, _fl_dir)
 	_fl_stop_t = 0.0
@@ -1776,6 +1963,7 @@ func _flame_update(delta: float, want: bool, usable: bool) -> void:
 		if flame_state != FL_IDLE:
 			_flame_abort()
 		_fl_rumble_cut()
+		_fl_ghost_stop()
 		if _fl_stop_t >= 0.0:
 			_fl_stop_t = -1.0
 			flame_fx.gutter(Vector3.ZERO, Vector3.FORWARD, 0.0, delta)
@@ -1858,6 +2046,10 @@ func _flame_update(delta: float, want: bool, usable: bool) -> void:
 		_fl_set(FL_IDLE)
 	if rumble_player.playing and not _fl_rumble_out and (flame_state == FL_HOT or flame_state == FL_VENTING):
 		_fl_rumble_resync(delta)
+	if ghost_player != null and ghost_player.playing and not _fl_ghost_out and flame_state != FL_FIRING:
+		if _fl_log:
+			print("FLAME STUCK ghosts state=%s t=%.3f" % [FL_NAMES[flame_state], _fl_now()])     # debug: a guard that never should act
+		_fl_ghost_stop()
 	_fl_env(delta)
 	if flame_state == FL_FIRING:
 		_flame_burn(delta, m)
@@ -1877,6 +2069,7 @@ func _flame_ignite(m: Dictionary, relight: bool) -> void:
 	stop_player.stop()
 	_fl_rumble_cut()                          # a relight from HOT: the roar gives way to the flame
 	_fl_play(loop_player, "flamer_loop")
+	_fl_ghost_start(relight)                  # the damned rise out of the whoomph
 	if relight:
 		ign_player.stop()
 		Sfx.play("flamer_relight", 0.0, 0.03)
@@ -2210,9 +2403,22 @@ func _flame_looks(delta: float, m: Dictionary, want: bool) -> void:
 			strain = 0.008 * c * c + 0.006 * surge
 		elif flame_state == FL_FIRING:
 			strain = 0.004 + 0.005 * _fl_k
-		var rest: Transform3D = m["lh_rest"]
-		var tw := Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * strain * 4.0     # (the grip twists in the fist, rad)
-		lh.transform = Transform3D(rest.basis * Basis.from_euler(tw), rest.origin + Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * strain)
+		# the strain is in the fingers, not the hand (a hand shaken about its grip goes into it): the
+		# fist stays on its hold and the fingers tremble on the grip, easing a hair off it and back
+		# (never closing past the hold, which is already on the surface)
+		var sk := _skel(lh)
+		if sk != null:
+			var k := clampf(strain / 0.012, 0.0, 1.0)
+			if k > 0.001:
+				lh.transform = m["lh_rest"]
+				lh.set_meta("open_w", -1.0)
+				Models.hand_open(sk, 0.0)
+				for f in range(2, 6):
+					var th := 0.5 + 0.5 * sin(tnow * TAU * (7.0 + f * 1.3) + f * 1.7)
+					Models.digit(sk, f, -0.045 * k * th, 1.0)
+			elif float(lh.get_meta("open_w", 0.0)) < 0.0:
+				lh.transform = m["lh_rest"]
+				_restore_hold(lh)
 	if Game.hud and Game.hud.has_method("set_charge"):
 		var shown := c if (flame_state == FL_CHARGING or flame_state == FL_HOT or flame_state == FL_VENTING) else 0.0
 		if absf(shown - _fl_charge_sent) > 0.001 or shown > 0.0:
@@ -2243,6 +2449,8 @@ func _fl_emit(mi, col: Color, energy: float) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_EXIT_TREE:
+		_wait_grids()
 	if what == NOTIFICATION_PAUSED:
 		_flame_abort(true)       # a pause puts it out, silently
 		_fl_vent_t = 0.0
@@ -2251,6 +2459,26 @@ func _notification(what: int) -> void:
 		if Game.hud and Game.hud.has_method("set_charge"):
 			_fl_charge_sent = 0.0
 			Game.hud.set_charge(0.0, FL_IDLE, 0)
+
+
+## Leaving the tree (quit, restart, map change): wait for every hand contact grid still being
+## sampled on a worker thread (_start_grids) and keep its result, so no WorkerThreadPool task is
+## left running or unwaited when the scene and its scripts go away (that aborted Godot at quit).
+func _wait_grids() -> void:
+	for m in models:
+		if m == null or not is_instance_valid(m.get("root")) or not (m["root"] is Node3D):
+			continue
+		var root: Node3D = m["root"]
+		var nodes: Array = [root]
+		nodes.append_array(root.find_children("*", "", true, false))
+		for n in nodes:
+			for k in (n as Node).get_meta_list():
+				if String(k) != "contact_grid" and not String(k).begins_with("body_grid"):
+					continue
+				var j = (n as Node).get_meta(k)
+				if j is Dictionary and (j as Dictionary).has("task"):
+					WorkerThreadPool.wait_for_task_completion(j["task"])
+					(n as Node).set_meta(k, j["out"][0])
 
 
 # ------------------------------------------------------------ reload / switch / ammo
@@ -2494,93 +2722,168 @@ func _once(key: String, cond: bool) -> bool:
 	return false
 
 
-func _hand(m: Dictionary, pos: Vector3, rot: Vector3 = Vector3.ZERO, side: String = "l") -> void:
-	var lh: Node3D = m["lh"] if side == "l" else m.get("rh")
-	if lh == null:
+# ---- the hands' toolkit (every reload uses these; see the list above _reload_script) ----------
+
+func _hnode(m: Dictionary, side: String) -> Node3D:
+	return m.get("lh") if side == "l" else m.get("rh")
+
+
+func _hrest(m: Dictionary, side: String) -> Transform3D:
+	return m["lh_rest"] if side == "l" else m["rh_rest"]
+
+
+static func _skel(h: Node3D) -> Skeleton3D:
+	return h.get_meta("hand_skel") if h != null and h.has_meta("hand_skel") else null
+
+
+## A hand to `pos` (gun root space), turned by `rot` (euler, from its rest), side "l" / "r".
+## The gun's own turn is countered so the hand keeps its bearing in the view, and the forearm is
+## kept hanging toward the body: swung about the WRIST (never up across the view, never out past
+## the gun), the hand bone turned back by as much so the palm stays where it was put, as far as
+## the wrist's limits allow (`keep_palm` false: what the wrist can't take turns the hand too).
+## Back at its rest (within a few mm, no turn) it is exactly its hold, wrist and all (C5).
+func _hand(m: Dictionary, pos: Vector3, rot: Vector3 = Vector3.ZERO, side: String = "l", keep_palm: bool = true) -> void:
+	var h := _hnode(m, side)
+	if h == null:
 		return
-	var rest: Transform3D = m["lh_rest"] if side == "l" else m["rh_rest"]
-	# keep the forearm pointing back toward the body however the gun is turned
-	# (the spring lags the pose, so counter the gun's actual turn, minus its everyday sway)
-	var counter := r - (anchor_r - _pose_r)
+	var rest := _hrest(m, side)
+	var away := pos.distance_to(rest.origin)
+	var k := smoothstep(0.003, 0.03, away + rot.length() * 0.06)
+	# (the gun's actual turn, minus its everyday sway; none on the hold itself)
+	var counter := (r - (anchor_r - _pose_r)) * k
 	var b := Basis.from_euler(counter).inverse() * rest.basis * Basis.from_euler(rot)
-	lh.transform = Transform3D(b, pos)
+	h.transform = Transform3D(b, pos)
 	if side == "l":
-		_hand_open(lh, smoothstep(0.03, 0.1, pos.distance_to(rest.origin)) * 0.7)
-	# a real forearm: however the pose turns the hand, the arm hangs down toward the
-	# body (never up across the view); turn it about the fist just enough if it would
-	if lh.has_meta("elbow") and lh.is_inside_tree():
-		var el: Vector3 = lh.get_meta("elbow")
-		var cam_b := camera.global_basis.inverse()
-		var d_cam: Vector3 = (cam_b * (lh.get_parent() as Node3D).global_basis * (b * el)).normalized()
-		var want := d_cam
-		want.y = minf(want.y, -0.45)
-		want.z = maxf(want.z, 0.2)                 # and back toward you, not out past the gun
-		want = want.normalized()
-		if want.dot(d_cam) < 0.9999:
-			var axis := d_cam.cross(want)
-			if axis.length() > 1e-5:
-				var q := Quaternion(axis.normalized(), d_cam.angle_to(want))
-				var to_par := ((lh.get_parent() as Node3D).global_basis.inverse() * camera.global_basis).orthonormalized()
-				var rot_par := to_par * Basis(q) * to_par.inverse()
-				lh.transform = Transform3D(rot_par * b, pos)
+		_hand_open(h, smoothstep(0.03, 0.1, away) * 0.7)
+	_hang(h, PI, keep_palm, k)
 
 
-## The shooting hand stays on its grip while a reload turns the gun, but its forearm swings
-## down toward the body about the wrist (the wrist bends: the "hand" bone turned back by
-## the same amount), so a gun rolled or turned in never leaves the arm sticking out sideways
-## across the view. At most `most` rad. Call it every frame of the turn; reset puts it back.
-func _drop_forearm(m: Dictionary, most: float = 0.7) -> void:
-	var rh: Node3D = m.get("rh")
-	if rh == null or not rh.has_meta("hand_skel") or not rh.has_meta("elbow") or not rh.is_inside_tree():
+## Hand node h's forearm swung down toward the body about the wrist, until its direction to the
+## elbow (camera space) is at most -0.45 up and at least 0.2 back; by at most `most` rad, times
+## `k`, but always at least as far as keeps the elbow below the wrist (HANG_Y up). The hand bone
+## turns back by the same amount (the palm stays put) as far as the wrist's
+## limits allow (Models.wrist_excess; a wrist already past them may not go further); with
+## `keep_palm` false the rest of the turn takes the hand along. Starts from h's transform as it is
+## and the wrist's base bend (_wrist), so call it once a frame after placing the node.
+func _hang(h: Node3D, most: float = PI, keep_palm: bool = true, k: float = 1.0) -> void:
+	var sk := _skel(h)
+	if sk == null:
 		return
-	var sk: Skeleton3D = rh.get_meta("hand_skel")
 	var hb := sk.find_bone("hand")
-	if hb < 0:
+	var base := _wrist_base(sk)
+	sk.set_bone_pose_rotation(hb, base)
+	sk.set_meta("wrist_turn", Quaternion.IDENTITY)
+	if not h.has_meta("elbow") or not h.is_inside_tree() or camera == null:
 		return
-	if not rh.has_meta("wrist0"):
-		rh.set_meta("wrist0", sk.get_bone_pose_rotation(hb))
-	sk.set_bone_pose_rotation(hb, rh.get_meta("wrist0"))
-	var rest: Transform3D = m["rh_rest"]
-	rh.transform = rest
-	var sx: Transform3D = rest * sk.transform                       # skeleton -> the hand's parent
+	var par := h.get_parent() as Node3D
+	var nx := h.transform
+	var sx: Transform3D = nx * sk.transform                         # skeleton -> the hand's parent
 	var hg: Transform3D = sk.get_bone_global_pose(hb)
 	var wp: Vector3 = sx * hg.origin                                 # the wrist
-	var el: Vector3 = rest * (rh.get_meta("elbow") as Vector3)      # where the forearm runs to
-	var par := rh.get_parent() as Node3D
+	var el: Vector3 = nx * (h.get_meta("elbow") as Vector3)         # where the forearm runs to
 	var to_cam := (camera.global_basis.inverse() * par.global_basis).orthonormalized()
 	var d_cam: Vector3 = (to_cam * (el - wp)).normalized()
 	var want := d_cam
 	want.y = minf(want.y, -0.45)
 	want.z = maxf(want.z, 0.2)
 	want = want.normalized()
-	var ang := minf(d_cam.angle_to(want), most)
+	# (however little of the hang `k` asks for, an elbow never ends up above its wrist: HANG_Y)
+	var low := d_cam
+	low.y = minf(low.y, HANG_Y)
+	low = low.normalized()
+	var ang := d_cam.angle_to(want) * k
+	if d_cam.angle_to(low) > ang:
+		ang = d_cam.angle_to(low)
+		want = low
+	ang = minf(ang, most)
 	var axis := d_cam.cross(want)
-	if ang < 0.005 or axis.length() < 1e-5:
+	if ang < 0.004 or axis.length() < 1e-5:
 		return
-	var rp: Basis = to_cam.inverse() * Basis(axis.normalized(), ang) * to_cam
-	var turn := Transform3D(rp, wp - rp * wp)                       # about the wrist
-	rh.transform = turn * rest
-	# the hand itself stays put: undo the turn on the hand bone (its fingers follow it)
-	var hg2: Transform3D = sx.affine_inverse() * turn.affine_inverse() * sx * hg
+	axis = axis.normalized()
+	var sd := String(sk.get_meta("side", "r"))
+	var sb := sx.basis.orthonormalized()
 	var pb := sk.get_bone_parent(hb)
-	var loc: Transform3D = (sk.get_bone_global_pose(pb).affine_inverse() * hg2) if pb >= 0 else hg2
-	sk.set_bone_pose_rotation(hb, loc.basis.orthonormalized().get_rotation_quaternion())
+	var pg: Basis = sk.get_bone_global_pose(pb).basis.orthonormalized() if pb >= 0 else Basis()
+	var hgb := hg.basis.orthonormalized()
+	var ex0 := Models.wrist_excess(sd, base)
+	# the hand bone's local rotation that keeps the hand where it is with the arm turned by a
+	var keep := func(a: float) -> Quaternion:
+		var rp: Basis = to_cam.inverse() * Basis(axis, a) * to_cam
+		return (pg.inverse() * sb.inverse() * rp.inverse() * sb * hgb).orthonormalized().get_rotation_quaternion()
+	var a_w := ang
+	if Models.wrist_excess(sd, keep.call(ang)) > ex0 + 0.01:
+		var lo := 0.0
+		var hi := ang
+		for it in 8:
+			var mid := (lo + hi) * 0.5
+			if Models.wrist_excess(sd, keep.call(mid)) > ex0 + 0.01:
+				hi = mid
+			else:
+				lo = mid
+		a_w = lo
+	var a_all := ang if not keep_palm else a_w
+	var rp_all: Basis = to_cam.inverse() * Basis(axis, a_all) * to_cam
+	h.transform = Transform3D(rp_all, wp - rp_all * wp) * nx
+	var q: Quaternion = keep.call(a_w)
+	sk.set_bone_pose_rotation(hb, q)
+	sk.set_meta("wrist_turn", q * base.inverse())
+
+
+## The wrist's own bend before any forearm turn: the hold's, or as _wrist / hold_blend left it.
+static func _wrist_base(sk: Skeleton3D) -> Quaternion:
+	return sk.get_meta("wrist_base", sk.get_meta("wrist_hold", Quaternion.IDENTITY))
+
+
+## Relax a hand's wrist from its hold's bend toward straight (w 0 = the hold, 1 = straight; study_0
+## item 7): ramp it 0 -> 1 as the hand leaves the gun and 1 -> 0 as it comes back. The forearm (the
+## node) stays, so the hand moves with it: call it before _hand (which turns the arm from this
+## bend). hand_pose / hand_apply take the same w and place the PALM instead.
+func _wrist(m: Dictionary, side: String, w: float) -> void:
+	var sk := _skel(_hnode(m, side))
+	if sk == null:
+		return
+	var q := _wrist_q(sk, w)
+	if w <= 0.0:
+		sk.remove_meta("wrist_base")
+	else:
+		sk.set_meta("wrist_base", q)
+	sk.set_bone_pose_rotation(sk.find_bone("hand"), (sk.get_meta("wrist_turn", Quaternion.IDENTITY) as Quaternion) * q)
+
+
+static func _wrist_q(sk: Skeleton3D, w: float) -> Quaternion:
+	return (sk.get_meta("wrist_hold", Quaternion.IDENTITY) as Quaternion).slerp(Quaternion.IDENTITY, clampf(w, 0.0, 1.0))
+
+
+## The shooting hand stays on its grip while a reload turns the gun, but its forearm swings
+## down toward the body about the wrist (the wrist bends: the "hand" bone turned back by
+## the same amount, within its limits), so a gun rolled or turned in never leaves the arm sticking
+## out sideways across the view. At most `most` rad. Call it every frame of the turn; reset puts it back.
+func _drop_forearm(m: Dictionary, most: float = 0.7) -> void:
+	var rh: Node3D = m.get("rh")
+	if rh == null:
+		return
+	rh.transform = m["rh_rest"]
+	_hang(rh, most, true)
 
 
 ## Undo _drop_forearm (the hand's wrist back as its hold had it).
 func _lift_forearm(m: Dictionary) -> void:
-	var rh: Node3D = m.get("rh")
-	if rh == null or not rh.has_meta("wrist0") or not rh.has_meta("hand_skel"):
+	var sk := _skel(m.get("rh"))
+	if sk == null:
 		return
-	var sk: Skeleton3D = rh.get_meta("hand_skel")
-	sk.set_bone_pose_rotation(sk.find_bone("hand"), rh.get_meta("wrist0"))
+	sk.set_meta("wrist_turn", Quaternion.IDENTITY)
+	sk.set_bone_pose_rotation(sk.find_bone("hand"), _wrist_base(sk))
 
 
-## The hand's fingers exactly as they hold the gun again (after a reload's finger work).
+## The hand's fingers and wrist exactly as they hold the gun again (after a reload's work).
 func _restore_hold(hand: Node3D) -> void:
-	if hand.has_meta("hand_skel"):
+	var sk := _skel(hand)
+	if sk != null:
 		hand.set_meta("open_w", 0.0)
-		Models.hand_open(hand.get_meta("hand_skel"), 0.0)
+		Models.hand_open(sk, 0.0)
+		sk.remove_meta("wrist_base")
+		sk.set_meta("wrist_turn", Quaternion.IDENTITY)
+		sk.set_bone_pose_rotation(sk.find_bone("hand"), sk.get_meta("wrist_hold", Quaternion.IDENTITY))
 
 
 ## The support hand's fingers loosen off the gun while it's away fetching (0 = its hold).
@@ -2589,6 +2892,480 @@ func _hand_open(lh: Node3D, w: float) -> void:
 		return
 	lh.set_meta("open_w", w)
 	Models.hand_open(lh.get_meta("hand_skel"), w)
+
+
+# ---- placing a hand by its palm (any reload, either hand) -------------------------------------
+# A pose is a Dictionary: the hand BONE's frame in the gun root's space ("q" its rotation, "pos"
+# the wrist joint), "off" the grip point it was placed by (hand-bone space), "f" the fingers
+# [open 0..1, thumb, index, middle, ring, little curls past that (rad), thumb spread], "w" the
+# wrist's relax (0 the hold's bend .. 1 straight), "hold"/"hw" a baked second hold and its weight.
+# Build them with hand_pose / hand_rest / hand_on, blend with hand_mix / hand_path, put the hand
+# there with hand_apply (which also hangs the forearm and can run _clear_hand).
+
+const GRIP_POINTS := ["wrist", "palm", "heel", "knuckle", "hook", "pinch", "thumb", "index", "mid", "ring", "little"]
+
+
+static func _fingers(f: Array) -> Array:
+	var out := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+	for i in mini(f.size(), 7):
+		out[i] = float(f[i])
+	return out
+
+
+## Pose the fingers as `f` (see above) on top of the hand's hold.
+static func _set_fingers(sk: Skeleton3D, f: Array) -> void:
+	Models.hand_open(sk, f[0])
+	for k in 5:
+		if absf(f[k + 1]) > 0.002 or (k == 0 and absf(f[6]) > 0.002):
+			Models.digit(sk, k + 1, f[k + 1], 1.0, f[6] if k == 0 else 0.0)
+
+
+## The hand's frame in its hand bone's space with fingers `f` (cached per hand, hold and
+## fingers): "n" the palm's normal (out of the palm), "a" the metacarpal axis (wrist -> middle
+## knuckle), and the grip points (GRIP_POINTS): "wrist" the joint, "palm" the palm's skin at its
+## middle, "heel" its skin near the wrist, "knuckle" the middle knuckle's joint, "hook" the inside
+## of the middle and ring fingers' middle joints (a charging handle, a strap), "pinch" between the
+## thumb's and the index finger's pads, "thumb" .. "little" each digit's pad.
+func hand_frame(m: Dictionary, side: String, f: Array = []) -> Dictionary:
+	var h := _hnode(m, side)
+	var sk := _skel(h)
+	if sk == null:
+		return {}
+	f = _fingers(f)
+	var key := "%s|%s" % [sk.get_meta("hold_name", ""), str(f.map(func(x): return snappedf(x, 0.01)))]
+	var cache: Dictionary = sk.get_meta("frames", {})
+	if cache.has(key):
+		return cache[key]
+	var sd := String(sk.get_meta("side", "r"))
+	var rig: Dictionary = Models._hand_rig(sd)
+	var heads: Dictionary = rig["heads"]
+	var js: Dictionary = Models._hr_cache["json"][sd]
+	var ax: Array = Models._palm_axes(sd)
+	var n0: Vector3 = ax[0]
+	# the fingers as asked (the hand's own pose put back after)
+	var saved := []
+	for bn in Models.HAND_BONES_F:
+		saved.append(sk.get_bone_pose_rotation(sk.find_bone(bn)))
+	_set_fingers(sk, f)
+	var hb := sk.find_bone("hand")
+	var to_h: Transform3D = sk.get_bone_global_pose(hb).affine_inverse()     # skeleton -> hand bone
+	var at := func(bn: String, p_rest: Vector3) -> Vector3:
+		return to_h * (sk.get_bone_global_pose(sk.find_bone(bn)) * (p_rest - (heads[bn] as Vector3)))
+	var tip := func(fi: int) -> Vector3:
+		var tp: Array = js["tips"][str(fi)]
+		return Vector3(tp[0], tp[1], tp[2])
+	var pad := func(fi: int) -> Vector3:
+		var h3: Vector3 = heads["f%d_3" % fi]
+		var p: Vector3 = h3.lerp(tip.call(fi), 0.65) + (n0 * 0.006 if fi > 1 else Vector3.ZERO)
+		return at.call("f%d_3" % fi, p)
+	var hh: Vector3 = heads["hand"]
+	var k3: Vector3 = heads["f3_1"]
+	# the palm's skin: the hand bone's palm-side flesh samples (their rest normals along the palm's)
+	var fl: Dictionary = Models._flesh(sd)
+	var pc := Vector3.ZERO
+	var hc := Vector3.ZERO
+	var npc := 0
+	var nhc := 0
+	if fl.has("hand"):
+		var d: Dictionary = fl["hand"]
+		var oo: PackedVector3Array = d["o"]
+		var nn: PackedVector3Array = d["n"]
+		var bb: PackedInt32Array = d["b"]
+		var names: Array = rig["names"]
+		var ln := (k3 - hh).length()
+		for s in nn.size():
+			if nn[s].dot(n0) < 0.6:
+				continue
+			var p: Vector3 = (heads[names[bb[s * 4]]] as Vector3) + oo[s * 4]
+			var t := (p - hh).dot((k3 - hh).normalized()) / ln
+			if t > 0.35 and t < 0.8:
+				pc += p
+				npc += 1
+			elif t <= 0.3:
+				hc += p
+				nhc += 1
+	var palm_r: Vector3 = (pc / npc) if npc > 0 else hh.lerp(k3, 0.6) + n0 * 0.015
+	var heel_r: Vector3 = (hc / nhc) if nhc > 0 else hh.lerp(k3, 0.22) + n0 * 0.016
+	var hook := Vector3.ZERO
+	for fi in [3, 4]:
+		var g: Transform3D = sk.get_bone_global_pose(sk.find_bone("f%d_2" % fi))
+		hook += to_h * (g.origin + g.basis * (n0 * 0.009))
+	# (n0 and the metacarpal axis are rest-space directions; the bones rest unturned, so they are
+	# the hand bone's own, whatever the wrist's bend now)
+	var out := {"n": n0.normalized(), "a": (k3 - hh).normalized(),
+		"wrist": Vector3.ZERO, "palm": at.call("hand", palm_r), "heel": at.call("hand", heel_r), "knuckle": at.call("f3_1", k3),
+		"hook": hook * 0.5, "thumb": pad.call(1), "index": pad.call(2), "mid": pad.call(3), "ring": pad.call(4), "little": pad.call(5)}
+	out["pinch"] = ((out["thumb"] as Vector3) + (out["index"] as Vector3)) * 0.5
+	for i in Models.HAND_BONES_F.size():
+		sk.set_bone_pose_rotation(sk.find_bone(Models.HAND_BONES_F[i]), saved[i])
+	cache[key] = out
+	sk.set_meta("frames", cache)
+	return out
+
+
+## The camera's frame in the gun root's (the gun as it is turned right now).
+func _cam_to_root(m: Dictionary) -> Basis:
+	var root: Node3D = m["root"]
+	if root.is_inside_tree() and camera != null:
+		return (root.global_basis.orthonormalized().inverse() * camera.global_basis.orthonormalized()).orthonormalized()
+	return Basis.from_euler(r).inverse()
+
+
+static func _sq(z: Vector3, x: Vector3) -> Basis:
+	var zz := z.normalized()
+	var xx := (x - zz * x.dot(zz)).normalized()
+	return Basis(xx, zz.cross(xx), zz)
+
+
+## A pose for hand `side`: its grip point `grip` (GRIP_POINTS) on `at` (gun root space), the palm
+## facing `palm_n` (root space: the palm's skin toward it), the forearm running toward `arm_cam`
+## (camera space, wrist -> elbow: e.g. Vector3(-0.6, -0.6, 0.5) down, left and back), the fingers
+## `fingers`, the wrist relaxed by `w` (1 straight). The palm's facing is exact; the forearm as
+## near `arm_cam` as the palm allows (hand_apply then hangs it within the wrist's limits).
+func hand_pose(m: Dictionary, side: String, at: Vector3, grip: String, palm_n: Vector3, arm_cam: Vector3, fingers: Array = [], w: float = 1.0) -> Dictionary:
+	var sk := _skel(_hnode(m, side))
+	var f := _fingers(fingers)
+	if sk == null:
+		return {"side": side, "q": Quaternion.IDENTITY, "pos": at, "off": Vector3.ZERO, "f": f, "w": w, "hold": "", "hw": 0.0, "aims": []}
+	var fr := hand_frame(m, side, f)
+	var hh: Vector3 = Models._hand_rig(String(sk.get_meta("side", "r")))["heads"]["hand"]
+	var e_l: Vector3 = (_wrist_q(sk, w).inverse() * (-hh)).normalized()     # to the elbow, hand-bone space
+	var arm_r := (_cam_to_root(m) * arm_cam).normalized()
+	var bh := _sq(palm_n, arm_r) * _sq(fr["n"], e_l).inverse()
+	var off: Vector3 = fr.get(grip, Vector3.ZERO)
+	return {"side": side, "q": bh.get_rotation_quaternion(), "pos": at - bh * off, "off": off, "f": f, "w": w, "hold": "", "hw": 0.0, "aims": []}
+
+
+## The pose of hand `side` on its hold (its rest: exactly where hand_apply snaps back to).
+func hand_rest(m: Dictionary, side: String) -> Dictionary:
+	var h := _hnode(m, side)
+	var sk := _skel(h)
+	if sk == null:
+		var rt := _hrest(m, side)
+		return {"side": side, "q": rt.basis.get_rotation_quaternion(), "pos": rt.origin, "off": Vector3.ZERO, "f": _fingers([]), "w": 0.0, "hold": "", "hw": 0.0, "aims": []}
+	var hg := Transform3D(Basis(sk.get_meta("wrist_hold", Quaternion.IDENTITY) as Quaternion), sk.get_bone_global_pose(sk.find_bone("hand")).origin)
+	var x: Transform3D = _hrest(m, side) * sk.transform * hg
+	return {"side": side, "q": x.basis.orthonormalized().get_rotation_quaternion(), "pos": x.origin, "off": Vector3.ZERO, "f": _fingers([]), "w": 0.0, "hold": "", "hw": 0.0, "aims": []}
+
+
+## The pose of hand `side` on an item held with baked second hold `name` (Models extra_holds:
+## "mag", "vfg2"...), the item at `item_xf` (gun root space).
+func hand_on(m: Dictionary, side: String, item_xf: Transform3D, name: String) -> Dictionary:
+	var sk := _skel(_hnode(m, side))
+	if sk == null or not Models.has_hold(sk, name):
+		push_warning("hand_on: no hold %s" % name)
+		return hand_rest(m, side)
+	var x: Transform3D = item_xf * Models.hold_hand_xf(sk, name)
+	return {"side": side, "q": x.basis.orthonormalized().get_rotation_quaternion(), "pos": x.origin, "off": Vector3.ZERO, "f": _fingers([]), "w": 0.0, "hold": name, "hw": 1.0, "aims": []}
+
+
+## Blend two poses (w 0 = a): the grip point travels straight, the hand turns on the shortest arc.
+static func hand_mix(a: Dictionary, b: Dictionary, w: float) -> Dictionary:
+	w = clampf(w, 0.0, 1.0)
+	var fa: Array = a["f"]
+	var fb: Array = b["f"]
+	var f: Array = []
+	for i in fa.size():
+		f.append(lerpf(fa[i], fb[i], w))
+	var qa: Quaternion = a["q"]
+	var qb: Quaternion = b["q"]
+	var q := qa.slerp(qb, w)
+	var off: Vector3 = (a["off"] as Vector3).lerp(b["off"], w)
+	var at_a: Vector3 = (a["pos"] as Vector3) + Basis(qa) * off
+	var at_b: Vector3 = (b["pos"] as Vector3) + Basis(qb) * off
+	var hold: String = b["hold"] if b["hold"] != "" else a["hold"]
+	var hwa: float = a["hw"] if a["hold"] == hold else 0.0
+	var hwb: float = b["hw"] if b["hold"] == hold else 0.0
+	# the digit aims fade out of a and into b (the same digit on both: toward a's target, then b's)
+	var aims := []
+	for x in a.get("aims", []):
+		aims.append([x[0], x[1], x[2], float(x[3]) * (1.0 - w)])
+	for x in b.get("aims", []):
+		aims.append([x[0], x[1], x[2], float(x[3]) * w])
+	return {"side": a["side"], "pos": at_a.lerp(at_b, w) - Basis(q) * off, "q": q, "off": off, "f": f,
+		"w": lerpf(a["w"], b["w"], w), "hold": hold, "hw": lerpf(hwa, hwb, w), "aims": aims}
+
+
+## Pose p with digit `digit` (1 thumb .. 5 little) aimed: its pad (`pad` along its last bone, 1 =
+## the tip) on `at` (gun root space; a magazine's catch, a charging handle, a cell latch), at full
+## weight `w` (hand_mix fades it in and out). hand_apply bends it there after placing the hand.
+static func hand_with_aim(p: Dictionary, digit: int, at: Vector3, pad: float = 0.6, w: float = 1.0) -> Dictionary:
+	var out := p.duplicate()
+	var aims: Array = (p.get("aims", []) as Array).duplicate()
+	aims.append([digit, at, pad, w])
+	out["aims"] = aims
+	return out
+
+
+## Digit `digit` of hand `side` (as it is placed now) bent to put its pad on `at` (gun root space),
+## blended from its current bend by `w` (0 none, 1 all the way). The hand's base pose is left as it
+## was (Models.aim_digit's "aimed" memory is put back), so _restore_hold / hand_open still undo it.
+func hand_aim(m: Dictionary, side: String, digit: int, at: Vector3, w: float = 1.0, pad: float = 0.6, k2: float = 1.0, k3: float = 0.6) -> void:
+	var h := _hnode(m, side)
+	var sk := _skel(h)
+	if sk == null or w <= 0.001 or digit < 1 or digit > 5:
+		return
+	var bs := [sk.find_bone("f%d_1" % digit), sk.find_bone("f%d_2" % digit), sk.find_bone("f%d_3" % digit)]
+	var q0 := []
+	for b in bs:
+		q0.append(sk.get_bone_pose_rotation(b))
+	var had = sk.get_meta("aimed") if sk.has_meta("aimed") else null
+	Models.aim_digit(sk, digit, (h.transform * sk.transform).affine_inverse() * at, pad, k2, k3)
+	if had == null:
+		sk.remove_meta("aimed")
+	else:
+		sk.set_meta("aimed", had)
+	if w < 0.999:
+		for i in 3:
+			sk.set_bone_pose_rotation(bs[i], (q0[i] as Quaternion).slerp(sk.get_bone_pose_rotation(bs[i]), w))
+	h.set_meta("open_w", -1.0)
+
+
+## The pose along `keys` [[s, pose], ...] (s rising) at s, eased between keys.
+static func hand_path(s: float, keys: Array) -> Dictionary:
+	if s <= float(keys[0][0]):
+		return keys[0][1]
+	for i in range(1, keys.size()):
+		if s < float(keys[i][0]):
+			var a: float = keys[i - 1][0]
+			var b: float = keys[i][0]
+			var x := clampf((s - a) / maxf(b - a, 0.0001), 0.0, 1.0)
+			return hand_mix(keys[i - 1][1], keys[i][1], x * x * (3.0 - 2.0 * x))
+	return keys[keys.size() - 1][1]
+
+
+## Put hand `p["side"]` where pose p has it: fingers, wrist, then the node so the hand bone lands
+## on the pose; then the forearm hung (`hang`) and, if `clear` names parts, _clear_hand against
+## them (`push`: the way out, root space; ZERO: each part's own surface normal). On its rest pose
+## the hand is exactly its hold.
+func hand_apply(m: Dictionary, p: Dictionary, hang: bool = true, clear: Array = [], push: Vector3 = Vector3.ZERO) -> void:
+	var side: String = p["side"]
+	var h := _hnode(m, side)
+	if h == null:
+		return
+	var sk := _skel(h)
+	var rest := hand_rest(m, side)
+	var hw: float = p["hw"]
+	var hold: String = p["hold"]
+	var f: Array = p["f"]
+	var at_rest: bool = hw <= 0.0 and float(p["w"]) <= 0.0 and f.all(func(x): return absf(x) < 0.001) \
+		and (p.get("aims", []) as Array).all(func(x): return float(x[3]) < 0.001) \
+		and (p["pos"] as Vector3).distance_to(rest["pos"]) < 0.0005 and (p["q"] as Quaternion).angle_to(rest["q"]) < 0.002
+	if sk == null or at_rest:
+		h.transform = _hrest(m, side) if at_rest else Transform3D(Basis(p["q"] as Quaternion), p["pos"])
+		if sk != null:
+			_restore_hold(h)
+		return
+	h.set_meta("open_w", -1.0)
+	_set_fingers(sk, f)
+	var hb := sk.find_bone("hand")
+	var wq := _wrist_q(sk, p["w"])
+	if hold != "" and hw > 0.0:
+		# toward the second hold: its fingers (from these) and its wrist
+		var key := Models._hold_key(sk, hold)
+		var to: Array = Models._hold_cache.get(key, [])
+		for i in mini(to.size(), Models.HAND_BONES_F.size()):
+			var bi := sk.find_bone(Models.HAND_BONES_F[i])
+			sk.set_bone_pose_rotation(bi, sk.get_bone_pose_rotation(bi).slerp(to[i], hw))
+		if Models._hold_cache.has(key + ":wrist"):
+			wq = wq.slerp(Models._hold_cache[key + ":wrist"], hw)
+	sk.set_meta("wrist_base", wq)
+	sk.set_meta("wrist_turn", Quaternion.IDENTITY)
+	sk.set_bone_pose_rotation(hb, wq)
+	var hx := Transform3D(Basis(p["q"] as Quaternion), p["pos"])
+	h.transform = hx * (sk.transform * sk.get_bone_global_pose(hb)).affine_inverse()
+	if hang:
+		_hang(h, PI, true, smoothstep(0.003, 0.03, (p["pos"] as Vector3).distance_to(rest["pos"])))
+	for x in p.get("aims", []):
+		hand_aim(m, side, int(x[0]), x[1], float(x[3]), float(x[2]))
+	if not clear.is_empty():
+		_clear_hand(m, side, clear, push)
+
+
+## The last line of defence: if any of hand `side`'s flesh (palm, fingers, thumb, a proxy sample
+## every 8 mm) is inside one of `parts`, push the hand out (the node, the root's space) far enough
+## for every point to come out (+1 mm): along `push_dir` (root space) if given, else along the
+## way out that clears them all with the shortest move (each point's own way out is the part's
+## surface normal there; the depth-weighted mean and the deepest points' normals are tried); a
+## few passes, at most `most` in all. Returns the push.
+## `parts`: keys of m ("mag", "held", "crane", a builder's own...), Node3Ds, or "body" (the gun
+## root minus m's moving items: mag, held, loader, rounds and the other parts named; the gunsmith's
+## attachments are in it).
+## Each part's surface grid is sampled once, in its own frame (Models.part_grid, on a worker
+## thread as the gun is built: name them in the reload script's clear_parts()), and kept on it.
+## (Reloads should place hands right in the first place; this only catches what slips through.)
+func _clear_hand(m: Dictionary, side: String, parts: Array, push_dir: Vector3 = Vector3.ZERO, most: float = 0.03) -> Vector3:
+	var h := _hnode(m, side)
+	var sk := _skel(h)
+	if sk == null:
+		return Vector3.ZERO
+	var root: Node3D = m["root"]
+	var nodes := []
+	for p in parts:
+		var n = p if p is Node3D else (null if String(p) == "body" else m.get(String(p)))
+		if n is Node3D:
+			nodes.append(n)
+	var items := []
+	for p in parts:
+		if p is String and p == "body":
+			items.append([root, _body_grid(m, nodes)])
+	for n in nodes:
+		items.append([n, Models.part_grid(n)])
+	# each part's frame in the root's (the parts may move, the hand's pose doesn't, below)
+	var live := []
+	for item in items:
+		var pn: Node3D = item[0]
+		var grid: Dictionary = item[1]
+		if grid.is_empty() or not pn.is_visible_in_tree():
+			continue
+		var px := Transform3D.IDENTITY
+		var n: Node = pn
+		while n != null and n != root:
+			px = (n as Node3D).transform * px
+			n = n.get_parent()
+		live.append([px, px.affine_inverse(), grid])
+	if live.is_empty():
+		return Vector3.ZERO
+	# the hand's flesh (a sample every 8 mm), in the hand node's space: moving the node moves it all
+	var bones := ["hand", "f1_1", "f1_2", "f1_3", "f2_1", "f2_2", "f2_3", "f3_1", "f3_2", "f3_3", "f4_1", "f4_2", "f4_3", "f5_1", "f5_2", "f5_3"]
+	var local: PackedVector3Array = Models._flesh_pts(sk, bones, sk.transform, Models._globals(sk), 0.0, 0.008)[0]
+	var hx0 := h.transform
+	# what is inside with the node moved by `off` (root space): [worst depth, [[depth, way out], ...]]
+	var measure := func(off: Vector3) -> Array:
+		var hx := hx0
+		hx.origin += off
+		var pts: PackedVector3Array = hx * local
+		var inside := []
+		var worst := 0.0
+		var amount := 0.0              # (all the points' depths: deeper than the probe reaches reads as its reach)
+		for lv in live:
+			var grid: Dictionary = lv[2]
+			var bb: AABB = (grid["aabb"] as AABB).grow(0.002)
+			var gparts: Array = grid.get("parts", [])
+			var lp: PackedVector3Array = (lv[1] as Transform3D) * pts
+			for q in lp:
+				if not bb.has_point(q) or not Models._inside_parts(gparts, q):
+					continue
+				var pr := Models._probe(grid, q, 0.012)
+				var o := Vector3(pr.x, pr.y, pr.z)
+				if o == Vector3.ZERO:          # (deep inside, nothing in reach: out from the part's middle)
+					o = (q - (grid["aabb"] as AABB).get_center()).normalized()
+				var dep := maxf(-pr.w, Models.TOUCH + 0.0004)
+				if dep <= Models.TOUCH + 0.0003:
+					continue
+				inside.append([dep, ((lv[0] as Transform3D).basis * o).normalized()])
+				worst = maxf(worst, dep)
+				amount += dep
+		return [worst, inside, amount]
+	var cur: Array = measure.call(Vector3.ZERO)
+	var total := Vector3.ZERO
+	# the back of the hand: a hand sunk into what it holds comes out the way its palm faces from
+	var back: Vector3 = -Models._palm_normal(sk, hx0 * sk.transform)
+	for it in 4:
+		var worst: float = cur[0]
+		var inside: Array = cur[1]
+		if inside.is_empty():
+			break
+		var room := most - total.length()
+		if room < 0.0005:
+			break
+		# the ways out to try: the given one; else the depth-weighted mean of the points' own ways
+		# out, the back of the hand, the deepest points' own ways out (fewest left inside, then the
+		# shortest move, first), each tried until one leaves the hand less deep
+		var cands := []
+		if push_dir != Vector3.ZERO:
+			cands.append(push_dir.normalized())
+		else:
+			var sum := Vector3.ZERO
+			for e in inside:
+				sum += (e[1] as Vector3) * float(e[0])
+			if sum.length() > 1e-6:
+				cands.append(sum.normalized())
+			cands.append(back)
+			inside.sort_custom(func(x, y): return x[0] > y[0])
+			for e in inside.slice(0, 4):
+				if not cands.any(func(c): return (c as Vector3).dot(e[1]) > 0.97):
+					cands.append(e[1])
+		var tries := []
+		for dir: Vector3 in cands:
+			var step := 0.0
+			for e in inside:
+				var c: float = dir.dot(e[1])
+				if c > 0.3:
+					step = maxf(step, (float(e[0]) + 0.001) / c)
+			if step <= 0.0:
+				step = worst + 0.001
+			step = minf(step, room)
+			var left := 0.0
+			for e in inside:
+				left = maxf(left, float(e[0]) + 0.001 - step * dir.dot(e[1]))
+			tries.append([maxf(left, 0.0) * 4.0 + step, dir * step])
+		tries.sort_custom(func(x, y): return x[0] < y[0])
+		# each of the likeliest few measured: the one that leaves the least flesh inside wins (a
+		# shorter move on a tie); none better than now (by a fifth, or a shallower worst): stop
+		var best_res: Array = []
+		var best_mv := Vector3.ZERO
+		for tr in tries.slice(0, 4):
+			var res: Array = measure.call(total + (tr[1] as Vector3))
+			if OS.has_environment("GP_CLEARDBG"):
+				print("CLEAR it %d worst %.2f mm n %d try %s -> %.2f mm n %d" % [it, worst * 1000.0, inside.size(), (tr[1] as Vector3) * 1000.0, float(res[0]) * 1000.0, (res[1] as Array).size()])
+			var better: bool = best_res.is_empty() or float(res[2]) < float(best_res[2]) - 0.0005 \
+				or (absf(float(res[2]) - float(best_res[2])) <= 0.0005 and (tr[1] as Vector3).length() < best_mv.length())
+			if better:
+				best_res = res
+				best_mv = tr[1]
+			if (res[1] as Array).is_empty():
+				break
+		if best_res.is_empty() or not ((best_res[1] as Array).is_empty() or float(best_res[0]) < worst - 0.0002 or float(best_res[2]) < float(cur[2]) * 0.8):
+			break
+		total += best_mv
+		cur = best_res
+	h.position = hx0.origin + total
+	return total
+
+
+## The gun body's grid (the root's meshes minus its moving items and `also`), one per set of
+## items left out, kept on the root; `start` only starts its sampling (worker thread).
+func _body_grid(m: Dictionary, also: Array, start: bool = false) -> Dictionary:
+	var root: Node3D = m["root"]
+	var skip := also.duplicate()
+	for k in ["mag", "held", "loader"]:
+		if m.get(k) is Node3D:
+			skip.append(m[k])
+	for rd in m.get("rounds", []):
+		skip.append(rd)
+	var ids := []
+	for x in skip:
+		if not ids.has((x as Node).get_instance_id()):
+			ids.append((x as Node).get_instance_id())
+	ids.sort()
+	var key := "body_grid_" + "_".join(PackedStringArray(ids.map(func(x): return str(x))))
+	if start:
+		Models.part_grid_start(root, skip, key)
+		return {}
+	return Models.part_grid(root, skip, key)
+
+
+## Every hand frame (no reload running): while a long gun is lowered, both forearms hang toward the
+## body about the wrists (their elbows well down); at any other time (the hold, a sprint, a switch,
+## the recoil) a forearm whose elbow would rise above its wrist is swung just far enough down that
+## it doesn't (HANG_Y), within the wrist's limits; a hold already below that is exactly itself.
+const HANG_Y := -0.04
+var _hang_k := 0.0
+func _hold_hang(m: Dictionary, delta: float) -> void:
+	var want := 0.0
+	if switching <= 0.0 and (lowered or (player != null and (player.mounted != null or player.in_minigame or player.in_menu))):
+		want = 1.0
+	_hang_k = move_toward(_hang_k, want, delta * 4.0)
+	# (a handgun's forearms only ever take the least turn: the shooting hand's heel sits on the
+	# magazine's base and a shoulder stock's rods run back past that wrist)
+	var hg: bool = (m["root"] as Node3D).get_meta("pistol", false)
+	for side in ["l", "r"]:
+		var h := _hnode(m, side)
+		if h == null or _skel(h) == null:
+			continue
+		h.transform = _hrest(m, side)
+		_hang(h, PI, true, 0.0 if hg else _hang_k)
 
 
 func _slam(m: Dictionary, kick: Vector3) -> void:
@@ -2648,12 +3425,37 @@ func _rsnd_at(ev: String, t: float, t_hit: float, hit_at: float, vol: float = -3
 # The rig's toolkit (all on r):
 #   r._kf(t, [[t0, Vector3], ...]) / r._kf1(t, [[t0, float], ...])  smooth keyframed curves
 #   r._once(key, cond) -> bool       true the first frame cond holds (per reload)
-#   r._hand(m, pos, rot, side)       a hand's fist to pos (gun root space) turned by rot
-#                                    (euler, from its hold); side "l" (default) or "r";
-#                                    the forearm is kept hanging toward the body
+#   r._hand(m, pos, rot, side, keep_palm)  a hand's node to pos (gun root space) turned by rot
+#                                    (euler, from its rest); side "l" (default) or "r"; the
+#                                    forearm kept hanging toward the body, turned about the WRIST
+#                                    within its limits (the palm stays put); exactly the hold at rest
+#   r._wrist(m, side, w)             the wrist relaxed from the hold's bend toward straight (0..1):
+#                                    ramp 0 -> 1 leaving the gun, 1 -> 0 coming back (before _hand)
 #   r._hand_open(m["lh"], w)         the support hand's fingers loosened (0 hold .. 1 open)
 #   r._drop_forearm(m)               the shooting hand stays on the grip, its forearm swung down
 #                                    about the wrist (for a gun turned in or rolled: every frame)
+#   r._hang(hand_node, most, keep_palm, k)   that forearm rule on any hand node as it stands
+#   Placing a hand by its PALM (either hand; the wrist's bend can't throw it off):
+#   r.hand_pose(m, side, at, grip, palm_n, arm_cam, fingers, w) -> pose   grip point `grip`
+#                                    ("palm", "heel", "knuckle", "hook", "pinch", "thumb", "index",
+#                                    "mid", "ring", "little", "wrist") on `at` (root space), the palm's
+#                                    skin facing palm_n (root), the forearm toward arm_cam (camera,
+#                                    wrist -> elbow), fingers [open, thumb, index, middle, ring,
+#                                    little, thumb spread], wrist relax w (1 straight)
+#   r.hand_rest(m, side) / r.hand_on(m, side, item_xf, "mag")   the hold / a baked second hold
+#   r.hand_mix(a, b, w) / r.hand_path(s, [[s0, pose], ...])     blends (eased between keys)
+#   r.hand_with_aim(pose, digit, at, pad, w) -> pose   a digit's pad on a point (root space): a
+#                                    catch, a latch, a charging handle (blends in and out with the pose)
+#   r.hand_apply(m, pose, hang, clear_parts, push_dir)         put the hand there (fingers, wrist,
+#                                    node), hang the forearm, bend the aimed digits, optionally _clear_hand
+#   r.hand_aim(m, side, digit, at, w, pad)   aim one digit of a hand as it is placed now
+#   r.hand_frame(m, side, fingers)   the palm's normal/axis and grip points (hand-bone space)
+#   r._clear_hand(m, side, parts, push_dir, most) -> push    the backstop: any flesh inside the
+#                                    named parts ("mag", "held", "body", a builder's node...) pushes
+#                                    the hand out (part surface grids, sampled once, cached)
+#   static func clear_parts() -> Array   (optional, in the reload script) the parts its
+#                                    _clear_hand calls name: their grids are sampled on worker
+#                                    threads as the gun is built, so the reload never waits on one
 #   Models.digit(m[hand].get_meta("hand_skel"), f, curl, w)   one digit's work (1 thumb .. 5)
 #   r._slam(m, kick)                 the seat: a rotational kick, shows the fresh mag and
 #                                    credits the rounds (a reload cut off after it keeps them)

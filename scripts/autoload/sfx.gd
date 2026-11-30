@@ -80,7 +80,7 @@ func _ready() -> void:
 			var fst = load("res://audio/flamer/" + f)
 			if fst == null:
 				continue
-			if f.get_basename() == "flamer_loop" and fst is AudioStreamOggVorbis:
+			if (f.get_basename() == "flamer_loop" or f.get_basename() == "flamer_ghosts") and fst is AudioStreamOggVorbis:     # (flamer_ghosts: the ghost layer's own loop)
 				(fst as AudioStreamOggVorbis).loop = true
 			sounds[f.get_basename()] = fst
 	sounds["gl"] = _thunk()
@@ -156,6 +156,22 @@ func _ready() -> void:
 				_mine[nm] = mst
 	if _mine.has("wind_loop") and _mine["wind_loop"] is AudioStreamOggVorbis:
 		(_mine["wind_loop"] as AudioStreamOggVorbis).loop = true
+	# --- slaughter: the slaughterhouse (audio/slaughterhouse_el.py): the bed, the pigs, chains, drips, machines,
+	# ice, the swarm, carcass flies and lamp buzz loops; its footsteps go into sounds as "sl_step_tile_<i>" / "sl_step_grate_<i>"
+	if DirAccess.dir_exists_absolute("res://audio/slaughter"):
+		for f in ResourceLoader.list_directory("res://audio/slaughter"):
+			var snm := f.get_basename()
+			if _is_snd(f) and not _slaughter.has(snm):
+				var sst := _snd("slaughter", snm)
+				if sst:
+					if snm.ends_with("_loop") and sst is AudioStreamOggVorbis:
+						(sst as AudioStreamOggVorbis).loop = true
+					_slaughter[snm] = sst
+					if snm.begins_with("step_"):
+						sounds["sl_" + snm] = sst
+		if _slaughter.has("lamp_buzz_loop"):
+			sounds["sl_lamp_buzz"] = _slaughter["lamp_buzz_loop"]     # the map's failing pen lamps (_loop_sound)
+	# --- /slaughter
 	# the foundry: furnace hum and crucibles loop, steam bursts are one-shots
 	for nm in ["blast_hum", "crucible", "steam_0", "steam_1", "steam_2"]:
 		var st := _snd("factory", nm)
@@ -220,6 +236,8 @@ func _capped(bank: Dictionary, sname: String) -> bool:
 
 
 func play(sname: String, vol_db: float = 0.0, pitch_var: float = 0.05) -> void:
+	if sname == "step" and amb_kind == "slaughterhouse":      # --- slaughter: wet tile or steel grating underfoot
+		sname = _sl_step()
 	var capped := sounds.has(sname) and _capped(_plays_2d, sname)
 	if _snd_log:
 		print("SND %.2f %s%s" % [Time.get_ticks_msec() / 1000.0, sname, (" (capped)" if capped else "") if sounds.has(sname) else " (MISSING)"])
@@ -233,7 +251,7 @@ func play(sname: String, vol_db: float = 0.0, pitch_var: float = 0.05) -> void:
 	add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)
-	if ECHOES.has(sname) and amb_kind == "mine":
+	if ECHOES.has(sname) and amb_kind in CAVE_MAPS:
 		var cam := get_viewport().get_camera_3d() if Game.world == null else Game.world.get_viewport().get_camera_3d()
 		if cam:
 			echo(sname, cam.global_position, vol_db)
@@ -261,6 +279,8 @@ var _wind_stream_default: AudioStream
 var _forest := {}
 var _mine := {}
 var _mine_t := {}     # sound group -> seconds to its next one
+var _slaughter := {}  # --- slaughter: res://audio/slaughter/* by name
+var _slaughter_t := {}   # sound group -> seconds to its next one
 var _factory: AudioStreamPlayer
 var _furnace_db := -11.0
 
@@ -313,6 +333,11 @@ func _timed_process(delta: float) -> void:
 	if amb_kind == "mine":
 		_mine_tick(delta)
 		_cave_tick(delta)
+		return
+	if amb_kind == "slaughterhouse":      # --- slaughter
+		_slaughter_tick(delta)
+		_cave_tick(delta)
+		_fly_tick(delta)
 		return
 	if _furnace:
 		# the furnace breathes: a very slow swell in level
@@ -431,7 +456,9 @@ func _play_stream(st: AudioStream, vol: float) -> void:
 
 
 ## A one-shot placed in 3D somewhere around the listener.
-func _play_around(nm: String, rmin: float, rmax: float, hmin: float, hmax: float, vol: float, bank: Dictionary = _forest, unit: float = 12.0) -> void:
+## anchors (the slaughterhouse): places the sound may come from; one of the nearest three within rmin..rmax
+## of the listener is used (plus a 0-4 m offset), else a random direction as before.
+func _play_around(nm: String, rmin: float, rmax: float, hmin: float, hmax: float, vol: float, bank: Dictionary = _forest, unit: float = 12.0, anchors: Array = []) -> void:
 	if not bank.has(nm) or not is_instance_valid(Game.world) or not Game.world.is_inside_tree():
 		return
 	var cam := Game.world.get_viewport().get_camera_3d()
@@ -441,14 +468,18 @@ func _play_around(nm: String, rmin: float, rmax: float, hmin: float, hmax: float
 	p.stream = bank[nm]
 	p.bus = "SFX"
 	p.unit_size = unit
-	if bank == _mine:
-		p.area_mask = 0          # the mine's sounds have the cave baked in already
+	if bank == _mine or is_same(bank, _slaughter):
+		p.area_mask = 0          # the mine's (and the slaughterhouse's) sounds have their space baked in already
 	p.max_distance = 90.0
 	p.volume_db = vol
 	p.pitch_scale = randf_range(0.93, 1.07)
 	Game.world.add_child(p)
 	var a := randf() * TAU
 	p.global_position = cam.global_position + Vector3(cos(a), 0, sin(a)) * randf_range(rmin, rmax) + Vector3.UP * randf_range(hmin, hmax)
+	var at = _anchor_near(anchors, cam.global_position, rmin, rmax)     # --- slaughter
+	if at != null:
+		var o := randf() * TAU
+		p.global_position = (at as Vector3) + Vector3(cos(o), 0, sin(o)) * randf_range(0.0, 4.0)
 	p.play()
 	p.finished.connect(p.queue_free)
 
@@ -457,8 +488,10 @@ func _play_around(nm: String, rmin: float, rmax: float, hmin: float, hmax: float
 ## the forest's wind and creaking trees, the foundry's rhythmic hall.
 func set_ambience(kind: String) -> void:
 	amb_kind = kind
-	if kind != "mine":
+	if kind not in CAVE_MAPS:
 		cave_map = null
+	if kind != "slaughterhouse":      # --- slaughter: the fly emitters belong to that map alone
+		set_fly_spots([])
 	_spu_preset(kind)
 	_amb_t = randf_range(4.0, 9.0)
 	if _wind_stream_default == null:
@@ -468,12 +501,14 @@ func set_ambience(kind: String) -> void:
 		want = _forest.get("forest_wind", _wind_stream_default)
 	elif kind == "mine":
 		want = _mine.get("wind_loop", _wind_stream_default)
+	elif kind == "slaughterhouse":
+		want = _slaughter.get("bed_loop", _wind_stream_default)
 	if _ambient.stream != want:
 		_ambient.stream = want
 		_ambient.play()
 	if _furnace:
-		if kind == "forest" or kind == "mine":
-			_furnace.stop()          # no drones in the forest at all
+		if kind == "forest" or kind == "mine" or kind == "slaughterhouse":
+			_furnace.stop()          # no drones in the forest at all (the slaughterhouse has its own bed)
 		elif not _furnace.playing:
 			_furnace.play()
 	match kind:
@@ -489,6 +524,12 @@ func set_ambience(kind: String) -> void:
 			_ambient.volume_db = -5.0
 			_furnace_db = -80.0
 			_mine_t.clear()
+			if _factory:
+				_factory.stop()
+		"slaughterhouse":            # --- slaughter: 3 dB under the mine's wind
+			_ambient.volume_db = -8.0
+			_furnace_db = -80.0
+			_slaughter_t.clear()
 			if _factory:
 				_factory.stop()
 		"foundry":
@@ -536,7 +577,7 @@ func play3d_pitched(sname: String, pos: Vector3, vol_db: float, pitch: float, pi
 	_voices += 1
 	p.finished.connect(p.queue_free)
 	p.tree_exiting.connect(func() -> void: _voices -= 1)
-	if ECHOES.has(sname) and amb_kind == "mine":
+	if ECHOES.has(sname) and amb_kind in CAVE_MAPS:
 		echo(sname, pos, vol_db)
 	return p
 
@@ -563,14 +604,25 @@ const CAVE_ZONES := {
 	"tunnel": [0.5, 0.66, 0.22, 18.0],
 	"end": [0.3, 0.45, 0.3, 9.0],
 }
-var cave_map = null            # the mine (it answers zone_at(position)); null elsewhere
+var cave_map = null            # the mine or the slaughterhouse (it answers zone_at(position)); null elsewhere
+# --- slaughter: maps whose listener reverb follows the room (Cave bus) and whose loud sounds echo
+const CAVE_MAPS := ["mine", "slaughterhouse"]
+const SLAUGHTER_ZONES := {
+	# zone: [room size, damping, wet (the listener reverb), predelay ms]
+	"big": [0.86, 0.30, 0.34, 50.0],         # the holding pens hall and the kill floor (sheet metal, 9-10 m)
+	"pit": [0.95, 0.22, 0.40, 80.0],         # the corpse pit: 20 m deep of concrete and steel
+	"room": [0.60, 0.32, 0.26, 20.0],        # the bay, the scald room, the offal room (tiled)
+	"small": [0.34, 0.28, 0.24, 8.0],        # plant, stun pen, changing room, office: hard and close
+	"corridor": [0.52, 0.45, 0.25, 15.0],    # the tiled spine and the passages
+	"freezer": [0.0, 1.0, 0.035, 2.0],       # insulated and full of meat: nearly dead (Godot's reverb floor: room 0)
+}
 var _cave_fx: AudioEffectReverb
 var _echo_cd := 0.0
 var _no_echo := OS.has_environment("GP_NOECHO")
 
 
 func fx_bus() -> String:
-	return "Cave" if amb_kind == "mine" else "Spu"
+	return "Cave" if amb_kind in CAVE_MAPS else "Spu"
 
 
 # The SPU2's hardware reverb: on a PS2 nearly every game ran its effects
@@ -599,7 +651,11 @@ func _spu_preset(kind: String) -> void:
 func _cave_buses() -> void:
 	# [bus, room, damping, predelay, predelay feedback, dry]
 	for b in [["Spu", 0.5, 0.55, 28.0, 0.15, 1.0], ["Cave", 0.5, 0.66, 18.0, 0.25, 1.0], ["CaveBig", 0.9, 0.35, 60.0, 0.35, 0.0],
-			["CaveTunnel", 0.55, 0.7, 25.0, 0.3, 0.0], ["CaveEnd", 0.25, 0.4, 12.0, 0.55, 0.0]]:
+			["CaveTunnel", 0.55, 0.7, 25.0, 0.3, 0.0], ["CaveEnd", 0.25, 0.4, 12.0, 0.55, 0.0],
+			# --- slaughter: the slaughterhouse's room zones (Area3D reverb buses, scripts/maps/slaughterhouse.gd)
+			["AbBig", 0.90, 0.28, 55.0, 0.35, 0.0], ["AbPit", 0.97, 0.22, 85.0, 0.45, 0.0],
+			["AbRoom", 0.62, 0.30, 22.0, 0.30, 0.0], ["AbSmall", 0.34, 0.25, 8.0, 0.50, 0.0],
+			["AbCorridor", 0.55, 0.45, 16.0, 0.50, 0.0], ["AbFreezer", 0.0, 1.0, 2.0, 0.0, 0.0]]:
 		if AudioServer.get_bus_index(b[0]) != -1:
 			continue
 		AudioServer.add_bus()
@@ -661,7 +717,12 @@ func _cave_tick(delta: float) -> void:
 	var cam := Game.world.get_viewport().get_camera_3d()
 	if cam == null:
 		return
-	var z: Array = CAVE_ZONES[cave_map.zone_at(cam.global_position)]
+	var zt: Dictionary = SLAUGHTER_ZONES if amb_kind == "slaughterhouse" else CAVE_ZONES
+	var zk: String = cave_map.zone_at(cam.global_position)
+	var z: Array = zt.get(zk, zt.values()[0])
+	if _amb_log and zk != _cave_zone_log:      # (GP_AMB: the listener's room, and the reverb it eases to)
+		_cave_zone_log = zk
+		print("CAVE t=%.0f zone %s -> room %.2f damp %.2f wet %.2f predelay %.0f ms (bus %s)" % [Time.get_ticks_msec() / 1000.0, zk, z[0], z[1], z[2], z[3], fx_bus()])
 	var k := 1.0 - exp(-delta * 2.0)
 	_cave_fx.room_size = lerpf(_cave_fx.room_size, z[0], k)
 	_cave_fx.damping = lerpf(_cave_fx.damping, z[1], k)
@@ -673,6 +734,8 @@ func _cave_tick(delta: float) -> void:
 func echo(sname: String, origin: Vector3, vol_db: float) -> void:
 	if _echo_cd > 0.0 or _no_echo or Game.world == null or not Game.world.is_inside_tree() or not sounds.has(sname):
 		return
+	if amb_kind == "slaughterhouse" and cave_map != null and cave_map.zone_at(origin) == "freezer":
+		return       # --- slaughter: insulated and full of meat: no echo in the freezer
 	var cam := Game.world.get_viewport().get_camera_3d()
 	if cam == null:
 		return
@@ -734,6 +797,182 @@ func _echo_at(sname: String, at: Vector3, vol: float, delay: float, dist: float)
 	_voices += 1
 	p.finished.connect(p.queue_free)
 	p.tree_exiting.connect(func() -> void: _voices -= 1)
+
+
+# ------------------------------------------------------------ the slaughterhouse   (--- slaughter)
+# The dead plant hums; somewhere a pig squeals that should not be alive, one grunts in the pens, a
+# trolley jolts along a rail, a hook creaks under a carcass, blood drips, a machine lurches, and in the
+# freezer the ice ticks. Most come from the map's anchors (cave_map.amb_spots). Flies are positional
+# loops on the map's fly spots (set_fly_spots): only near whole carcasses, a swarm over the pit.
+
+const SLAUGHTER_GROUPS := {
+	# group: [count, min gap, max gap, rmin, rmax, hmin, hmax, vol min, vol max, unit]
+	"squeal_far": [6, 25.0, 60.0, 25.0, 60.0, 0.0, 5.0, -6.0, 0.0, 20.0],
+	"squeal_near": [3, 80.0, 180.0, 8.0, 16.0, 0.5, 2.0, -6.0, -1.0, 10.0],
+	"grunt": [4, 18.0, 45.0, 8.0, 25.0, 0.3, 1.2, -10.0, -4.0, 8.0],
+	"chain": [4, 12.0, 30.0, 6.0, 25.0, 2.0, 4.0, -10.0, -3.0, 10.0],
+	"creak": [4, 8.0, 20.0, 3.0, 14.0, 1.5, 3.5, -10.0, -4.0, 8.0],
+	"drip": [4, 3.0, 8.0, 3.0, 12.0, 0.5, 3.0, -12.0, -5.0, 5.0],
+	"machine": [3, 30.0, 70.0, 20.0, 50.0, 0.0, 4.0, -4.0, 1.0, 18.0],
+	"ice": [3, 5.0, 14.0, 2.0, 8.0, 0.5, 3.0, -12.0, -6.0, 5.0],     # only while the listener is in the freezer
+}
+# the map's anchor list each group plays from (amb_spots); "only": no anchor in range -> no sound
+const SLAUGHTER_ANCHORS := {"squeal_far": "squeal", "grunt": "grunt", "machine": "machine", "chain": "chain",
+	"drip": "drip", "creak": "chain"}
+const SLAUGHTER_ONLY_ANCHORED := ["creak"]      # a hook creaks only near a rail
+const FLY_VOICES := 6
+const FLY_FADE := 0.4
+var _fly_spots: Array = []
+var _fly_pool: Array = []      # Dictionaries: p (AudioStreamPlayer3D), spot (index or -1), gain, target
+var _fly_t := 0.0
+var _fly_log_t := 0.0
+var _amb_log := OS.has_environment("GP_AMB")
+var _cave_zone_log := ""
+
+
+func _slaughter_tick(delta: float) -> void:
+	if cave_map == null or not is_instance_valid(Game.world) or not Game.world.is_inside_tree():
+		return
+	var cam := Game.world.get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var zone: String = cave_map.zone_at(cam.global_position)
+	for g in SLAUGHTER_GROUPS:
+		var c: Array = SLAUGHTER_GROUPS[g]
+		_slaughter_t[g] = float(_slaughter_t.get(g, randf_range(c[1], c[2]))) - delta
+		if _slaughter_t[g] > 0.0:
+			continue
+		_slaughter_t[g] = randf_range(c[1], c[2])
+		if g == "ice" and zone != "freezer":
+			continue
+		var anchors: Array = []
+		if SLAUGHTER_ANCHORS.has(g) and "amb_spots" in cave_map:
+			anchors = cave_map.amb_spots.get(SLAUGHTER_ANCHORS[g], [])
+		if g in SLAUGHTER_ONLY_ANCHORED and _anchor_near(anchors, cam.global_position, c[3], c[4]) == null:
+			continue
+		var nm := "%s_%d" % [g, randi() % int(c[0])]
+		_play_around(nm, c[3], c[4], c[5], c[6], randf_range(c[7], c[8]), _slaughter, c[9], anchors)
+		if _amb_log:
+			print("AMB t=%.0f %s (listener in %s)" % [Time.get_ticks_msec() / 1000.0, nm, zone])
+
+
+## One of the nearest three anchors (Vector3s) within rmin..rmax of `lis`, or null.
+func _anchor_near(anchors: Array, lis: Vector3, rmin: float, rmax: float):
+	if anchors.is_empty():
+		return null
+	var c: Array = []
+	for a in anchors:
+		var d := lis.distance_to(a)
+		if d >= rmin and d <= rmax:
+			c.append([d, a])
+	if c.is_empty():
+		return null
+	c.sort_custom(func(x, y): return x[0] < y[0])
+	return c[randi() % mini(3, c.size())][1]
+
+
+## The player's footstep on this map: steel grating on the pit walkways, wet tile everywhere else.
+func _sl_step() -> String:
+	if cave_map == null or not is_instance_valid(Game.world) or not Game.world.is_inside_tree():
+		return "step"
+	var cam := Game.world.get_viewport().get_camera_3d()
+	if cam == null:
+		return "step"
+	var kind := "grate" if cave_map.surface_at(cam.global_position) == "grate" else "tile"
+	var nm := "sl_step_%s_%d" % [kind, randi() % 4]
+	return nm if sounds.has(nm) else "step"
+
+
+## The map's fly emitters: [{"pos": Vector3, "vol": dB, "big": bool}, ...]. FLY_VOICES looping 3D voices
+## go to the nearest spots in range (12 m; 26 m for a "big" swarm), fading in and out over FLY_FADE s.
+func set_fly_spots(spots: Array) -> void:
+	for v in _fly_pool:
+		if is_instance_valid(v.p):
+			v.p.queue_free()
+	_fly_pool.clear()
+	_fly_spots = spots.duplicate()
+	_fly_t = 0.0
+
+
+func _fly_tick(delta: float) -> void:
+	if _fly_spots.is_empty() or not is_instance_valid(Game.world) or not Game.world.is_inside_tree():
+		return
+	var cam := Game.world.get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	if _fly_pool.is_empty() or not is_instance_valid(_fly_pool[0].p) or not (_fly_pool[0].p as Node).is_inside_tree():
+		for v in _fly_pool:
+			if is_instance_valid(v.p):
+				v.p.queue_free()
+		_fly_pool.clear()
+		for i in FLY_VOICES:
+			var p := AudioStreamPlayer3D.new()
+			p.bus = fx_bus()                     # area_mask stays 1: the room's zone reverb applies
+			p.attenuation_filter_cutoff_hz = 3000.0
+			p.max_db = 0.0
+			Game.world.add_child(p)
+			_fly_pool.append({"p": p, "spot": -1, "gain": 0.0, "target": 0.0})
+	var lis := cam.global_position
+	_fly_t -= delta
+	if _fly_t <= 0.0:
+		_fly_t = 0.2
+		var cands: Array = []
+		for i in _fly_spots.size():
+			var s: Dictionary = _fly_spots[i]
+			var d := lis.distance_to(s.pos)
+			if d < (26.0 if s.get("big", false) else 12.0):
+				cands.append([d, i])
+		cands.sort_custom(func(x, y): return x[0] < y[0])
+		var want := {}
+		for k in mini(cands.size(), FLY_VOICES):
+			want[cands[k][1]] = true
+		for v in _fly_pool:
+			if v.spot < 0:
+				continue
+			if want.has(v.spot):
+				want.erase(v.spot)
+				v.target = 1.0
+			else:
+				v.target = 0.0
+		for si in want:
+			for v in _fly_pool:
+				if v.spot == -1:
+					var s: Dictionary = _fly_spots[si]
+					var big: bool = s.get("big", false)
+					# the pit's swarm, or the carcass flies (flies_loop: this map's own voice, audio/slaughterhouse_el.py)
+					var st: AudioStream = _slaughter.get("flies_swarm_loop", sounds.get("flies")) if big else _slaughter.get("flies_loop", sounds.get("flies"))
+					if st == null:
+						break
+					var p: AudioStreamPlayer3D = v.p
+					p.stream = st
+					p.unit_size = 5.0 if big else 3.0      # a carcass's flies carry across an aisle (3-5 m)
+					p.max_distance = 26.0 if big else 12.0
+					p.global_position = s.pos
+					p.volume_db = -80.0
+					p.pitch_scale = randf_range(0.95, 1.05)
+					p.play(randf() * maxf(st.get_length() - 0.5, 0.0))
+					v.spot = si
+					v.gain = 0.0
+					v.target = 1.0
+					break
+		if _amb_log:
+			_fly_log_t -= 0.2
+			if _fly_log_t <= 0.0:
+				_fly_log_t = 2.0
+				var act: Array = []
+				for v in _fly_pool:
+					if v.spot >= 0:
+						act.append("%d@%.1fm%s" % [v.spot, lis.distance_to(_fly_spots[v.spot].pos), "(swarm)" if _fly_spots[v.spot].get("big", false) else ""])
+				print("FLY t=%.0f active %s" % [Time.get_ticks_msec() / 1000.0, ", ".join(act) if not act.is_empty() else "none"])
+	for v in _fly_pool:
+		if v.spot < 0:
+			continue
+		v.gain = move_toward(v.gain, v.target, delta / FLY_FADE)
+		if v.gain <= 0.0 and v.target <= 0.0:
+			(v.p as AudioStreamPlayer3D).stop()
+			v.spot = -1
+			continue
+		(v.p as AudioStreamPlayer3D).volume_db = float(_fly_spots[v.spot].get("vol", -4.0)) + linear_to_db(maxf(v.gain, 0.0001))
 
 
 # ------------------------------------------------------------ synthesis

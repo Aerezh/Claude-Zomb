@@ -40,10 +40,13 @@
 ##              pushes the safety to SAFE (the tick at 0.10), then lies straight along the housing
 ##   0.04-0.40  the left hand lets go of the rear grip, opens and drops to the carrier at the left hip
 ##              (out of view); meanwhile the launcher comes off the shoulder and swings into the
-##              loading pose by 0.48: muzzle up ~26 deg and round to the left (~75 deg), the rear down
-##              by the right hip, the muzzle's top (the notch) toward the eyes, held one-handed (sags)
+##              loading pose by 0.48: the rear down under the right arm, the muzzle forward-left and up
+##              in front of the chest (up 29 deg, turned in 49), the muzzle's top (the notch) toward
+##              the eyes, held one-handed (sags); the muzzle and the front of the tube stay in view
+##              while the round goes in (turned in further, the launcher dropped out of the view)
 ##   0.46       the round pulled from the carrier ("grab")
-##   0.46-0.96  carried up from below-left, booster down, beside the tube (left of it, parallel)
+##   0.46-0.96  carried up from below-left, booster first, the fist closed round the motor body
+##              (the forearm square to the round), out to the left of the tube
 ##   0.96-1.10  across into line ahead of the muzzle; the booster's tail drops into the bore ("insert":
 ##              its knock on the rim at 1.10, then the long scrape down the tube)
 ##   1.10-1.66  the round slid ~55 cm down the bore, the left arm pushing it home; the launcher braced
@@ -51,14 +54,19 @@
 ##   1.66-1.82  the stud meets the muzzle face 2.8 cm short: the hand turns the round ~30 deg, hunting,
 ##              until the stud drops into the notch ("clock", its click at 1.82)
 ##   1.82-1.90  the last push home ("seat", the kick)
-##   1.95-2.14  the hand forward along the warhead to the nose; the fingers close round the fuze cap
-##   2.14-2.23  the cap pulled off forward ("cap" pop at 2.23); 2.32 it is flicked away to the left
+##   1.93-2.13  the hand off the motor and along the round to the nose in one sweep (out from its
+##              axis, clear of the warhead); 2.13-2.20 the thumb and index pads close on the fuze cap
+##   2.20-2.27  the cap pulled off forward ("cap" pop at 2.27); 2.34 it is flicked away to the left
 ##              (debris; it lands ~0.45 s later, "capland")
-##   2.32-2.95  the launcher swings back onto the right shoulder (with a small settle at 2.95); the
-##              left hand goes down past the tube and closes on the rear grip again by 2.95
-##   2.50-2.94  the right thumb draws the hammer down and back past the sear; it catches at 2.74
-##              ("cock", a jolt), the thumb back round the grip: COMMIT, the round is credited
-##   3.08-3.42  the right index pushes the safety to FIRE (the tick at 3.16), then onto the trigger
+##   2.34-2.95  the launcher swings back onto the right shoulder (with a small settle at 2.95); the
+##              left hand goes down under the tube and comes up onto the rear grip from below and to
+##              the left (under the right forearm), its fingers eased open, closing on it by 2.95
+##   2.50-2.86  the right thumb lifts off the grip, swings up behind the housing (never through it) and
+##              presses the spur down and back past the sear from above and behind, the hand riding
+##              8 mm up the grip; it catches at 2.74 ("cock", a jolt), the thumb back down under the
+##              cocked hammer to its hold: COMMIT, the round is credited
+##   3.08-3.50  the right index pushes the safety to FIRE (the tick at 3.16) and stays straight along
+##              the housing, off the trigger, to the end (the hold puts it on the trigger)
 ## Interrupted (a weapon switch) before 2.74 nothing is credited and the round goes back in the carrier
 ## (its cap still on); after it the round stays loaded (armed, hammer cocked: reset() shows it).
 ## Moving parts (scripts/guns/rpg.gd): "mag" (the PG-7V; position along the bore, turned about its
@@ -75,9 +83,28 @@ const VM := 0.72                  # the rig's viewmodel scale (the sway node)
 const INS := 0.58                 # m of the booster that goes into the tube
 const SHORT := 0.028              # m still out when the stud meets the muzzle face (before the clocking)
 const TWIST := 0.55               # rad the round sits off the notch as it goes in
-const HOLD_Z := -0.108            # grenade-local z of the left hand's grip (the warhead's base)
-const HOLD_R := 0.034             # the warhead's radius there (m)
+const HOLD_Z := -0.062            # grenade-local z of the left hand's grip (the rocket motor's body)
+const HOLD_R := 0.027             # the motor body's radius there (m) + the skin's clearance
 const CAP_Z := -0.335             # grenade-local z of the fuze cap (where the fingers pinch it)
+const GRIP_RAKE := -0.16         # the trigger grip's rake (the builder's)
+const CLEAR := ["body", "mag", "nose_cap", "hammer"]   # what the hands are kept out of
+const DROP := 0.08                # rad at most the right forearm hangs toward the body while the launcher is down (clear of the rear grip)
+const COCK_UP := 0.008            # m the right hand rides up its grip to cock the hammer
+const SPUR_L := Vector3(0.0, 0.008, 0.024)     # the spur's top rear (hammer space), where the thumb's pad presses it down and back
+const RH_THUMB := Vector3(-0.020, -0.072, -0.002)   # the thumb's pad on the hold (the builder's rh_thumb)
+const THUMB_OFF := Vector3(-0.012, 0.0, 0.004)  # the pad first eased off the grip's left side
+const THUMB_VIA_OUT := Vector3(0.05, -0.05, 0.06)   # ... and on its way back down, under the cocked hammer
+const THUMB_VIA := Vector3(0.045, -0.03, 0.07)  # the pad on its way up behind the housing, clear of it
+const SIDE_A := 3.75             # rad: where round the round's axis the left palm sits (below and to its left)
+const LH_RAKE := -0.1             # the rear grip's rake (the builder's)
+const GRIP_C := Vector3(0.0, -0.03, 0.111)   # a point on the rear grip's axis (root)
+const ROUND_OUT := 0.011          # m the round's motor body is thicker than the rear grip (each side)
+const F_ROUND := [0.25, 0.3, 0.25, 0.0, 0.0, 0.0, 0.0]      # the rear-grip fist eased open round the thicker motor body
+const F_CAP := [0.4, 0.3, 0.7, 0.9, 1.0, 1.0, 0.0]         # the thumb and index pads pinching the cap, the rest tucked
+const F_CAP_OPEN := [0.75, -0.2, -0.1, 0.3, 0.4, 0.5, 0.0]    # ... opened round it
+const F_LOOSE := [0.0, -0.1, -0.2, -0.2, -0.2, -0.2, 0.0]    # the fist eased open on the rear grip (each finger straightened a little)
+const RET_NEAR := Vector3(-0.05, -0.06, 0.0)       # the left hand's way back onto the rear grip: below and left of it
+const RET_ON := Vector3(-0.015, -0.025, 0.0)        # ... just under it, the fingers still open
 
 # beats (s)
 const S_SAFE := 0.1               # right index: safety pushed to SAFE (the tick)
@@ -86,23 +113,23 @@ const S_IN := 1.1                 # the booster's tail drops into the muzzle
 const S_TURN := 1.66              # the stud meets the muzzle face: the round is clocked round
 const S_STUD := 1.82              # the stud drops into the notch
 const S_SEAT := 1.9               # pushed home: COMMIT
-const S_PINCH := 2.14             # the fingers on the nose cap
-const S_POP := 2.23               # the cap comes off the fuze
-const S_FLICK := 2.32             # the cap let go
+const S_REACH := 2.13             # the hand at the nose cap
+const S_PINCH := 2.2              # the fingers on the nose cap
+const S_POP := 2.27               # the cap comes off the fuze
+const S_FLICK := 2.34             # the cap let go
 const S_COCK := 2.74              # the hammer catches on the sear
 const S_FIRE := 3.16              # safety pushed to FIRE
 
 # the loading pose (camera-space offsets from the gun's place; euler YXZ: +x muzzle up, +y muzzle
 # left, +z rolled left side down): off the shoulder, the muzzle up and in front of the chest, the
 # rear down by the right hip, the muzzle's top (its notch) toward the eyes
-static var LOAD_P := Vector3(-0.2, 0.05, 0.04)
-static var LOAD_R := Vector3(0.45, 1.3, 0.15)
+static var LOAD_P := Vector3(-0.15, -0.03, 0.07)
+static var LOAD_R := Vector3(0.5, 0.85, 0.25)      # (muzzle up 29 deg, turned in 49, rolled 14)
 # where the left hand finds the round (camera space: the carrier at the left hip, out of view)
 const POUCH_CAM := Vector3(-0.36, -0.66, 0.06)
-# the left forearm (camera space, from the fist toward the elbow) holding the round, and pinching the cap
-static var ARM_G := Vector3(-0.55, -0.6, 0.55)     # (reaching out: the elbow off the left edge)
-static var ARM_P := Vector3(-0.4, -0.75, 0.5)      # (pushed home: the elbow down out of view)
-static var ARM_C := Vector3(-0.6, -0.55, 0.5)
+# the round's way up from it to the muzzle (camera space): low on the left, then out to the left of the tube
+const CARRY_1 := Vector3(-0.5, -0.52, -0.12)
+const CARRY_2 := Vector3(-0.62, -0.36, -0.3)
 
 
 static func length(r, d: Dictionary, empty: bool) -> float:
@@ -173,123 +200,54 @@ static func _world_mat(r, mat: Material) -> Material:
 	return mat
 
 
-# ---- the hands: each posed by where its palm faces (gun root space) and where its forearm runs
-# (camera space, so it always comes up from below the view), a point of it put on a spot
-# (the same scheme as scripts/reloads/revolver.gd)
+# ---- the hands: placed by their palms with the rig's r.hand_pose / hand_apply (the palm's facing
+# in root space, the forearm in camera space, a grip point on a spot; the wrist relaxed away from the grips)
 
-static func _frame_of(h: Node3D) -> Dictionary:
-	if h.has_meta("rpg_frame"):
-		return h.get_meta("rpg_frame")
-	var out := {"el": Vector3(0, -0.3, 1).normalized(), "n": Vector3(1, 0, 0), "palm": Vector3.ZERO, "thumb": Vector3.ZERO,
-		"index": Vector3.ZERO, "mid": Vector3.ZERO, "heel": Vector3.ZERO, "pinch": Vector3.ZERO}
-	if h.has_meta("elbow"):
-		out["el"] = (h.get_meta("elbow") as Vector3).normalized()
-	if h.has_meta("hand_skel"):
-		var sk: Skeleton3D = h.get_meta("hand_skel")
-		Models.hand_open(sk, 0.0)
-		var wr: Vector3 = _bone(sk, "hand")
-		var k2: Vector3 = _bone(sk, "f2_1")
-		var k3: Vector3 = _bone(sk, "f3_1")
-		var k5: Vector3 = _bone(sk, "f5_1")
-		var t3: Vector3 = _tip(sk, 3)
-		var f := (k3 - wr).normalized()
-		var nn := f.cross(k5 - k2).normalized()
-		if nn.dot(t3 - k3) < 0.0:
-			nn = -nn
-		out["n"] = nn
-		out["palm"] = wr.lerp(k3, 0.6) + nn * 0.012
-		out["heel"] = wr.lerp(k3, 0.22) + nn * 0.014
-		out["thumb"] = _tip(sk, 1)
-		out["index"] = _tip(sk, 2)
-		out["mid"] = _tip(sk, 3).lerp(_tip(sk, 4), 0.5)
-	h.set_meta("rpg_frame", out)
-	return out
+## The parts the hands are kept out of (sampled as the gun is built): the round and the launcher.
+static func clear_parts() -> Array:
+	return CLEAR
 
 
-static func _bone(sk: Skeleton3D, b: String) -> Vector3:
-	return sk.transform * sk.get_bone_global_pose(sk.find_bone(b)).origin
+## A left-hand pose (r.hand_pose) with the wrist relaxed straight.
+static func _pose(r, m: Dictionary, at: Vector3, grip: String, nw: Vector3, arm: Vector3, fingers: Array, w: float = 1.0) -> Dictionary:
+	return r.hand_pose(m, "l", at, grip, nw.normalized(), arm.normalized(), fingers, w)
 
 
-static func _tip(sk: Skeleton3D, f: int) -> Vector3:
-	var sd := String(sk.get_meta("side", "r"))
-	var js: Dictionary = Models._hr_cache["json"][sd]
-	var tp: Array = js["tips"][str(f)]
-	var h3: Vector3 = Models._hand_rig(sd)["heads"]["f%d_3" % f]
-	var g: Transform3D = sk.get_bone_global_pose(sk.find_bone("f%d_3" % f))
-	return sk.transform * (g * (Vector3(tp[0], tp[1], tp[2]) - h3))
+## The left fist's hold on the rear grip carried over onto the round (the round's axis is root Z): the
+## grip's axis onto the round's (the thumb toward the nose), the palm's side of the grip onto `side`
+## (root space, from the round's axis), moved out by the round's extra thickness; fingers `f` on top.
+static func _on_round(p_rest: Dictionary, center: Vector3, side: Vector3, f: Array) -> Dictionary:
+	var gu := Vector3(0.0, cos(LH_RAKE), sin(LH_RAKE))
+	var gx := Vector3(1.0, 0.0, 0.0)
+	var g_b := Basis(gx, gu, gx.cross(gu))
+	var yn := Vector3(0.0, 0.0, -1.0)
+	var xn := -side.normalized()
+	xn = (xn - yn * xn.dot(yn)).normalized()
+	var r_b := Basis(xn, yn, xn.cross(yn))
+	var rot: Basis = r_b * g_b.inverse()
+	var q: Quaternion = (rot * Basis(p_rest["q"] as Quaternion)).orthonormalized().get_rotation_quaternion()
+	var pos: Vector3 = center + rot * ((p_rest["pos"] as Vector3) - GRIP_C) + side.normalized() * ROUND_OUT
+	return {"side": "l", "q": q, "pos": pos, "off": Vector3.ZERO, "f": f, "w": 0.0, "hold": "", "hw": 0.0, "aims": []}
 
 
-static func _sq(nn: Vector3, el: Vector3) -> Basis:
-	var z := nn.normalized()
-	var x := (el - z * el.dot(z)).normalized()
-	return Basis(x, z.cross(x), z)
+## Pose p (its bearing kept) moved so its pinch point (between the thumb's and the index's pads, with
+## fingers `f`) is on `at` (root space).
+static func _grip_at(r, m: Dictionary, p: Dictionary, at: Vector3, f: Array) -> Dictionary:
+	var off: Vector3 = r.hand_frame(m, "l", f).get("pinch", Vector3.ZERO)
+	var q := p.duplicate()
+	q["pos"] = at - Basis(p["q"] as Quaternion) * off
+	q["off"] = off
+	q["f"] = f
+	return q
 
 
-## A pose: the hand's basis and position (root space) so its `grip` point lands on `at`, the palm
-## facing `nw` (root), the forearm along `arm` (camera), turned `twist` about `axis`.
-## Fingers: [open 0..1, thumb, index, middle, ring, little curls past that (rad), thumb spread].
-static func _pose(r, h: Node3D, at: Vector3, grip: String, nw: Vector3, arm: Vector3, fingers: Array,
-		twist: float = 0.0, axis: Vector3 = Vector3.ZERO) -> Dictionary:
-	var fr: Dictionary = _frame_of(h)
-	var to_root: Basis = Basis.from_euler(r.r).inverse()
-	var b: Basis = _sq(to_root * arm, nw) * _sq(fr["el"], fr["n"]).inverse()
-	if twist != 0.0 and axis != Vector3.ZERO:
-		b = Basis(axis.normalized(), twist) * b
-	var off: Vector3 = fr[grip] if grip != "" else Vector3.ZERO
-	return {"pos": at - b * off, "q": b.get_rotation_quaternion(), "off": off, "f": fingers}
-
-
-static func _rest(m: Dictionary, side: String) -> Dictionary:
-	var rest: Transform3D = m["lh_rest"] if side == "l" else m["rh_rest"]
-	return {"pos": rest.origin, "q": rest.basis.get_rotation_quaternion(), "off": Vector3.ZERO, "f": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
-
-
-static func _mix(a: Dictionary, b: Dictionary, w: float) -> Dictionary:
-	w = clampf(w, 0.0, 1.0)
-	var fa: Array = a["f"]
-	var fb: Array = b["f"]
-	var f: Array = []
-	for i in fa.size():
-		f.append(lerpf(fa[i], fb[i], w))
-	var qa: Quaternion = a["q"]
-	var qb: Quaternion = b["q"]
-	var q := qa.slerp(qb, w)
-	var off: Vector3 = (a["off"] as Vector3).lerp(b["off"], w)
-	var at_a: Vector3 = (a["pos"] as Vector3) + Basis(qa) * off
-	var at_b: Vector3 = (b["pos"] as Vector3) + Basis(qb) * off
-	return {"pos": at_a.lerp(at_b, w) - Basis(q) * off, "q": q, "off": off, "f": f}
-
-
-static func _path(s: float, keys: Array) -> Dictionary:
-	if s <= float(keys[0][0]):
-		return keys[0][1]
-	for i in range(1, keys.size()):
-		if s < float(keys[i][0]):
-			var a: float = keys[i - 1][0]
-			var b: float = keys[i][0]
-			return _mix(keys[i - 1][1], keys[i][1], _ease((s - a) / maxf(b - a, 0.0001)))
-	return keys[keys.size() - 1][1]
-
-
-static func _apply(r, m: Dictionary, side: String, p: Dictionary) -> void:
-	var h: Node3D = m["lh"] if side == "l" else m.get("rh")
-	if h == null:
-		return
-	var rest: Transform3D = m["lh_rest"] if side == "l" else m["rh_rest"]
-	var b := Basis(p["q"] as Quaternion)
-	var counter := Basis.from_euler(r.r - (r.anchor_r - r._pose_r))
-	r._hand(m, p["pos"], (rest.basis.inverse() * counter * b).get_euler(), side)
-	var off: Vector3 = p["off"]
-	h.position = (p["pos"] as Vector3) + b * off - h.basis * off
-	if not h.has_meta("hand_skel"):
-		return
-	var sk: Skeleton3D = h.get_meta("hand_skel")
-	var f: Array = p["f"]
-	h.set_meta("open_w", -1.0)
-	Models.hand_open(sk, f[0])
-	for k in 5:
-		if absf(f[k + 1]) > 0.002 or (k == 0 and absf(f[6]) > 0.002):
-			Models.digit(sk, k + 1, f[k + 1], 1.0, f[6] if k == 0 else 0.0)
+## A pose moved by `off` (root space), fingers `f`.
+static func _moved(p: Dictionary, off: Vector3, f: Array) -> Dictionary:
+	var q := p.duplicate()
+	q["pos"] = (p["pos"] as Vector3) + off
+	q["f"] = f
+	q["w"] = 0.4
+	return q
 
 
 ## A camera-space point in the gun's root space (the gun at its anchor plus `dp`, turned by r.r).
@@ -311,11 +269,11 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	var dp: Vector3 = r._kf(s, [[0.0, Vector3.ZERO], [0.07, Vector3(0.006, -0.012, 0.008)],
 		[0.48, LOAD_P], [0.8, LOAD_P + Vector3(0.0, -0.012, 0.004)], [1.08, LOAD_P + Vector3(0.0, -0.004, 0.0)],
 		[1.6, LOAD_P + Vector3(0.0, -0.01, 0.008)], [1.9, LOAD_P + Vector3(0.0, -0.006, 0.006)],
-		[2.32, LOAD_P + Vector3(0.0, 0.004, 0.0)], [2.66, Vector3(-0.1, 0.012, 0.035)], [2.95, Vector3(0.004, -0.012, 0.012)],
+		[S_FLICK, LOAD_P + Vector3(0.0, 0.004, 0.0)], [2.66, Vector3(-0.1, 0.012, 0.035)], [2.95, Vector3(0.004, -0.012, 0.012)],
 		[3.2, Vector3.ZERO], [LEN, Vector3.ZERO]])
 	var dr: Vector3 = r._kf(s, [[0.0, Vector3.ZERO], [0.07, Vector3(-0.05, -0.02, 0.02)],
 		[0.48, LOAD_R], [0.8, LOAD_R + Vector3(-0.05, 0.01, 0.0)], [1.08, LOAD_R + Vector3(-0.01, 0.0, 0.0)],
-		[1.6, LOAD_R + Vector3(-0.03, 0.0, 0.0)], [1.9, LOAD_R], [2.32, LOAD_R + Vector3(0.02, 0.0, 0.0)],
+		[1.6, LOAD_R + Vector3(-0.03, 0.0, 0.0)], [1.9, LOAD_R], [S_FLICK, LOAD_R + Vector3(0.02, 0.0, 0.0)],
 		[2.66, Vector3(0.2, 0.55, 0.07)], [2.95, Vector3(-0.035, -0.02, 0.0)], [3.2, Vector3.ZERO], [LEN, Vector3.ZERO]])
 	r._pose_r = dr
 
@@ -329,9 +287,9 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	var pouch: Vector3 = _cam2root(r, d, dp, POUCH_CAM)
 	var g_in: Vector3 = rest.origin + Vector3(0.0, 0.0, -INS + HOLD_Z)    # the grip point as the tail drops in
 	if carrying:
-		held = r._kf(s, [[S_GRAB, pouch], [0.62, pouch.lerp(Vector3(-0.15, -0.02, -0.4), 0.55)],
-			[0.8, Vector3(-0.15, 0.0, -0.62)], [0.96, Vector3(-0.13, 0.03, -0.96)], [1.04, g_in + Vector3(-0.02, 0.006, -0.03)],
-			[S_IN, g_in]])
+		# (up from the hip along the left, low, clear of the face: the way is set in camera space)
+		held = r._kf(s, [[S_GRAB, pouch], [0.7, _cam2root(r, d, dp, CARRY_1)], [0.88, _cam2root(r, d, dp, CARRY_2)],
+			[1.04, g_in + Vector3(-0.02, -0.01, -0.03)], [S_IN, g_in]])
 		tw = TWIST
 	elif s < S_TURN:
 		var k := (s - S_IN) / (S_TURN - S_IN)
@@ -393,61 +351,105 @@ static func anim(r, m: Dictionary, d: Dictionary, t: float, e: float) -> Array:
 	_at(r, "safe1", "safe", s, S_SAFE, 0.0, -9.0, false)
 	_at(r, "safe2", "safe", s, S_FIRE, 0.0, -9.0, false)
 
-	# ---- the left hand: off the rear grip, down to the carrier, up with the round held by the
-	# warhead's base (never the fuze), pushes it in and turns it, then forward to the nose cap, and
-	# back down to the rear grip as the launcher goes back onto the shoulder
+	# ---- the left hand: off the rear grip, down to the carrier, up with the round held round the
+	# rocket motor's body (never the fuze or the warhead), its forearm square to the round; pushes it in
+	# and turns it, then forward to the nose cap, and back down to the rear grip as the launcher goes
+	# back onto the shoulder
 	var lh: Node3D = m.get("lh")
 	if lh != null:
-		var p_rest := _rest(m, "l")
-		var rel_open := p_rest.duplicate()
-		rel_open["pos"] = (p_rest["pos"] as Vector3) + Vector3(-0.03, -0.04, 0.0)
-		rel_open["f"] = [0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-		var to_root: Basis = Basis.from_euler(r.r).inverse()
-		# round the warhead's base from its left, the fingers over its top (toward the eyes)
-		var side := gb * Vector3(-1.0, 0.25, 0.0).normalized()
-		var arm_g: Vector3 = ARM_G.lerp(ARM_P, clampf((INS - ins) / INS, 0.0, 1.0) if not carrying else 0.0)
-		var g_hold := _pose(r, lh, held + side * HOLD_R, "palm", -side, arm_g, [0.35, 0.1, 0.15, 0.2, 0.25, 0.3, 0.0])
-		var pouch_nw: Vector3 = to_root * Vector3(0.6, 0.0, -0.4)
+		var p_rest: Dictionary = r.hand_rest(m, "l")
+		# (the fingers open off the grip's front first, the palm still on it; then the hand comes off to the left)
+		var rel_loose := _moved(p_rest, RET_ON, F_LOOSE)
+		rel_loose["w"] = 0.0          # (the wrist keeps the hold's bend while the hand is still by the grip)
+		var rel_open := _moved(p_rest, Vector3(-0.045, -0.01, -0.03), [0.55, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+		var c2r: Basis = r._cam_to_root(m)
+		# the palm under the motor body's lower left, the fingers round its top right, the thumb along
+		# it toward the nose
+		# (taken from the carrier a little further round, so the forearm isn't turned past its limit low by the hip)
+		var sa: float = SIDE_A - 0.3 * (1.0 - _seg(s, S_GRAB, 0.8))
+		var side := gb * Vector3(cos(sa), sin(sa), 0.0)
+		var g_hold := _on_round(p_rest, held, side, F_ROUND)
+		var pouch_nw: Vector3 = c2r * Vector3(0.6, 0.0, -0.4)
 		var pouch_arm := Vector3(-0.2, -0.9, 0.3)
-		var p_pouch := _pose(r, lh, pouch + side * HOLD_R, "palm", pouch_nw, pouch_arm, [0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+		var p_pouch := _pose(r, m, pouch + side * HOLD_R, "palm", pouch_nw, pouch_arm, [0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 		var p: Dictionary
+		# (always the same parts: the grids started as the gun is built are the ones used)
+		var clear := CLEAR
 		if s < S_GRAB:
-			p = _path(s, [[0.04, p_rest], [0.12, rel_open], [0.4, p_pouch]])
+			p = r.hand_path(s, [[0.04, p_rest], [0.09, rel_loose], [0.15, rel_open], [0.4, p_pouch]])
 		elif s < 0.62:
 			# (it has the round now: the palm stays on it while the wrist turns it up into line)
-			var p_take := _pose(r, lh, held + side * HOLD_R, "palm", pouch_nw, pouch_arm, g_hold["f"])
-			p = _mix(p_take, g_hold, _seg(s, S_GRAB, 0.62))
+			p = g_hold
 		elif s < S_SEAT + 0.05:
 			p = g_hold
 		else:
-			# (the fist cupped over the fuze's tip, the palm toward it, the fingers round the cap)
-			var tip: Vector3 = war.position + Vector3(0.0, 0.0, CAP_Z - 0.008)
+			# (off the round and along it to its nose in one sweep, out from its axis on the way, clear of the
+			# warhead's bulge; the thumb and index pads pinch the fuze cap's sides, pull it off forward and flick
+			# it away; then the hand comes back under the tube and up onto the rear grip from below, under the
+			# right forearm)
+			var cap_c: Vector3 = war.position + Vector3(0.0, 0.0, CAP_Z - 0.006)
 			var fwd := Vector3(0.0, 0.0, -1.0)
-			var nw := Vector3(-0.25, -0.15, 1.0).normalized()
-			var c_reach := _pose(r, lh, tip + fwd * 0.06 + Vector3(-0.03, 0.01, 0.0), "palm", nw, ARM_C, [0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-			var c_pinch := _pose(r, lh, tip + fwd * 0.016, "palm", nw, ARM_C, [0.4, 0.1, 0.1, 0.15, 0.2, 0.25, 0.0])
-			var c_pull := _pose(r, lh, tip + fwd * (0.016 + float(m.get("cap_off", 0.03)) + 0.008), "palm", nw, ARM_C, [0.4, 0.1, 0.1, 0.15, 0.2, 0.25, 0.0])
-			var c_flick := _pose(r, lh, tip + fwd * 0.1 + Vector3(-0.08, -0.02, 0.0), "palm", nw, ARM_C, [0.9, 0.0, -0.1, -0.1, 0.0, 0.0, 0.0])
-			var p_way := _pose(r, lh, Vector3(-0.14, -0.12, -0.12), "palm", Vector3(1.0, 0.3, 0.0).normalized(), Vector3(-0.3, -0.9, 0.3), [0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-			var p_near := p_rest.duplicate()
-			p_near["pos"] = (p_rest["pos"] as Vector3) + Vector3(-0.025, -0.03, 0.0)
-			p_near["f"] = [0.75, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-			p = _path(s, [[S_SEAT + 0.05, g_hold], [S_PINCH - 0.06, c_reach], [S_PINCH, c_pinch], [S_POP, c_pull], [S_FLICK, c_flick],
-				[2.52, p_way], [2.84, p_near], [2.95, p_rest]])
-		_apply(r, m, "l", p)
+			# (the hand keeps its bearing on the round: it slides along it to the nose, so the forearm doesn't twist)
+			var c_reach := _grip_at(r, m, g_hold, cap_c + side * 0.03 + fwd * -0.01, F_CAP_OPEN)
+			var c_pinch := _grip_at(r, m, g_hold, cap_c + fwd * 0.006, F_CAP)    # (the pads on the cap, the thumb clear of the fuze behind it)
+			var c_pull := _grip_at(r, m, g_hold, cap_c + fwd * (float(m.get("cap_off", 0.03)) + 0.01), F_CAP)
+			var c_flick := _grip_at(r, m, g_hold, cap_c + fwd * 0.08 + side * 0.06, F_CAP_OPEN)
+			var p_way := _pose(r, m, Vector3(-0.12, -0.16, -0.05), "palm", Vector3(1.0, 0.3, 0.0), Vector3(-0.3, -0.9, 0.3), [0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+			var p_near := _moved(p_rest, RET_NEAR, [0.55, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+			var p_on := _moved(p_rest, RET_ON, F_LOOSE)
+			p_on["w"] = 0.0
+			if s < S_REACH:
+				var k: float = _seg(s, S_SEAT + 0.03, S_REACH)
+				p = r.hand_mix(g_hold, c_reach, k)
+				p["pos"] = (p["pos"] as Vector3) + side * 0.05 * sin(PI * k)
+				p["f"] = (r.hand_mix(g_hold, c_reach, minf(k * 3.0, 1.0))["f"])
+			else:
+				p = r.hand_path(s, [[S_REACH, c_reach], [S_PINCH, c_pinch], [S_POP, c_pull], [S_FLICK, c_flick],
+					[2.55, p_way], [2.82, p_near], [2.9, p_on], [2.95, p_rest]])
+		# (on and off the rear grip the hand is kept clear by moving it out to the left)
+		var push := Vector3.ZERO
+		r.hand_apply(m, p, true, clear, push)
 
-	# ---- the right hand stays on the trigger grip: the index straight along the housing (off the
-	# trigger, onto the safety and back), the thumb down onto the hammer's spur to cock it
+	# ---- the right hand stays on the trigger grip (its forearm hanging toward the body about the wrist
+	# while the launcher is off the shoulder): the index straight along the housing (off the trigger,
+	# onto the safety and back), the thumb's pad on the hammer's spur, drawing it down to cock it
 	var rh: Node3D = m.get("rh")
 	if rh != null and rh.has_meta("hand_skel"):
 		var sk: Skeleton3D = rh.get_meta("hand_skel")
+		var drop: float = r._kf1(s, [[0.0, 0.0], [0.3, 1.0], [2.5, 1.0], [2.9, 0.0]])
+		if drop > 0.001:
+			r._drop_forearm(m, DROP * drop)
+		else:
+			rh.transform = m["rh_rest"]
+			r._lift_forearm(m)
 		rh.set_meta("open_w", -1.0)
 		Models.hand_open(sk, 0.0)
-		var ix: float = r._kf1(s, [[0.0, 0.0], [0.06, -0.55], [S_SAFE, -0.35], [0.16, -0.6], [S_FIRE - 0.08, -0.6], [S_FIRE, -0.35], [3.3, -0.3], [3.42, 0.0]])
+		# (the index straight along the housing, off the trigger: onto the safety and back, and it stays
+		# off the trigger to the end; the hold puts it on the trigger once the launcher is up and ready)
+		var ix: float = r._kf1(s, [[0.0, 0.0], [0.02, 0.0], [0.03, -0.5], [0.06, -0.55], [S_SAFE, -0.35], [0.16, -0.6], [S_FIRE - 0.08, -0.6], [S_FIRE, -0.35], [3.3, -0.35]])
 		Models.digit(sk, 2, ix, 1.0)
-		var th: float = r._kf1(s, [[S_COCK - 0.24, 0.0], [S_COCK - 0.14, 0.45], [S_COCK, 0.7], [S_COCK + 0.1, 0.3], [S_COCK + 0.2, 0.0]])
-		if th > 0.002:
-			Models.digit(sk, 1, th, 1.0, -0.4 * th)
+		# (the ring finger eased a touch off the housing's flank while the hand works)
+		Models.digit(sk, 4, -0.12 * smoothstep(0.0, 0.1, s) * (1.0 - smoothstep(3.4, LEN, s)), 1.0)
+		# (to cock it the hand rides a little up the grip, the fingers easing, so the thumb reaches up the
+		# hammer's left side to the spur, hooks its rear and draws it down and back)
+		var up_w: float = r._kf1(s, [[S_COCK - 0.2, 0.0], [S_COCK - 0.14, 1.0], [S_COCK, 1.0], [S_COCK + 0.06, 0.0]])    # (back down the grip as soon as the sear has caught, before the thumb swings back under the hammer)
+		if up_w > 0.001:
+			rh.position += Vector3(0.0, cos(GRIP_RAKE), -sin(GRIP_RAKE)) * COCK_UP * up_w
+			# (the middle, ring and little fingers ease off the grip's front and the housing as the hand rides up)
+			Models.digit(sk, 3, -0.2 * up_w, 1.0)
+			Models.digit(sk, 4, -0.12 - 0.25 * up_w, 1.0)
+			Models.digit(sk, 5, -0.25 * up_w, 1.0)
+		var th: float = r._kf1(s, [[S_COCK - 0.24, 0.0], [S_COCK - 0.14, 1.0], [S_COCK + 0.04, 1.0], [S_COCK + 0.12, 0.0]])
+		if th > 0.002 and ham is Node3D:
+			var hx: Transform3D = (ham as Node3D).transform
+			# (the thumb's pad leaves its hold below the hammer, swings out and up behind the housing, clear of
+			# it, and comes down onto the spur from above and behind: it never passes through the hammer)
+			var spur: Vector3 = hx * SPUR_L
+			var via: Vector3 = THUMB_VIA if s < S_COCK else THUMB_VIA_OUT     # (back down under the cocked spur)
+			var u := clampf(th, 0.0, 1.0)
+			var tgt: Vector3 = (RH_THUMB + THUMB_OFF * minf(u * 4.0, 1.0)).lerp(via, u).lerp(via.lerp(spur, u), u)
+			r.hand_aim(m, "r", 1, tgt, smoothstep(0.0, 0.25, th), 0.8, 0.3, 0.2)
+			r._clear_hand(m, "r", CLEAR)
 	return [dp, dr]
 
 

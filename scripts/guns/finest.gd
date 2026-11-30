@@ -65,6 +65,9 @@ const SELF := "res://scripts/guns/finest.gd"
 const K := 0.00059                   # m per photo px (the old frame)
 const CYL := Vector3(0.0, 0.0125, -0.044)      # the cylinder's centre on its axis
 const CHR := 0.0135                  # the chambers' circle radius
+# the shoulder stock's mount (the gunsmith's upgrade) a little up and forward on the butt: its pad then sits
+# clear of the shooting forearm as the gun is rolled gate-up for the reload (handclip round 3)
+const STOCK_SHIFT := Vector3(-0.006, 0.014, -0.012)
 const SEAT := 0.037                  # the rims' backs, behind the cylinder's centre (its back face)
 const GATE_PIVOT := Vector3(0.0186, 0.0015, -0.006)
 const GATE_OPEN := -1.75             # rad about Z: the gate swung out
@@ -72,6 +75,8 @@ const EJECTOR_AT := Vector3(0.0135, 0.0125, -0.2025)
 const EJECT_STROKE := 0.07           # m along +Z
 const HAMMER_PIVOT := Vector3(0.0, -0.0133, 0.010)
 const HAMMER_COCK := 0.85            # rad about X: cocked (spur back and down)
+const RH_PALM := {"knuckle": Vector3(0.04837, -0.05085, 0.03859), "n": Vector3(-0.9458, -0.3242, -0.0198),
+	"along": Vector3(0.0751, -0.1588, -0.9844), "fore": Vector3(-0.1859, -0.0133, -1.0039)}
 const KICK_COCK := 0.6               # rad: how far the driver swings it on a shot's kick (the full
                                      # cock is left to a reload that sets "hammer_free", so the
                                      # flashing spur stays clear of the shooting hand's web)
@@ -177,9 +182,13 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var rake := atan2(65.0, 140.0)
 	var grip_c := _p(568, 228) - Vector3(0.0, cos(rake), -sin(rake)) * 0.005
 	root.set_meta("trigger", Vector3(0.0, -0.048, -0.013))          # the trigger blade's face (the index finger's pad)
+	# the shooting hand's palm (gun space, as WeaponModels._palm_xf): the web under the hammer's
+	# spur, the fingers round the front strap clear of the support fingers (handclip study_0)
+	root.set_meta("rh_palm", RH_PALM)
 	var lh: Node3D = WM.hands(with_arms, root, grip_c, grip_c + Vector3(-0.02, 0.0, -0.02), true, rake, "revolver")
 	return WM._result(root, b, WM.node(root, MUZZLE), WM.node(root, Vector3(0.022, 0.0125, 0.0)), null, fs,
-		_p(250.0, 140.0), _p(640.0, 300.0),
+		_p(250.0, 140.0) + Vector3(0.0, 0.0, 0.048), _p(640.0, 300.0) + STOCK_SHIFT,     # (the grip upgrade's hand stop just ahead of the
+		# frame, behind the ejector knob: the support hand works the knob in front of it on a reload)
 		{"spin": spin, "crane": crane, "ejector": ej, "rounds": rounds, "loader": loader, "lh": lh, "scale": 1.0,
 		"seat": SEAT, "stroke": EJECT_STROKE, "cylinder": cyl, "gate": gate, "ejector_base": ej_base,
 		"hammer": hammer, "trigger": trig, "hammer_kick": hk, "trigger_kick": tk,

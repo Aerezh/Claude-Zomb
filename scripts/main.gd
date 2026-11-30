@@ -22,6 +22,7 @@ var moon: DirectionalLight3D
 const ForestMap = preload("res://scripts/maps/forest.gd")
 const FoundryMap = preload("res://scripts/maps/foundry.gd")
 const MineMap = preload("res://scripts/maps/mine.gd")
+const SlaughterMap = preload("res://scripts/maps/slaughterhouse.gd")
 var player: CharacterBody3D
 var hud: CanvasLayer
 var waves: Node
@@ -81,6 +82,8 @@ func _ready() -> void:
 			map = FoundryMap.new()
 		"mine":
 			map = MineMap.new()
+		"slaughterhouse":
+			map = SlaughterMap.new()
 		_:
 			map = MapBuilder.new()
 	# the level is put together hidden and shown once it's merged (below): shown, every light

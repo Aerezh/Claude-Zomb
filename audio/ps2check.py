@@ -61,14 +61,14 @@ import ps2  # noqa: E402
 import ps2fx as fx  # noqa: E402
 
 PROJECT = fx.PROJECT
-FOLDERS = ["guns", "reload", "zombie", "screams", "ambience", "factory", "forest", "mine", "sfx"]
+FOLDERS = ["guns", "reload", "zombie", "screams", "ambience", "factory", "forest", "mine", "sfx", "slaughter"]
 CATS = {
     "guns": ["guns", "sfx", "reload"], "reload": ["reload", "sfx"], "reload-a": ["reload"], "reload-b": ["reload"],
     "reload-c": ["reload"], "reload-d": ["reload"], "impacts": ["sfx", "reload"], "ui": ["sfx"], "world": ["sfx"],
     "loops": ["sfx", "ambience", "factory", "forest", "mine", "reload"], "voices": ["zombie", "screams"],
     "zombie": ["zombie"], "screams": ["screams"], "ambience": ["ambience", "factory", "forest", "mine"],
     "amb-industrial": ["ambience", "factory"], "amb-nature": ["forest", "mine"], "factory": ["factory"],
-    "forest": ["forest"], "mine": ["mine"], "all": FOLDERS,
+    "forest": ["forest"], "mine": ["mine"], "slaughter": ["slaughter"], "all": FOLDERS,
 }
 
 # ------------------------------------------------------------ the brief's target rows
@@ -170,6 +170,11 @@ LOOPS = {
     "forest/forest_wind": L_("forest_wind", {2}, 40, None, None, (50, 70), (25, 40), le(5), (1200, 2500), corr=0.5),
     "mine/wind_loop": L_("mine wind_loop", {1, 2}, 60, None, (20, 40), (50, 70), None, None, (250, 700)),
     "reload/sawbow_whirr": L_("sawbow_whirr", {1}, 1.2, None, None, None, None, None, (1500, 3000)),
+    # --- slaughter (new loops: "new" = the length check uses today_s, not the aliased reference's length)
+    "slaughter/bed_loop": dict(L_("slaughter bed_loop (duct drone)", {2}, 60, le(40), (40, 80), (12, 55), le(5), None, (130, 600), corr=0.5), new=True),
+    "slaughter/flies_swarm_loop": dict(L_("flies_swarm_loop", {1}, 20, None, (3, 45), (50, 95), le(8), None, (400, 1200)), new=True),
+    "slaughter/lamp_buzz_loop": dict(L_("lamp_buzz_loop", {1}, 16, None, (10, 40), (55, 85), le(8), None, (600, 1600)), new=True),   # (16 s since slaughterhouse_el.py: two 8 s cycles, so a stutter does not repeat every 8 s)
+    "slaughter/flies_loop": dict(L_("flies_loop (carcass flies)", {1}, 12.72, None, (3, 45), (50, 95), le(8), None, (400, 1200)), new=True),   # (slaughterhouse_el.py: as the swarm's row)
 }
 
 VOICE = {
@@ -208,6 +213,17 @@ AMB = {
     "mine/howl": I_("howl", (3, 6), (300, 2000), None, None, None, None, None, (400, 900), crest=None),
     "mine/whisper": I_("mine whisper", (1.5, 3.5), (50, 400), None, None, None, None, None, (800, 2500), crest=None),
     "mine/creak": I_("mine creak (pit prop)", (1, 3), (50, 400), None, (30, 60), (35, 60), None, None, (200, 600)),
+    # --- slaughter: the slaughterhouse (audio/slaughterhouse.py; new sounds: their own rows, references via ps2fx.REF_ALIAS)
+    "slaughter/squeal_far": I_("squeal_far (far pig squeal, baked hall)", (2, 4.5), le(1000), le(3), le(8), (80, 99), (1, 20), Z, (900, 1800), crest=None),
+    "slaughter/squeal_near": I_("squeal_near (close pig squeal)", (1.5, 3), le(80), le(3), le(8), (65, 92), (8, 35), le(5), (1100, 2600), crest=None),
+    "slaughter/grunt": I_("grunt (pig grunts + snorts)", (.6, 2.5), le(30), le(12), (30, 70), (25, 65), le(5), le(3), (250, 700), crest=None),
+    "slaughter/chain": I_("chain (hook trolley on a rail)", (1.5, 3), le(10), le(8), le(10), (45, 92), (8, 40), le(5), (800, 2200), crest=None),
+    "slaughter/creak": I_("creak (gambrel hook)", (1, 3), (20, 400), le(3), le(8), (80, 100), le(5), le(3), (350, 900), crest=None),
+    "slaughter/drip": I_("drip (blood into a pool)", (.5, 2.0), le(3), None, le(8), (80, 100), le(15), None, (500, 1500), crest=(8, 14)),
+    "slaughter/machine": I_("machine (far dead machinery)", (2, 5), le(900), le(70), (1, 75), (5, 80), le(15), Z, (100, 1200), crest=None),
+    "slaughter/ice": I_("ice (freezer ticks and creaks)", (.4, 1.5), le(3), None, None, None, None, None, (250, 5000), crest=None),
+    "slaughter/step_tile": R("C", "step_tile (boot on wet tile)", (.1, .3), le(3), (10, 110), (40, 200), le(8), le(30), (40, 90), (3, 30), le(8), (800, 2500), (9, 15)),
+    "slaughter/step_grate": R("C", "step_grate (boot on steel grating)", (.15, .35), le(3), (40, 200), (100, 300), le(8), le(25), (50, 90), (5, 40), le(5), (800, 2200), (9, 15)),
 }
 
 FLOOR_EV = {"drop", "land", "landfull", "case", "capland"}
@@ -435,7 +451,7 @@ def check_file(path, rel, mode, hits, tmpdir):
         n_in = len(raw)
         ok40 = fx.loop_ok(n_in, sr_raw) and fx.loop_ok(len(x), sr)
         res.add("HARD", "loop length multiple of 40 ms", ok40, "%.4f s in, %.4f s mastered" % (n_in / sr_raw, len(x) / sr))
-        today = (ref or {}).get("duration") or row.get("today_s")
+        today = row.get("today_s") if row.get("new") else ((ref or {}).get("duration") or row.get("today_s"))
         res.add("HARD", "loop length within +-50 % of today's", 0.5 * today <= met["dur"] <= 1.5 * today,
                 "%.2f s (today %.2f s)" % (met["dur"], today))
     elif row["dur"]:

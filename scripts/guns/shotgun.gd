@@ -94,6 +94,10 @@ static func _shell(parent: Node3D, parts: Dictionary, pos: Vector3) -> MeshInsta
 static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	var parts := WM._glb("res://assets/models/pump12.glb", Color(1.0, 1.0, 1.0), 0.42, 0.5, 0.12)
 	var root := WM.node(parent, Vector3.ZERO)
+	# the shooting hand's palm (gun space, as weapon_models._grip_palm finds it, set 4 mm further out
+	# and 6 mm lower: the ring finger then wraps the grip's front instead of catching the wrist's edge)
+	root.set_meta("rh_palm", {"knuckle": Vector3(0.05228, -0.06645, 0.08887), "n": Vector3(-1, 0, 0),
+		"along": Vector3(0.0, -0.24355, -0.96989), "fore": Vector3(-0.38, 0.12, -1.0)})
 	WM._baked(root, parts, "pump12_receiver")          # receiver, trigger group, side-saddle plate
 	WM._baked(root, parts, "pump12_barrel")            # barrel, vent rib + beads, magazine tube, ring, cap
 	var stk := WM._baked(root, parts, "pump12_stock")
@@ -132,8 +136,15 @@ static func build(parent: Node3D, with_arms: bool, fs: float) -> Dictionary:
 	# through the guard onto the blade
 	# the left hand under the middle of the pump, palm up: the knuckles along its bottom-right
 	# edge, the fingers laid up its right side in the grooves, the thumb along its left side
+	# lowered (building, a menu, a minigame): held low and nearly level, turned in across the body, not
+	# rolled (the rig's shared POSE rolls a long gun right, which brings the right sleeve down on the stock)
+	root.set_meta("lowered_r", Vector3(-0.25, 0.3, 0.0))
+	root.set_meta("lowered_p", Vector3(0.02, -0.25, 0.08))
+	# sprinting: carried across the body, not rolled (the right sleeve clear of the stock)
+	root.set_meta("sprint_r", Vector3(-0.1, 0.5, 0.0))
 	var lh: Node3D = WM.hands(with_arms, root, _g(0.0, -32.0, 222.0), Vector3(-0.004, -0.05, -0.32), false, 0.62, "underhand")
 	return WM._result(root, b, WM.node(root, _g(0.0, 0.0, -508.0)), WM.node(root, _g(20.0, -3.0, 47.0)), null, fs,
 		Vector3(0, -0.06, -0.24), Vector3(0, -0.06, 0.41), {"lh": lh, "held": held, "port": Vector3(0, -0.046, -0.05),
 		"pump": b, "carrier": carrier, "latch_l": latch_l, "latch_r": latch_r, "release": rel, "saddle": saddle,
 		"carrier_lift": CARRIER_LIFT, "latch_in": LATCH_IN, "release_press": RELEASE_PRESS})
+

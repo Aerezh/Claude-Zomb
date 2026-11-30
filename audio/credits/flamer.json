@@ -123,7 +123,7 @@
   "author": "Gravity Sound",
   "licence": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
-  "use": "the gate slap's metal grain (clamped) (0.302-0.602 s of the file, pitched x0.50)"
+  "use": "the gate slap's metal grain (clamped) (0.302-0.602 s of the file, pitched x0.30)"
  },
  {
   "output": "audio/flamer/flamer_vent.ogg",
@@ -141,6 +141,6 @@
   "author": "Gravity Sound",
   "licence": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Metal_pole_hit_(Gravity_Sound).wav",
-  "use": "the relief valve's iron (0.302-0.422 s of the file, pitched x0.90)"
+  "use": "the relief valve's iron (0.302-0.462 s of the file, pitched x0.42)"
  }
 ]

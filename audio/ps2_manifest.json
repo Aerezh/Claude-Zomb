@@ -916,67 +916,58 @@
 "via": "ogg"
 },
 "zombie/sblink_0.wav": {
-"sig": "73356:1794962339",
+"sig": "66454:1795380463",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/sblink_1.wav": {
-"sig": "82796:1794962339",
+"sig": "84494:1795380464",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/sblink_2.wav": {
-"sig": "66634:1794962339",
+"sig": "62036:1795380464",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/shiss_0.wav": {
-"sig": "69414:1794962339",
+"sig": "90420:1795376926",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/shiss_1.wav": {
-"sig": "77676:1794962339",
+"sig": "93534:1795376926",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/swhisper_0.wav": {
-"sig": "115462:1794962339",
+"sig": "116018:1795376926",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/swhisper_1.wav": {
-"sig": "136942:1794962339",
+"sig": "130516:1795376926",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/swhisper_2.wav": {
-"sig": "98462:1794962339",
+"sig": "99082:1795376926",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/swhisper_3.wav": {
-"sig": "123204:1794962339",
+"sig": "120838:1795376927",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 2
 },
 "zombie/zdeath_0.wav": {
 "sig": "97732:1794962339",
@@ -1637,31 +1628,31 @@
 "via": "ogg"
 },
 "flamer/flamer_dry.wav": {
-"sig": "62864:1795034023",
+"sig": "62864:1795072426",
 "store": 24000,
 "loop": false,
 "chain": 2
 },
 "flamer/flamer_ignite.wav": {
-"sig": "215084:1795034021",
-"store": 24000,
+"sig": "215084:1795072426",
+"store": 32000,
 "loop": false,
 "chain": 2
 },
 "flamer/flamer_relight.wav": {
-"sig": "32780:1795034022",
+"sig": "32780:1795072427",
 "store": 24000,
 "loop": false,
 "chain": 2
 },
 "flamer/flamer_stop.wav": {
-"sig": "40180:1795027990",
+"sig": "51932:1795072427",
 "store": 24000,
 "loop": false,
 "chain": 2
 },
 "flamer/flamer_vent.wav": {
-"sig": "51916:1795027990",
+"sig": "51916:1795072427",
 "store": 24000,
 "loop": false,
 "chain": 2
@@ -1989,15 +1980,9 @@
 "via": "ogg"
 },
 "flamer/flamer_rumble.wav": {
-"sig": "160712:1795034024",
+"sig": "160708:1795072427",
 "store": 24000,
 "loop": false,
-"chain": 2
-},
-"flamer/flamer_loop.ogg": {
-"sig": "37676:1795027990",
-"store": 24000,
-"loop": true,
 "chain": 2
 },
 "helios/helios_sub_loop.ogg": {
@@ -2016,6 +2001,276 @@
 "sig": "61448:1795028878",
 "store": 16000,
 "loop": false,
+"chain": 2
+},
+"flamer/flamer_loop.ogg": {
+"sig": "38018:1795346420",
+"store": 24000,
+"loop": true,
+"chain": 2
+},
+"flamer/flamer_ghosts.ogg": {
+"sig": "467458:1795346862",
+"store": 24000,
+"loop": true,
+"chain": 2
+},
+"slaughter/chain_0.wav": {
+"sig": "166514:1795985378",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/chain_1.wav": {
+"sig": "153694:1795985378",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/chain_2.wav": {
+"sig": "167972:1795985378",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/chain_3.wav": {
+"sig": "164408:1795985378",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/creak_0.wav": {
+"sig": "117004:1795985379",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/creak_1.wav": {
+"sig": "166316:1795985379",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/creak_2.wav": {
+"sig": "158004:1795985379",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/creak_3.wav": {
+"sig": "162936:1795985379",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/drip_0.wav": {
+"sig": "95688:1795985379",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/drip_1.wav": {
+"sig": "76862:1795985379",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/drip_2.wav": {
+"sig": "85494:1795985379",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/drip_3.wav": {
+"sig": "102678:1795985379",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/grunt_0.wav": {
+"sig": "130008:1795985381",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/grunt_1.wav": {
+"sig": "139748:1795985381",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/grunt_2.wav": {
+"sig": "122136:1795985381",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/grunt_3.wav": {
+"sig": "136604:1795985381",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/ice_0.wav": {
+"sig": "83324:1795985381",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/ice_1.wav": {
+"sig": "82330:1795985381",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/ice_2.wav": {
+"sig": "88998:1795985381",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/machine_0.wav": {
+"sig": "305896:1795985382",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/machine_1.wav": {
+"sig": "297908:1795985382",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/machine_2.wav": {
+"sig": "290982:1795985382",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_far_0.wav": {
+"sig": "256652:1795985382",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_far_1.wav": {
+"sig": "255008:1795985383",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_far_2.wav": {
+"sig": "251156:1795985383",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_far_3.wav": {
+"sig": "258984:1795985383",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_far_4.wav": {
+"sig": "257740:1795985383",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_far_5.wav": {
+"sig": "255996:1795985383",
+"store": 16000,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_near_0.wav": {
+"sig": "166616:1795985383",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_near_1.wav": {
+"sig": "164138:1795985383",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/squeal_near_2.wav": {
+"sig": "168172:1795985383",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_grate_0.wav": {
+"sig": "19802:1795985383",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_grate_1.wav": {
+"sig": "17722:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_grate_2.wav": {
+"sig": "18626:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_grate_3.wav": {
+"sig": "20198:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_tile_0.wav": {
+"sig": "19018:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_tile_1.wav": {
+"sig": "19178:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_tile_2.wav": {
+"sig": "19222:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/step_tile_3.wav": {
+"sig": "18786:1795985384",
+"store": 22050,
+"loop": false,
+"chain": 2
+},
+"slaughter/bed_loop.ogg": {
+"sig": "924922:1795985378",
+"store": 22050,
+"loop": true,
+"chain": 2
+},
+"slaughter/flies_loop.ogg": {
+"sig": "81331:1795985380",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"slaughter/flies_swarm_loop.ogg": {
+"sig": "143006:1795985381",
+"store": 16000,
+"loop": true,
+"chain": 2
+},
+"slaughter/lamp_buzz_loop.ogg": {
+"sig": "103231:1795985382",
+"store": 16000,
+"loop": true,
 "chain": 2
 }
 }

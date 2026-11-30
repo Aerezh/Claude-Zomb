@@ -750,6 +750,10 @@ var _fl_rumble_sync := 0.0
 var _fl_rumble_drift := 0.0
 var _fl_rumble_in := -1.0                  # the roar fading back in after a resync seek: s into the fade, < 0: none
 var _fl_rumble_f := 0                      # (the frame of the seek: the fade steps from the next one)
+var _fl_ghost: AudioStreamPlayer3D = null   # the ghost layer under their roar (flamer_ghosts, as the shooter's rig)
+var _fl_ghost_tw: Tween = null
+var _fl_ghost_pos := -1.0                   # where it last stopped (the walking cursor), < 0: never played
+const FLAME_GHOST_DB := 0.34                # re their loop (weapon_rig.gd's: x 0.8 then x 1.3 = x 1.04)
 var _fl_t := 0.0
 var _fl_stop_t := -1.0
 var _fl_vis_t := 0.0
@@ -799,6 +803,10 @@ func _flame_update(delta: float) -> void:
 		_fl_rumble.unit_size = 6.0
 		_fl_rumble.max_distance = 70.0
 		add_child(_fl_rumble)
+		_fl_ghost = AudioStreamPlayer3D.new()
+		_fl_ghost.unit_size = _fl_loop.unit_size
+		_fl_ghost.max_distance = _fl_loop.max_distance
+		add_child(_fl_ghost)
 	if flame_fx == null:
 		return
 	if st != _fl_state:
@@ -825,8 +833,10 @@ func _flame_update(delta: float) -> void:
 				_fl_loop.stream = Sfx.sounds["flamer_loop"]
 				_fl_loop.bus = Sfx.fx_bus()
 				_fl_loop.play()
+				_fl_ghost_play(was == 3)
 		if was == 2 and st != 2:
 			_fl_loop.stop()
+			_fl_ghost_fade(0.8 if st == 3 else (0.3 if st == 4 else 0.0))    # the slap, the dry cough, an abort (at once)
 			flame_fx.stop()
 			flame_fx.puff_smoke(mz, _fl_dir)
 			_fl_stop_t = 0.0
@@ -837,6 +847,10 @@ func _flame_update(delta: float) -> void:
 			Sfx.play3d("flamer_vent", mz, linear_to_db(clampf(maxf(c, _fl_last_c), 0.25, 1.0)), 0.03, 70.0)
 	if st == 1:
 		_fl_last_c = c
+	if _fl_ghost.playing and st != 2 and (_fl_ghost_tw == null or not _fl_ghost_tw.is_valid()):
+		if _fl_av_log:
+			print("FLAMEAV %d STUCK ghosts st=%d" % [peer_id, st])     # debug: a guard that never should act
+		_fl_ghost_end()
 	_fl_t += delta
 	if _fl_ign_in >= 0.0 and Engine.get_process_frames() > _fl_ign_f:
 		if _fl_ign.playing:
@@ -1038,6 +1052,53 @@ func _fl_rumble_resync(delta: float, want: float) -> void:
 		_fl_rumble_f = Engine.get_process_frames()
 		drift = 0.0
 	_fl_rumble_drift = drift if absf(drift) > 0.1 else 0.0
+
+
+## The ghost layer under their roar, 3D beside _fl_loop at its volume + FLAME_GHOST_DB (as the shooter's
+## rig): from a walking cursor, fading up from -40 dB over 0.6 s (0.3 s on a relight; still fading out, it
+## fades back up from where it is).
+func _fl_ghost_play(relight: bool) -> void:
+	if _fl_ghost == null or not Sfx.sounds.has("flamer_ghosts"):
+		return
+	if _fl_ghost_tw != null and _fl_ghost_tw.is_valid():
+		_fl_ghost_tw.kill()
+	var from_db := -40.0
+	if _fl_ghost.playing:
+		from_db = _fl_ghost.volume_db
+	else:
+		var pos := randf() * 28.0 if _fl_ghost_pos < 0.0 else fposmod(_fl_ghost_pos + randf_range(2.0, 7.0), 28.0)
+		_fl_ghost.stream = Sfx.sounds["flamer_ghosts"]
+		_fl_ghost.bus = Sfx.fx_bus()
+		_fl_ghost.pitch_scale = 1.0
+		_fl_ghost.volume_db = -40.0
+		_fl_ghost.play(pos)
+	_fl_ghost_tw = create_tween()
+	_fl_ghost_tw.tween_method(func(a: float) -> void: _fl_ghost.volume_db = linear_to_db(maxf(a, 0.0001)), db_to_linear(from_db),
+		db_to_linear(_fl_loop.volume_db + FLAME_GHOST_DB), 0.3 if relight else 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## Their release (t 0.8: 10 dB down in 40 ms, 30 more by 0.8 s), running dry (t 0.3: 40 dB in 0.3 s) or
+## an abort (t 0: at once); then it stops and keeps its place.
+func _fl_ghost_fade(t: float) -> void:
+	if _fl_ghost == null or not _fl_ghost.playing:
+		return
+	if _fl_ghost_tw != null and _fl_ghost_tw.is_valid():
+		_fl_ghost_tw.kill()
+	if t <= 0.0 or get_tree().paused:
+		_fl_ghost_end()
+		return
+	var v := _fl_ghost.volume_db
+	_fl_ghost_tw = create_tween()
+	if t > 0.5:
+		_fl_ghost_tw.tween_property(_fl_ghost, "volume_db", v - 10.0, 0.04)
+	_fl_ghost_tw.tween_property(_fl_ghost, "volume_db", v - 40.0, t - 0.04 if t > 0.5 else t)
+	_fl_ghost_tw.tween_callback(_fl_ghost_end)
+
+
+func _fl_ghost_end() -> void:
+	if _fl_ghost != null and _fl_ghost.playing:
+		_fl_ghost_pos = _fl_ghost.get_playback_position()
+		_fl_ghost.stop()
 
 
 func _fl_aim() -> Vector3:
