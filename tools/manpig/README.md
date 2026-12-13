@@ -8,6 +8,7 @@ Everything the game loads for the Man Pig is rebuilt from the project owner's so
 |---|---|---|
 | 1. mesh, LODs, texture | `python3 -I -B tools/manpig/build_manpig.py --src <dir with rigged_actorcore.glb>` | `assets/enemies/manpig/manpig.glb`, `manpig_albedo.png` |
 | 2. clips (Blender) | `python3 -I -B tools/manpig/anim/build_anim_a.py <decoded.glb> <dir>` then `build_anim_b.py <decoded.glb> <dir>` (same dir; B samples A's charge_run for the bite's first frame) | `<dir>/manpig_anim_a.glb`, `manpig_anim_b.glb` |
+| 2c. new clips (Blender) | `python3 -I -B tools/manpig/anim/build_anim_c.py <decoded.glb> <dir>` (stun_stagger, death v4; its death replaces B's) | `<dir>/manpig_anim_c.glb`, `check_c.json` (events, contacts, root motion) |
 | 3. animation library | `godot --headless --path . -s res://tools/manpig/build_anims.gd -- <dir>` | `assets/enemies/manpig/manpig_anims.res` |
 | 4. sounds | `python3 -B audio/manpig_el.py`, `python3 -B audio/ps2.py manpig`, `python3 -B audio/credits_md.py` | `audio/manpig/*.wav`, `audio/credits/manpig_el.json` |
 
@@ -29,6 +30,11 @@ step 1 runs it itself and leaves it in its `--work` folder). Step 2 reproduces t
   clips keeping their stride on the travel line through `mpa_lib.trav2()`). 21 clips; the motion design is "a man
   who became a hog": knuckle-walking crutch-stalk, boar gallop, palm slaps, a human scream breaking into a
   squeal, a man's death and a hog's death kicks.
+- `anim/build_anim_c.py`: `stun_stagger` (60 f, STALK->STALK: hit, four heavy backward steps arms windmilling, palm slapped
+  to the floor at 42, head shake, square-up step; authored in place, the game moves him back by `ROOT["stun_stagger"]`
+  in `check_c.json`, 0.43 u = 0.86 m by frame 41) and `death` v4 (165 f: rears, topples onto his left side, impact 24,
+  stuck-hog thrash 28-104, twitches to 140, still). True-frame channels (no 30 deg yaw skew), body-relative limbs and a
+  bone-segment floor guard; checked with `check_clips.py`.
 - `build_anims.gd`: reads the GLBs with `GLTFDocument` (the scene importer thins keys lossily), drops BoneRoot
   and rest-pose tracks, gives every played clip the same track set (the AnimationPlayer does not reset a bone
   a clip leaves out), sets loops, stores the events (`scripts/manpig_const.gd` EV) as markers and meta.
