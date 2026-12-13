@@ -2061,7 +2061,7 @@ func _target() -> Node3D:
 ## Snapshot flags: 1 attacking, 2 knocked down, 4 staggered just now, 8 burning, bits 4-7 fall direction.
 func net_flags_out() -> int:
 	if lich != null: return lich.flags_out()   # --- lich: its state code (bits 0-2), bit 3 stooped (FIXER)
-	if manpig != null: return manpig.flags_out()   # --- manpig: its state code (bits 0-3)
+	if manpig != null: return manpig.flags_out()   # --- manpig: its state code (bits 0-4)
 	return (1 if attacking > 0.0 else 0) | (2 if down_t > 0.0 else 0) | (4 if lurch_t > 0.0 else 0) | (8 if burn_t > 0.0 else 0) | ((fall_dir & 15) << 4)
 
 

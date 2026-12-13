@@ -47,12 +47,17 @@ const WINDUP_FOURS_FROM := 8  # frame: charge_windup's entry from rage_scream / 
 const STATE_CLIP := {"SPAWN": "spawn_emerge", "IDLE": "idle", "HUNT": "walk", "WALK": "walk", "TURN_L": "turn_left",
 	"TURN_R": "turn_right", "SWIPE_A": "swipe_a", "SWIPE_B": "swipe_b", "CHARGE_WINDUP": "charge_windup",
 	"CHARGE_RUN": "charge_run", "BITE": "bite", "SKID": "skid", "STUN": "stun", "RAGE_SCREAM": "rage_scream",
-	"BACKOFF": "walk_back", "DEAD": "death"}
+	"BACKOFF": "walk_back", "DEAD": "death", "FLEE": "charge_run", "RETURN": "charge_run", "STALK": "walk",
+	"CIRCLE": "charge_windup"}
 # cross-fade times (s), motion bible 3.3: [from group, to clip] (first match wins; "*" = any)
-const STALK_CLIPS := ["idle", "idle_sniff", "idle_stare", "walk", "turn_left", "turn_right", "swipe_a", "swipe_b",
+# (the knuckle-walk posture clips: unrelated to the brain's STALK state)
+const KNUCKLE_CLIPS := ["idle", "idle_sniff", "idle_stare", "walk", "turn_left", "turn_right", "swipe_a", "swipe_b",
 	"bite", "skid", "stun", "spawn_emerge"]
 const BLEND := [
 	["charge_windup", "charge_run", 0.0],
+	["walk", "charge_run", 0.20], ["charge_run", "walk", 0.30], ["charge_run", "idle", 0.30],
+	["charge_run", "idle_stare", 0.30], ["charge_run", "swipe_a", 0.18], ["charge_run", "swipe_b", 0.18],
+	["skid", "charge_windup", 0.15],
 	["charge_run", "bite", 0.067], ["charge_run", "skid", 0.10], ["charge_run", "stun", 0.033],
 	["*", "death", 0.12],
 	["*", "rage_scream", 0.20],
@@ -61,6 +66,7 @@ const BLEND := [
 	["*", "charge_windup", 0.20],
 	["turn_left", "*", 0.15], ["turn_right", "*", 0.15], ["*", "turn_left", 0.15], ["*", "turn_right", 0.15],
 	["*", "swipe_a", 0.10], ["*", "swipe_b", 0.10],
+	["*", "charge_run", 0.22],       # (FLEE / RETURN / the stalk lope straight from a walk or an idle)
 	["*", "*", 0.25],
 ]
 # while a clip is in these frames the body is reared upright: a blend out of it takes at least REAR_BLEND,
@@ -80,7 +86,8 @@ const FLASH_TIME := 0.07
 # ------------------------------------------------------------ sounds (audio/manpig_el.py -> audio/manpig/)
 # Sfx names "manpig_<slot>_<i>"; COUNT is the number of variants per slot. Played by manpig_model.gd on the
 # clip events (EV) on the "Cave" bus (Sfx.fx_bus(): the room reverb on the slaughterhouse).
-const SND_COUNT := {"rage_scream": 2, "grunt": 4, "charge": 2, "bite": 3, "pain": 4, "death": 2, "swipe": 3}
+const SND_COUNT := {"rage_scream": 2, "grunt": 4, "charge": 2, "bite": 3, "pain": 4, "death": 2, "swipe": 3,
+	"oink": 8, "charge_squeal": 4, "hurt_squeal": 4, "retreat_scream": 3, "stalk_scream": 3, "circle_scream": 3}
 
 # ------------------------------------------------------------ the brain (BEHAVIOUR: scripts/manpig.gd)
 const MAP := "slaughterhouse"  # the only map it comes to
@@ -155,3 +162,62 @@ const SWEEP_H := 1.3           # the body capsule swept along a charge line (bot
 # stuck
 const STUCK_T := 4.0           # no progress this long (and not held up by a crowd near a visible player)
 const RELOCATE_T := 10.0       # stuck this long: it goes back to the pens out of sight
+
+# ------------------------------------------------------------ retreat / stalk / last stand (v3)
+# A retreat at every 25 % of max health lost (75, 50, 25 %): he runs off on all fours out of sight (FLEE),
+# stalks at the edge of sight for STALK_DUR s (STALK), then gallops back (RETURN). The 10 % rages come first.
+const FLEE_STEP := 0.25
+const FLEE_MARKS := 3
+const FLEE_SPEED := 7.5            # m/s on all fours (charge_run x0.77)
+const FLEE_TURN := 240.0           # deg/s steering on the run (slower while the corner is sharp)
+const FLEE_WHEEL_RATE := 360.0     # deg/s: the turn-tail spin (no flee_wheel clip: charge_run from the start)
+const FLEE_WHEEL_T := 0.5
+const FLEE_MAX := 7.0
+const FLEE_SETTLE := 1.5           # unseen this long and >= FLEE_SETTLE_D by route: settle into the stalk
+const FLEE_SETTLE_D := 18.0
+const FLEE_BAND := Vector2(22.0, 30.0)    # route distance from the nearest player
+const STALK_DUR := Vector2(15.0, 60.0)    # s, uniform, from the end of the flee
+const STALK_BAND := Vector2(15.0, 30.0)   # route distance from the nearest player
+const STALK_HOLD := Vector2(3.0, 7.0)
+const STALK_VAR := Vector2(2.5, 5.0)      # an idle variant every 2.5-5 s while holding
+const STALK_WALK := 1.6
+const STALK_LOPE := 5.5
+const STALK_SLINK_D := 12.0        # route distance (10 m straight while seen): slink off
+const STALK_SLINK_SEEN_D := 10.0
+const STALK_CORNER_D := 5.0        # with LOS: cornered, he fights
+const STALK_SLINK_CD := 4.0
+const STALK_PEEK_EVERY := 3        # every 3rd pick a peek point (seen), or after 25 s unseen
+const STALK_PEEK_UNSEEN := 25.0
+const STALK_SCREAM_FIRST := Vector2(6.0, 10.0)
+const STALK_SCREAM_EVERY := Vector2(12.0, 25.0)
+const STALK_SCREAM_MAX := 3
+const STALK_SCREAM_MIN_D := 14.0
+const RETURN_SPEED := 7.5
+const RETURN_MAX := 10.0
+const RETURN_ENGAGE := 14.0        # with LOS: HUNT (and an immediate charge if it can)
+const RETURN_CLOSE := 6.0
+const HIDE_GRID := 3.0             # the hide-point candidate grid (m)
+const HIDE_RECT := Rect2(-58.0, -50.0, 121.0, 70.0)
+const SEE_D := 45.0                # a player "sees" a point within this with a clear ray
+# last stand: he is the only enemy left in the round
+const LS_ON_T := 2.0
+const LS_OFF_T := 3.0
+const LS_SWIPE_CD := 1.0
+const LS_CHARGE_CD := Vector2(4.0, 7.0)
+const LS_CHARGE_RANGE := Vector2(6.0, 20.0)
+const LS_LOPE := 6.0               # m/s: he gallops after you when you're more than LS_LOPE_ON away
+const LS_LOPE_ON := 8.0
+const LS_LOPE_OFF := 5.0
+const CIRCLE_AFTER := 3            # attacks in last stand before the first circle
+const CIRCLE_AFTER_NEXT := 2
+const CIRCLE_R := Vector2(6.0, 10.0)
+const CIRCLE_R_MIN := 5.5
+const CIRCLE_SPEED := 8.5
+const CIRCLE_TURN := 140.0
+const CIRCLE_SESSION := Vector2(7.0, 12.0)
+const CIRCLE_CUTS := 3
+const CIRCLE_CUT_EVERY := Vector2(2.0, 3.5)
+const CIRCLE_CUT_BITE_P := 0.65
+const CIRCLE_REVERSE := Vector2(4.0, 7.0)
+const CIRCLE_LEAVE_D := 16.0
+const CIRCLE_ENTER_D := 16.0

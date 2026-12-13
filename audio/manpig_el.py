@@ -33,6 +33,30 @@ dies away like a sound in a room inside the cap), then the level match.
   swipe_0..2        takes a, c, d, x0.9: placed so the whoosh's peak lands at 0.115 s (the model starts it on
                     whoosh, 3-4 frames before the hit frame).
 
+The v3 voice (Dec 2026, the retreat / stalk / last-stand update; flow "Man Pig v3 voice", the same model,
+4 takes per slot, prompts in prompts.json with "flow": "v3"; voice slots get the voice colour: low shelf
+160 Hz +3, tanh saturation):
+  oink_0..7         takes a-d (quiet rooting snorts, 2 per take), x0.88: each take is split into its single
+                    oinks/snorts (split_events(): 10 ms envelope over the take's own straw-noise floor, gaps
+                    under 60 ms merged, events 0.12-0.8 s kept, 30 ms pre-roll, the tail let die to the floor
+                    and faded), the 8 with the best event-to-floor ratio kept, each capped at 0.9 s. Level:
+                    10 dB under the grunts (zsnarl -9): faint in the file; the game plays them with a wide unit size
+                    (manpig_model.gd SND) so they carry 15-25 m while he stalks, still under the grunts.
+  charge_squeal_0..3  takes a-d, x0.94, from the onset (2 ms pre-roll), cap 1.4 s: the angry squeal on every
+                    charge windup ("snort1"), the return and the circle cut-ins. (Its natural end fades over
+                    0.3 s, not 0.6, so the squeal keeps its sustain inside the short cap.)
+  hurt_squeal_0..3  takes e-h (a second run of the node with a tonal prompt; the first run, a-d, came out
+                    as breathy noise bursts with no pitch and was dropped), x0.95, from the onset, cap 0.8 s: the
+                    short frightened squeal (a pitched shriek gliding up and cracking) when he is hurt (the model
+                    rate-limits it). Natural-end fade 0.2 s.
+  retreat_scream_0..2  takes a, c, d, x0.93, cap 2.0 s: the panic shriek cracking into a human scream as he
+                    wheels away (flee_wheel "flinch"). (b: its first 0.3 s is a smeared breath.)
+  stalk_scream_0..2  takes a, b, c, x0.90, cap 3.2 s: the long wavering half-human wail he lets out while
+                    stalking, from where he is (no baked reverb: the room reverb and the distance do it).
+                    (d: its three wail bursts read as a spoken "whoa!".)
+  circle_scream_0..2  takes a, b, c, x0.92, cap 2.8 s: a deep roar breaking into a manic stuttering squeal as he
+                    starts circling. (d: no squeal break.)
+
 Levels: the mastered preview's max momentary loudness (ps2fx.mmax) is matched to the zombie references (the
 brute's voice is the zombie set) plus an offset (OFFSET: he is louder and bigger); the reference figures are
 measured once and kept in audio/manpig_src/levels.json so a re-run matches the same targets.
@@ -70,7 +94,18 @@ PLAN = {
     "pain": (["a", "b", "c", "d"], 0.90, 0.9),
     "death": (["a", "d"], 0.94, 4.4),
     "swipe": (["a", "c", "d"], 0.90, 0.8),
+    # v3 voice (flow "Man Pig v3 voice")
+    "oink": (["a", "b", "c", "d"], 0.88, 0.9),
+    "charge_squeal": (["a", "b", "c", "d"], 0.94, 1.4),
+    "hurt_squeal": (["e", "f", "g", "h"], 0.95, 0.8),
+    "retreat_scream": (["a", "c", "d"], 0.93, 2.0),
+    "stalk_scream": (["a", "b", "c"], 0.90, 3.2),
+    "circle_scream": (["a", "b", "c"], 0.92, 2.8),
 }
+VOICE = ("grunt", "rage_scream", "death", "pain", "oink", "charge_squeal", "hurt_squeal", "retreat_scream",
+         "stalk_scream", "circle_scream")
+OINKS = 8
+SHORT_FADE = {"charge_squeal": 0.3, "hurt_squeal": 0.2}
 # slot -> (reference files, offset dB over their mean Mmax)
 REFS = {
     "rage_scream": (["zombie/zroar_0", "zombie/zroar_1"], 3.0),
@@ -80,6 +115,12 @@ REFS = {
     "pain": (["zombie/zpain_0", "zombie/zpain_1", "zombie/zpain_2", "zombie/zpain_3"], 1.0),
     "death": (["zombie/zdeath_0", "zombie/zdeath_1", "zombie/zdeath_2"], 3.0),
     "swipe": (["sfx/swipe"], 2.0),
+    "oink": (["zombie/zsnarl_0", "zombie/zsnarl_1", "zombie/zsnarl_2", "zombie/zsnarl_3"], -9.0),
+    "charge_squeal": (["zombie/zroar_0", "zombie/zroar_1"], 1.0),
+    "hurt_squeal": (["zombie/zpain_0", "zombie/zpain_1", "zombie/zpain_2", "zombie/zpain_3"], 1.0),
+    "retreat_scream": (["zombie/zroar_0", "zombie/zroar_1"], 2.0),
+    "stalk_scream": (["zombie/zroar_0", "zombie/zroar_1"], 2.0),
+    "circle_scream": (["zombie/zroar_0", "zombie/zroar_1"], 3.0),
 }
 PROMPTS = json.load(open(os.path.join(SRC, "prompts.json")))
 
@@ -188,7 +229,7 @@ def colour(y, slot):
     y = fx.highpass(y, SR, 35.0, order=4)
     y = fx.highshelf(y, SR, 3500.0, -4.0)
     y = fx.lowpass(y, SR, 7000.0, order=2)
-    if slot in ("grunt", "rage_scream", "death", "pain"):
+    if slot in VOICE:
         y = fx.lowshelf(y, SR, 160.0, 3.0)
         y = fx.saturate(y, 3.0, mix=0.6)
     elif slot == "charge":
@@ -200,9 +241,9 @@ def colour(y, slot):
     return y
 
 
-def natural_end(y, cap):
+def natural_end(y, cap, fade_s=0.6):
     import slaughterhouse_el as sl
-    return sl.natural_end(y, cap)
+    return sl.natural_end(y, cap, fade_s=fade_s)
 
 
 def ref_level(levels, slot):
@@ -235,14 +276,63 @@ def match(y, rel, target, iters=6):
     return best
 
 
+def split_events(y, take):
+    """Single oinks/snorts in a take: the 10 ms envelope over the take's noise floor (its 20th percentile)
+    + 9 dB, gaps under 60 ms merged, events 0.12-0.8 s kept. Each is cut with a 30 ms pre-roll and a tail
+    that runs on until the envelope is back within 3 dB of the floor (at most 0.25 s), faded out over its
+    last 40 % . Returns [(take, start s, cut, snr dB)]."""
+    h = int(0.01 * SR)
+    e = 10 * np.log10(np.array([np.mean(y[i:i + h] ** 2) for i in range(0, len(y) - h, h)]) + 1e-20)
+    floor = float(np.percentile(e, 20))
+    on = e > floor + 9.0
+    regs, i = [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j]:
+                j += 1
+            if regs and i - regs[-1][1] < 6:
+                regs[-1][1] = j
+            else:
+                regs.append([i, j])
+            i = j
+        else:
+            i += 1
+    out = []
+    for a, b in regs:
+        if not (12 <= b - a <= 80):
+            continue
+        k = b
+        while k < min(len(e), b + 25) and e[k] > floor + 3.0:
+            k += 1
+        s0 = max(0, a * h - int(0.03 * SR))
+        cut = np.array(y[s0:k * h], float)
+        cut = fx.fade_in(cut, SR, 3.0)
+        nf = max(1, int(0.4 * (k - b) * h)) if k > b else int(0.03 * SR)
+        cut[-nf:] *= np.linspace(1.0, 0.0, nf) ** 2
+        out.append((take, round(s0 / SR, 3), cut, round(float(e[a:b].max() - floor), 1)))
+    return out
+
+
 def build(slot, levels, report, credits):
     takes, vs, cap = PLAN[slot]
     target = ref_level(levels, slot)
-    for i, tk in enumerate(takes):
-        take = "%s_%s" % (slot, tk)
-        y = fx.pitch(load(take), vs)
-        info = {"take": take, "varispeed": vs}
-        if slot == "rage_scream":
+    jobs = []
+    if slot == "oink":
+        ev = []
+        for tk in takes:
+            ev += split_events(fx.pitch(load("oink_" + tk), vs), "oink_" + tk)
+        ev = sorted(ev, key=lambda r: -r[3])[:OINKS]
+        ev = sorted(ev, key=lambda r: (r[0], r[1]))
+        jobs = [(take, {"event_at": at, "event_snr_db": snr}, cut) for take, at, cut, snr in ev]
+    else:
+        jobs = [("%s_%s" % (slot, tk), {}, None) for tk in takes]
+    for i, (take, extra, pre) in enumerate(jobs):
+        y = fx.pitch(load(take), vs) if pre is None else pre
+        info = {"take": take, "varispeed": vs, **extra}
+        if slot == "oink":
+            pass
+        elif slot == "rage_scream":
             t0 = onset(y, -30.0)
             br = squeal_break(y)
             y = place(y, br, BREAK_AT)
@@ -259,10 +349,15 @@ def build(slot, levels, report, credits):
             info.update(peak=round(pk, 3))
         else:
             t0 = onset(y, -28.0 if slot != "bite" else -24.0)
+            if t0 < 0.005:
+                y = fx.fade_in(y, SR, 4.0)        # the take starts mid-sound (some squeal takes): no click
             y = place(y, t0, 0.002 if slot != "charge" else 0.01)
             info.update(onset=round(t0, 3))
         y = colour(y, slot)
-        y = natural_end(y, cap)
+        if slot == "oink":
+            y = fx.fade_out(y[:int(cap * SR)], SR, 30.0)
+        else:                                    # the short squeals keep their sustain: a short fade
+            y = natural_end(y, cap, SHORT_FADE.get(slot, 0.6))
         y = fx.gain(y, -1.0 - fx.peak_db(y))
         rel = "manpig/manpig_%s_%d.ogg" % (slot, i)
         y, miss, v, pk = match(y, rel, target)
@@ -271,12 +366,14 @@ def build(slot, levels, report, credits):
         fx.write(os.path.join(OUT, "manpig_%s_%d.ogg" % (slot, i)), y, SR)
         report["manpig_%s_%d" % (slot, i)] = info
         p = PROMPTS.get(slot, {})
+        flow = "Man Pig v3 voice" if p.get("flow") == "v3" else "Man Pig enemy SFX"
         credits.append({"output": "audio/manpig/manpig_%s_%d.wav" % (slot, i),
                         "source": "elevenlabs/sound-effects-v3/manpig",
                         "title": "ElevenLabs Sound Effects (text-to-sound v3): manpig",
                         "author": "the project owner (generated on their ElevenLabs account)",
                         "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's "
-                                "account (flow 'Man Pig enemy SFX'); processed in audio/manpig_el.py",
+                                "account (flow '%s'; the Man Pig's takes come from the flows 'Man Pig enemy SFX' and 'Man Pig v3 "
+                                "voice'); processed in audio/manpig_el.py" % flow,
                         "generator": "manpig_el",
                         "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
                         "page": "https://elevenlabs.io/sound-effects",

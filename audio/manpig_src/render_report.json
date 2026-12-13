@@ -1,4 +1,31 @@
 {
+ "_level_check_v3": {
+  "charge_squeal": {
+   "mean": -13.18,
+   "target": -13.07
+  },
+  "circle_scream": {
+   "mean": -11.09,
+   "target": -11.07
+  },
+  "grunt_mean": -10.62,
+  "hurt_squeal": {
+   "mean": -14.18,
+   "target": -14.18
+  },
+  "note": "mastered .wav mmax (ps2fx.mmax), measured after ps2.py",
+  "oink_mean": -20.53,
+  "oink_under_grunts_db": 9.91,
+  "pass": true,
+  "retreat_scream": {
+   "mean": -12.18,
+   "target": -12.07
+  },
+  "stalk_scream": {
+   "mean": -12.14,
+   "target": -12.07
+  }
+ },
  "manpig_bite_0": {
   "len_s": 0.99,
   "mastered_peak": -0.5,
@@ -48,6 +75,76 @@
   "take": "charge_c",
   "target": -16.07,
   "varispeed": 0.9
+ },
+ "manpig_charge_squeal_0": {
+  "len_s": 1.25,
+  "mastered_peak": -0.38,
+  "miss_db": -0.05,
+  "mmax": -13.12,
+  "onset": 0.202,
+  "take": "charge_squeal_a",
+  "target": -13.07,
+  "varispeed": 0.94
+ },
+ "manpig_charge_squeal_1": {
+  "len_s": 1.39,
+  "mastered_peak": -0.59,
+  "miss_db": -0.15,
+  "mmax": -13.23,
+  "onset": 0.14,
+  "take": "charge_squeal_b",
+  "target": -13.07,
+  "varispeed": 0.94
+ },
+ "manpig_charge_squeal_2": {
+  "len_s": 1.05,
+  "mastered_peak": -0.26,
+  "miss_db": -0.11,
+  "mmax": -13.18,
+  "onset": 0.205,
+  "take": "charge_squeal_c",
+  "target": -13.07,
+  "varispeed": 0.94
+ },
+ "manpig_charge_squeal_3": {
+  "len_s": 1.272,
+  "mastered_peak": -0.58,
+  "miss_db": 0.02,
+  "mmax": -13.05,
+  "onset": 0.304,
+  "take": "charge_squeal_d",
+  "target": -13.07,
+  "varispeed": 0.94
+ },
+ "manpig_circle_scream_0": {
+  "len_s": 2.7,
+  "mastered_peak": -2.33,
+  "miss_db": 0.13,
+  "mmax": -10.94,
+  "onset": 0.179,
+  "take": "circle_scream_a",
+  "target": -11.07,
+  "varispeed": 0.92
+ },
+ "manpig_circle_scream_1": {
+  "len_s": 2.77,
+  "mastered_peak": -2.28,
+  "miss_db": -0.17,
+  "mmax": -11.24,
+  "onset": 0.164,
+  "take": "circle_scream_b",
+  "target": -11.07,
+  "varispeed": 0.92
+ },
+ "manpig_circle_scream_2": {
+  "len_s": 2.79,
+  "mastered_peak": -0.59,
+  "miss_db": 0.09,
+  "mmax": -10.98,
+  "onset": 0.215,
+  "take": "circle_scream_c",
+  "target": -11.07,
+  "varispeed": 0.92
  },
  "manpig_death_0": {
   "body_fall": 3.125,
@@ -113,6 +210,134 @@
   "target": -10.45,
   "varispeed": 0.86
  },
+ "manpig_hurt_squeal_0": {
+  "len_s": 0.57,
+  "mastered_peak": -0.32,
+  "miss_db": -0.14,
+  "mmax": -14.32,
+  "onset": 0.157,
+  "take": "hurt_squeal_e",
+  "target": -14.18,
+  "varispeed": 0.95
+ },
+ "manpig_hurt_squeal_1": {
+  "len_s": 0.54,
+  "mastered_peak": -0.43,
+  "miss_db": -0.16,
+  "mmax": -14.34,
+  "onset": 0.077,
+  "take": "hurt_squeal_f",
+  "target": -14.18,
+  "varispeed": 0.95
+ },
+ "manpig_hurt_squeal_2": {
+  "len_s": 0.72,
+  "mastered_peak": -0.28,
+  "miss_db": -0.1,
+  "mmax": -14.28,
+  "onset": 0.124,
+  "take": "hurt_squeal_g",
+  "target": -14.18,
+  "varispeed": 0.95
+ },
+ "manpig_hurt_squeal_3": {
+  "len_s": 0.53,
+  "mastered_peak": -0.51,
+  "miss_db": -0.18,
+  "mmax": -14.36,
+  "onset": 0.053,
+  "take": "hurt_squeal_h",
+  "target": -14.18,
+  "varispeed": 0.95
+ },
+ "manpig_oink_0": {
+  "event_at": 0.63,
+  "event_snr_db": 28.2,
+  "len_s": 0.44,
+  "mastered_peak": -5.1,
+  "miss_db": 0.05,
+  "mmax": -20.4,
+  "take": "oink_a",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_1": {
+  "event_at": 1.79,
+  "event_snr_db": 35.3,
+  "len_s": 0.39,
+  "mastered_peak": -3.88,
+  "miss_db": -0.01,
+  "mmax": -20.46,
+  "take": "oink_a",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_2": {
+  "event_at": 0.65,
+  "event_snr_db": 30.8,
+  "len_s": 0.37,
+  "mastered_peak": -2.26,
+  "miss_db": -0.05,
+  "mmax": -20.49,
+  "take": "oink_b",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_3": {
+  "event_at": 1.38,
+  "event_snr_db": 33.7,
+  "len_s": 0.44,
+  "mastered_peak": -4.06,
+  "miss_db": 0.0,
+  "mmax": -20.45,
+  "take": "oink_b",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_4": {
+  "event_at": 0.5,
+  "event_snr_db": 31.2,
+  "len_s": 0.29,
+  "mastered_peak": -0.64,
+  "miss_db": -0.2,
+  "mmax": -20.65,
+  "take": "oink_c",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_5": {
+  "event_at": 1.7,
+  "event_snr_db": 33.1,
+  "len_s": 0.47,
+  "mastered_peak": -5.64,
+  "miss_db": 0.04,
+  "mmax": -20.41,
+  "take": "oink_c",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_6": {
+  "event_at": 0.73,
+  "event_snr_db": 33.0,
+  "len_s": 0.38,
+  "mastered_peak": -1.73,
+  "miss_db": -0.0,
+  "mmax": -20.45,
+  "take": "oink_d",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
+ "manpig_oink_7": {
+  "event_at": 1.64,
+  "event_snr_db": 31.0,
+  "len_s": 0.52,
+  "mastered_peak": -0.62,
+  "miss_db": -0.1,
+  "mmax": -20.55,
+  "take": "oink_d",
+  "target": -20.45,
+  "varispeed": 0.88
+ },
  "manpig_pain_0": {
   "len_s": 0.92,
   "mastered_peak": -0.48,
@@ -176,6 +401,66 @@
   "take": "rage_scream_d",
   "target": -11.07,
   "varispeed": 0.92
+ },
+ "manpig_retreat_scream_0": {
+  "len_s": 1.87,
+  "mastered_peak": -0.63,
+  "miss_db": 0.05,
+  "mmax": -12.03,
+  "onset": 0.154,
+  "take": "retreat_scream_a",
+  "target": -12.07,
+  "varispeed": 0.93
+ },
+ "manpig_retreat_scream_1": {
+  "len_s": 1.78,
+  "mastered_peak": -1.19,
+  "miss_db": -0.15,
+  "mmax": -12.23,
+  "onset": 0.137,
+  "take": "retreat_scream_c",
+  "target": -12.07,
+  "varispeed": 0.93
+ },
+ "manpig_retreat_scream_2": {
+  "len_s": 1.79,
+  "mastered_peak": -4.78,
+  "miss_db": -0.12,
+  "mmax": -12.2,
+  "onset": 0.151,
+  "take": "retreat_scream_d",
+  "target": -12.07,
+  "varispeed": 0.93
+ },
+ "manpig_stalk_scream_0": {
+  "len_s": 3.18,
+  "mastered_peak": -5.01,
+  "miss_db": 0.01,
+  "mmax": -12.07,
+  "onset": 0.126,
+  "take": "stalk_scream_a",
+  "target": -12.07,
+  "varispeed": 0.9
+ },
+ "manpig_stalk_scream_1": {
+  "len_s": 2.8,
+  "mastered_peak": -3.71,
+  "miss_db": 0.0,
+  "mmax": -12.07,
+  "onset": 0.0,
+  "take": "stalk_scream_b",
+  "target": -12.07,
+  "varispeed": 0.9
+ },
+ "manpig_stalk_scream_2": {
+  "len_s": 3.19,
+  "mastered_peak": -5.54,
+  "miss_db": -0.0,
+  "mmax": -12.08,
+  "onset": 0.025,
+  "take": "stalk_scream_c",
+  "target": -12.07,
+  "varispeed": 0.9
  },
  "manpig_swipe_0": {
   "len_s": 0.744,

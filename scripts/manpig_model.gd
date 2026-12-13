@@ -20,9 +20,17 @@ extends Node3D
 ##       from_t says otherwise. from_t (s) seeks (co-op puppets: the host's lag). One-shots play at speed 1.
 ##   set_locomotion(speed_m_s, yaw_rate_deg_s)   every frame while moving: walk / charge_run / walk_back
 ##       playback follows the ground speed (clamped as the bible says); the yaw rate drives the charge bank
-##   set_aim(world_pos) / clear_aim() head aim (+-35 deg yaw, +-15 deg pitch, 240 deg/s; weight per clip)
+##   set_aim(world_pos, wide := false) / clear_aim() head aim (+-35 deg yaw, +-15 deg pitch, 240 deg/s; weight
+##                                    per clip). wide: +-80 deg yaw over Spine02 / the neck / the head, weight 1
+##                                    on the gallop too (the look back as he flees, the stare in as he circles)
 ##   hurt(source_pos, damage)         flash 30 % + add_hit_front/back overlay (weight damage/120, 0.35..1,
-##                                    at most every 0.15 s) + the pain grunt (at most every 0.6 s)
+##                                    at most every 0.15 s) + the scared squeal (hurt_squeal, at most every
+##                                    1.3-1.9 s, never over or just after a scream)
+##   vocal(slot) -> bool              a voice sound from his head, following the body, under the priority lock
+##   squeal()                         the angry squeal (charge_squeal), at most every 0.6 s
+##   set_mood(m)                      "calm" / "prowl" / "stalk" / "flee" / "fight" / "circle" / "return": the
+##                                    faint oinks (calm, prowl, stalk only) and the charge bed (never in stalk,
+##                                    -6 dB in flee)
 ##   trample_jolt()                   add_hit_front at 0.4 (a player trampled in the charge path)
 ##   flash()                          the hit flash alone
 ##   die()                            play("death"); held on its last frame; overlays and aim off
@@ -37,11 +45,17 @@ extends Node3D
 ##   scream_peak()                    rage_scream frame 40
 ##   clip_finished(clip)              a one-shot reached its end
 ## Sounds (audio/manpig/, Sfx names manpig_<slot>_<i>, MC.SND_COUNT), on the Cave bus (Sfx.fx_bus()):
-##   grunt (idle_sniff/idle_stare/spawn_emerge "grunt", 30 % of the windup's snort1), swipe (whoosh*; each take
-##   trimmed so its peak lands on the hit frame), charge (a bed from charge_run's start, following the body,
-##   faded out when the run ends), bite (snap), pain (hurt, stun impact), rage_scream (scream: its roar-to-squeal
+##   voice (vocal(): its own AudioStreamPlayer3D at head height that follows him; a vocal of a lower priority
+##   is skipped while a higher one sounds; SND below): oink (faint snorts on a mood timer, calm 3.5-8 s,
+##   prowl 5-10 s, stalk 4-10 s, and 40 % of idle's "sniff"; never while fighting; local to each peer), grunt
+##   (idle_sniff/idle_stare/spawn_emerge "grunt"), hurt_squeal (hurt()), pain (stun impact), charge_squeal
+##   (the angry squeal: every windup's snort1, the return, a circling cut-in), stalk_scream / retreat_scream /
+##   circle_scream (the brain's stalk scream, flee and circle events), rage_scream (scream: its roar-to-squeal
 ##   break lands on "squeal"), death (from frame 0: the take's body fall lands on "body").
-## Debug: env GP_MANPIGMODEL=1 prints clip changes and events ("MPMODEL ...").
+##   Not voice: swipe (whoosh*; each take trimmed so its peak lands on the hit frame), charge (a bed from
+##   charge_run's start, following the body, faded out when the run ends; by mood), bite (snap).
+## Debug: env GP_MANPIGMODEL=1 prints clip changes and events ("MPMODEL ..."); voice_log (--manpigvoice)
+## prints every vocal request ("MPVOICE ...").
 
 signal anim_event(clip: String, ev: String)
 signal footfall(limb: String, world_pos: Vector3)
@@ -71,16 +85,26 @@ const FOOTFALLS := {"walk": ["foot_l", "hand_r", "foot_r", "hand_l"], "walk_back
 const AIM_W := {"idle": 1.0, "idle_sniff": 1.0, "walk": 1.0, "turn_left": 1.0, "turn_right": 1.0,
 	"charge_windup": 1.0, "charge_run": 0.5, "walk_back": 0.5, "swipe_a": 1.0, "swipe_b": 1.0}
 const TWITCH_CLIPS := ["idle", "walk", "charge_windup"]
-# sounds: slot -> [volume dB, max distance m, pitch variation]
-const SND := {"grunt": [-1.0, 45.0, 0.04], "swipe": [0.0, 40.0, 0.05], "charge": [1.0, 60.0, 0.03],
-	"bite": [2.0, 50.0, 0.04], "pain": [-1.0, 50.0, 0.05], "rage_scream": [4.0, 90.0, 0.0],
-	"death": [3.0, 80.0, 0.0]}
+# sounds: slot -> [volume dB, max distance m, pitch variation, unit size, voice priority (0: not a voice)]
+const SND := {"swipe": [0.0, 40.0, 0.05, 6.0, 0], "charge": [-1.0, 60.0, 0.03, 6.0, 0],
+	"bite": [2.0, 50.0, 0.04, 6.0, 0],
+	"oink": [0.0, 40.0, 0.07, 10.0, 1], "grunt": [-1.0, 45.0, 0.04, 6.0, 2],
+	"hurt_squeal": [0.0, 55.0, 0.06, 6.0, 3], "pain": [-1.0, 50.0, 0.05, 6.0, 3],
+	"charge_squeal": [2.0, 70.0, 0.05, 8.0, 4], "stalk_scream": [2.0, 95.0, 0.03, 12.0, 4],
+	"retreat_scream": [3.0, 85.0, 0.03, 8.0, 5], "circle_scream": [4.0, 90.0, 0.02, 8.0, 5],
+	"rage_scream": [4.0, 90.0, 0.0, 6.0, 6], "death": [3.0, 80.0, 0.0, 6.0, 7]}
+const OINK_EVERY := {"calm": Vector2(3.5, 8.0), "prowl": Vector2(5.0, 10.0), "stalk": Vector2(3.0, 7.0)}
+const OINK_GAP := 1.5           # s after any vocal
+const HURT_SQUEAL_CD := Vector2(1.3, 1.9)
+const HURT_AFTER_SCREAM := 0.8  # s: no hurt squeal this soon after a priority >= 4 vocal ended
+const SQUEAL_CD := 0.6          # charge_squeal
 
 static var _scene: PackedScene = null
 static var _lib: AnimationLibrary = null
 static var _tex: Texture2D = null
 static var _shader: Shader = null
 static var _log := -1
+static var voice_log := false
 
 var clip := ""
 var sfx_enabled := true
@@ -107,6 +131,15 @@ var _dead := false
 var _charge_snd: AudioStreamPlayer3D = null
 var _charge_fade := 0.0
 var _last_pick := {}
+var mood := "calm"
+var _oink_t := 3.0
+var _voice_until := 0.0        # the sounding vocal's end (s, _now()) and its priority
+var _voice_pri := 0
+var _hi_until := -10.0         # the last priority >= 4 vocal's end
+var _last_vocal := -10.0
+var _squeal_t := -10.0
+var _clock := 0.0             # game time (s): _process deltas, so pause / --speed / movie mode keep it in step
+var _voice_player: AudioStreamPlayer3D = null   # the sounding vocal (cut off by a louder cry)
 var _bone_idx := {}
 
 
@@ -294,9 +327,9 @@ func hurt(source_pos: Vector3, damage: float) -> void:
 		var fwd := -global_transform.basis.z
 		var front := to.dot(fwd) >= 0.0
 		_mod.overlay(0, "add_hit_front" if front else "add_hit_back", clampf(damage / 120.0, 0.35, 1.0))
-	if _pain_cd <= 0.0:
-		_pain_cd = 0.6
-		_sound("pain")
+	if _pain_cd <= 0.0 and _now() >= _hi_until + HURT_AFTER_SCREAM:
+		if vocal("hurt_squeal"):
+			_pain_cd = randf_range(HURT_SQUEAL_CD.x, HURT_SQUEAL_CD.y)
 
 
 func trample_jolt() -> void:
@@ -309,10 +342,22 @@ func flash() -> void:
 		mat.set_shader_parameter("flash", Color(MC.FLASH_COL.r, MC.FLASH_COL.g, MC.FLASH_COL.b, MC.FLASH))
 
 
-func set_aim(world_pos: Vector3) -> void:
+func set_aim(world_pos: Vector3, wide := false) -> void:
 	if _mod:
 		_mod.aim_on = true
 		_mod.aim_target = world_pos
+		_mod.aim_wide = wide
+
+
+## The brain's mood (every peer): the oinks and the charge bed follow it.
+func set_mood(m: String) -> void:
+	if m == mood:
+		return
+	mood = m
+	if OINK_EVERY.has(m):
+		_oink_t = minf(_oink_t, randf_range(OINK_EVERY[m].x, OINK_EVERY[m].y))
+	if _charge_snd != null and _charge_fade <= 0.0:
+		_charge_snd.volume_db = _bed_db()
 
 
 func clear_aim() -> void:
@@ -342,6 +387,7 @@ func chest_world() -> Vector3:
 # ------------------------------------------------------------ per frame
 
 func _process(delta: float) -> void:
+	_clock += delta
 	if not _built:
 		return
 	_hit_cd -= delta
@@ -351,6 +397,11 @@ func _process(delta: float) -> void:
 		if _flash_t <= 0.0:
 			mat.set_shader_parameter("flash", Color(0, 0, 0, 0))
 	_charge_tick(delta)
+	if not _dead and OINK_EVERY.has(mood):
+		_oink_t -= delta
+		if _oink_t <= 0.0:
+			_oink_t = randf_range(OINK_EVERY[mood].x, OINK_EVERY[mood].y)
+			_oink()
 	# the animation LOD: every frame near, every 2nd frame to 30 m, 10 Hz beyond or off screen
 	var cam := get_viewport().get_camera_3d()
 	var dist := 0.0 if cam == null else cam.global_position.distance_to(global_position)
@@ -409,10 +460,13 @@ func _fire(c: String, e: String) -> void:
 	match c:
 		"idle_sniff", "idle_stare", "spawn_emerge":
 			if e == "grunt":
-				_sound("grunt")
+				vocal("grunt")
+		"idle":
+			if e == "sniff" and randf() < 0.4:
+				_oink()
 		"charge_windup":
-			if e == "snort1" and randf() < 0.3:
-				_sound("grunt")
+			if e == "snort1":
+				squeal()
 		"swipe_a", "swipe_b":
 			if e.begins_with("whoosh"):
 				_sound("swipe")
@@ -421,20 +475,20 @@ func _fire(c: String, e: String) -> void:
 				_sound("bite")
 		"stun":
 			if e == "impact":
-				_sound("pain")
+				vocal("pain")
 		"rage_scream":
 			if e == "scream":
-				_sound("rage_scream")
+				vocal("rage_scream")
 		"death":
 			if e == "hit":
-				_sound("death")
+				vocal("death")
 		"charge_run":
-			if e == "hind_l" and _charge_snd == null:
+			if e == "hind_l" and _charge_snd == null and mood != "stalk":
 				_start_charge()
 
 
 func _now() -> float:
-	return Time.get_ticks_msec() / 1000.0
+	return _clock
 
 
 # ------------------------------------------------------------ sounds
@@ -484,6 +538,79 @@ func _sound(slot: String) -> void:
 		q.finished.connect(q.queue_free)
 
 
+## A voice sound at his head (following him), under the priority lock: skipped while a vocal of a higher
+## priority is sounding; the low ones (oink, grunt, hurt) also when the game's voice count is high. True if played.
+func vocal(slot: String) -> bool:
+	if not sfx_enabled or (_dead and slot != "death"):
+		return false
+	var s: Array = SND[slot]
+	var pri: int = s[4]
+	var t := _now()
+	var why := ""
+	var sx := _sfx()
+	if sx == null:
+		return false
+	if t < _voice_until and pri < _voice_pri:
+		why = "lock"
+	elif pri <= 3 and int(sx.get("_voices")) > 40:
+		why = "voices"
+	var nm := _pick(slot) if why == "" else ""
+	if why == "" and nm == "":
+		why = "missing"
+	if voice_log:
+		print("MPVOICE t=%.2f f=%d slot=%s name=%s mood=%s vol=%.1f unit=%.0f pri=%d%s" % [t, Engine.get_process_frames(), slot, nm, mood, s[0], s[3], pri, (" skipped=" + why) if why != "" else ""])
+	if why != "":
+		return false
+	if t < _voice_until and pri > _voice_pri and is_instance_valid(_voice_player) and _voice_player.playing:
+		_cut(_voice_player)          # one throat: a louder cry cuts off the quieter one still sounding
+	var q := AudioStreamPlayer3D.new()
+	q.stream = sx.sounds[nm]
+	q.bus = sx.fx_bus()
+	q.volume_db = s[0]
+	q.max_distance = s[1]
+	q.unit_size = s[3]
+	q.pitch_scale = 1.0 + randf_range(-s[2], s[2])
+	add_child(q)
+	q.position = Vector3(0, 1.2, 0)
+	q.play()
+	q.finished.connect(q.queue_free)
+	var length: float = q.stream.get_length() / q.pitch_scale if q.stream != null else 1.0
+	if t >= _voice_until or pri >= _voice_pri:
+		_voice_player = q
+		_voice_until = maxf(_voice_until, t + length) if pri == _voice_pri and t < _voice_until else t + length
+		_voice_pri = pri
+	if pri >= 4:
+		_hi_until = maxf(_hi_until, t + length)
+	_last_vocal = t
+	return true
+
+
+## A quick fade (60 ms) and free: the cut-off vocal.
+func _cut(p: AudioStreamPlayer3D) -> void:
+	if voice_log:
+		print("MPVOICE t=%.2f cut" % _now())
+	var tw := p.create_tween()
+	tw.tween_property(p, "volume_db", p.volume_db - 40.0, 0.06)
+	tw.tween_callback(p.queue_free)
+
+
+## The angry squeal (a charge's windup, the return, a cut-in), at most every SQUEAL_CD.
+func squeal() -> void:
+	if _now() - _squeal_t < SQUEAL_CD:
+		return
+	if vocal("charge_squeal"):
+		_squeal_t = _now()
+
+
+func _oink() -> void:
+	if OINK_EVERY.has(mood) and _now() - _last_vocal >= OINK_GAP and _now() >= _voice_until:
+		vocal("oink")
+
+
+func _bed_db() -> float:
+	return SND["charge"][0] - (6.0 if mood == "flee" else 0.0)
+
+
 func _start_charge() -> void:
 	if not sfx_enabled:
 		return
@@ -495,7 +622,7 @@ func _start_charge() -> void:
 	_charge_snd = AudioStreamPlayer3D.new()
 	_charge_snd.stream = sx.sounds[nm]
 	_charge_snd.bus = sx.fx_bus()
-	_charge_snd.volume_db = s[0]
+	_charge_snd.volume_db = _bed_db()
 	_charge_snd.max_distance = s[1]
 	_charge_snd.unit_size = 6.0
 	add_child(_charge_snd)
@@ -536,6 +663,7 @@ class ManPigMod extends SkeletonModifier3D:
 	var add_tracks := {}                      # clip -> [[bone index, track index, rest quat], ...]
 	var aim_tab := {}
 	var aim_on := false
+	var aim_wide := false
 	var aim_target := Vector3.ZERO
 	var aim_w := 0.0
 	var aim_yaw := 0.0
@@ -604,6 +732,8 @@ class ManPigMod extends SkeletonModifier3D:
 				if ov[s][1] >= lib.get_animation(ov[s][0]).length:
 					ov[s] = null
 		var target_w: float = aim_tab.get(c, 0.0) if aim_on else 0.0
+		if aim_on and aim_wide and c == "charge_run":
+			target_w = 1.0
 		if (c == "swipe_a" or c == "swipe_b") and t * 30.0 > 12.0:
 			target_w = 0.0
 		aim_w = move_toward(aim_w, target_w, dt * 4.0)
@@ -614,7 +744,8 @@ class ManPigMod extends SkeletonModifier3D:
 			var hp := sk.get_bone_global_pose(head).origin
 			var d := to - hp
 			# yaw about +Y (positive = to his left), pitch about +X (positive = up), relative to the body's -Z
-			var yaw := clampf(rad_to_deg(atan2(-d.x, -d.z)), -35.0, 35.0)
+			var lim := 80.0 if aim_wide else 35.0
+			var yaw := clampf(rad_to_deg(atan2(-d.x, -d.z)), -lim, lim)
 			var pitch := clampf(rad_to_deg(atan2(d.y, Vector2(d.x, d.z).length())), -15.0, 15.0)
 			aim_yaw = move_toward(aim_yaw, yaw, 240.0 * dt)
 			aim_pitch = move_toward(aim_pitch, pitch, 240.0 * dt)
@@ -652,7 +783,8 @@ class ManPigMod extends SkeletonModifier3D:
 			_rotate_global(spine2, Vector3(0, 0, 1), deg_to_rad(-0.4 * bank))
 		# 4. head aim: NeckTwist02 40 %, Head 60 %
 		if aim_w > 0.001 and (absf(aim_yaw) > 0.05 or absf(aim_pitch) > 0.05):
-			for pair in [[neck2, 0.4], [head, 0.6]]:
+			var spread: Array = [[spine2, 0.3], [neck2, 0.3], [head, 0.4]] if aim_wide else [[neck2, 0.4], [head, 0.6]]
+			for pair in spread:
 				var amt: float = pair[1] * aim_w
 				_rotate_global(pair[0], Vector3.UP, deg_to_rad(aim_yaw * amt))
 				_rotate_global(pair[0], Vector3.RIGHT, deg_to_rad(aim_pitch * amt))

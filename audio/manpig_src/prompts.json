@@ -41,5 +41,48 @@
   "duration_seconds": 1.0,
   "prompt_influence": 0.5,
   "loop": false
+ },
+ "model_v3": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Man Pig v3 voice', FKzdsoxoJH8qvSGD4eD1); takes a-d = the node's 4 generations by creation time; slots with \"flow\": \"v3\" come from it",
+ "oink": {
+  "prompt": "Big hog softly oinking and snorting to itself while rooting in straw, low wet throaty grunts, close and quiet",
+  "duration_seconds": 2.5,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "flow": "v3"
+ },
+ "charge_squeal": {
+  "prompt": "Enraged giant boar letting out a sharp angry squeal as it charges, harsh and aggressive, a deep growl underneath",
+  "duration_seconds": 1.5,
+  "prompt_influence": 0.55,
+  "loop": false,
+  "flow": "v3"
+ },
+ "hurt_squeal": {
+  "prompt": "Big pig squealing in terror after being hit, one short high-pitched piercing squeal, clear shrill pitch that rises and cracks, close up, no music",
+  "duration_seconds": 1.2,
+  "prompt_influence": 0.6,
+  "loop": false,
+  "flow": "v3"
+ },
+ "retreat_scream": {
+  "prompt": "Wounded man-pig monster screaming in panic as it flees, a shrill pig shriek cracking into a hoarse human scream",
+  "duration_seconds": 2.2,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "flow": "v3"
+ },
+ "stalk_scream": {
+  "prompt": "Monstrous man-pig howling a long wavering scream, half human wail, half pig shriek, unhinged and mournful",
+  "duration_seconds": 3.4,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "flow": "v3"
+ },
+ "circle_scream": {
+  "prompt": "Frenzied man-pig beast shrieking wildly while galloping, a manic stuttering pig squeal over a deep human roar",
+  "duration_seconds": 3.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "flow": "v3"
  }
 }

@@ -16,6 +16,17 @@ extends RefCounted
 ##   --manpigdodge       the player side-steps (9 m/s) out of a charge's way when it is 9 m off (skids);
 ##                       --manpigdodge=jump: the player is put 6 m behind it as its run starts (it runs on into the
 ##                       wall ahead: the stun)
+##   --manpigfrac=F      start at F x max health, the 10 % and 25 % marks above it preset (none owed)
+##   --manpigflee[=S]    a retreat owed at S s (6) after it arrives
+##   --manpigstalk=S     a fixed stalk length (s); --manpigseed=N the stalk RNG's salt
+##   --manpiglast=0|1    the last stand forced off / on (default: detected: the only enemy left in the round)
+##   --manpigcircle      in the last stand, circle as soon as it can (no attacks first)
+##   --manpigtrack       MANPIGPOS (where it is, state, seen, route distance, room, navmesh offset) every 0.5 s
+##   --manpigvoice       MPVOICE: every vocal request (slot, mood, priority, skipped and why)
+##   --manpigdrainengaged  the drain only while it fights (not in FLEE / STALK / RETURN: out of a parked
+##                       player's reach)
+##   --manpigdrainduty=ON,EVERY  the drain only for ON s of every EVERY s (bursts)
+##   --manpigwalkerdie=S kill the --manpigwalker walker at S s (then the last stand comes on)
 
 const ManPig = preload("res://scripts/manpig.gd")
 
@@ -26,6 +37,8 @@ static var killed := false
 static var _drain_acc := 0.0
 static var _hp_prev := -1.0
 static var _sum_t := 0.0
+static var _walker: Node = null
+static var _walker_dead := false
 
 
 static func pigs(tree: SceneTree) -> Array:
@@ -43,6 +56,20 @@ static func setup(_main: Node, dbg: Dictionary) -> void:
 	if dbg.has("manpighp"):
 		ManPig.dbg_hp = float(dbg["manpighp"])
 	ManPig.dbg_still = dbg.has("manpigstill")
+	if dbg.has("manpigfrac"):
+		ManPig.dbg_frac = float(dbg["manpigfrac"])
+	if dbg.has("manpigflee"):
+		ManPig.dbg_flee_at = float(dbg["manpigflee"]) if str(dbg["manpigflee"]) != "1" else 6.0
+	if dbg.has("manpigstalk"):
+		ManPig.dbg_stalk = float(dbg["manpigstalk"])
+	if dbg.has("manpigseed"):
+		ManPig.dbg_seed = int(dbg["manpigseed"])
+	if dbg.has("manpiglast"):
+		ManPig.dbg_last = int(dbg["manpiglast"])
+	ManPig.dbg_circle = dbg.has("manpigcircle")
+	ManPig.dbg_track = dbg.has("manpigtrack")
+	if dbg.has("manpigvoice"):
+		load("res://scripts/manpig_model.gd").voice_log = true
 
 
 static func tick(main: Node, dbg: Dictionary, delta: float) -> void:
@@ -68,12 +95,27 @@ static func tick(main: Node, dbg: Dictionary, delta: float) -> void:
 		w.died.connect(Game.waves._on_died)
 		Game.waves.alive += 1
 		Net.register_enemy(w)
+		_walker = w
 		print("MPDBG walker spawned damage=%.1f" % w.damage)
+	if dbg.has("manpigwalkerdie") and not _walker_dead and t >= float(dbg["manpigwalkerdie"]) and _walker != null and is_instance_valid(_walker):
+		_walker_dead = true
+		_walker.hp = 1.0
+		_walker.max_hp = 1.0
+		_walker.take_hit(1e6, _walker.global_position + Vector3.UP, Vector3.FORWARD, 1.0, "debug")
+		print("MPDBG walker killed t=%.2f dead=%s" % [t, str(_walker.dead)])
 	var ps := pigs(tree)
 	if dbg.has("manpigdrain") and t >= float(dbg.get("manpigdrainat", "6")):
 		_drain_acc += delta
+		var duty_ok := true
+		if dbg.has("manpigdrainduty"):
+			var dv: PackedStringArray = str(dbg["manpigdrainduty"]).split(",")
+			duty_ok = fmod(t, float(dv[1])) < float(dv[0])
 		if _drain_acc >= 0.25:
 			for e in ps:
+				if dbg.has("manpigdrainengaged") and e.manpig.state in ["FLEE", "STALK", "RETURN"]:
+					continue
+				if not duty_ok:
+					continue
 				e.take_hit(float(dbg["manpigdrain"]) * _drain_acc, e.global_position + Vector3.UP * 0.9, Vector3.FORWARD, 0.5, "debug")
 			_drain_acc = 0.0
 	if dbg.has("manpigkillat") and not killed and t >= float(dbg["manpigkillat"]):
