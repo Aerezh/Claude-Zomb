@@ -27,16 +27,24 @@ The chain, per file and per channel (brief.md 1.1 / 6.3):
          own coding noise on top of the VAG grit, 21-36 dB SNR on the guns
          and hits, so they are not used.) RAM: ~64 kB per second of mono.
        - loops, and the files other scripts load by an .ogg path (OGG below):
-         Ogg Vorbis q6; if the decoded Ogg would peak above -0.1 dBFS (Vorbis
+         Ogg Vorbis q10 (CRUSH_OGG_Q; q6 before the crush); if the decoded Ogg would peak above -0.1 dBFS (Vorbis
          overshoots sharp transients by up to ~0.5 dB) the level is trimmed
          by the excess and it is re-encoded (write_safe)
      Either way the file never peaks above -0.1 dBFS. When the container
      changes (a render's name.ogg mastered to name.wav), the source and its
      .import are removed, so each sound is imported once.
+  6. the bit-crush (user request, Dec 2026; CHAIN_VERSION 3), crush() below, at 32 kHz on the
+     normalised result, before it is written: sample-and-hold at min(CRUSH_HOLD_HZ = 16000, store)
+     Hz (each sample holds the latest tick's value: the old-sampler aliasing grit; a file stored
+     below 16 kHz is held at its store rate, so it gains no bandwidth), then quantised to
+     CRUSH_BITS = 10 bits (round(x * 512) / 512), no dither, relative to full scale (nothing is
+     normalised up first). The .wav one-shots keep the exact 10-bit values (multiples of 64 in
+     16-bit PCM); the Oggs keep the crush's waveform as closely as Vorbis q10 can.
   Loop files (LOOPS) are processed cyclically (wrap-padded with their own end
   and start, VAG pre-rolled with the loop's end) so the seam stays seamless;
   their length should be a multiple of 40 ms (an integer number of samples at
-  every rate in the chain).
+  every rate in the chain; at 16 kHz a whole number of hold ticks, so the crush's grid runs on
+  across the wrap).
 
 API (other scripts import these):
   vag(x)                        4-bit ADPCM round trip, float in/out (-1..1)
@@ -70,6 +78,11 @@ API (other scripts import these):
                                 mastered again: its decoded samples are rewritten
                                 in the container game_ext names (convert).
                                 --dry lists what would be mastered and how.
+  python3 -B ps2.py --crush-migrate [dirs or files... | music]
+                                step 6 ALONE on files mastered before it (manifest chain 2 or a bare
+                                entry), in place, same container, rate and channels; their entries
+                                become chain 3. Idempotent. laser/* is listed as skipped. The music is
+                                only crushed when named ("music": music/ogg/*.ogg, held at 16 kHz).
 """
 import fnmatch
 import json
@@ -87,7 +100,13 @@ MANIFEST = os.path.join(HERE, "ps2_manifest.json")
 DIRS = ["guns", "reload", "zombie", "screams", "ambience", "forest", "factory", "mine", "sfx", "flamer", "lich", "helios", "slaughter"]  # --- lich; helios: the Helios's sub layer (helios_sub.py); slaughter: the slaughterhouse (slaughterhouse_el.py)
 NEVER = ["laser/*"]          # the Helios firing sound (and radiation.gd's hum): never re-mastered
 RATE = 32000                 # the container rate of every mastered file
-CHAIN_VERSION = 2            # 1: VAG at 32 kHz (before the remake); 2: storage-rate chain
+CHAIN_VERSION = 3            # 1: VAG at 32 kHz (before the remake); 2: storage-rate chain; 3: + the bit-crush (step 6)
+CRUSH_BITS = 10              # step 6, the bit-crush (user request, Dec 2026): quantise to this many bits, no dither ...
+CRUSH_HOLD_HZ = 16000        # ... after a sample-and-hold at min(this, store) Hz (the aliasing grit of an old sampler)
+CRUSH_OGG_Q = 10             # Vorbis quality of the mastered Oggs (the loops) since the crush: q6 (the old setting)
+                             # smears it (decoded vs crushed: the crush's error kept at r = 0.53..0.92), q10 keeps
+                             # it (r = 0.88..0.999 for most; slaughter/bed_loop 0.79, helios_sub_loop 0.56) for ~2.9x the bytes (the 17 loops: 5.0 -> 14.4 MB)
+MUSIC = os.path.join(os.path.dirname(HERE), "music", "ogg")   # --crush-migrate music: not crushed unless asked
 
 # Storage rate per file (brief.md table 1.1). First match wins; patterns are
 # fnmatch globs on "<folder>/<name>" (no extension).
@@ -255,8 +274,9 @@ def _bandlimit(x, sr, store):
     return _fir_stop(x, sr, store)
 
 
-def ps2_chain(x, sr, store, loop=False, out=RATE):
-    """One channel through the chain; returns the 32 kHz (out) array, normalised to the input peak."""
+def ps2_chain(x, sr, store, loop=False, out=RATE, crushed=True):
+    """One channel through the chain; returns the 32 kHz (out) array, normalised to the input peak, then
+    bit-crushed (step 6; crushed=False stops before it)."""
     x = np.asarray(x, float)
     pk = np.max(np.abs(x)) + 1e-12
     P = round(.2 * sr)                                # 200 ms wrap-pad for loops
@@ -275,11 +295,42 @@ def ps2_chain(x, sr, store, loop=False, out=RATE):
         z = _fir_stop(_rs(np.concatenate([v[-q:], v, v[:q]]), store, out), out, store)
         q2 = round(.2 * out)
         y = z[q2:q2 + round(n * out / store)]
-    return y * pk / (np.max(np.abs(y)) + 1e-12)
+    y = y * pk / (np.max(np.abs(y)) + 1e-12)
+    return crush(y, store, loop, out) if crushed else y
 
 
-def master_array(x, sr, rel=None, store=None, loop=None):
-    """In-memory master: x (n,) or (n, ch) at sr -> (y, 32000), same shape kind."""
+def crush_hold_hz(store, hold_hz=CRUSH_HOLD_HZ):
+    """The sample-and-hold rate for a file stored at `store`: min(CRUSH_HOLD_HZ, store), so a file stored
+    below 16 kHz (the mine's far rock falls, 11025 Hz) is held at its own store rate and gains no bandwidth."""
+    return min(hold_hz, store) if store else hold_hz
+
+
+def crush(x, store=None, loop=False, sr=RATE, bits=CRUSH_BITS, hold_hz=CRUSH_HOLD_HZ):
+    """Step 6, the bit-crush: x (n,) or (n, ch) at sr, full-scale relative (no normalising first).
+    Sample-and-hold: each output sample holds the input at the most recent tick of a
+    crush_hold_hz(store) grid (tick j at sample floor(j * sr / h), exact integer arithmetic; the
+    old-sampler aliasing), then round(x * 2^(bits-1)) / 2^(bits-1), no dither. The grid starts at
+    sample 0, so for a loop whose length is a whole number of hold ticks (every loop: 40 ms multiples)
+    the grid runs on across the wrap and the seam stays clean. The level codes are limited to the
+    largest one at or below PEAK_MAX (506/512 at 10 bits), so write_wav never has to trim (which would
+    move the samples off the grid): it only rounds a peak within half a step of -0.1 dBFS down."""
+    x = np.asarray(x, float)
+    n = len(x)
+    h = int(crush_hold_hz(store, hold_hz))
+    if h and h < sr:
+        k = np.arange(n, dtype=np.int64)
+        idx = ((k * h) // int(sr)) * int(sr) // h        # the sample at the latest tick at or before k
+        if loop and (n * h) % int(sr):
+            print("ps2: warning: loop of %d samples is not a whole number of %d Hz hold ticks: its seam may"
+                  " show a short hold" % (n, h), file=sys.stderr)
+        x = x[np.minimum(idx, n - 1)]
+    q = float(2 ** (bits - 1))
+    lim = np.floor(10 ** (PEAK_MAX / 20) * q)
+    return np.clip(np.round(x * q), -lim, lim) / q
+
+
+def master_array(x, sr, rel=None, store=None, loop=None, crushed=True):
+    """In-memory master: x (n,) or (n, ch) at sr -> (y, 32000), same shape kind (crushed: as ps2_chain)."""
     if store is None:
         store = store_for(rel) if rel else RATE
     if store is None:
@@ -288,8 +339,8 @@ def master_array(x, sr, rel=None, store=None, loop=None):
         loop = is_loop(rel) if rel else False
     x = np.asarray(x, float)
     if x.ndim == 1:
-        return ps2_chain(x, sr, store, loop), RATE
-    chans = [ps2_chain(x[:, c], sr, store, loop) for c in range(x.shape[1])]
+        return ps2_chain(x, sr, store, loop, crushed=crushed), RATE
+    chans = [ps2_chain(x[:, c], sr, store, loop, crushed=crushed) for c in range(x.shape[1])]
     n = min(len(c) for c in chans)
     return np.stack([c[:n] for c in chans], 1), RATE
 
@@ -419,8 +470,8 @@ def write_wav(path, y, sr, peak_max=PEAK_MAX):
 
 
 def _write(path, y, sr):
-    """The container the path's extension names: .wav (16-bit PCM) or else Ogg q6. Returns the trim (dB)."""
-    return write_wav(path, y, sr) if path.endswith(".wav") else write_safe(path, y, sr)
+    """The container the path's extension names: .wav (16-bit PCM) or else Ogg (CRUSH_OGG_Q). Returns the trim (dB)."""
+    return write_wav(path, y, sr) if path.endswith(".wav") else write_safe(path, y, sr, quality=CRUSH_OGG_Q)
 
 
 def _remove(path):
@@ -481,8 +532,77 @@ def _done(entry, sig):
     return entry == sig                      # old manifest: "size:mtime"
 
 
+def crush_file(path, store=None, loop=False):
+    """Step 6 alone on a file that is already mastered (chain 2), in place: decoded, crush(), written
+    back in the same container (.wav: 16-bit PCM and its .import; .ogg: Vorbis CRUSH_OGG_Q), the same
+    rate and channel count. Returns (n, ch, sr, trim dB)."""
+    x, sr = _read(path)
+    y = crush(x, store, loop, sr)
+    trim = _write(path, y, sr)
+    return len(x), x.shape[1], sr, trim
+
+
+def _crushed(entry):
+    """True when a manifest entry's file already went through the crush (chain 3, or crush_migrate)."""
+    return isinstance(entry, dict) and ((entry.get("chain") or 0) >= 3 or bool(entry.get("crush")))
+
+
+def crush_migrate(args):
+    """python3 -B ps2.py --crush-migrate [dirs or files...] : apply ONLY step 6 (the crush) to files
+    mastered before it (manifest chain 2, or a bare "size:mtime" entry), in place, and mark them chain 3.
+    The VAG chain is not run again. Default: every folder in DIRS; laser/* is never touched (listed as
+    skipped). The music is not crushed unless named: `--crush-migrate music` (music/ogg, no store rate:
+    held at CRUSH_HOLD_HZ). Idempotent: a file whose entry is already crushed is left alone."""
+    man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
+    todo = []
+    for d in (args or DIRS + ["laser"]):         # (laser: only to list its files as skipped)
+        full = MUSIC if d in ("music", "music/ogg") else (d if os.path.isabs(d) else os.path.join(HERE, d))
+        if os.path.isfile(full):
+            todo.append(full)
+        elif os.path.isdir(full):
+            todo += [os.path.join(full, f) for f in sorted(os.listdir(full))
+                     if f.endswith((".ogg", ".wav")) and not f.startswith("_tmp_")]
+    n_done = n_had = 0
+    skipped = []
+    for p in todo:
+        rel = os.path.relpath(p, HERE).replace(os.sep, "/")
+        music = os.path.abspath(p).startswith(MUSIC + os.sep)
+        if not music and is_never(rel):
+            skipped.append((rel, "never touched (the Helios firing sound)"))
+            continue
+        e = man.get(rel)
+        if _crushed(e):
+            n_had += 1
+            continue
+        if e is None and not music:
+            skipped.append((rel, "not mastered yet (ps2.py will master and crush it)"))
+            continue
+        st = None if music else (e.get("store") if isinstance(e, dict) else None) or store_for(rel)
+        lp = False if music else is_loop(rel)
+        n, ch, sr, trim = crush_file(p, st, lp)
+        e = dict(e) if isinstance(e, dict) else ({} if music else {"store": store_for(rel), "loop": lp})
+        e.update({"sig": _sig(p), "crush": "%d bit, %d Hz hold" % (CRUSH_BITS, crush_hold_hz(st))})
+        if not music:
+            e["chain"] = CHAIN_VERSION
+        if trim:
+            e["crush_trim_db"] = round(trim, 3)
+        man[rel] = e
+        n_done += 1
+        print("crushed %-40s %d ch %d Hz, hold %5d Hz%s%s" % (rel, ch, sr, crush_hold_hz(st), " (loop)" if lp else "",
+                                                          "  trim %.3f dB" % trim if trim else ""), flush=True)
+        if n_done % 20 == 0:
+            json.dump(man, open(MANIFEST, "w"), indent=0)
+    json.dump(man, open(MANIFEST, "w"), indent=0)
+    for rel, why in skipped:
+        print("skipped %-40s %s" % (rel, why))
+    print("crush-migrate: %d files crushed (%d bit, %d Hz hold), %d already crushed, %d skipped"
+          % (n_done, CRUSH_BITS, CRUSH_HOLD_HZ, n_had, len(skipped)))
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--crush-migrate" in sys.argv:
+        return crush_migrate(args)
     dry = "--dry" in sys.argv
     man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     man = {k: v for k, v in man.items() if os.path.exists(os.path.join(HERE, k))}   # forget deleted files
@@ -513,7 +633,7 @@ def main():
                 continue
             dst, _ = convert(p, rel)
             e = man.pop(rel)
-            e = dict(e) if isinstance(e, dict) else {"store": store_for(rel), "loop": is_loop(rel), "chain": CHAIN_VERSION}
+            e = dict(e) if isinstance(e, dict) else {"store": store_for(rel), "loop": is_loop(rel), "chain": 2}
             e["sig"] = _sig(dst)
             e["via"] = rel[-3:]               # it went through that container first ("ogg": Vorbis q6)
             man[_key(rel) + want] = e

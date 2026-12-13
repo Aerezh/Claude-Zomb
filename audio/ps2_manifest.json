@@ -1,2276 +1,2616 @@
 {
 "reload/sawbow_whirr.ogg": {
-"sig": "14478:1794950276",
+"sig": "32972:1797155791",
 "store": 22050,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "laser/laser_loop.ogg": "122458:1794761992",
 "laser/laser_start.ogg": "22517:1794761992",
 "laser/laser_stop.ogg": "20244:1794761992",
 "ambience/furnace_loop.ogg": {
-"sig": "599944:1794950297",
+"sig": "2171054:1797155792",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/forest_wind.ogg": {
-"sig": "804980:1794950314",
+"sig": "1889742:1797155793",
 "store": 32000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "factory/blast_hum.ogg": {
-"sig": "53365:1794950319",
+"sig": "181662:1797155793",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "factory/crucible.ogg": {
-"sig": "42951:1794950319",
+"sig": "143352:1797155793",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "factory/factory_loop.ogg": {
-"sig": "256068:1794950321",
+"sig": "749148:1797155794",
 "store": 22050,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/wind_loop.ogg": {
-"sig": "963868:1794950335",
+"sig": "2812212:1797155795",
 "store": 22050,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/embers.ogg": {
-"sig": "51124:1794950337",
+"sig": "140694:1797155795",
 "store": 22050,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/flies.ogg": {
-"sig": "41904:1794950338",
+"sig": "145755:1797155795",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/wind.ogg": {
-"sig": "189852:1794950342",
+"sig": "553485:1797155795",
 "store": 22050,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/ak_0.wav": {
-"sig": "36386:1795035692",
+"sig": "36386:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/ak_1.wav": {
-"sig": "35322:1795035692",
+"sig": "35322:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/ak_2.wav": {
-"sig": "35836:1795035692",
+"sig": "35836:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/elephant_0.wav": {
-"sig": "90232:1795035692",
+"sig": "90232:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/elephant_1.wav": {
-"sig": "92170:1795035692",
+"sig": "92170:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/elephant_2.wav": {
-"sig": "92076:1795035692",
+"sig": "92076:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/finest_0.wav": {
-"sig": "89104:1795035692",
+"sig": "89104:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/finest_1.wav": {
-"sig": "89472:1795035692",
+"sig": "89472:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/finest_2.wav": {
-"sig": "89720:1795035692",
+"sig": "89720:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/gl_0.wav": {
-"sig": "45618:1795035692",
+"sig": "45618:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/gl_1.wav": {
-"sig": "46450:1795035693",
+"sig": "46450:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/gl_2.wav": {
-"sig": "46636:1795035693",
+"sig": "46636:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/m16_0.wav": {
-"sig": "28890:1795035693",
+"sig": "28890:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/m16_1.wav": {
-"sig": "28890:1795035693",
+"sig": "28890:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/m16_2.wav": {
-"sig": "28292:1795035693",
+"sig": "28292:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/mg_0.wav": {
-"sig": "36058:1795035693",
+"sig": "36058:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/mg_1.wav": {
-"sig": "36940:1795035693",
+"sig": "36940:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/mg_2.wav": {
-"sig": "36744:1795035693",
+"sig": "36744:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/pistol_0.wav": {
-"sig": "31916:1795035693",
+"sig": "31916:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/pistol_1.wav": {
-"sig": "33314:1795035693",
+"sig": "33314:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/pistol_2.wav": {
-"sig": "33428:1795035693",
+"sig": "33428:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/revolver_0.wav": {
-"sig": "60088:1795035693",
+"sig": "60088:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/revolver_1.wav": {
-"sig": "63116:1795035693",
+"sig": "63116:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/revolver_2.wav": {
-"sig": "63746:1795035693",
+"sig": "63746:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/rifle_0.wav": {
-"sig": "26476:1795035693",
+"sig": "26476:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/rifle_1.wav": {
-"sig": "27634:1795035693",
+"sig": "27634:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/rifle_2.wav": {
-"sig": "28036:1795035693",
+"sig": "28036:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/rpg_0.wav": {
-"sig": "82264:1795035693",
+"sig": "82264:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/rpg_1.wav": {
-"sig": "79410:1795035693",
+"sig": "79410:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/rpg_2.wav": {
-"sig": "83712:1795035694",
+"sig": "83712:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/sentry_0.wav": {
-"sig": "24628:1795035694",
+"sig": "24628:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/sentry_1.wav": {
-"sig": "24284:1795035694",
+"sig": "24284:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/sentry_2.wav": {
-"sig": "25554:1795035694",
+"sig": "25554:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/shotgun_0.wav": {
-"sig": "71700:1795035694",
+"sig": "71700:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/shotgun_1.wav": {
-"sig": "71732:1795035694",
+"sig": "71732:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "guns/shotgun_2.wav": {
-"sig": "70944:1795035694",
+"sig": "70944:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_home.wav": {
-"sig": "15764:1794962339",
+"sig": "15764:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_in.wav": {
-"sig": "17454:1794962339",
+"sig": "17454:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_land.wav": {
-"sig": "13800:1794962339",
+"sig": "13800:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_landfull.wav": {
-"sig": "15304:1794962339",
+"sig": "15304:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_out.wav": {
-"sig": "9814:1794962339",
+"sig": "9814:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_pat.wav": {
-"sig": "16178:1794962339",
+"sig": "16178:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_pouch.wav": {
-"sig": "19726:1794962339",
+"sig": "19726:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_pull.wav": {
-"sig": "21416:1794962339",
+"sig": "21416:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/ak_release.wav": {
-"sig": "6994:1794962339",
+"sig": "6994:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_belt.wav": {
-"sig": "17468:1794962339",
+"sig": "17468:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_close.wav": {
-"sig": "14996:1794962339",
+"sig": "14996:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_eject1.wav": {
-"sig": "19402:1794962339",
+"sig": "19402:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_extract.wav": {
-"sig": "22282:1794962339",
+"sig": "22282:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_load1.wav": {
-"sig": "12220:1794962339",
+"sig": "12220:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_load2.wav": {
-"sig": "12688:1794962339",
+"sig": "12688:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/elephant_open.wav": {
-"sig": "23218:1794962339",
+"sig": "23218:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/finest_case.wav": {
-"sig": "31366:1794962339",
+"sig": "31366:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/finest_gate.wav": {
-"sig": "6500:1794962339",
+"sig": "6500:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/finest_rod.wav": {
-"sig": "20700:1794962339",
+"sig": "20700:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/finest_round.wav": {
-"sig": "19268:1794962339",
+"sig": "19268:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/finest_shut.wav": {
-"sig": "9824:1794962339",
+"sig": "9824:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/finest_turn.wav": {
-"sig": "19550:1794962339",
+"sig": "19550:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_detent.wav": {
-"sig": "9936:1794962339",
+"sig": "9936:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_drop.wav": {
-"sig": "13766:1794962339",
+"sig": "13766:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_in.wav": {
-"sig": "12972:1794962339",
+"sig": "12972:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_latch.wav": {
-"sig": "8056:1794962339",
+"sig": "8056:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_lever.wav": {
-"sig": "30126:1794962339",
+"sig": "30126:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_out.wav": {
-"sig": "20394:1794962339",
+"sig": "20394:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_rack.wav": {
-"sig": "42328:1794962339",
+"sig": "42328:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/laser_release.wav": {
-"sig": "16020:1794962339",
+"sig": "16020:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_in.wav": {
-"sig": "19936:1794962339",
+"sig": "19936:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_land.wav": {
-"sig": "16446:1794962339",
+"sig": "16446:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_landfull.wav": {
-"sig": "14210:1794962339",
+"sig": "14210:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_out.wav": {
-"sig": "15486:1794962339",
+"sig": "15486:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_pat.wav": {
-"sig": "12064:1794962339",
+"sig": "12064:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_pouch.wav": {
-"sig": "23158:1794962339",
+"sig": "23158:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_release.wav": {
-"sig": "6988:1794962339",
+"sig": "6988:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/m16_slap.wav": {
-"sig": "11960:1794962339",
+"sig": "11960:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_drop.wav": {
-"sig": "16050:1794962339",
+"sig": "16050:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_enter.wav": {
-"sig": "12300:1794962339",
+"sig": "12300:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_grip.wav": {
-"sig": "12192:1794962339",
+"sig": "12192:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_land.wav": {
-"sig": "24814:1794962339",
+"sig": "24814:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_landfull.wav": {
-"sig": "14352:1794962339",
+"sig": "14352:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_out.wav": {
-"sig": "9348:1794962339",
+"sig": "9348:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_pouch.wav": {
-"sig": "13646:1794962339",
+"sig": "13646:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_release.wav": {
-"sig": "6842:1794962339",
+"sig": "6842:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/pistol_seat.wav": {
-"sig": "6114:1794962339",
+"sig": "6114:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_case.wav": {
-"sig": "26298:1794962339",
+"sig": "26298:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_close.wav": {
-"sig": "8524:1794962339",
+"sig": "8524:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_drop.wav": {
-"sig": "22514:1794962339",
+"sig": "22514:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_eject.wav": {
-"sig": "16122:1794962339",
+"sig": "16122:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_insert.wav": {
-"sig": "14078:1794962339",
+"sig": "14078:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_open.wav": {
-"sig": "17570:1794962339",
+"sig": "17570:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_pouch.wav": {
-"sig": "22510:1794962339",
+"sig": "22510:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/revolver_twist.wav": {
-"sig": "8878:1794962339",
+"sig": "8878:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_cloth.wav": {
-"sig": "19690:1794962339",
+"sig": "19690:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_home.wav": {
-"sig": "10778:1794962339",
+"sig": "10778:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_hook.wav": {
-"sig": "10970:1794962339",
+"sig": "10970:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_land.wav": {
-"sig": "17056:1794962339",
+"sig": "17056:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_landfull.wav": {
-"sig": "14920:1794962339",
+"sig": "14920:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_latch.wav": {
-"sig": "7470:1794962339",
+"sig": "7470:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_pat.wav": {
-"sig": "12012:1794962339",
+"sig": "12012:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_pouch.wav": {
-"sig": "21536:1794962339",
+"sig": "21536:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_pull.wav": {
-"sig": "6834:1794962339",
+"sig": "6834:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_seat.wav": {
-"sig": "11780:1794962339",
+"sig": "11780:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_seathard.wav": {
-"sig": "11724:1794962339",
+"sig": "11724:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rifle_unhook.wav": {
-"sig": "19054:1794962339",
+"sig": "19054:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_cap.wav": {
-"sig": "5890:1794962339",
+"sig": "5890:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_capland.wav": {
-"sig": "14624:1794962339",
+"sig": "14624:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_clock.wav": {
-"sig": "11380:1794962339",
+"sig": "11380:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_cock.wav": {
-"sig": "11358:1794962339",
+"sig": "11358:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_grab.wav": {
-"sig": "26760:1794962339",
+"sig": "26760:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_insert.wav": {
-"sig": "30310:1794962339",
+"sig": "30310:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_safe.wav": {
-"sig": "6266:1794962339",
+"sig": "6266:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/rpg_seat.wav": {
-"sig": "9338:1794962339",
+"sig": "9338:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_clang.wav": {
-"sig": "56542:1794962339",
+"sig": "56542:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_cut.wav": {
-"sig": "20690:1794962339",
+"sig": "20690:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_draw.wav": {
-"sig": "37864:1794962339",
+"sig": "37864:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_fire.wav": {
-"sig": "27282:1794962339",
+"sig": "27282:1797155791",
 "store": 24000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_grab.wav": {
-"sig": "24580:1794962339",
+"sig": "24580:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_home.wav": {
-"sig": "17452:1794962339",
+"sig": "17452:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_hook.wav": {
-"sig": "12134:1794962339",
+"sig": "12134:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_latch.wav": {
-"sig": "9814:1794962339",
+"sig": "9814:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_lay.wav": {
-"sig": "15606:1794962339",
+"sig": "15606:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/sawbow_stirrup.wav": {
-"sig": "11414:1794962339",
+"sig": "11414:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/shotgun_back.wav": {
-"sig": "11252:1794962339",
+"sig": "11252:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/shotgun_carrier.wav": {
-"sig": "9422:1794962339",
+"sig": "9422:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/shotgun_close.wav": {
-"sig": "15046:1794962339",
+"sig": "15046:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/shotgun_pump.wav": {
-"sig": "25160:1794962339",
+"sig": "25160:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/shotgun_release.wav": {
-"sig": "8584:1794962339",
+"sig": "8584:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/shotgun_shell.wav": {
-"sig": "9118:1794962339",
+"sig": "9118:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/sblink_0.wav": {
-"sig": "66454:1795380463",
+"sig": "66454:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/sblink_1.wav": {
-"sig": "84494:1795380464",
+"sig": "84494:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/sblink_2.wav": {
-"sig": "62036:1795380464",
+"sig": "62036:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/shiss_0.wav": {
-"sig": "90420:1795376926",
+"sig": "90420:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/shiss_1.wav": {
-"sig": "93534:1795376926",
+"sig": "93534:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/swhisper_0.wav": {
-"sig": "116018:1795376926",
+"sig": "116018:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/swhisper_1.wav": {
-"sig": "130516:1795376926",
+"sig": "130516:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/swhisper_2.wav": {
-"sig": "99082:1795376926",
+"sig": "99082:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/swhisper_3.wav": {
-"sig": "120838:1795376927",
+"sig": "120838:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zdeath_0.wav": {
-"sig": "97732:1794962339",
+"sig": "97732:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zdeath_1.wav": {
-"sig": "85898:1794962339",
+"sig": "85898:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zdeath_2.wav": {
-"sig": "74576:1794962339",
+"sig": "74576:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zmoan_0.wav": {
-"sig": "139138:1794962339",
+"sig": "139138:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zmoan_1.wav": {
-"sig": "99456:1794962339",
+"sig": "99456:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zmoan_2.wav": {
-"sig": "134694:1794962339",
+"sig": "134694:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zmoan_3.wav": {
-"sig": "148380:1794962339",
+"sig": "148380:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zmoan_4.wav": {
-"sig": "133726:1794962339",
+"sig": "133726:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zmoan_5.wav": {
-"sig": "142822:1794962339",
+"sig": "142822:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zpain_0.wav": {
-"sig": "33610:1794962339",
+"sig": "33610:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zpain_1.wav": {
-"sig": "30170:1794962339",
+"sig": "30170:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zpain_2.wav": {
-"sig": "35446:1794962339",
+"sig": "35446:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zpain_3.wav": {
-"sig": "41846:1794962339",
+"sig": "41846:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zroar_0.wav": {
-"sig": "114674:1794962340",
+"sig": "114674:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zroar_1.wav": {
-"sig": "106822:1794962340",
+"sig": "106822:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zshriek_0.wav": {
-"sig": "73504:1794962340",
+"sig": "73504:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zshriek_1.wav": {
-"sig": "56464:1794962340",
+"sig": "56464:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zshriek_2.wav": {
-"sig": "74746:1794962340",
+"sig": "74746:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zsnarl_0.wav": {
-"sig": "59686:1794962340",
+"sig": "59686:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zsnarl_1.wav": {
-"sig": "54002:1794962340",
+"sig": "54002:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zsnarl_2.wav": {
-"sig": "65688:1794962340",
+"sig": "65688:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "zombie/zsnarl_3.wav": {
-"sig": "61760:1794962340",
+"sig": "61760:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/clank_0.wav": {
-"sig": "98724:1794962340",
+"sig": "98724:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/clank_1.wav": {
-"sig": "104918:1794962340",
+"sig": "104918:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/clank_2.wav": {
-"sig": "90746:1794962340",
+"sig": "90746:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/clank_3.wav": {
-"sig": "96152:1794962340",
+"sig": "96152:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/grind_0.wav": {
-"sig": "146096:1794962340",
+"sig": "146096:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/grind_1.wav": {
-"sig": "182214:1794962340",
+"sig": "182214:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/grind_2.wav": {
-"sig": "158446:1794962340",
+"sig": "158446:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/grind_3.wav": {
-"sig": "153750:1794962340",
+"sig": "153750:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/grind_4.wav": {
-"sig": "152296:1794962340",
+"sig": "152296:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/grind_5.wav": {
-"sig": "184940:1794962340",
+"sig": "184940:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/strain_0.wav": {
-"sig": "166196:1794962340",
+"sig": "166196:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/strain_1.wav": {
-"sig": "185836:1794962340",
+"sig": "185836:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "ambience/strain_2.wav": {
-"sig": "174696:1794962340",
+"sig": "174696:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/creak_0.wav": {
-"sig": "170880:1794962340",
+"sig": "170880:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/creak_1.wav": {
-"sig": "150680:1794962340",
+"sig": "150680:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/creak_2.wav": {
-"sig": "170260:1794962340",
+"sig": "170260:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/creak_3.wav": {
-"sig": "172284:1794962340",
+"sig": "172284:1797155792",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/crow_0.wav": {
-"sig": "121906:1794962340",
+"sig": "121906:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/crow_1.wav": {
-"sig": "110628:1794962340",
+"sig": "110628:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/crow_2.wav": {
-"sig": "152542:1794962340",
+"sig": "152542:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/crow_3.wav": {
-"sig": "90626:1794962340",
+"sig": "90626:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/crow_4.wav": {
-"sig": "63354:1794962340",
+"sig": "63354:1797155792",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/gust_0.wav": {
-"sig": "708672:1794962340",
+"sig": "708672:1797155793",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/gust_1.wav": {
-"sig": "525560:1794962340",
+"sig": "525560:1797155793",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/gust_2.wav": {
-"sig": "574268:1794962340",
+"sig": "574268:1797155793",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "forest/gust_3.wav": {
-"sig": "714112:1794962340",
+"sig": "714112:1797155793",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "factory/steam_0.wav": {
-"sig": "87706:1794962340",
+"sig": "87706:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "factory/steam_1.wav": {
-"sig": "102656:1794962340",
+"sig": "102656:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "factory/steam_2.wav": {
-"sig": "76622:1794962340",
+"sig": "76622:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/creak_0.wav": {
-"sig": "172836:1794962340",
+"sig": "172836:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/creak_1.wav": {
-"sig": "138076:1794962340",
+"sig": "138076:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/creak_2.wav": {
-"sig": "191788:1794962340",
+"sig": "191788:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/creak_3.wav": {
-"sig": "149244:1794962340",
+"sig": "149244:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/drip_0.wav": {
-"sig": "70254:1794962340",
+"sig": "70254:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/drip_1.wav": {
-"sig": "70012:1794962340",
+"sig": "70012:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/drip_2.wav": {
-"sig": "82302:1794962340",
+"sig": "82302:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/drip_3.wav": {
-"sig": "70106:1794962340",
+"sig": "70106:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/howl_0.wav": {
-"sig": "323732:1794962340",
+"sig": "323732:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/howl_1.wav": {
-"sig": "300556:1794962340",
+"sig": "300556:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/howl_2.wav": {
-"sig": "344204:1794962340",
+"sig": "344204:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/howl_3.wav": {
-"sig": "306680:1794962340",
+"sig": "306680:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/pebble_0.wav": {
-"sig": "84510:1794962340",
+"sig": "84510:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/pebble_1.wav": {
-"sig": "81066:1794962340",
+"sig": "81066:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/pebble_2.wav": {
-"sig": "94504:1794962340",
+"sig": "94504:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/rockfall_far_0.wav": {
-"sig": "224924:1794962340",
+"sig": "224924:1797155794",
 "store": 11025,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 11025 Hz hold"
 },
 "mine/rockfall_far_1.wav": {
-"sig": "265216:1794962340",
+"sig": "265216:1797155794",
 "store": 11025,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 11025 Hz hold"
 },
 "mine/rockfall_far_2.wav": {
-"sig": "266988:1794962340",
+"sig": "266988:1797155794",
 "store": 11025,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 11025 Hz hold"
 },
 "mine/rockfall_near_0.wav": {
-"sig": "176520:1794962340",
+"sig": "176520:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/rockfall_near_1.wav": {
-"sig": "173762:1794962340",
+"sig": "173762:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/rockfall_near_2.wav": {
-"sig": "183556:1794962340",
+"sig": "183556:1797155794",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/whisper_0.wav": {
-"sig": "174756:1794962340",
+"sig": "174756:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/whisper_1.wav": {
-"sig": "157964:1794962340",
+"sig": "157964:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "mine/whisper_2.wav": {
-"sig": "192172:1794962340",
+"sig": "192172:1797155794",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/bad.wav": {
-"sig": "23686:1794962340",
+"sig": "23686:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/break.wav": {
-"sig": "92126:1794962340",
+"sig": "92126:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/build.wav": {
-"sig": "15710:1794962340",
+"sig": "15710:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/buy.wav": {
-"sig": "25018:1794962340",
+"sig": "25018:1797155795",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/clear.wav": {
-"sig": "402492:1794962340",
+"sig": "402492:1797155795",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/click.wav": {
-"sig": "3164:1794962340",
+"sig": "3164:1797155795",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/door.wav": {
-"sig": "74302:1794962340",
+"sig": "74302:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/empty.wav": {
-"sig": "2628:1794962340",
+"sig": "2628:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/explosion.wav": {
-"sig": "131764:1794962340",
+"sig": "131764:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/good.wav": {
-"sig": "16048:1794962340",
+"sig": "16048:1797155795",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/headshot.wav": {
-"sig": "15014:1794962340",
+"sig": "15014:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/hit.wav": {
-"sig": "11982:1794962340",
+"sig": "11982:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/hurt.wav": {
-"sig": "27282:1794962340",
+"sig": "27282:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/perfect.wav": {
-"sig": "28820:1794962340",
+"sig": "28820:1797155795",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/reload.wav": {
-"sig": "20316:1794962340",
+"sig": "20316:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/shell.wav": {
-"sig": "9562:1794962340",
+"sig": "9562:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/step.wav": {
-"sig": "12448:1794962340",
+"sig": "12448:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/swipe.wav": {
-"sig": "14860:1794962340",
+"sig": "14860:1797155795",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "sfx/wave.wav": {
-"sig": "382680:1794962340",
+"sig": "382680:1797155795",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_dry.wav": {
-"sig": "62864:1795072426",
+"sig": "62864:1797155795",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_ignite.wav": {
-"sig": "215084:1795072426",
+"sig": "215084:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_relight.wav": {
-"sig": "32780:1795072427",
+"sig": "32780:1797155796",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_stop.wav": {
-"sig": "51932:1795072427",
+"sig": "51932:1797155796",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_vent.wav": {
-"sig": "51916:1795072427",
+"sig": "51916:1797155796",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_bones_0.wav": {
-"sig": "53266:1794986589",
+"sig": "53266:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_bones_1.wav": {
-"sig": "47968:1794986589",
+"sig": "47968:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_bones_2.wav": {
-"sig": "62718:1794986589",
+"sig": "62718:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_crackle_0.wav": {
-"sig": "102444:1794986589",
+"sig": "102444:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_crackle_1.wav": {
-"sig": "102444:1794986589",
+"sig": "102444:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_crackle_2.wav": {
-"sig": "102444:1794986589",
+"sig": "102444:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_crackle_3.wav": {
-"sig": "102444:1794986589",
+"sig": "102444:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_death_0.wav": {
-"sig": "179500:1794986589",
+"sig": "179500:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_enter_0.wav": {
-"sig": "128044:1794986589",
+"sig": "128044:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_hurt_0.wav": {
-"sig": "31336:1794986589",
+"sig": "31336:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_hurt_1.wav": {
-"sig": "26140:1794986589",
+"sig": "26140:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_hurt_2.wav": {
-"sig": "36350:1794986589",
+"sig": "36350:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_hurt_3.wav": {
-"sig": "28372:1794986589",
+"sig": "28372:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_laugh_0.wav": {
-"sig": "67244:1794986589",
+"sig": "67244:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_laugh_1.wav": {
-"sig": "86444:1794986589",
+"sig": "86444:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_laugh_2.wav": {
-"sig": "105644:1794986589",
+"sig": "105644:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_laugh_3.wav": {
-"sig": "124844:1794986589",
+"sig": "124844:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_rise_0.wav": {
-"sig": "58816:1794986589",
+"sig": "58816:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_rise_1.wav": {
-"sig": "70136:1794986589",
+"sig": "70136:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_rise_2.wav": {
-"sig": "58540:1794986589",
+"sig": "58540:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_rise_3.wav": {
-"sig": "72780:1794986589",
+"sig": "72780:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_summon_0.wav": {
-"sig": "128044:1794986589",
+"sig": "128044:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_summon_1.wav": {
-"sig": "128044:1794986589",
+"sig": "128044:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_unbind_0.wav": {
-"sig": "32196:1794986589",
+"sig": "32196:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_unbind_1.wav": {
-"sig": "27464:1794986589",
+"sig": "27464:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_unbind_2.wav": {
-"sig": "38680:1794986589",
+"sig": "38680:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_whoosh_0.wav": {
-"sig": "28040:1794986589",
+"sig": "28040:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_whoosh_1.wav": {
-"sig": "24308:1794986589",
+"sig": "24308:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "lich/lich_whoosh_2.wav": {
-"sig": "32712:1794986589",
+"sig": "32712:1797155796",
 "store": 32000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_aaah.wav": {
-"sig": "220728:1794986589",
+"sig": "220728:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_agony.wav": {
-"sig": "208144:1794986589",
+"sig": "208144:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_cries.wav": {
-"sig": "281436:1794986589",
+"sig": "281436:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_help.wav": {
-"sig": "241732:1794986589",
+"sig": "241732:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_no_no.wav": {
-"sig": "244452:1794986589",
+"sig": "244452:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_nooo.wav": {
-"sig": "207768:1794986589",
+"sig": "207768:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "screams/scream_why.wav": {
-"sig": "194144:1794986589",
+"sig": "194144:1797155791",
 "store": 16000,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_clamp.wav": {
-"sig": "11992:1794986589",
+"sig": "11992:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_in.wav": {
-"sig": "12102:1794986589",
+"sig": "12102:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_land.wav": {
-"sig": "20130:1794986589",
+"sig": "20130:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_lock.wav": {
-"sig": "17288:1794986589",
+"sig": "17288:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_out.wav": {
-"sig": "13158:1794986589",
+"sig": "13158:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_pilot.wav": {
-"sig": "29392:1794986589",
+"sig": "29392:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_pouch.wav": {
-"sig": "26318:1794986589",
+"sig": "26318:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_prime.wav": {
-"sig": "14622:1794986589",
+"sig": "14622:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_shut.wav": {
-"sig": "12850:1794986589",
+"sig": "12850:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "reload/flamer_twist.wav": {
-"sig": "27628:1794986589",
+"sig": "27628:1797155791",
 "store": 22050,
 "loop": false,
-"chain": 2,
-"via": "ogg"
+"chain": 3,
+"via": "ogg",
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_rumble.wav": {
-"sig": "160708:1795072427",
+"sig": "160708:1797155796",
 "store": 24000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "helios/helios_sub_loop.ogg": {
-"sig": "27357:1795028860",
+"sig": "79095:1797155796",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "helios/helios_sub_start.wav": {
-"sig": "60844:1795028860",
+"sig": "60844:1797155796",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "helios/helios_sub_stop.wav": {
-"sig": "61448:1795028878",
+"sig": "61448:1797155796",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_loop.ogg": {
-"sig": "38018:1795346420",
+"sig": "103932:1797155796",
 "store": 24000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "flamer/flamer_ghosts.ogg": {
-"sig": "467458:1795346862",
+"sig": "1356055:1797155796",
 "store": 24000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/chain_0.wav": {
-"sig": "166514:1795985378",
+"sig": "166514:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/chain_1.wav": {
-"sig": "153694:1795985378",
+"sig": "153694:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/chain_2.wav": {
-"sig": "167972:1795985378",
+"sig": "167972:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/chain_3.wav": {
-"sig": "164408:1795985378",
+"sig": "164408:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/creak_0.wav": {
-"sig": "117004:1795985379",
+"sig": "117004:1797155797",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/creak_1.wav": {
-"sig": "166316:1795985379",
+"sig": "166316:1797155797",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/creak_2.wav": {
-"sig": "158004:1795985379",
+"sig": "158004:1797155797",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/creak_3.wav": {
-"sig": "162936:1795985379",
+"sig": "162936:1797155797",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/drip_0.wav": {
-"sig": "95688:1795985379",
+"sig": "95688:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/drip_1.wav": {
-"sig": "76862:1795985379",
+"sig": "76862:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/drip_2.wav": {
-"sig": "85494:1795985379",
+"sig": "85494:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/drip_3.wav": {
-"sig": "102678:1795985379",
+"sig": "102678:1797155797",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/grunt_0.wav": {
-"sig": "130008:1795985381",
+"sig": "130008:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/grunt_1.wav": {
-"sig": "139748:1795985381",
+"sig": "139748:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/grunt_2.wav": {
-"sig": "122136:1795985381",
+"sig": "122136:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/grunt_3.wav": {
-"sig": "136604:1795985381",
+"sig": "136604:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/ice_0.wav": {
-"sig": "83324:1795985381",
+"sig": "83324:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/ice_1.wav": {
-"sig": "82330:1795985381",
+"sig": "82330:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/ice_2.wav": {
-"sig": "88998:1795985381",
+"sig": "88998:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/machine_0.wav": {
-"sig": "305896:1795985382",
+"sig": "305896:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/machine_1.wav": {
-"sig": "297908:1795985382",
+"sig": "297908:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/machine_2.wav": {
-"sig": "290982:1795985382",
+"sig": "290982:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_far_0.wav": {
-"sig": "256652:1795985382",
+"sig": "256652:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_far_1.wav": {
-"sig": "255008:1795985383",
+"sig": "255008:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_far_2.wav": {
-"sig": "251156:1795985383",
+"sig": "251156:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_far_3.wav": {
-"sig": "258984:1795985383",
+"sig": "258984:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_far_4.wav": {
-"sig": "257740:1795985383",
+"sig": "257740:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_far_5.wav": {
-"sig": "255996:1795985383",
+"sig": "255996:1797155798",
 "store": 16000,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_near_0.wav": {
-"sig": "166616:1795985383",
+"sig": "166616:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_near_1.wav": {
-"sig": "164138:1795985383",
+"sig": "164138:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/squeal_near_2.wav": {
-"sig": "168172:1795985383",
+"sig": "168172:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_grate_0.wav": {
-"sig": "19802:1795985383",
+"sig": "19802:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_grate_1.wav": {
-"sig": "17722:1795985384",
+"sig": "17722:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_grate_2.wav": {
-"sig": "18626:1795985384",
+"sig": "18626:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_grate_3.wav": {
-"sig": "20198:1795985384",
+"sig": "20198:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_tile_0.wav": {
-"sig": "19018:1795985384",
+"sig": "19018:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_tile_1.wav": {
-"sig": "19178:1795985384",
+"sig": "19178:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_tile_2.wav": {
-"sig": "19222:1795985384",
+"sig": "19222:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/step_tile_3.wav": {
-"sig": "18786:1795985384",
+"sig": "18786:1797155798",
 "store": 22050,
 "loop": false,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/bed_loop.ogg": {
-"sig": "924922:1795985378",
+"sig": "2668176:1797155797",
 "store": 22050,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/flies_loop.ogg": {
-"sig": "81331:1795985380",
+"sig": "288364:1797155797",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/flies_swarm_loop.ogg": {
-"sig": "143006:1795985381",
+"sig": "516181:1797155798",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 },
 "slaughter/lamp_buzz_loop.ogg": {
-"sig": "103231:1795985382",
+"sig": "358514:1797155798",
 "store": 16000,
 "loop": true,
-"chain": 2
+"chain": 3,
+"crush": "10 bit, 16000 Hz hold"
 }
 }
