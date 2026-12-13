@@ -7,8 +7,8 @@ extends Node3D
 ## Asset: assets/enemies/manpig/manpig.glb (tools/manpig/build_manpig.py): Armature/Skeleton3D (78 bones) with
 ## three skinned meshes: manpig_lod0 (8,000 tris, drawn within MC.LOD_FAR = 30 m), manpig_far (2,200 tris,
 ## past it) and manpig_shadow (700 tris, the only shadow caster). 1.0 u tall crouched, drawn x2.0, facing -Z.
-## Clips: assets/enemies/manpig/manpig_anims.res (tools/manpig/build_anims.gd), 22 clips (17 played, walk_back
-## built but no longer played, 4 additive overlays), events in MC.EV; the brain owns all gameplay timing (MC.EV / MC.FRAMES), the model
+## Clips: assets/enemies/manpig/manpig_anims.res (tools/manpig/build_anims.gd), 21 clips (17 played, 4
+## additive overlays on the neck and head; walk_back is retired with the rage back-off), events in MC.EV; the brain owns all gameplay timing (MC.EV / MC.FRAMES), the model
 ## only follows.
 ##
 ## API:
@@ -16,9 +16,9 @@ extends Node3D
 ##   play(clip_or_state, from_t := -1.0, speed := 1.0)
 ##       clip id (MC.FRAMES) or brain state (MC.STATE_CLIP). Blend time from MC.BLEND (eased; at least
 ##       MC.REAR_BLEND out of a reared pose). A loop that is already playing just keeps going. charge_windup
-##       starts at frame 8 when it follows a clip that ends on all fours (rage_scream, walk_back) unless
+##       starts at frame 8 when it follows a clip that ends on all fours (rage_scream) unless
 ##       from_t says otherwise. from_t (s) seeks (co-op puppets: the host's lag). One-shots play at speed 1.
-##   set_locomotion(speed_m_s, yaw_rate_deg_s)   every frame while moving: walk / charge_run / walk_back
+##   set_locomotion(speed_m_s, yaw_rate_deg_s)   every frame while moving: walk / charge_run
 ##       playback follows the ground speed (clamped as the bible says); the yaw rate drives the charge bank
 ##   set_aim(world_pos, wide := false) / clear_aim() head aim (+-35 deg yaw, +-15 deg pitch, 240 deg/s; weight
 ##                                    per clip). wide: +-80 deg yaw over Spine02 / the neck / the head, weight 1
@@ -39,7 +39,7 @@ extends Node3D
 ##   sfx_enabled                      false: no sounds from this model (a silent preview)
 ## Signals:
 ##   anim_event(clip, ev)             every event of MC.EV as the clip passes it
-##   footfall(limb, world_pos)        walk / walk_back / charge_run / turn contacts, the windup slap, the rage
+##   footfall(limb, world_pos)        walk / charge_run / turn contacts, the windup slap, the rage
 ##                                    slam, skid plant, stun land, stun_stagger steps and palm slap, death body
 ##                                    (the floor impact, frame 24): dust and camera shake
 ##   strike(clip, ev)                 hit / hit1 / hit2 (swipes), snap (bite): FX only, damage is the brain's
@@ -82,14 +82,14 @@ const LIMB_BONE := {"foot_l": "L_ToeBase", "foot_r": "R_ToeBase", "hand_l": "L_H
 # per-clip overrides of LIMB_BONE (stun_stagger's steps R, L, R, L, R and its left palm slap)
 const CLIP_LIMB := {"stun_stagger": {"step1": "R_ToeBase", "step2": "L_ToeBase", "step3": "R_ToeBase",
 	"step4": "L_ToeBase", "step5": "R_ToeBase", "slap": "L_Hand"}, "death": {"body": "Spine01"}}
-const FOOTFALLS := {"walk": ["foot_l", "hand_r", "foot_r", "hand_l"], "walk_back": ["hands", "feet"],
-	"charge_run": ["hind_l", "hind_r", "fore_r", "fore_l"], "turn_left": ["hand_in", "foot_out", "foot_in", "hand_out"],
+const FOOTFALLS := {"walk": ["foot_l", "hand_r", "foot_r", "hand_l"],
+	"charge_run": ["hind_l", "hind_r", "fore_l", "fore_r"], "turn_left": ["hand_in", "foot_out", "foot_in", "hand_out"],
 	"turn_right": ["hand_in", "foot_out", "foot_in", "hand_out"], "charge_windup": ["slap", "scrape1", "scrape2"],
 	"rage_scream": ["slam"], "skid": ["plant"], "stun": ["land"], "death": ["body"],
 	"stun_stagger": ["step1", "step2", "step3", "step4", "step5", "slap"]}
 # head-aim weight per clip (bible 3.4); swipes aim only until frame 12
 const AIM_W := {"idle": 1.0, "idle_sniff": 1.0, "walk": 1.0, "turn_left": 1.0, "turn_right": 1.0,
-	"charge_windup": 1.0, "charge_run": 0.5, "walk_back": 0.5, "swipe_a": 1.0, "swipe_b": 1.0}
+	"charge_windup": 1.0, "charge_run": 0.5, "swipe_a": 1.0, "swipe_b": 1.0}
 const TWITCH_CLIPS := ["idle", "walk", "charge_windup"]
 # sounds: slot -> [volume dB, max distance m, pitch variation, unit size, voice priority (0: not a voice)]
 const SND := {"swipe": [0.0, 40.0, 0.05, 6.0, 0], "charge": [-1.0, 60.0, 0.03, 6.0, 0],
@@ -243,7 +243,7 @@ func play(name_: String, from_t := -1.0, speed := 1.0) -> void:
 		return
 	var prev := clip
 	var prev_t := clip_time()
-	if c == "charge_windup" and from_t < 0.0 and prev in ["rage_scream", "walk_back"]:
+	if c == "charge_windup" and from_t < 0.0 and prev == "rage_scream":
 		from_t = MC.WINDUP_FOURS_FROM / MC.FPS
 	var blend := _blend_time(prev, c, prev_t)
 	if prev != "":
@@ -261,6 +261,8 @@ func play(name_: String, from_t := -1.0, speed := 1.0) -> void:
 	_prev_pos = clip_time()
 	if from_t <= 0.0:
 		_prev_pos = -0.0001                       # frame-0 events fire on the first tick
+	elif c == "stun_stagger" and from_t * MC.FPS > MC.EV["stun_stagger"]["squeal"]:
+		vocal("stagger")                          # a short stagger (little room behind him) starts past its squeal: the tell still plays
 	if prev == "charge_run" and c != "charge_run":
 		_charge_fade = 0.25
 	if _log > 0:
@@ -296,8 +298,6 @@ func _loco_scale(c: String, v: float) -> float:
 			return clampf(v / MC.WALK_REF, 0.55, 1.35)
 		"charge_run":
 			return clampf(v / MC.RUN_REF, 0.5, 1.15)     # (the run starts at 5.5 m/s)
-		"walk_back":
-			return clampf(v / MC.BACK_REF, 0.5, 1.3)
 	return 1.0
 
 

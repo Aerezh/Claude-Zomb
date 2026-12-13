@@ -2,7 +2,7 @@ extends SceneTree
 ## Builds THE MAN PIG's animation library, assets/enemies/manpig/manpig_anims.res, from the three clip GLBs that
 ## tools/manpig/anim/build_anim_a.py, build_anim_b.py and build_anim_c.py write (armature only, one glTF animation
 ## per clip, sampled every frame at 30 fps). A clip may be in two files only if a later file is listed as replacing
-## it (REPLACES: C's death v4 replaces B's).
+## it (REPLACES: C's death v4 may replace B's; B no longer exports its old death, so this is only a guard).
 ##
 ## The GLBs are read with GLTFDocument.append_from_file() + generate_scene(state, 30, false, false), NOT
 ## through Godot's scene importer: the importer thins the keys lossily even with its optimizer off (a

@@ -203,6 +203,11 @@ def main():
         vg.add([i], float(1.0 - 0.9 * protect[i]), "REPLACE")
     # the hair: dark texels on the head (cards and strands); the shadow proxy drops it
     hair_v = (vcol.mean(1) < 0.16) & (head_w > 0.3)
+    # the hair curtain in front of the right shoulder rides partly on the shoulder and arm (anim/mane.py; check_clips.py
+    # applies the same to the mesh it audits)
+    sys.path.insert(0, os.path.join(HERE, "anim"))
+    import mane
+    report["mane_curtain_verts"] = mane.apply(src_ob, hair_v)
     yellow = (vcol[:, 0] > 0.55) & (vcol[:, 1] > 0.45) & (vcol[:, 2] < 0.35) & (head_w > 0.5)
     snout_i = int(np.argmax(np.where(head_w > 0.5, P[:, 1], -9)))
     snout = P[snout_i]

@@ -15,11 +15,10 @@ const EV := {
 	"idle_sniff":    {"root": 10, "sniff1": 22, "sniff2": 25, "sniff3": 28, "snort": 38, "grunt": 40},
 	"idle_stare":    {"tilt": 14, "grunt": 30},
 	"walk":          {"foot_l": 0, "hand_r": 4, "foot_r": 16, "hand_l": 20},
-	"walk_back":     {"hands": 0, "feet": 6},
 	"turn_left":     {"hand_in": 8, "foot_out": 12, "foot_in": 18, "hand_out": 22},
 	"turn_right":    {"hand_in": 8, "foot_out": 12, "foot_in": 18, "hand_out": 22},
 	"charge_windup": {"slap": 11, "snort1": 12, "scrape1": 14, "scrape2": 20, "snort2": 21, "launch": 30},
-	"charge_run":    {"hind_l": 0, "hind_r": 2, "fore_r": 5, "fore_l": 7},
+	"charge_run":    {"hind_l": 0, "hind_r": 2, "fore_l": 5, "fore_r": 7},
 	"skid":          {"plant": 2, "scrape_end": 18, "snort": 20},
 	"stun":          {"impact": 0, "land": 8, "shake": 44, "snort": 50, "recover": 52},
 	"swipe_a":       {"cock": 0, "whoosh": 13, "hit": 17, "slap": 21},
@@ -31,16 +30,14 @@ const EV := {
 	"spawn_emerge":  {"sniff1": 14, "sniff2": 17, "sniff3": 20, "tilt": 30, "grunt": 50, "fists": 56},
 }
 # clip -> frames (length = frames / FPS); the additive overlays are not played by the AnimationPlayer
-const FRAMES := {"idle": 96, "idle_sniff": 72, "idle_stare": 60, "walk": 32, "walk_back": 16, "turn_left": 24,
+const FRAMES := {"idle": 96, "idle_sniff": 72, "idle_stare": 60, "walk": 32, "turn_left": 24,
 	"turn_right": 24, "charge_windup": 30, "charge_run": 12, "skid": 30, "stun": 60, "swipe_a": 36, "swipe_b": 48,
 	"bite": 36, "rage_scream": 100, "stun_stagger": 60, "death": 165, "spawn_emerge": 75,
 	"add_hit_front": 12, "add_hit_back": 12, "add_twitch_snort": 10, "add_twitch_hackles": 14}
-const LOOPS := ["idle", "walk", "walk_back", "charge_run"]   # (walk_back: still built, no longer played)
+const LOOPS := ["idle", "walk", "charge_run"]
 const ADDITIVE := ["add_hit_front", "add_hit_back", "add_twitch_snort", "add_twitch_hackles"]
-const ADD_BONES := ["Hip", "Waist", "Spine01", "Spine02", "NeckTwist01", "NeckTwist02", "Head",
-	"L_Clavicle", "R_Clavicle", "L_Upperarm", "R_Upperarm"]
+const ADD_BONES := ["NeckTwist01", "NeckTwist02", "Head"]   # the overlays touch only the neck and head (planted limbs stay put)
 const WALK_REF := 1.4         # m/s the walk clip was authored at
-const BACK_REF := 3.2         # walk_back, m/s backward
 const RUN_REF := 9.75         # charge_run
 const TURN_RATE := 112.5      # deg/s during turn_left/right (90 deg per 0.8 s)
 const WINDUP_FOURS_FROM := 8  # frame: charge_windup's entry from rage_scream (ends on FOURS)
@@ -165,6 +162,8 @@ const RAGE_PURSUE := 8.0
 const VULN_T := 3.5
 const STAGGER_FRAC := 0.10
 const STAGGER_CD := 12.0
+const STAGGER_MIN_START := 30          # a short stagger (less room behind him than the clip's 0.86 m) starts at most this far in
+const STAGGER_RAGE_HOLD := Vector2(2.5, 6.0)   # s: a rage owed when he staggers waits this long after it (he hunts first)
 # stun_stagger's root motion (tools/manpig/anim/build_anim_c.py, check_c.json root_motion_u): armature u backward
 # along -forward per frame 0..60 (x SCALE for m: 0.86 m by frame 41, then still); the clip is authored in place
 const STAGGER_ROOT := [0.0, 0.0039, 0.012, 0.0234, 0.0393, 0.0574, 0.075, 0.0925, 0.1108, 0.1287, 0.145, 0.1594,

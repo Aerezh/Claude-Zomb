@@ -1,6 +1,6 @@
 # Man Pig clip audit: self-intersection, joint limits, planted-contact sliding, ground penetration, pops.
-# usage: python3 -I -B check_clips.py <manpig_decoded.glb> <clips.glb> [clips2.glb ...] [--clips a,b] [--out r.json]
-#        [--quiet]
+# usage: python3 -I -B check_clips.py <manpig_decoded.glb> <clips.glb> [clips2.glb ...] [--clips=a,b] [--out=r.json] [--root=check_c.json]
+#        [--quiet] [--mesh=assets/enemies/manpig/manpig.glb (audit the game's LOD0 instead of the decoded source mesh)]
 # Every clip of the GLBs (the builders' manpig_anim_a.glb / manpig_anim_b.glb) is played on the decoded mesh with
 # its real skin weights (Blender armature modifier), frame by frame:
 #  - SELF-INTERSECTION: triangle/triangle intersections (BVH overlap of the skinned mesh with itself). A pair is
@@ -48,10 +48,19 @@ def _bite(f):          # MC.BITE_LUNGE 0.35 m ease-out over 0-7 (all limbs airbo
 ROOT = {"walk": _fwd(0.7 / 30), "walk_back": _fwd(-1.6 / 30), "charge_run": _fwd(4.875 / 30),
         "turn_left": lambda f: (0.0, 0.0, 3.75 * min(24, f)), "turn_right": lambda f: (0.0, 0.0, -3.75 * min(24, f)),
         "skid": _skid, "stun": _stun, "bite": _bite}
-EXTRA_ROOT = {}        # filled from --root name=module:func (new clips by other builders)
+EXTRA_ROOT = {}        # tabled root motion of other builders' clips: a builder's check_*.json next to a clip GLB (its
+                       # "root_motion_u" {clip: [backward distance u per frame]}) is read automatically; --root=<json> adds more
+def _table(tab):       # backward travel table (u, along -Y) -> root fn; held at the last value past the end
+    return lambda f: (0.0, -float(tab[min(int(round(f)), len(tab) - 1)]), 0.0)
+def load_root_json(path):
+    try: d = json.load(open(path))
+    except Exception: return
+    for k, v in (d.get("root_motion_u") or {}).items(): EXTRA_ROOT[k] = _table(v)
 # slides that ARE the motion (reported as "designed", not as issues): the skid (hands and feet fixed in body space while
 # the game decelerates the body), the charge windup's two hoof scrapes and its claws raking in before the launch
-DESIGNED = {"skid": [("*", 1, 26)], "charge_windup": [("R_foot", 9, 26), ("L_hand", 20, 26), ("R_hand", 15, 26)]}
+DESIGNED = {"skid": [("*", 1, 26)], "charge_windup": [("R_foot", 9, 26), ("L_hand", 20, 26), ("R_hand", 15, 26)],
+            # death v4: the stuck-hog thrash paddles the under (L) foot and claws the under hand along the floor (28-120)
+            "death": [("L_foot", 28, 120), ("L_hand", 26, 100)]}
 ADDITIVE = ["add_hit_front", "add_hit_back", "add_twitch_snort", "add_twitch_hackles"]
 LOOPS = ["idle", "walk", "walk_back", "charge_run"]
 
@@ -62,6 +71,8 @@ def args():
         if x.startswith("--clips="): o["clips"] = x.split("=", 1)[1].split(",")
         elif x.startswith("--out="): o["out"] = x.split("=", 1)[1]
         elif x == "--quiet": o["quiet"] = True
+        elif x.startswith("--root="): o.setdefault("roots", []).append(x.split("=", 1)[1])
+        elif x.startswith("--mesh="): o["mesh"] = x.split("=", 1)[1]
         else: o["glbs"].append(x)
     return o
 
@@ -83,7 +94,7 @@ def region_of(b):
 
 def setup_mesh():
     global MESH, TRIS, BONES, DOM, TRI_DOM, TRI_SET, TRI_REG, ADJ, REST_CO, DIST, VNEI
-    MESH = next(o for o in bpy.data.objects if o.type == 'MESH')
+    MESH = bpy.data.objects.get("manpig_lod0") or next(o for o in bpy.data.objects if o.type == 'MESH')
     m = MESH.data; m.calc_loop_triangles()
     TRIS = np.array([t.vertices[:] for t in m.loop_triangles], dtype=np.int64)
     gname = {g.index: g.name for g in MESH.vertex_groups}
@@ -94,6 +105,13 @@ def setup_mesh():
         for g in v.groups:
             if g.weight > 0 and gname[g.group] in bi: W[v.index, bi[gname[g.group]]] += g.weight
     DOM = W.argmax(1)
+    if os.environ.get("MANE") == "0" and "Head" in bi:
+        # the game mesh carries the hair-curtain weights (mane.py): for the ignore sets the curtain (Head-dominant vertices)
+        # counts as Head only, so its contacts with the R shoulder/arm are measured, never excused as a shared bone
+        import mane
+        hd = DOM == bi["Head"]
+        for n in mane.SHARE:
+            if n in bi: W[hd, bi[n]] = 0.0
     tw = W[TRIS].sum(1)                                  # (T, B)
     TRI_DOM = tw.argmax(1)
     TRI_SET = [frozenset(np.nonzero(W[t].max(0) >= 0.05)[0].tolist()) for t in TRIS]
@@ -120,6 +138,10 @@ def setup_mesh():
     REST_CO = np.array([v.co[:] for v in m.vertices])
     VNEI = [[] for _ in range(nv)]
     for e in m.edges: a, b = e.vertices; VNEI[a].append(b); VNEI[b].append(a)
+    # the game mesh's hair-curtain weights (mane.py, also applied by build_manpig.py) are applied AFTER the regions and the
+    # ignore sets are taken from the source weights: the curtain stays "head" and is never excused as sharing a bone with the arm
+    if os.environ.get("MANE", "1") != "0":
+        import mane; print("MANE curtain vertices reweighted:", mane.apply(MESH, mane.hair_mask_from_texture(MESH)))
 
 def lr(b): return b[:2] if b[:2] in ("L_", "R_") and region_of(b) not in ("L_shoulder", "R_shoulder") else ""
 HANDFOOT = {}
@@ -329,6 +351,12 @@ def check_clip(name, act, base=None, quiet=False):
             g = groups.setdefault((ra, rb), [set(), set()]); g[0].add(ga); g[1].add(gb)
         for (ra, rb), (A, B) in groups.items():
             if ra == rb and ra in ("torso", "head"): continue
+            if os.environ.get("SI_DUMP") == "%s:%s~%s:%d" % (name, ra, rb, f):     # debug: the intersecting triangles' bind-pose centroids
+                for side, T_ in ((ra, A), (rb, B)):
+                    c = REST_CO[TRIS[sorted(T_)]].mean(1)
+                    print("SI_DUMP", side, len(T_), "rest centroid mean", np.round(c.mean(0), 3).tolist(), "min", np.round(c.min(0), 3).tolist(),
+                          "max", np.round(c.max(0), 3).tolist(), "dominant bones", sorted({BONES[TRI_DOM[t]] for t in T_}),
+                          "hair %" if os.environ.get("HAIR_MASK") else "", round(100 * float(np.load(os.environ["HAIR_MASK"])[TRIS[sorted(T_)]].all(1).mean()), 1) if os.environ.get("HAIR_MASK") else "")
             d = max(depth_into(co, A, B), depth_into(co, B, A))
             area = tri_area(co, A | B)
             key = ra + "~" + rb; e = SI.setdefault(key, {"frames": [], "max_depth_cm": 0.0, "max_area_cm2": 0.0, "worst_frame": None,
@@ -350,6 +378,8 @@ def check_clip(name, act, base=None, quiet=False):
                 cm = (z < PLANT_Z) & (prev[:, 2] < PLANT_Z)
                 if cm.any():
                     dxy = np.linalg.norm((cur - prev)[cm, :2], axis=1).min()
+                    if os.environ.get("SLIDE_DUMP") == "%s:%s" % (name, part):
+                        print("SLIDE_DUMP f=%d dxy=%.2f cm contacts=%d" % (f, dxy * CM, int(cm.sum())))
                     if in_designed(name, part, f): seg[3] += dxy        # designed slide (skid, scrape): kept apart
                     else: seg[2] += dxy
                 seg[1] = f
@@ -407,9 +437,19 @@ def check_clip(name, act, base=None, quiet=False):
 
 def main():
     o = args(); t0 = time.time()
-    C.load(o["src"]); setup_mesh(); joint_rest()
+    if o.get("mesh"):       # audit the GAME mesh (manpig.glb's manpig_lod0: decimated, curtain weights already in it)
+        C.load(o["mesh"]); os.environ["MANE"] = "0"
+        for ob in [x for x in bpy.data.objects if x.type == 'MESH' and x.name != "manpig_lod0"]: bpy.data.objects.remove(ob, do_unlink=True)
+    else:
+        C.load(o["src"])
+    setup_mesh(); joint_rest()
     MESH.modifiers[0].show_viewport = True
     for i, k in overlaps(coords() if False else np.array([v.co[:] for v in MESH.data.vertices])): BASE.add((i, k))
+    for g in o["glbs"]:
+        dd = os.path.dirname(os.path.abspath(g))
+        for fn in sorted(os.listdir(dd)):
+            if fn.startswith("check_") and fn.endswith(".json"): load_root_json(os.path.join(dd, fn))
+    for r in o.get("roots", []): load_root_json(r)
     names = import_actions(o["glbs"])
     if o["clips"]: names = [n for n in names if n in o["clips"]]
     base = {}

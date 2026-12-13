@@ -22,9 +22,11 @@ extends Node3D
 ##   target, SKID reversals, cut-ins that are a CHARGE_RUN -> BITE or a swipe, then back to the orbit).
 ## Post-charge stagger: when a charge ends (the bite, skid or stun starts) a window opens for MC.VULN_T s; damage
 ## to him in it (all sources, every player, before the gate) adds up, and at MC.STAGGER_FRAC x max health he staggers
-## back (STAGGER, MC.STAGGER_ROOT moved on the floor, never through a wall or off the navmesh / a ledge), then hunts.
-## One a window, MC.STAGGER_CD between; a rage owed waits for the window (stagger first, the rage after); the stagger
-## ends a rage's charge and, in the last stand, the circle (MANPIGVULN / MANPIGSTUN lines).
+## back (STAGGER, MC.STAGGER_ROOT moved on the floor, never through a wall or off the navmesh / a ledge; with less room
+## behind him the clip starts later, at most MC.STAGGER_MIN_START, so every step he takes carries him), then hunts.
+## One a window, MC.STAGGER_CD between; a rage owed waits for the window (stagger first) and then MC.STAGGER_RAGE_HOLD
+## s more after the stagger; the stagger ends a rage's charge and, in the last stand, the circle (MANPIGVULN /
+## MANPIGSTUN lines).
 ## Rage: rage_queue gets one for every 10 % mark of max health crossed (90 % .. 10 %); a queued rage starts as
 ## soon as it is between actions. While a rage is owed or playing (scream .. the end of its charge's bite, skid or
 ## stun) health cannot pass the next mark (so one hit takes at most one 10 % band), and it cannot die before the
@@ -127,6 +129,9 @@ var rage_charge := false          # the charge in progress is a rage's
 # rage
 var marks := 0                    # 10 % marks crossed (0..9)
 var rage_queue := 0
+var _rage_hold_until := 0.0      # a rage owed after a stagger waits until then (MC.STAGGER_RAGE_HOLD)
+var _play_from := -1.0           # the next _play() seeks to this time (s): the short stagger
+var _stag_f0 := 0
 var rage_active := false
 var rages_played := 0
 # backoff
@@ -400,8 +405,10 @@ func _play(clip: String, force := false) -> void:
 	if clip == _clip_now and not force:
 		return
 	_clip_now = clip
+	var from := _play_from
+	_play_from = -1.0
 	if model.has_method("play"):
-		model.play(clip)
+		model.play(clip, from)
 
 
 func _emit(kind: String, data: Array) -> void:
@@ -538,6 +545,8 @@ func _maybe_rage() -> void:
 		return
 	if now() < _vuln_until:
 		return                       # (the post-charge window is open: a stagger plays first, the rage after)
+	if now() < _rage_hold_until:
+		return                       # (just staggered: the owed rage comes a little later)
 	rage_queue -= 1
 	rage_active = true
 	rages_played += 1
@@ -1139,9 +1148,43 @@ func _start_stagger() -> void:
 	hv = Vector3.ZERO
 	_stag_o = e.global_position
 	_stag_back = -flat(fwd()).normalized()
-	_stag_done = 0.0
 	_stag_blocked = 0
-	_set_state("STAGGER", MC.FRAMES["stun_stagger"] / MC.FPS)
+	# room behind him: with less than the clip's 0.86 m (a wall, a ledge, the navmesh edge) the stagger starts later in the
+	# clip, so the steps he does take all carry him back (backed against a wall the old one shuffled its feet on the spot)
+	var total := stagger_root(60.0) * MC.SCALE
+	var room := _stagger_room(total)
+	var f0 := 0
+	if room < total - 0.02:
+		while f0 < MC.STAGGER_MIN_START and total - stagger_root(float(f0)) * MC.SCALE > room:
+			f0 += 1
+	_stag_done = stagger_root(float(f0)) * MC.SCALE
+	_stag_f0 = f0
+	if LOG >= 1:
+		print("MANPIGSTUN room=%.2f m of %.2f start_frame=%d" % [room, total, f0])
+	_play_from = float(f0) / MC.FPS
+	_set_state("STAGGER", MC.FRAMES["stun_stagger"] / MC.FPS, [f0])
+	st_t = float(f0) / MC.FPS
+
+
+## How far he can stagger straight back (m, up to `want`): floor and navmesh under each step, nothing in the way at knee
+## and chest height.
+func _stagger_room(want: float) -> float:
+	var o := e.global_position
+	var d := 0.0
+	while d < want:
+		var nd := minf(d + 0.1, want)
+		var probe := o + _stag_back * (nd + MC.CAP_RADIUS + 0.15)
+		var cp := NavigationServer3D.map_get_closest_point(e.get_world_3d().navigation_map, probe)
+		if not _floor_at(probe) or flat(cp - probe).length() >= 0.6 or absf(cp.y - o.y) >= 0.8:
+			break
+		var blocked := false
+		for h in [0.4, 1.0]:
+			if not _ray(o + Vector3.UP * h, o + Vector3.UP * h + _stag_back * (nd + MC.CAP_RADIUS), Game.L_WORLD | Game.L_BUILD).is_empty():
+				blocked = true
+		if blocked:
+			break
+		d = nd
+	return d
 
 
 ## stun_stagger's root motion at clip frame f (armature u, backward).
@@ -1172,8 +1215,11 @@ func _stagger(delta: float) -> void:
 
 func _after_stagger() -> void:
 	swipe_cd = maxf(swipe_cd, 0.4)
+	# the rage the stagger's damage owed waits a little longer (he hunts and may swipe first), so the relief is not
+	# always closed by the same point-blank scream-and-charge
+	_rage_hold_until = now() + randf_range(MC.STAGGER_RAGE_HOLD.x, MC.STAGGER_RAGE_HOLD.y)
 	if LOG >= 1:
-		print("MANPIGSTUN end t=%.2f moved=%.2f m (clip %.2f) blocked_ticks=%d hp=%.0f rage_queue=%d flee_owed=%s" % [now(), flat(e.global_position - _stag_o).length(), stagger_root(60.0) * MC.SCALE, _stag_blocked, e.hp, rage_queue, str(flee_owed)])
+		print("MANPIGSTUN end t=%.2f moved=%.2f m (clip %.2f from frame %d) blocked_ticks=%d hp=%.0f rage_queue=%d flee_owed=%s" % [now(), flat(e.global_position - _stag_o).length(), (stagger_root(60.0) - stagger_root(float(_stag_f0))) * MC.SCALE, _stag_f0, _stag_blocked, e.hp, rage_queue, str(flee_owed)])
 	if flee_owed and rage_queue <= 0 and not rage_active and not last_stand and not Net.alive_players().is_empty():
 		_start_flee()
 		return
@@ -1475,12 +1521,15 @@ func on_event(kind: String, data: Array) -> void:
 		_:
 			var code: int = int(data[0]) if data.size() > 0 else -1
 			if code >= 0 and code < STATES.size():
+				if STATES[code] == "STAGGER" and data.size() > 1 and int(data[1]) > 0:
+					_play_from = float(data[1]) / MC.FPS       # (the host's short stagger)
 				_puppet_state(STATES[code])
 
 
 func _puppet_state(s: String) -> void:
 	_flag_state = ""
 	if s == state and not s in ["TURN_L", "TURN_R"]:
+		_play_from = -1.0
 		return
 	state = s
 	st_t = 0.0

@@ -318,7 +318,7 @@ def death():
     EVENTS["death"] = {"hit": 0, "squeal": 1, "buckle": 8, "body": DEATH_IMPACT, "head": 26, "thrash": 30, "kick1": 34,
                        "kick2": 46, "kick3": 60, "kick4": 76, "slow": 104, "twitch1": 114, "twitch2": 124, "shudder": 136,
                        "last_breath": 146}
-    CLAMPS["death"] = {"foot": 0.06, "hand": 0.05}
+    CLAMPS["death"] = {"foot": 0.06, "hand": 0.062}   # (hand 0.05 -> 0.062: the clawing fingers dipped 0.9 cm under the floor at 29)
     c.pose_at(0, S)
     hd0 = S["hip"]; lf0, rf0 = S["lfoot"], S["rfoot"]
     # ---- 0-6 hit: rears/arches, head back, arms jerk up
@@ -357,9 +357,12 @@ def death():
     # ---- 28-140 thrash -> twitches: procedural layers on the body-relative limbs and the spine (post), keyed envelope
     env_k = [(26, 0.0), (29, 1.0), (60, 1.0), (90, 0.85), (104, 0.55), (112, 0.25), (120, 0.0), (165, 0.0)]
     rate_k = [(26, 1.0), (60, 1.0), (90, 0.8), (104, 0.6), (120, 0.45), (165, 0.45)]
-    twitches = [(114, "r", 0.55), (124, "l", 0.45), (136, "r", 0.30)]
-    c.k(140, lfB=LFB, rfB=RFB, lhB=LHB, rhB=RHB); c.k(165, lfB=add(LFB, V(0, -0.03, -0.02)), rfB=add(RFB, V(0, -0.04, -0.02)))
-    c.k(165, lhB=add(LHB, V(0.02, -0.02, -0.03)), rhB=add(RHB, V(0.0, -0.03, -0.05)))
+    twitches = [(114, "r", 0.55), (124, "r", 0.28), (136, "r", 0.30)]   # FIX: twitch 2 is the top (R) leg too (the under leg scraped the floor: 36 cm)
+    # FIX (clip pass 2): the corpse settles: from 122 the up-side (R) leg and arm sag toward the floor under their own weight
+    # (they ended held stiffly in the air, the R hand 1.09 m and the R toes 0.87 m up); the under (L) limbs stay where they lie
+    RFS, RHS = V(0.01, -0.15, 0.135), V(0.24, 0.44, 0.13)
+    c.k(122, rfB=RFB, rhB=RHB); c.k(140, lfB=LFB, lhB=LHB); c.k(150, rfB=lerp(RFB, RFS, 0.8), rhB=lerp(RHB, RHS, 0.8))
+    c.k(165, lfB=LFB, rfB=RFS, lhB=LHB, rhB=RHS)
     fing(c, 104, "CLAW", "l"); fing(c, 104, "CLAW", "r"); fing(c, 128, "CLAW", "l"); fing(c, 131, "LOOSE", "l"); fing(c, 133, "CLAW", "r")
     fing(c, 140, "LOOSE", "l"); fing(c, 140, "LOOSE", "r"); fing(c, 160, "REST", "l"); fing(c, 160, "REST", "r")
     c.k(140, hip=LY_HIP, hipT=LY_ROT); c.k(146, hip=add(LY_HIP, V(0, 0, 0.004))); c.k(152, hip=LY_HIP)
@@ -375,7 +378,7 @@ def death():
             x = np.sin(2 * math.pi * (freq * ph) + phase); return np.sign(x) * np.abs(x) ** (1.0 / sharp)   # snappy
         # legs: paddling kicks in the body's sagittal plane (y back/forward, z tuck/extend), R (top) leg bigger
         for j, (k, amp, f0, phs) in enumerate((("lfB", 0.75, 2.6, 0.0), ("rfB", 1.0, 2.9, 2.2))):
-            a = cyc(f0, phs + 0.4 * jit[:, j], 1.35); b = cyc(f0, phs + 1.4 + 0.4 * jit[:, j], 1.35)
+            a = cyc(f0, phs + 0.4 * jit[:, j], 1.25); b = cyc(f0, phs + 1.4 + 0.4 * jit[:, j], 1.25)   # (1.35 -> 1.25: a one-frame L foot snap at a zero crossing)
             ch[k][:, 1] += env * amp * (0.13 * a)              # kick back / pull forward
             ch[k][:, 2] += env * amp * (0.045 * b + 0.01)      # extend / tuck toward the belly (knee fold kept open)
             ch[k][:, 0] += env * amp * 0.02 * jit[:, j]
@@ -425,7 +428,7 @@ def ground_fix(c, st, en, rng, passes=2):
     for _ in range(passes):
         act = bpy.data.actions[c.name]; set_act(act); MESH.modifiers[0].show_viewport = True; off = np.zeros(c.n + 1)
         for f in range(f0, f1 + 1):
-            bpy.context.scene.frame_set(f); off[f] = 0.004 - skinned()[m, 2].min()
+            bpy.context.scene.frame_set(f); off[f] = 0.006 - skinned()[m, 2].min()   # (6 mm: the decimated game mesh sat 0.9 cm under at 29 with 4)
         MESH.modifiers[0].show_viewport = False; C.arm.animation_data.action = None
         off[:f0] = 0; total += off
         print("GROUNDFIX", c.name, "offsets", np.round(off[f0:f1 + 1:6], 3).tolist())
@@ -433,6 +436,17 @@ def ground_fix(c, st, en, rng, passes=2):
         def fn(ch, frames, tot=tot): ch["hip"][:, 2] += tot
         c.post = [p for p in c.post if not getattr(p, "_gf", False)]; fn._gf = True; c.post.append(fn)
         bpy.data.actions.remove(act)
+        mpb.build(c, exact_start=mpb.EXACT.get(st), exact_end=mpb.EXACT.get(en))
+    if c.name == "death":
+        # FIX (clip pass 2): from the end of the thrash the per-frame offsets are smoothed (9-frame mean, +3 mm so nothing sinks):
+        # the raw ones jittered the hip up and down by up to 2 cm a frame under the still body and its legs, and the skin of
+        # the lying under foot crept 18 cm along the floor
+        k = 118; sm = np.convolve(np.pad(total, 4, mode="edge"), np.ones(9) / 9.0, mode="valid")
+        w = np.clip((np.arange(c.n + 1) - (k - 6)) / 6.0, 0, 1); total = total * (1 - w) + (np.maximum(sm, total) * 0 + sm + 0.003) * w
+        tot = total.copy()
+        def fn(ch, frames, tot=tot): ch["hip"][:, 2] += tot
+        c.post = [p for p in c.post if not getattr(p, "_gf", False)]; fn._gf = True; c.post.append(fn)
+        bpy.data.actions.remove(bpy.data.actions[c.name])
         mpb.build(c, exact_start=mpb.EXACT.get(st), exact_end=mpb.EXACT.get(en))
     NOTES.setdefault(c.name, {})["groundfix_u"] = [round(float(x), 4) for x in total]
 

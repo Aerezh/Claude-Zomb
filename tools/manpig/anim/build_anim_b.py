@@ -1,4 +1,4 @@
-# ANIM-B clip builder: swipe_a, swipe_b, bite, rage_scream, death, spawn_emerge.
+# ANIM-B clip builder: swipe_a, swipe_b, bite, rage_scream, spawn_emerge (its old death is retired: build_anim_c.py).
 # usage: python3 -I -B build_anim_b.py <decoded.glb> <out dir> [--only a,b] [--nocheck]
 # Writes <out>/manpig_anim_b.glb (+ clips_b.glb copy), manpig_anim_b.blend, check_b.json.
 import sys, os, json, math, shutil, time
@@ -25,16 +25,21 @@ KNUCK_L, KNUCK_R = (-90, 0, 15), (-90, 0, -15)                # fingers down, pa
 GRIPO_L, GRIPO_R = (-25, 0, 15), (-25, 0, -15)
 
 def V(*a): return tuple(float(x) for x in a)
+def TA(x, y, z):
+    """a TRUE-frame point (after the yaw fix: +X his right, +Y where he faces) -> the authoring frame of the keys"""
+    p = C.YAW_INV3 @ Vector((x, y, 0.0)); return (p.x, p.y, float(z))
 def add(a, b): return tuple(x + y for x, y in zip(a, b))
+def lerp(a, b, t): return tuple(x + (y - x) * t for x, y in zip(a, b))
 def fing(c, f, shape, side, **extra):
     c.k(f, **mpb.fing(shape, side), **extra)
 
-def overlap(clip, head_gain=0.35, belly=60.0, freq=2.4, zeta=0.42, fade=6, z_gain=110.0, start_frame=0, scale=1.0):
+def overlap(clip, head_gain=0.35, belly=60.0, freq=2.4, zeta=0.42, fade=6, z_gain=110.0, start_frame=0, scale=1.0, ramp=0):
     """secondary motion: head lags body pitch/yaw/roll + vertical motion; belly (Waist vs Spine01) lags vertical motion"""
     def fn(ch, frames):
         n = len(frames); w = np.ones(n)
         for i in range(n):
             if i < start_frame: w[i] = 0
+            elif ramp and i < start_frame + ramp: w[i] = (lambda t: t * t * (3 - 2 * t))((i - start_frame) / float(ramp))   # FIX: eased in (the lag switched on at full weight: spawn head 60 deg in 1 f)
             w[i] *= min(1.0, (n - 1 - i) / float(fade))
         w *= scale
         body = ch["hiprot"] + ch["waist"] + ch["sp1"] + ch["sp2"]
@@ -61,6 +66,17 @@ def shift(clip, chan, f0, f1, f2, f3, v):
             elif f1 <= x <= f2: e = 1.0
             elif f2 < x < f3: e = (lambda t: t * t * (3 - 2 * t))((f3 - x) / (f3 - f2))
             ch[chan][i] += np.array(d) * e
+    clip.post.insert(0, fn)
+
+def addch(clip, chan, f0, f1, f2, f3, v):
+    """FIX (clip pass 2): add v to any channel (rotations as given, no yaw conversion) with shift()'s trapezoid envelope."""
+    def fn(ch, frames):
+        for i, x in enumerate(frames):
+            e = 0.0
+            if f0 < x < f1: e = (lambda t: t * t * (3 - 2 * t))((x - f0) / (f1 - f0))
+            elif f1 <= x <= f2: e = 1.0
+            elif f2 < x < f3: e = (lambda t: t * t * (3 - 2 * t))((f3 - x) / (f3 - f2))
+            ch[chan][i] += np.array(v, float) * e
     clip.post.insert(0, fn)
 
 CLIPS = []; EVENTS = {}; CONTACTS = {}; GROUND = {}
@@ -92,33 +108,40 @@ def swipe_a():
     c.k(0, lclav=V(0, 0, 0)); c.k(12, lclav=V(0, 4, 8)); c.k(18, lclav=V(0, 2, 12)); c.k(36, lclav=V(0, 0, 0))
     # right arm: cock (0-12), hold (12-14, tremor), strike (14-18), follow-through to a palm slap (21), drag back
     rh0 = S["rhand"]
-    c.k(0, rhand=rh0); c.k(5, rhand=V(0.36, -0.06, 0.55)); c.k(10, rhand=V(0.40, -0.18, 0.98)); c.k(12, rhand=V(0.39, -0.20, 1.02))
-    c.k(14, rhand=V(0.39, -0.19, 1.01))
-    c.k(15, rhand=(V(0.36, 0.10, 0.92), 'l')); c.k(16, rhand=(V(0.27, 0.38, 0.72), 'l')); c.k(17, rhand=(V(0.13, 0.50, 0.46), 'l'))
-    c.k(18, rhand=V(0.06, 0.45, 0.30)); c.k(19, rhand=V(0.06, 0.29, 0.19)); c.k(21, rhand=V(0.08, 0.22, HZ["PALM_r"]))
-    c.k(25, rhand=V(0.08, 0.22, HZ["PALM_r"])); c.k(28, rhand=V(0.12, 0.20, HZ["FIST_r"] + 0.05)); c.k(31, rhand=V(0.20, 0.10, HZ["FIST_r"] + 0.03))
-    c.k(36, rhand=rh0)
-    c.k(0, rhpole=S["rhpole"]); c.k(8, rhpole=V(0.45, -0.05, 1.3)); c.k(14, rhpole=V(0.45, -0.05, 1.3)); c.k(17, rhpole=V(0.35, 0.0, 0.9))
+    # FIX (clip pass 2): the R arm path in the TRUE frame (TA). The cocked hand sits out wide of the R ear (it was beside it,
+    # true (0.44, 0.04, 1.02): R hand/upper arm through the ear and mane), the strike comes down in front of his R side and the
+    # palm slaps right of his midline (it slapped at true (-0.04, 0.23), under the head, and the strike crossed the body)
+    c.k(0, rhand=rh0); c.k(5, rhand=TA(0.46, 0.04, 0.55)); c.k(10, rhand=TA(0.58, -0.12, 0.82)); c.k(12, rhand=TA(0.59, -0.14, 0.85))
+    c.k(14, rhand=TA(0.59, -0.13, 0.84))
+    c.k(15, rhand=TA(0.52, 0.18, 0.88)); c.k(16, rhand=TA(0.42, 0.42, 0.70)); c.k(17, rhand=TA(0.31, 0.48, 0.50))
+    c.k(18, rhand=TA(0.26, 0.44, 0.33)); c.k(19, rhand=TA(0.24, 0.39, 0.22)); c.k(21, rhand=TA(0.24, 0.34, HZ["PALM_r"]))   # (within reach: a straight arm popped the elbow 37 deg)
+    c.k(25, rhand=TA(0.24, 0.34, HZ["PALM_r"])); c.k(28, rhand=TA(0.27, 0.31, HZ["FIST_r"] + 0.05)); c.k(31, rhand=TA(0.30, 0.22, HZ["FIST_r"] + 0.05))
+    c.k(33, rhand=add(rh0, V(0.01, 0.01, 0.06))); c.k(36, rhand=rh0)      # FIX: the hand returns clear of the floor (it dragged 21 cm)
+    c.k(0, rhpole=S["rhpole"]); c.k(8, rhpole=TA(0.6, -0.25, 0.75)); c.k(14, rhpole=TA(0.6, -0.25, 0.75)); c.k(17, rhpole=TA(0.5, -0.2, 0.75))   # FIX: the elbow points out to his right (the upper arm whipped 72-97 deg in a frame)
     c.k(20, rhpole=V(0.35, -0.3, 0.7)); c.k(36, rhpole=S["rhpole"])
     c.k(0, rhoff=V(0, 0, 0)); c.k(10, rhoff=V(35, 0, 0)); c.k(14, rhoff=V(38, 0, 0)); c.k(17, rhoff=V(-10, 0, 0)); c.k(19, rhoff=V(0, 0, 0)); c.k(36, rhoff=V(0, 0, 0))
-    c.k(0, rhw=0.0); c.k(18, rhw=0.0); c.k(20, rhw=1.0); c.k(26, rhw=1.0); c.k(28, rhw=0.9); c.k(31, rhw=0.8); c.k(36, rhw=0.0)
+    c.k(0, rhw=0.0); c.k(17, rhw=0.0); c.k(21, rhw=1.0); c.k(26, rhw=1.0); c.k(28, rhw=0.85); c.k(31, rhw=0.55); c.k(36, rhw=0.0)
     c.k(0, rhori=PALM_DOWN_R); c.k(20, rhori=V(0, 0, 20)); c.k(26, rhori=V(0, 0, 20)); c.k(28, rhori=V(-70, 0, 10)); c.k(31, rhori=V(-90, 0, -10)); c.k(36, rhori=V(-90, 0, -15))
     fing(c, 0, "REST", "r"); fing(c, 5, "SPLAY", "r"); fing(c, 9, "SPLAY", "r"); fing(c, 12, "CLAW", "r"); fing(c, 17, "CLAW", "r")
     fing(c, 20, "SPLAY", "r"); fing(c, 25, "SPLAY", "r"); fing(c, 28, "FIST", "r"); fing(c, 31, "FIST", "r"); fing(c, 36, "REST", "r")
     tremor(c, "rclav", 1, 11, 15, 1.2, 4.0); tremor(c, "sp2", 2, 11, 15, 0.8, 4.0, 1.0)
     # left arm: knuckles leave the floor at 2, pulls back for balance, lands again at 30
     lh0 = S["lhand"]
-    c.k(0, lhand=lh0); c.k(2, lhand=add(lh0, V(0, 0, 0.01))); c.k(8, lhand=V(-0.30, 0.04, 0.38)); c.k(14, lhand=V(-0.31, 0.01, 0.42))
-    c.k(18, lhand=V(-0.36, -0.04, 0.40)); c.k(23, lhand=V(-0.34, 0.0, 0.34)); c.k(27, lhand=V(-0.30, 0.06, 0.26)); c.k(30, lhand=lh0); c.k(36, lhand=lh0)
+    # FIX: the balancing L arm swings out wide of the L thigh and flank (true x -0.28 before: L forearm into the thigh 6-8, the belly 11-14)
+    c.k(0, lhand=lh0); c.k(2, lhand=add(lh0, V(0, 0, 0.01))); c.k(8, lhand=TA(-0.40, -0.05, 0.40)); c.k(14, lhand=TA(-0.43, -0.07, 0.44))
+    c.k(18, lhand=TA(-0.45, -0.09, 0.42)); c.k(23, lhand=TA(-0.44, -0.04, 0.36)); c.k(27, lhand=TA(-0.40, 0.12, 0.28))   # FIX: comes down outside the L shin
+    c.k(31, lhand=add(lh0, V(0, 0, 0.03))); c.k(34, lhand=add(lh0, V(0, 0, 0.01))); c.k(36, lhand=lh0)       # FIX: and settles onto the crutch at the end (it rolled 4 cm on the floor)
     c.k(0, lhoff=V(0, 0, 0)); c.k(14, lhoff=V(15, 0, 0)); c.k(22, lhoff=V(-10, 0, 0)); c.k(30, lhoff=V(0, 0, 0))
     fing(c, 0, "REST", "l"); fing(c, 6, "LOOSE", "l"); fing(c, 14, "CLAW", "l"); fing(c, 22, "LOOSE", "l"); fing(c, 30, "REST", "l")
     # feet: L steps forward 0.05 (lift 3, plant 8), steps back on recovery (lift 28, plant 33). R locked.
     lf0 = S["lfoot"]; lf1 = add(lf0, V(-0.01, 0.05, 0))
-    c.k(0, lfoot=lf0); c.k(3, lfoot=lf0); c.k(6, lfoot=add(lf0, V(-0.006, 0.03, 0.045))); c.k(8, lfoot=lf1)
-    c.k(28, lfoot=lf1); c.k(30, lfoot=add(lf0, V(-0.006, 0.025, 0.04))); c.k(33, lfoot=lf0); c.k(36, lfoot=lf0)
-    c.k(0, lfrot=V(0, 0, 0)); c.k(3, lfrot=V(0, 0, 0)); c.k(5, lfrot=V(-18, 0, 0)); c.k(8, lfrot=V(0, 0, 0))
-    c.k(28, lfrot=V(0, 0, 0)); c.k(30, lfrot=V(-15, 0, 0)); c.k(33, lfrot=V(0, 0, 0))
-    shift(c, "rhand", 6, 12, 25, 31, (0.10, 0.06, 0))    # AUDIT: the cock and strike ran the R arm through the cheek/mane (8 cm)
+    # FIX (clip pass 2): the L foot's two steps lift off and set down vertically and flat (the heel-up pitch about the ankle
+    # pushed the claws forward along the floor: 3-6 cm scuffs at every lift and landing)
+    c.k(0, lfoot=lf0); c.k(3, lfoot=lf0); c.k(4.5, lfoot=add(lf0, V(0, 0, 0.025))); c.k(6, lfoot=add(lf0, V(-0.006, 0.03, 0.045)))
+    c.k(7, lfoot=add(lf1, V(0, 0, 0.02))); c.k(8, lfoot=lf1)
+    c.k(28, lfoot=lf1); c.k(29, lfoot=add(lf1, V(0, 0, 0.025))); c.k(30.5, lfoot=add(lf0, V(-0.006, 0.025, 0.04))); c.k(32, lfoot=add(lf0, V(0, 0, 0.02)))
+    c.k(33, lfoot=lf0); c.k(36, lfoot=lf0)
+    c.k(0, lfrot=V(0, 0, 0)); c.k(36, lfrot=V(0, 0, 0))
     overlap(c)
     CONTACTS["swipe_a"] = [("R_Foot", 0, 36), ("L_Foot", 8, 28), ("L_Foot", 33, 36), ("R_Hand", 21, 25)]
     return c, "stalk", "stalk"
@@ -153,23 +176,28 @@ def swipe_b():
     c.k(0, head=S["head"]); c.k(10, head=V(16, 0, 0)); c.k(13, head=V(16, 0, 0)); c.k(24, head=V(14, 0, 0)); c.k(31, head=V(20, 0, 0)); c.k(48, head=S["head"])
     # right arm: spread wide/back -> rake 1 (13-17, hit 16) -> across the body -> swings back out on rake 2 -> fist at 29
     c.k(0, rhand=S["rhand"]); c.k(6, rhand=V(0.44, -0.04, 0.48)); c.k(10, rhand=V(0.52, -0.04, 0.72)); c.k(13, rhand=V(0.53, -0.05, 0.73))
-    c.k(14, rhand=(V(0.52, 0.12, 0.52), 'l')); c.k(15, rhand=(V(0.45, 0.36, 0.42), 'l')); c.k(16, rhand=(V(0.18, 0.52, 0.34), 'l'))
-    c.k(17, rhand=(V(-0.06, 0.46, 0.30), 'l')); c.k(19, rhand=V(-0.17, 0.34, 0.30)); c.k(21, rhand=V(-0.14, 0.26, 0.32))
-    c.k(24, rhand=V(0.30, 0.06, 0.40)); c.k(26, rhand=V(0.34, 0.12, 0.34)); c.k(29, rhand=V(0.21, 0.21, HZ["FIST_r"]))
-    c.k(39, rhand=V(0.21, 0.21, HZ["FIST_r"])); c.k(44, rhand=V(0.26, 0.08, 0.24)); c.k(48, rhand=S["rhand"])
+    # FIX (clip pass 2): rake 1 keys given in the TRUE frame (TA): the R rake now stops at his midline (x 0.05) instead of
+    # sweeping across to his left side; across the body the R upper arm and forearm went through the hair curtain that hangs
+    # in front of his R shoulder, and the fist planted under the lowered head (true (0.08, 0.29))
+    c.k(14, rhand=TA(0.47, 0.40, 0.52)); c.k(16, rhand=TA(0.27, 0.56, 0.33))   # (smooth keys: the linear ones popped the forearm 45 deg)
+    c.k(17, rhand=TA(0.11, 0.50, 0.28)); c.k(19, rhand=TA(0.08, 0.40, 0.27)); c.k(21, rhand=TA(0.14, 0.32, 0.30))
+    c.k(24, rhand=TA(0.46, 0.12, 0.40)); c.k(26, rhand=TA(0.43, 0.17, 0.33)); c.k(30, rhand=TA(0.35, 0.22, HZ["FIST_r"]))
+    c.k(39, rhand=TA(0.35, 0.22, HZ["FIST_r"])); c.k(44, rhand=TA(0.32, 0.14, 0.30)); c.k(48, rhand=S["rhand"])
     c.k(0, rhpole=S["rhpole"]); c.k(8, rhpole=V(0.05, -0.45, 1.1)); c.k(13, rhpole=V(0.05, -0.45, 1.1)); c.k(16, rhpole=V(0.25, -0.3, 0.9))
     c.k(19, rhpole=V(0.2, -0.3, 0.8)); c.k(24, rhpole=V(0.3, -0.5, 0.7)); c.k(29, rhpole=V(0.3, -0.5, 0.6)); c.k(48, rhpole=S["rhpole"])
-    c.k(0, rhw=0.0); c.k(26, rhw=0.0); c.k(29, rhw=1.0); c.k(40, rhw=1.0); c.k(45, rhw=0.0)
+    c.k(0, rhw=0.0); c.k(24, rhw=0.0); c.k(30, rhw=1.0); c.k(40, rhw=1.0); c.k(45, rhw=0.0)
     c.k(0, rhori=KNUCK_R)
     c.k(0, rhoff=V(0, 0, 0)); c.k(10, rhoff=V(50, 0, 0)); c.k(13, rhoff=V(50, 0, 0)); c.k(16, rhoff=V(-5, 0, 0)); c.k(20, rhoff=V(-20, 0, 0)); c.k(26, rhoff=V(0, 0, 0))
     fing(c, 0, "REST", "r"); fing(c, 8, "CLAW", "r"); fing(c, 13, "CLAW", "r"); fing(c, 15, "SPLAY", "r"); fing(c, 17, "CLAW", "r")
     fing(c, 22, "LOOSE", "r"); fing(c, 27, "FIST", "r"); fing(c, 40, "FIST", "r"); fing(c, 46, "REST", "r")
     # left arm: spread, cocked further back by the rake-1 yaw (18-20), rake 2 (21-25, hit 24), fist at 31
     c.k(0, lhand=S["lhand"]); c.k(6, lhand=V(-0.42, -0.02, 0.46)); c.k(10, lhand=V(-0.50, -0.02, 0.70)); c.k(13, lhand=V(-0.51, -0.03, 0.71))
-    c.k(16, lhand=V(-0.50, -0.08, 0.68)); c.k(20, lhand=V(-0.48, -0.12, 0.66)); c.k(22, lhand=(V(-0.50, 0.14, 0.50), 'l'))
-    c.k(23, lhand=(V(-0.38, 0.40, 0.40), 'l')); c.k(24, lhand=(V(-0.10, 0.53, 0.33), 'l')); c.k(25, lhand=(V(0.12, 0.45, 0.30), 'l'))
-    c.k(27, lhand=V(0.16, 0.33, 0.30)); c.k(29, lhand=V(-0.05, 0.30, 0.26)); c.k(31, lhand=V(-0.22, 0.26, HZ["FIST_l"]))
-    c.k(39, lhand=V(-0.22, 0.26, HZ["FIST_l"])); c.k(45, lhand=V(-0.24, 0.14, 0.22)); c.k(48, lhand=S["lhand"])
+    c.k(16, lhand=V(-0.50, -0.08, 0.68)); c.k(20, lhand=V(-0.48, -0.12, 0.66)); c.k(22, lhand=V(-0.50, 0.14, 0.50))
+    c.k(23, lhand=V(-0.38, 0.40, 0.40)); c.k(24, lhand=V(-0.10, 0.53, 0.33)); c.k(25, lhand=V(0.12, 0.45, 0.30))
+    # FIX: smooth rake keys (the linear ones popped the L forearm 46 deg); the L fist plants at true (-0.36, 0.26), clear of the
+    # L knee (it was at true (-0.32, 0.12): L forearm against the L thigh and shin 30-45)
+    c.k(27, lhand=V(0.16, 0.33, 0.30)); c.k(29, lhand=TA(-0.20, 0.32, 0.27)); c.k(31, lhand=TA(-0.36, 0.26, HZ["FIST_l"]))
+    c.k(39, lhand=TA(-0.36, 0.26, HZ["FIST_l"])); c.k(45, lhand=TA(-0.32, 0.22, 0.26)); c.k(48, lhand=S["lhand"])
     c.k(0, lhpole=S["lhpole"]); c.k(8, lhpole=V(-0.05, -0.45, 1.1)); c.k(20, lhpole=V(-0.05, -0.45, 1.1)); c.k(24, lhpole=V(-0.25, -0.3, 0.9))
     c.k(27, lhpole=V(-0.2, -0.3, 0.8)); c.k(31, lhpole=V(-0.3, -0.5, 0.6)); c.k(48, lhpole=S["lhpole"])
     c.k(0, lhw=0.0); c.k(28, lhw=0.0); c.k(31, lhw=1.0); c.k(40, lhw=1.0); c.k(46, lhw=0.0)
@@ -185,10 +213,11 @@ def swipe_b():
     c.k(44, lfoot=add(lf0, V(0, 0.02, 0.03))); c.k(46, lfoot=lf0); c.k(48, lfoot=lf0)
     c.k(0, rfrot=V(0, 0, 0)); c.k(12, rfrot=V(0, 0, 0)); c.k(14, rfrot=V(-12, 0, 0)); c.k(16, rfrot=V(0, 0, 0)); c.k(40, rfrot=V(0, 0, 0)); c.k(42, rfrot=V(-10, 0, 0)); c.k(44, rfrot=V(0, 0, 0))
     c.k(0, lfrot=V(0, 0, 0)); c.k(20, lfrot=V(0, 0, 0)); c.k(22, lfrot=V(-12, 0, 0)); c.k(24, lfrot=V(0, 0, 0)); c.k(42, lfrot=V(0, 0, 0)); c.k(44, lfrot=V(-10, 0, 0)); c.k(46, lfrot=V(0, 0, 0))
-    shift(c, "rhand", 6, 12, 27, 33, (0.06, 0.08, 0))    # AUDIT: rake 1 ran the R arm through the cheek/mane (8 cm)
+    shift(c, "rhand", 6, 12, 13, 14, (0.06, 0.08, 0))    # AUDIT: the cock ran the R arm through the cheek/mane (8 cm)
+    addch(c, "neck", 11, 15, 30, 38, (16, 0, 0)); addch(c, "head", 11, 15, 30, 38, (-10, 0, 0))   # FIX: the head comes up out of the cross-body rakes
     overlap(c)
     CONTACTS["swipe_b"] = [("R_Foot", 0, 12), ("R_Foot", 16, 40), ("R_Foot", 44, 48), ("L_Foot", 0, 20), ("L_Foot", 24, 42),
-                           ("L_Foot", 46, 48), ("R_Hand", 29, 39), ("L_Hand", 31, 39)]
+                           ("L_Foot", 46, 48), ("R_Hand", 30, 39), ("L_Hand", 31, 39)]
     return c, "stalk", "stalk"
 
 # =====================================================================================================
@@ -199,7 +228,7 @@ def bite():
     lfP, rfP = S["lfoot"], S["rfoot"]                        # hind feet land on the STALK marks (no steps needed later)
     # frame 0 = gathered suspension (like charge_run f8): hind feet swinging under the belly, fists tucked, back arched
     g = dict(hip=V(0.03, 0.04, -0.15), hiprot=V(2, 0, 0), waist=V(-27, 0, 0), sp1=V(-9, 0, 0), sp2=V(-6, 0, 0), neck=V(0, 0, 0), head=V(24, 0, 0),
-             lfoot=V(-0.16, -0.06, 0.19), rfoot=V(0.08, -0.12, 0.18), lhand=V(-0.25, 0.16, 0.31), rhand=V(0.21, 0.14, 0.30))
+             lfoot=V(-0.16, -0.06, 0.19), rfoot=V(0.08, -0.12, 0.18), lhand=TA(-0.32, 0.20, 0.31), rhand=V(0.21, 0.14, 0.30))   # FIX: L hand clear of the L shin (true (-0.30, 0.01) before)
     c.pose_at(0, g)
     # v3: 0-7 THE LEAP. The brain carries the body forward MC.BITE_LUNGE (0.35 m, ease-out) over frames 0-7 while all
     # four limbs are off the floor, so nothing slides; the hind feet swing under and land on the STALK marks (R 7, L 8)
@@ -215,18 +244,20 @@ def bite():
     c.k(5, hiprot=V(2, 0, 0)); c.k(7, hiprot=V(2, 0, 0))
     c.k(7, waist=V(-12, 0, 0), sp1=V(-1, 0, 0), sp2=V(2, 0, 0))
     c.k(5, neck=V(14, 0, 0)); c.k(7, neck=V(4, 0, 0)); c.k(6, head=(V(32, 0, 0), 'l')); c.k(7, head=(V(6, 0, 0), 'l'))
-    lhP = V(-0.26, 0.37, HZ["GRIP_l"]); rhP = V(0.21, 0.31, HZ["GRIP_r"] - 0.005)
-    c.k(3, lhand=V(-0.27, 0.34, 0.33), rhand=V(0.23, 0.31, 0.34)); c.k(5, lhand=V(-0.24, 0.46, 0.43), rhand=V(0.20, 0.43, 0.44))
-    c.k(7, lhand=V(-0.20, 0.47, 0.40), rhand=V(0.16, 0.44, 0.41))
-    c.k(9, lhand=V(-0.24, 0.43, 0.26), rhand=V(0.20, 0.39, 0.27)); c.k(11, lhand=(lhP, 'l'), rhand=(rhP, 'l'))
+    # FIX (clip pass 2): the grab in the TRUE frame (TA), the hands either side of the snout (midline x 0.05): the old keys sat
+    # 30 deg round to his left after the yaw fix (R hand plant at true (0.03, 0.37), under the head: R arm through the mane)
+    lhP = TA(-0.25, 0.40, HZ["GRIP_l"]); rhP = TA(0.34, 0.40, HZ["GRIP_r"] - 0.005)
+    c.k(3, lhand=TA(-0.25, 0.30, 0.34), rhand=TA(0.32, 0.30, 0.34)); c.k(5, lhand=TA(-0.20, 0.47, 0.43), rhand=TA(0.30, 0.47, 0.44))
+    c.k(7, lhand=TA(-0.24, 0.49, 0.42), rhand=TA(0.27, 0.50, 0.41))
+    c.k(9, lhand=TA(-0.25, 0.45, 0.26), rhand=TA(0.33, 0.45, 0.27)); c.k(11, lhand=(lhP, 'l'), rhand=(rhP, 'l'))
     c.k(0, lhw=0.0, rhw=0.0); c.k(8, lhw=0.0, rhw=0.0); c.k(10, lhw=1.0, rhw=1.0); c.k(0, lhori=GRIPO_L, rhori=GRIPO_R)
     fing(c, 0, "FIST", "l"); fing(c, 0, "FIST", "r"); fing(c, 3, "SPLAY", "l"); fing(c, 3, "SPLAY", "r"); fing(c, 6, "SPLAY", "l"); fing(c, 6, "SPLAY", "r")
-    fing(c, 7, "GRIP", "l"); fing(c, 7, "GRIP", "r")
-    c.k(5, lclav=V(0, 10, 0), rclav=V(0, -10, 0)); c.k(7, lclav=(V(0, -4, -14), 'l'), rclav=(V(0, 4, 14), 'l'))
+    fing(c, 9, "GRIP", "l"); fing(c, 9, "GRIP", "r")       # FIX: the hands close over 6-9 (they snapped 55-59 deg in one frame at 7)
+    c.k(5, lclav=V(0, 10, 0), rclav=V(0, -10, 0)); c.k(7, lclav=(V(0, -4, -10), 'l'), rclav=(V(0, 4, 8), 'l'))
     # 8-19 shake: three rips (4 f per swing): head + shoulders roll/yaw, the whole body rocks; stomp R 12, hind kick L 15
     for f, sgn in ((9, 1), (13, -1), (17, 1)):
-        c.k(f, neck=V(8, 18 * sgn, 10 * sgn), head=V(22, 10 * sgn, 4 * sgn), sp2=V(-2, 9 * sgn, 6 * sgn),
-            lclav=V(0, 8 * sgn, -10), rclav=V(0, 8 * sgn, 10), hiprot=V(-3, 4 * sgn, 0))
+        c.k(f, neck=V(8, 10 * sgn, 6 * sgn), head=V(22, 5 * sgn, 3 * sgn), sp2=V(-2, 6 * sgn, 5 * sgn),
+            lclav=V(0, 8 * sgn, -10), rclav=V(0, 4 * sgn, 4), hiprot=V(-3, 4 * sgn, 0))
     c.k(20, neck=V(8, 0, 0), head=V(22, 0, 0), sp2=V(-2, 0, 0), lclav=V(0, 0, -4), rclav=V(0, 0, 4), hiprot=V(-3, 0, 0))
     c.k(11, hip=V(0.03, 0.155, -0.14)); c.k(13, hip=V(0.03, 0.15, -0.15)); c.k(15, hip=V(0.025, 0.155, -0.145)); c.k(18, hip=V(0.03, 0.15, -0.145))
     c.k(9, waist=V(-20, 0, 5)); c.k(11, waist=V(-26, 0, 0)); c.k(13, waist=V(-25, 0, -5)); c.k(17, waist=V(-26, 0, 4)); c.k(20, waist=V(-25, 0, 0))
@@ -234,20 +265,23 @@ def bite():
     c.k(10, rfoot=rfP); c.k(11, rfoot=add(rfP, V(0, 0.01, 0.03))); c.k(12, rfoot=(rfP, 'l')); c.k(10, rfrot=V(0, 0, 0)); c.k(11, rfrot=V(-10, 0, 0)); c.k(12, rfrot=V(0, 0, 0))
     c.k(12, lfoot=lfP); c.k(14, lfoot=add(lfP, V(-0.01, -0.12, 0.10))); c.k(15, lfoot=add(lfP, V(-0.015, -0.16, 0.12)))
     c.k(18, lfoot=(lfP, 'l')); c.k(12, lfrot=V(0, 0, 0)); c.k(15, lfrot=V(-45, 0, 0)); c.k(18, lfrot=V(0, 0, 0))
-    fing(c, 9, "GRIP", "l"); fing(c, 9, "GRIP", "r"); c.k(12, lfing=V(62, 70, 52), rfing=V(62, 70, 52)); c.k(19, lfing=V(62, 70, 52), rfing=V(62, 70, 52))
+    c.k(12, lfing=V(62, 70, 52), rfing=V(62, 70, 52)); c.k(19, lfing=V(62, 70, 52), rfing=V(62, 70, 52))
     # 20-26 release: recoils onto the haunches, head tossed up with a snort (22), lick-lips dip at 24
     c.k(20, hip=V(0.03, 0.15, -0.145)); c.k(23, hip=V(0.03, 0.11, -0.13)); c.k(26, hip=V(0.03, 0.09, -0.12))
     c.k(23, hiprot=V(5, 0, 0)); c.k(26, hiprot=V(4, 0, 0))
     c.k(24, waist=V(-20, 0, 0), sp1=V(-6, 0, 0), sp2=V(-2, 0, 0))
     c.k(22, neck=V(14, 0, 0), head=V(48, 0, 0)); c.k(24, neck=V(4, 0, 0), head=V(26, 0, 0)); c.k(26, neck=V(4, 0, 0), head=V(32, 0, 0))
     c.k(22, lclav=V(0, 6, 0), rclav=V(0, -6, 0)); c.k(26, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
-    fing(c, 21, "GRIP", "l"); fing(c, 21, "GRIP", "r")
-    c.k(22, lhand=lhP, rhand=rhP); c.k(23, lhw=1.0, rhw=1.0); fing(c, 23, "GRIP", "l"); fing(c, 23, "GRIP", "r")
+    c.k(22, lfing=V(62, 70, 52), rfing=V(62, 70, 52))      # FIX: the grip holds until the hands lift (it opened on the floor: 10 cm of finger drag)
+    c.k(22, lhand=lhP, rhand=rhP); c.k(23, lhw=1.0, rhw=1.0); fing(c, 25, "GRIP", "l"); fing(c, 25, "GRIP", "r")
     # 26-36 rise to STALK
     c.pose_at(36, {k: S[k] for k in ("hip", "hiprot", "waist", "sp1", "sp2", "neck", "head", "lhand", "rhand", "lclav", "rclav")})
-    c.k(28, lhand=V(-0.26, 0.28, 0.26), rhand=V(0.24, 0.22, 0.30)); c.k(31, lhw=0.0, rhw=0.0); c.k(36, lhw=0.0, rhw=0.0)
+    c.k(28, lhand=TA(-0.24, 0.30, 0.26), rhand=TA(0.32, 0.26, 0.30)); c.k(31, lhw=0.0, rhw=0.0); c.k(36, lhw=0.0, rhw=0.0)
     fing(c, 29, "LOOSE", "l"); fing(c, 29, "LOOSE", "r"); fing(c, 36, "REST", "l"); fing(c, 36, "REST", "r")
     c.k(36, lfoot=S["lfoot"], rfoot=S["rfoot"])
+    c.k(33, lhand=add(S["lhand"], V(0, 0, 0.025)))           # FIX: the L knuckles come down onto the crutch from above (they slid in 2.4 cm)
+    addch(c, "rhand", 9, 11, 22, 26, (0, 0, -0.022));   # FIX: the R grip ON the floor (it hovered 4.8 cm, then dipped 1.2 cm under it)
+    c.k(8, lhand=TA(-0.27, 0.47, 0.34))
     overlap(c, start_frame=2)
     CONTACTS["bite"] = [("L_Hand", 11, 22), ("R_Hand", 11, 22), ("R_Foot", 7, 10), ("R_Foot", 12, 36), ("L_Foot", 8, 12), ("L_Foot", 18, 36)]
     return c, None, "stalk"
@@ -264,7 +298,8 @@ def rage_scream():
     for f in (4, 10):
         c.k(f - 2, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(f, lclav=V(0, 7, 4), rclav=V(0, -7, -4)); c.k(f + 3, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
     c.k(2, sp2=S["sp2"]); c.k(4, sp2=V(1, 0, 0)); c.k(7, sp2=V(-5, 0, 0)); c.k(10, sp2=V(-1, 0, 0))
-    c.k(14, lhand=V(-0.20, 0.16, 0.32), rhand=V(0.22, 0.10, 0.34)); c.k(14, lhpole=V(-0.35, -0.3, 0.5), rhpole=V(0.35, -0.3, 0.5))
+    c.k(3, rhand=add(S["rhand"], V(0, 0, 0.03)))          # FIX: the hanging R hand rises before its fingers curl (they brushed the floor: 8 cm)
+    c.k(14, lhand=TA(-0.31, 0.14, 0.34), rhand=V(0.22, 0.10, 0.34));   # FIX: L fist clear of the L knee (L hand into the shin 10-17) c.k(14, lhpole=V(-0.35, -0.3, 0.5), rhpole=V(0.35, -0.3, 0.5))
     fing(c, 5, "GRIP", "l"); fing(c, 5, "GRIP", "r"); fing(c, 12, "FIST", "l"); fing(c, 12, "FIST", "r")
     c.k(14, lhoff=V(-20, 0, 0), rhoff=V(-20, 0, 0))
     # 14-30 rear up like a man: REAR (feet re-plant: R 16-20, L 21-24), chest opens, arms thrown wide, palms SPLAY
@@ -295,19 +330,21 @@ def rage_scream():
     c.k(64, neck=V(-10, 0, 0), head=V(4, 0, 0))
     c.k(50, waist=V(27, 0, 0), sp1=V(12, 0, 0), sp2=V(8, 0, 0)); c.k(54, waist=V(20, 0, 0), sp1=V(8, 0, 0), sp2=V(-2, 0, 0))
     c.k(53, lclav=V(0, 14, -12), rclav=V(0, -14, 12)); c.k(60, lclav=V(0, 4, -4), rclav=V(0, -4, 4))
-    c.k(52, lhand=V(-0.43, 0.15, 0.75), rhand=V(0.47, 0.10, 0.76)); c.k(56, lhand=V(-0.12, 0.30, 0.66), rhand=V(0.20, 0.28, 0.66))
-    c.k(60, lhand=(V(-0.18, 0.30, 0.42), 'l'), rhand=(V(0.24, 0.26, 0.42), 'l')); c.k(54, lhpole=V(-0.4, -0.3, 0.6), rhpole=V(0.4, -0.3, 0.6))
+    c.k(52, lhand=V(-0.43, 0.15, 0.75), rhand=V(0.47, 0.10, 0.76)); c.k(56, lhand=V(-0.12, 0.30, 0.66), rhand=TA(0.31, 0.20, 0.66))
+    c.k(60, lhand=(V(-0.18, 0.30, 0.42), 'l'), rhand=(TA(0.33, 0.22, 0.44), 'l')); c.k(54, lhpole=V(-0.4, -0.3, 0.6), rhpole=V(0.4, -0.3, 0.6))
     c.k(54, lhoff=V(0, 0, 0), rhoff=V(0, 0, 0))
     c.k(52, hip=V(0.03, -0.005, 0.06)); c.k(60, hip=V(0.03, 0.01, 0.035))
     # 60-70 hunches over, still upright, shaking; heave at 64
     c.k(66, waist=V(4, 0, 0), sp1=V(2, 0, 0), sp2=V(-4, 0, 0)); c.k(70, waist=V(-2, 0, 0), sp1=V(0, 0, 0), sp2=V(-6, 0, 0))
-    c.k(62, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(64, lclav=V(0, 8, -4), rclav=V(0, -8, 4)); c.k(67, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
-    c.k(66, lhand=V(-0.20, 0.28, 0.40), rhand=V(0.26, 0.24, 0.40)); c.k(70, lhand=V(-0.24, 0.32, 0.40), rhand=V(0.25, 0.30, 0.42))
+    c.k(61, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(64, lclav=V(0, 7, -3), rclav=V(0, -7, 3)); c.k(68, lclav=V(0, 0, 0), rclav=V(0, 0, 0))   # FIX: slower heave (L forearm popped 14 deg)
+    c.k(66, lhand=V(-0.20, 0.28, 0.46), rhand=TA(0.33, 0.22, 0.44)); c.k(70, lhand=V(-0.24, 0.32, 0.45), rhand=TA(0.35, 0.26, 0.44))   # FIX: higher (the L arm hung straight: elbow flip 66-67)
     c.k(70, hip=V(0.03, 0.03, 0.0))
     for chn, comp, amp, ph in (("sp2", 1, 1.4, 0.0), ("neck", 2, 2.0, 1.0)): tremor(c, chn, comp, 60, 72, amp, 4.0, ph)
     # 70-80 falls forward; PALM slam at 80 (linear into the impact), 3 f settle
-    lhS = V(-0.27, 0.28, HZ["PALM_l"]); rhS = V(0.21, 0.21, HZ["PALM_r"])
-    c.k(76, lhand=V(-0.27, 0.34, 0.22), rhand=V(0.24, 0.32, 0.22)); c.k(80, lhand=(lhS, 'l'), rhand=(rhS, 'l'))
+    # FIX (clip pass 2): the R hand keys 56-88 in the TRUE frame (TA): the slam at (0.21, 0.21) was at true (0.08, 0.29), under the
+    # falling head (R arm through the mane, cheek and ear 67-100); now the R palm slams out at true (0.31, 0.24)
+    lhS = V(-0.27, 0.28, HZ["PALM_l"]); rhS = TA(0.35, 0.22, HZ["PALM_r"])
+    c.k(76, lhand=V(-0.27, 0.34, 0.22), rhand=TA(0.39, 0.27, 0.25)); c.k(80, lhand=(lhS, 'l'), rhand=(rhS, 'l'))
     c.k(70, lhpole=V(-0.4, -0.3, 0.6), rhpole=V(0.4, -0.3, 0.6)); c.k(80, lhpole=F["lhpole"], rhpole=F["rhpole"])
     c.k(72, lhw=0.0, rhw=0.0); c.k(78, lhw=1.0, rhw=1.0); c.k(0, lhori=PALM_DOWN_L, rhori=PALM_DOWN_R)
     fing(c, 64, "FIST", "l"); fing(c, 64, "FIST", "r"); fing(c, 76, "SPLAY", "l"); fing(c, 76, "SPLAY", "r"); fing(c, 80, "PALM", "l"); fing(c, 80, "PALM", "r")
@@ -317,29 +354,32 @@ def rage_scream():
     c.k(76, neck=V(-6, 0, 0), head=V(14, 0, 0)); c.k(80, neck=(V(-12, 0, 0), 'l'), head=(V(16, 0, 0), 'l')); c.k(83, neck=V(-2, 0, 0), head=V(30, 0, 0))
     c.k(86, neck=V(-4, 0, 0), head=V(24, 0, 0))
     lfF, rfF = F["lfoot"], F["rfoot"]                         # feet shuffle back while he falls (L 72-76, R 74-78)
-    c.k(72, lfoot=add(lfR, V(-0.01, 0, 0))); c.k(74, lfoot=add(lfR, V(-0.01, -0.03, 0.035))); c.k(76, lfoot=lfF)
-    c.k(72, lfrot=V(0, 0, 0)); c.k(74, lfrot=V(-14, 0, 0)); c.k(76, lfrot=V(0, 0, 0))
-    c.k(74, rfoot=rfR); c.k(76, rfoot=add(rfR, V(0, -0.03, 0.035))); c.k(78, rfoot=rfF)
-    c.k(74, rfrot=V(0, 0, 0)); c.k(76, rfrot=V(-14, 0, 0)); c.k(78, rfrot=V(0, 0, 0))
+    # FIX: the shuffle steps lift clear (5.5 cm, claws pitched 6 deg: at 3.5 cm / 14 deg the claws dragged 18 cm)
+    c.k(72, lfoot=add(lfR, V(-0.01, 0, 0))); c.k(74, lfoot=add(lfR, V(-0.01, -0.03, 0.055))); c.k(76, lfoot=lfF)
+    c.k(72, lfrot=V(0, 0, 0)); c.k(74, lfrot=V(-6, 0, 0)); c.k(76, lfrot=V(0, 0, 0))
+    c.k(74, rfoot=rfR); c.k(76, rfoot=add(rfR, V(0, -0.03, 0.055))); c.k(78, rfoot=rfF)
+    c.k(74, rfrot=V(0, 0, 0)); c.k(76, rfrot=V(-6, 0, 0)); c.k(78, rfrot=V(0, 0, 0))
     # 80-100 settle into FOURS exactly; snort at 92; breathing heave; hands roll up from flat palms to the FOURS claws
     c.k(88, lhand=lhS, rhand=rhS); c.k(88, lhw=1.0, rhw=1.0); fing(c, 88, "PALM", "l"); fing(c, 88, "PALM", "r")
     c.k(91, lhand=add(F["lhand"], V(0.0, 0.0, -0.005)), rhand=add(F["rhand"], V(0.0, 0.0, -0.005))); c.k(91, lhw=1.0, rhw=1.0)
-    c.k(90, lhl=0.0, rhl=0.0); c.k(95, lhl=1.0, rhl=1.0); c.k(97, lhl=1.0, rhl=1.0); c.k(100, lhl=0.0, rhl=0.0)
+    c.k(90, lhl=0.0, rhl=0.0); c.k(95, lhl=1.0, rhl=1.0); c.k(97, lhl=1.0, rhl=1.0); c.k(100, lhl=1.0, rhl=1.0)   # FIX: held (= the FOURS hand orientation of frame 100; letting go rolled the planted L hand 3.4 cm)
     fing(c, 92, "LOOSE", "l"); fing(c, 92, "LOOSE", "r")
     c.k(95, lhw=0.0, rhw=0.0); c.k(94, rhand=add(F["rhand"], V(0, 0, 0.03))); c.k(97, lhand=F["lhand"], rhand=F["rhand"])
-    fing(c, 98, "REST", "l"); fing(c, 98, "REST", "r")
+    c.k(95, lhand=add(F["lhand"], V(0, 0, 0.015)))
+    fing(c, 95, "REST", "l"); fing(c, 98, "REST", "r")      # FIX: the L fingers settle before the hand plants (they dragged 3.4 cm)
     c.k(90, neck=V(-4, 0, 0), head=V(24, 0, 0)); c.k(92, neck=V(-2, 0, 0), head=V(34, 0, 0)); c.k(94, neck=V(-4, 0, 0), head=V(24, 0, 0))
     c.k(89, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(91, lclav=V(0, 5, 0), rclav=V(0, -5, 0)); c.k(94, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
     c.k(88, hip=V(0.03, 0.045, -0.145)); c.k(92, hip=V(0.03, 0.043, -0.13))
     c.pose_at(100, {k: F[k] for k in mpb.CH})
-    shift(c, "rhand", 50, 58, 86, 91, (0.12, 0, 0))      # AUDIT: the drop and slam put the R hand under the snout (R arm through the mane 56-100)
     overlap(c)
+    addch(c, "neck", 72, 78, 90, 99, (10, 0, 0)); addch(c, "head", 72, 78, 90, 99, (-10, 0, 0))   # FIX: the head stays up over the slam (mane on the R arm)
+    shift(c, "rhand", 88, 91, 95, 100, (0.06, -0.02, 0))   # FIX: the R hand rolls up into the FOURS claws 6 cm further out (fingers into the hanging hair)
     CONTACTS["rage_scream"] = [("R_Foot", 0, 16), ("R_Foot", 20, 74), ("R_Foot", 78, 100), ("L_Foot", 0, 21), ("L_Foot", 24, 72),
                                ("L_Foot", 76, 100), ("L_Hand", 80, 88), ("R_Hand", 80, 88)]
     return c, "stalk", "fours"
 
 # =====================================================================================================
-@clip
+# RETIRED (2026-12-13): death v4 is built by build_anim_c.py; this v3 is kept for reference and no longer exported.
 def death():
     c = Clip("death", 135, "stalk")
     EVENTS["death"] = {"hit": 0, "choke": 14, "knees": 56, "palm": 66, "body": 98, "kick1": 104, "kick2": 110, "kick3": 118, "last_breath": 126}
@@ -454,24 +494,29 @@ def spawn_emerge():
     c.k(60, hip=S["hip"], waist=S["waist"], sp1=S["sp1"], sp2=S["sp2"])
     c.k(44, neck=V(-2, 4, 4), head=V(20, 6, 0)); c.k(48, neck=V(0, 0, 0), head=V(12, 0, 0))
     c.k(39, rhand=F["rhand"]); c.k(40, rhand=add(F["rhand"], V(0, 0, 0.01))); c.k(46, rhand=V(0.27, 0.10, 0.34)); c.k(52, rhand=S["rhand"])
-    c.k(44, lhand=F["lhand"]); c.k(47, lhand=V(-0.255, 0.18, 0.26)); c.k(50, lhand=add(S["lhand"], V(0, 0, 0.005))); c.k(52, lhand=S["lhand"])
-    fing(c, 40, "REST", "r"); fing(c, 44, "LOOSE", "r"); fing(c, 52, "REST", "r"); fing(c, 44, "REST", "l"); fing(c, 47, "LOOSE", "l"); fing(c, 51, "REST", "l")
+    # FIX: the L hand stays up until the body has nearly risen (it landed at 50 and the rising body rolled the knuckles 20 cm)
+    c.k(44, lhand=F["lhand"]); c.k(47, lhand=V(-0.255, 0.18, 0.26)); c.k(53, lhand=add(S["lhand"], V(-0.01, 0.0, 0.05)))
+    c.k(59, lhand=add(S["lhand"], V(0, 0, 0.006))); c.k(62, lhand=S["lhand"])
+    fing(c, 40, "REST", "r"); fing(c, 44, "LOOSE", "r"); fing(c, 52, "REST", "r"); fing(c, 44, "REST", "l"); fing(c, 47, "LOOSE", "l"); fing(c, 53, "LOOSE", "l"); fing(c, 59, "REST", "l")
     lfF, rfF = F["lfoot"], F["rfoot"]
     c.k(44, lfoot=lfF); c.k(46, lfoot=add(lfF, V(-0.005, 0.03, 0.03))); c.k(48, lfoot=S["lfoot"])
     c.k(44, lfrot=V(0, 0, 0)); c.k(46, lfrot=V(-10, 0, 0)); c.k(48, lfrot=V(0, 0, 0))
     c.k(47, rfoot=rfF); c.k(49, rfoot=add(rfF, V(0, 0.01, 0.025))); c.k(51, rfoot=S["rfoot"])
     c.k(47, rfrot=V(0, 0, 0)); c.k(49, rfrot=V(-8, 0, 0)); c.k(51, rfrot=V(0, 0, 0))
     # 50-60 hackles roll + neck crack (+-12), both fists at 56, then the hands hang open
-    c.k(50, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(53, lclav=V(0, 10, -8), rclav=V(0, -10, 8)); c.k(57, lclav=V(0, 2, 4), rclav=V(0, -2, -4)); c.k(61, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
+    c.k(50, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(53, lclav=V(0, 7, -5), rclav=V(0, -6, 5)); c.k(57, lclav=V(0, 2, 3), rclav=V(0, -2, -3)); c.k(61, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
     c.k(51, neck=V(0, 0, 0), head=V(12, 0, 0)); c.k(53, neck=V(-2, 12, 0), head=V(10, 8, 0)); c.k(56, neck=V(-2, -12, 0), head=V(10, -8, 0))
     c.k(58, neck=V(0, 0, 0), head=V(12, 0, 0))
-    fing(c, 53, "REST", "l"); fing(c, 53, "REST", "r"); fing(c, 56, "FIST", "l"); fing(c, 56, "FIST", "r"); fing(c, 59, "FIST", "l"); fing(c, 59, "FIST", "r")
-    fing(c, 64, "LOOSE", "l"); fing(c, 64, "LOOSE", "r"); fing(c, 70, "REST", "l"); fing(c, 70, "REST", "r")
+    # FIX: only the free R hand makes the fist (the L knuckle crutch closing on the floor dragged its fingers 13 cm); the R hand
+    # hangs 4 cm higher while it opens again so the uncurling fingers clear the floor (they brushed it: 10 cm)
+    fing(c, 53, "REST", "r"); fing(c, 56, "FIST", "r"); fing(c, 59, "FIST", "r"); fing(c, 64, "LOOSE", "r"); fing(c, 70, "REST", "r")
+    c.k(56, rhand=add(S["rhand"], V(0, 0, 0.02))); c.k(60, rhand=add(S["rhand"], V(0, 0, 0.04))); c.k(69, rhand=add(S["rhand"], V(0, 0, 0.04)))
     c.k(62, neck=V(0, 0, 0), head=S["head"])
     c.pose_at(75, {k: S[k] for k in mpb.CH})
-    overlap(c, start_frame=1)
-    CONTACTS["spawn_emerge"] = [("L_Foot", 0, 44), ("L_Foot", 48, 75), ("R_Foot", 0, 47), ("R_Foot", 51, 75), ("L_Hand", 0, 44), ("R_Hand", 0, 39)]
-    return c, "fours", "stalk"
+    shift(c, "rhand", -1, 0, 38, 46, (0.15, -0.08, 0))   # FIX: the rooting head (neck -34) sat on the R hand 0-45: the hand props further out
+    overlap(c, start_frame=1, ramp=8)
+    CONTACTS["spawn_emerge"] = [("L_Foot", 0, 44), ("L_Foot", 48, 75), ("R_Foot", 0, 47), ("R_Foot", 51, 75), ("L_Hand", 0, 44), ("L_Hand", 62, 75), ("R_Hand", 0, 39)]
+    return c, None, "stalk"      # FIX: no exact FOURS frame 0 (spawn is never blended into; the exact frame popped the rooting head 60 deg)
 
 ANIM_A = os.path.join(OUT, "manpig_anim_a.glb")   # build_anim_a.py first, same out dir
 MATCH = {}
