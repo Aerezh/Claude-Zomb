@@ -1,0 +1,212 @@
+{
+ "gun_pistol": {
+  "prompt": "Single 9mm pistol gunshot, tight snappy crack, close-mic, dry, very short tail, no echo",
+  "duration_seconds": 0.9,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "bwDbTOfCo9OGylwJHTtk",
+  "generation_ids": {
+   "a": "76c54e9fQKfUsoFhLkmj",
+   "b": "ByQWtEaIqWQ3hkZgUlvG",
+   "c": "g0hjyFFPTvyMK8VxIlSk",
+   "d": "faQMJfgErkbL5UrAC476"
+  }
+ },
+ "gun_rifle": {
+  "prompt": "Single semi-automatic battle rifle gunshot, thin ringing crack with a rattling metallic ping, close-mic, dry, short decay",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "rhg62haEDUUqEAcsQXpY",
+  "generation_ids": {
+   "a": "rQQWqo8VHCKngcmq71DO",
+   "b": "eoRaC1JGaBDNd3p7s8gs",
+   "c": "9W7r1BzKtd6DiVfe0zux",
+   "d": "6llCzFAYb3jNtud8gBgV"
+  }
+ },
+ "gun_m16": {
+  "prompt": "Single 5.56 assault rifle gunshot, crisp hard supersonic snap, close-mic, dry, short decay",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "zeq2zs72VHI77VkdNJ0G",
+  "generation_ids": {
+   "a": "D2gwzfAC34hDCqRztw9r",
+   "b": "zJYNIDP0fzB7CQlbiIth",
+   "c": "3MzUoTaYztLoot8pZZEW",
+   "d": "u3bX5FhFVDsC0rtjUhld"
+  }
+ },
+ "gun_ak": {
+  "prompt": "Single AK-47 rifle gunshot, low gritty bark, close-mic, dry, short decay",
+  "duration_seconds": 0.9,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "v2jzN220P8DBIkSvD0Jl",
+  "generation_ids": {
+   "a": "poh0E6rUbrYYjLfh03Ol",
+   "b": "Ra4F1IXmG4AgKpebPpn0",
+   "c": "BRLsdgjjYAl9dzL0CrRi",
+   "d": "lHyyP0caiyDYuxxpBxMg"
+  }
+ },
+ "gun_mg": {
+  "prompt": "Single shot from a heavy mounted machine gun, deep chugging boom with a mechanical clack, close-mic, dry, short decay",
+  "duration_seconds": 0.9,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "BFWcnt05A6aiWlzbM0pJ",
+  "generation_ids": {
+   "a": "5QAzEhYMtdhDxtsKYSNh",
+   "b": "4wtDHszJ1Ys65xUyo4ln",
+   "c": "osBq2LOLpTq0GLV0qOTI",
+   "d": "tLZE704rXEEcTqDQguZY"
+  }
+ },
+ "gun_sentry": {
+  "prompt": "Single shot from an automated sentry gun turret, thin mechanical rifle crack with a servo clack, dry, short",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "Zl9PI5g5ieY2pAPwZIL8",
+  "generation_ids": {
+   "a": "0B0QQe8ckxwIeGMdxCzE",
+   "b": "kYVNVZn66IxxhTuMMMSB",
+   "c": "uYFWgYaAUKP7utcO0yxb",
+   "d": "1JZZ5EN8b2m2wPhRk2qH"
+  }
+ },
+ "gun_shotgun": {
+  "prompt": "Single 12 gauge pump shotgun blast, wide dense boom, close-mic, dry, short decay",
+  "duration_seconds": 1.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "UQX8Myd2DLngQ5zcZnOn",
+  "generation_ids": {
+   "a": "JvFnIPX6m4b8AMzpPG15",
+   "b": "cdKkFmvL2swszz36jtRE",
+   "c": "mbrsPw7UKEWxgHCkTswQ",
+   "d": "CvQfbv4GE8HlpYKjJn0R"
+  }
+ },
+ "gun_revolver": {
+  "prompt": ".357 magnum revolver gunshot, loud ringing crack, close-mic, dry, short decay",
+  "duration_seconds": 1.3,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "BJA6yxqVN4hNhcWQqGjX",
+  "generation_ids": {
+   "a": "JLryFixVXPKGHaY6hRvX",
+   "b": "OySuvzwgcDQv9hN34qkv",
+   "c": "zBXPzxPfRRxirU2SaGc0",
+   "d": "ffJDpaom3fUgpZdd6jlt"
+  }
+ },
+ "gun_finest": {
+  "prompt": "Single shot from a gigantic hand cannon revolver, massive deep cannon-like boom, close-mic, dry, short decay",
+  "duration_seconds": 1.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "XVxUsurmfpsEZGjtKFh6",
+  "generation_ids": {
+   "a": "lbLwmifLzgat4jjl9Qow",
+   "b": "NkfpxXLP9Y4eBGNYTY0H",
+   "c": "tuyL4iHbjeEjwT9emIkO",
+   "d": "OfIydIS3TArRLKiqSYNV"
+  }
+ },
+ "gun_elephant": {
+  "prompt": "Single shot from a huge big-game elephant rifle, enormous dark thunderous boom, close-mic, dry, short decay",
+  "duration_seconds": 1.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "0Sqcn6HPr5JLY9nq71rb",
+  "generation_ids": {
+   "a": "Q1QuURHVpFnXTzN5XeXY",
+   "b": "QwEDnqIWdiiZBHiEr8PF",
+   "c": "wEG53OsLdKO3FXsaLiHT",
+   "d": "wBjTcvJbmn3r9bXrallT"
+  }
+ },
+ "gun_rpg": {
+  "prompt": "Shoulder rocket launcher firing, sharp launch blast then the rocket motor roaring and hissing away, dry",
+  "duration_seconds": 1.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "b0LgauPueeHuv2PcTd9E",
+  "generation_ids": {
+   "a": "BPmutSYvIsV8iTVzZfWU",
+   "b": "Y0g0FXcU5VSj45zKIp1S",
+   "c": "bwX1I2xF67tomrY0whlT",
+   "d": "0SrEwvEJEdmvM7h5MfZ4"
+  }
+ },
+ "gun_gl": {
+  "prompt": "Grenade launcher firing, deep hollow thoomp, close-mic, dry, short",
+  "duration_seconds": 1.1,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "rjqHo374dcGLF4vAOi6N",
+  "generation_ids": {
+   "a": "3WCmS5bNM8XF2pXpB1UI",
+   "b": "jeMZt3DG45PLD7RYlVh0",
+   "c": "KJx26BYNWLVuWdPjGJik",
+   "d": "OBlVW2b7Y89IDQcmByhM"
+  }
+ },
+ "explosion": {
+  "prompt": "Grenade explosion close by, heavy blast with debris falling, short decay, dry",
+  "duration_seconds": 2.4,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "0Ngg8mUGiT3A7cm2Bk4m",
+  "generation_ids": {
+   "a": "NiZtXIC9ori8A6pTBJ0K",
+   "b": "gXl9Hzw1XIa3OHW2atGB",
+   "c": "hqNdgeOb1BDMJAcAoSA3",
+   "d": "GFdCr6MmbWFX0Ce9gKub"
+  }
+ },
+ "dry_fire": {
+  "prompt": "Gun dry fire, a single hammer click on an empty chamber, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "67IBzw5GREYJdRsyXSAq",
+  "generation_ids": {
+   "a": "sQUrDKEj5iC6h6ywS4Fe",
+   "b": "tiDpD7fhhnruKfyFBjPW",
+   "c": "sfxeyLh5BfSSjKcC7g0x",
+   "d": "5gYvZEJGppau5DWQn4xO"
+  }
+ },
+ "casing": {
+  "prompt": "A single spent brass bullet casing tinkling on concrete, close, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "GtntnA0FO3WdG52t5gjD",
+  "generation_ids": {
+   "a": "I7GfoiB2vnFeU3q4p9rM",
+   "b": "1QdXQwiz7hztorc6Q9ta",
+   "c": "Qcd3p3ZSCsHlyh8CuiIP",
+   "d": "PSlHiJSrODwG6QO5jmoN"
+  }
+ }
+}

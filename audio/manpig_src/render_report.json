@@ -1,0 +1,210 @@
+{
+ "manpig_bite_0": {
+  "len_s": 0.99,
+  "mastered_peak": -0.5,
+  "miss_db": -0.77,
+  "mmax": -10.22,
+  "onset": 0.03,
+  "take": "bite_a",
+  "target": -9.45,
+  "varispeed": 0.92
+ },
+ "manpig_bite_1": {
+  "len_s": 0.99,
+  "mastered_peak": -0.12,
+  "miss_db": -1.14,
+  "mmax": -10.59,
+  "onset": 0.259,
+  "take": "bite_c",
+  "target": -9.45,
+  "varispeed": 0.92
+ },
+ "manpig_bite_2": {
+  "len_s": 0.92,
+  "mastered_peak": -0.35,
+  "miss_db": -0.63,
+  "mmax": -10.08,
+  "onset": 0.267,
+  "take": "bite_d",
+  "target": -9.45,
+  "varispeed": 0.92
+ },
+ "manpig_charge_0": {
+  "len_s": 2.807,
+  "mastered_peak": -1.91,
+  "miss_db": -0.06,
+  "mmax": -16.13,
+  "onset": 0.536,
+  "take": "charge_b",
+  "target": -16.07,
+  "varispeed": 0.9
+ },
+ "manpig_charge_1": {
+  "len_s": 2.99,
+  "mastered_peak": -0.3,
+  "miss_db": -0.15,
+  "mmax": -16.22,
+  "onset": 0.224,
+  "take": "charge_c",
+  "target": -16.07,
+  "varispeed": 0.9
+ },
+ "manpig_death_0": {
+  "body_fall": 3.125,
+  "body_layer": "body_thud -3 dB",
+  "len_s": 4.27,
+  "mastered_peak": -0.94,
+  "miss_db": 0.17,
+  "mmax": -11.26,
+  "shift": 0.141,
+  "take": "death_a",
+  "target": -11.43,
+  "varispeed": 0.94
+ },
+ "manpig_death_1": {
+  "body_fall": 3.531,
+  "body_layer": "body_thud -3 dB",
+  "len_s": 3.96,
+  "mastered_peak": -0.81,
+  "miss_db": -0.18,
+  "mmax": -11.62,
+  "shift": -0.264,
+  "take": "death_d",
+  "target": -11.43,
+  "varispeed": 0.94
+ },
+ "manpig_grunt_0": {
+  "len_s": 2.39,
+  "mastered_peak": -0.31,
+  "miss_db": -0.13,
+  "mmax": -10.58,
+  "onset": 0.164,
+  "take": "grunt_a",
+  "target": -10.45,
+  "varispeed": 0.86
+ },
+ "manpig_grunt_1": {
+  "len_s": 2.39,
+  "mastered_peak": -0.4,
+  "miss_db": -0.1,
+  "mmax": -10.55,
+  "onset": 0.147,
+  "take": "grunt_b",
+  "target": -10.45,
+  "varispeed": 0.86
+ },
+ "manpig_grunt_2": {
+  "len_s": 2.08,
+  "mastered_peak": -0.4,
+  "miss_db": -0.11,
+  "mmax": -10.56,
+  "onset": 0.096,
+  "take": "grunt_c",
+  "target": -10.45,
+  "varispeed": 0.86
+ },
+ "manpig_grunt_3": {
+  "len_s": 2.39,
+  "mastered_peak": -0.38,
+  "miss_db": -0.17,
+  "mmax": -10.62,
+  "onset": 0.0,
+  "take": "grunt_d",
+  "target": -10.45,
+  "varispeed": 0.86
+ },
+ "manpig_pain_0": {
+  "len_s": 0.92,
+  "mastered_peak": -0.48,
+  "miss_db": -0.22,
+  "mmax": -14.4,
+  "onset": 0.244,
+  "take": "pain_a",
+  "target": -14.18,
+  "varispeed": 0.9
+ },
+ "manpig_pain_1": {
+  "len_s": 0.92,
+  "mastered_peak": -0.14,
+  "miss_db": -0.07,
+  "mmax": -14.26,
+  "onset": 0.0,
+  "take": "pain_b",
+  "target": -14.18,
+  "varispeed": 0.9
+ },
+ "manpig_pain_2": {
+  "len_s": 0.86,
+  "mastered_peak": -0.14,
+  "miss_db": -0.09,
+  "mmax": -14.27,
+  "onset": 0.098,
+  "take": "pain_c",
+  "target": -14.18,
+  "varispeed": 0.9
+ },
+ "manpig_pain_3": {
+  "len_s": 0.69,
+  "mastered_peak": -0.31,
+  "miss_db": -0.0,
+  "mmax": -14.19,
+  "onset": 0.174,
+  "take": "pain_d",
+  "target": -14.18,
+  "varispeed": 0.9
+ },
+ "manpig_rage_scream_0": {
+  "len_s": 2.33,
+  "mastered_peak": -0.83,
+  "miss_db": 0.14,
+  "mmax": -10.94,
+  "onset": 0.147,
+  "shift": 0.092,
+  "squeal_break": 0.775,
+  "take": "rage_scream_c",
+  "target": -11.07,
+  "varispeed": 0.92
+ },
+ "manpig_rage_scream_1": {
+  "len_s": 2.1,
+  "mastered_peak": -0.38,
+  "miss_db": -0.11,
+  "mmax": -11.18,
+  "onset": 0.197,
+  "shift": -0.333,
+  "squeal_break": 1.2,
+  "take": "rage_scream_d",
+  "target": -11.07,
+  "varispeed": 0.92
+ },
+ "manpig_swipe_0": {
+  "len_s": 0.744,
+  "mastered_peak": -0.22,
+  "miss_db": -0.2,
+  "mmax": -12.33,
+  "peak": 0.482,
+  "take": "swipe_a",
+  "target": -12.13,
+  "varispeed": 0.9
+ },
+ "manpig_swipe_1": {
+  "len_s": 0.92,
+  "mastered_peak": -0.42,
+  "miss_db": -0.19,
+  "mmax": -12.32,
+  "peak": 0.236,
+  "take": "swipe_c",
+  "target": -12.13,
+  "varispeed": 0.9
+ },
+ "manpig_swipe_2": {
+  "len_s": 0.767,
+  "mastered_peak": -0.17,
+  "miss_db": 0.01,
+  "mmax": -12.12,
+  "peak": 0.459,
+  "take": "swipe_d",
+  "target": -12.13,
+  "varispeed": 0.9
+ }
+}

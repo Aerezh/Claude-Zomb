@@ -1,0 +1,45 @@
+{
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-06 on the user's ElevenLabs account (flow 'Man Pig enemy SFX', HGf0YsbcbgtnVLYJ0O5F); takes a-d = the node's 4 generations by creation time",
+ "rage_scream": {
+  "prompt": "Monstrous man-pig hybrid rearing up and screaming in rage, a deep human roar breaking into a shrieking pig squeal, guttural and wet",
+  "duration_seconds": 4.0,
+  "prompt_influence": 0.5,
+  "loop": false
+ },
+ "grunt": {
+  "prompt": "Huge monstrous creature grunting and snorting like a giant hog with a deep human voice, heavy wet breathing",
+  "duration_seconds": 2.5,
+  "prompt_influence": 0.5,
+  "loop": false
+ },
+ "charge": {
+  "prompt": "Massive beast charging on all fours across a tiled floor, heavy pounding footfalls, snorting and squealing breaths",
+  "duration_seconds": 3.0,
+  "prompt_influence": 0.5,
+  "loop": false
+ },
+ "bite": {
+  "prompt": "Huge jaws snapping shut on flesh, a vicious crunching bite with a wet tearing sound and a pig snarl",
+  "duration_seconds": 1.2,
+  "prompt_influence": 0.5,
+  "loop": false
+ },
+ "pain": {
+  "prompt": "Monstrous man-pig hit by a bullet, a short angry pained squeal mixed with a deep human grunt",
+  "duration_seconds": 1.2,
+  "prompt_influence": 0.5,
+  "loop": false
+ },
+ "death": {
+  "prompt": "Giant man-pig monster dying, a long choking gurgling squeal fading into a heavy body collapsing on a wet tiled floor",
+  "duration_seconds": 4.0,
+  "prompt_influence": 0.5,
+  "loop": false
+ },
+ "swipe": {
+  "prompt": "Heavy clawed arm swiping through the air with a whoosh and a savage snarl",
+  "duration_seconds": 1.0,
+  "prompt_influence": 0.5,
+  "loop": false
+ }
+}

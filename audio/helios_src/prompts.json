@@ -1,0 +1,44 @@
+{
+ "helios_sub_start": {
+  "prompt": "Deep sub-bass roar spinning up from silence, a heavy saturated low drop, rumbling",
+  "duration_seconds": 1.3,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "ImDKLbGJr84qnjhYWk4c",
+  "generation_ids": {
+   "a": "ogf75OBxP9vDF64lyTNZ",
+   "b": "3AeLx4tDy8A1rrzifUSM",
+   "c": "mg7BIF6lby4BEMonDjMj",
+   "d": "897YwrGmG1vZ3hrqZiy2"
+  }
+ },
+ "helios_sub_loop": {
+  "prompt": "Deep warbling sub-bass roar, distorted growling low hum, steady and pulsing",
+  "duration_seconds": 8.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "H3SdkZw8x99FH2DuXbJe",
+  "generation_ids": {
+   "a": "ewYD1LHMoiSv1YK8K1et",
+   "b": "TvMVuxNJYGNDQbH0kRG5",
+   "c": "qp42hO45EBlJUzAiiydc",
+   "d": "WOITR8z0DwBxxLet1M3c"
+  }
+ },
+ "helios_sub_stop": {
+  "prompt": "Deep sub-bass thump, then a low roar winding down and fading out",
+  "duration_seconds": 1.3,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "dM7PHEN3ePh3q4Bana9Y",
+  "generation_ids": {
+   "a": "2rWwoO7PwtofWdUbw2aU",
+   "b": "zD7awyddziYgcwle2DTd",
+   "c": "ucaa2wt88SbjZsjHXdKc",
+   "d": "vXLZHo3OrETsrS9lVvAo"
+  }
+ }
+}

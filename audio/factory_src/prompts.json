@@ -1,0 +1,89 @@
+{
+ "factory_bed": {
+  "prompt": "Machine hall ambience, heavy machinery humming and rattling, chains, hissing air, steady",
+  "duration_seconds": 16.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "AzFbtyXEE78tS0zNRKNk",
+  "generation_ids": {
+   "a": "oi3ChEKqTGHYCtsqyjxL",
+   "b": "V4Pmf3hVOI53DWZLQBBf",
+   "c": "wiie5CUk6swlSaS5VjDd",
+   "d": "aJL7BI6gZjApSbHvkpkR"
+  },
+  "targets": [
+   "audio/factory/factory_loop.ogg"
+  ]
+ },
+ "factory_press": {
+  "prompt": "Single heavy industrial press stamping down, deep metal slam with a clank, in a large hall",
+  "duration_seconds": 1.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "9pDavQj5kqgOlaIot0AT",
+  "generation_ids": {
+   "a": "MQM0KTbEueSAkIQlqNMG",
+   "b": "j4zgrYyX5KXaStTUjptP",
+   "c": "mP0hnE2GSPYtKqwMVKys",
+   "d": "tGeBV3rx8bENm2ZzEV2b"
+  },
+  "targets": [
+   "audio/factory/factory_loop.ogg"
+  ]
+ },
+ "blast_hum": {
+  "prompt": "Blast furnace low electrical hum with a deep roar, steady breathing drone",
+  "duration_seconds": 8.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "7u63c72p9Dy0PAYnmvDm",
+  "generation_ids": {
+   "a": "nHQsv3RAy5NmutQ5jxKd",
+   "b": "8AT1vuX2HOUKz6hfcfAb",
+   "c": "VbtCovN2Yvxi9uvBuBZA",
+   "d": "ndmEbzFePHPMejbqo4zq"
+  },
+  "targets": [
+   "audio/factory/blast_hum.ogg"
+  ]
+ },
+ "crucible": {
+  "prompt": "Molten metal bubbling thickly in a crucible, heavy blubs and surface pops, low roar",
+  "duration_seconds": 6.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "5792rMp1mx2InFSqWgUu",
+  "generation_ids": {
+   "a": "nLb8YNWEt7BgzXnzeL1B",
+   "b": "vVNGliG2ToWS4iGDoYts",
+   "c": "O3LTQKn77tBZ4B5s5QLM",
+   "d": "Emd4mE2QJ7OZvR1RBEm8"
+  },
+  "targets": [
+   "audio/factory/crucible.ogg"
+  ]
+ },
+ "steam": {
+  "prompt": "Steam bursting from a pipe vent, sharp pressurized hiss fading, close",
+  "duration_seconds": 1.9,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "2e7YrOwXnadUJdtCZuYD",
+  "generation_ids": {
+   "a": "0piqGKHxykV44nrkZNId",
+   "b": "brHwucqGkJFeLsCDybTm"
+  },
+  "targets": [
+   "audio/factory/steam_0.wav",
+   "audio/factory/steam_1.wav",
+   "audio/factory/steam_2.wav"
+  ],
+  "note": "2 of 4 takes rate-limited (429, not charged) at run time; not re-run (slot has 2 usable takes)"
+ },
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')"
+}

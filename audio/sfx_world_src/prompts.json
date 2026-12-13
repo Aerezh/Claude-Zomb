@@ -1,0 +1,190 @@
+{
+ "hit": {
+  "prompt": "Bullet hitting a body, punchy flesh thud with a wet smack, close, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "SUgCW4Kcke8HbMcDl9cH",
+  "generation_ids": {
+   "a": "aijhe1biOFHyTR0njEJ6",
+   "b": "ryAOOpfmGbr6EwuJCTAg",
+   "c": "rkGwQng3uMvcHNTZhAlg",
+   "d": "NIDh8RFJfq9YKURGePsA"
+  },
+  "targets": [
+   "audio/sfx/hit.wav"
+  ]
+ },
+ "headshot": {
+  "prompt": "Bullet headshot: sharp bone snap, a wet pop and a splatter, close, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "SzvwPCLeQNCNO3Anf91y",
+  "generation_ids": {
+   "a": "YXqHq6D1YWUqoJSVCAnW",
+   "b": "S5dWMubRk43eo5Lx1RQi",
+   "c": "l5oceW3jmFI2EaMivao2",
+   "d": "1snQiR4X5PnGb9O7d3Tb"
+  },
+  "targets": [
+   "audio/sfx/headshot.wav"
+  ]
+ },
+ "swipe": {
+  "prompt": "Zombie claw swipe, a fast whoosh with a scratch, close, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "Kb3gPqkrNxWkWdYWJQ8i",
+  "generation_ids": {
+   "a": "muG5c95T4J8Rl6GrSPwX",
+   "b": "ci9QcuCAMHVDEpvwa2l4",
+   "c": "TlHu636RZW8scQd4SmOd",
+   "d": "9TpBUW4VKaPxitKAeS83"
+  },
+  "targets": [
+   "audio/sfx/swipe.wav"
+  ]
+ },
+ "hurt": {
+  "prompt": "Man grunting in pain as he is hit, short, close, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "DhFhAmI5A8Ooo9PhHIKS",
+  "generation_ids": {
+   "a": "iZ2PIyYFBVNjScKOzCol",
+   "b": "oEDDi5gYlfoeNYgA8cC6",
+   "c": "mFLQtjqEoEU4Ml3b8fVf",
+   "d": "q8jTJTAwnGKUdLXuDwaF"
+  },
+  "targets": [
+   "audio/sfx/hurt.wav"
+  ]
+ },
+ "build": {
+  "prompt": "Single hammer knock on a wooden plank with a metal nail, close, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "jK3KUXSMImQD8KL7fduG",
+  "generation_ids": {
+   "a": "wKJpIY9HA3FhSxxZz5if",
+   "b": "dCeU2RAJ5FksXATu3ywr",
+   "c": "vT9FXR3qPaA0pUwvtEjk",
+   "d": "DeuRk7F2Z3scXEHMOujQ"
+  },
+  "targets": [
+   "audio/sfx/build.wav"
+  ]
+ },
+ "break": {
+  "prompt": "Wooden barricade smashing apart, splintering crash and falling debris, close, dry",
+  "duration_seconds": 1.8,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "eZwfJSpGOXZiqZZjEjin",
+  "generation_ids": {
+   "a": "dZQIove2e5cowENhAOHf",
+   "b": "7YhoDEMMQmQ7MUFNazUF",
+   "c": "WnaG0SQxjjRgRiAUb3wG",
+   "d": "2kqJKiuOlqOx0n7VOtIg"
+  },
+  "targets": [
+   "audio/sfx/break.wav"
+  ]
+ },
+ "door": {
+  "prompt": "Heavy wooden door creaking open and thumping to a stop, close, dry",
+  "duration_seconds": 1.5,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "7u81HBXsFWOUS2mkoooB",
+  "generation_ids": {
+   "a": "QG7oxJK9jXIl0VRIic27",
+   "b": "7y5qX7hPePfW8n8PCYyT",
+   "c": "zGertFmm3CvVmsRkLCvk",
+   "d": "ONS4EL9DzqiRRiLiGwlF"
+  },
+  "targets": [
+   "audio/sfx/door.wav"
+  ]
+ },
+ "step": {
+  "prompt": "Single boot footstep on snow and frozen dirt, crunch, close, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "OWXheUH1KATbU2Tw2EB9",
+  "generation_ids": {
+   "a": "4ybdQTiQkkbSgfSikDD2",
+   "b": "UElyAFFu6lvtDqfyDhIA",
+   "c": "eUZ5VWJ6JRs7dG1vsV9V",
+   "d": "9nBu0H75TQfw9syXebku"
+  },
+  "targets": [
+   "audio/sfx/step.wav"
+  ]
+ },
+ "wind": {
+  "prompt": "Cold winter wind blowing across an open compound, steady gusting air, no tones",
+  "duration_seconds": 12.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "rA7qew6Mfj1YfsecZuyo",
+  "generation_ids": {
+   "a": "kcxpJez0bF2errhSGVfy",
+   "b": "ihMGUsex7Z3A60Vm0pay",
+   "c": "iVwRSil3iy6ISFkEg0y4",
+   "d": "MbKW4pcnw962vvLsgDUw"
+  },
+  "targets": [
+   "audio/sfx/wind.ogg"
+  ]
+ },
+ "embers": {
+  "prompt": "Fire embers crackling and popping softly in a hearth, close, steady",
+  "duration_seconds": 6.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "W9IkVTAng0LaOgMyCHnr",
+  "generation_ids": {
+   "a": "y0dsdbMhg1uR9Uf7U5RL",
+   "b": "AwFlD8GNbWJU69lnplEk",
+   "c": "BbDltfKz0cPFOQBUxc9B",
+   "d": "P4mvSGhfDISxoaBs7IYh"
+  },
+  "targets": [
+   "audio/sfx/embers.ogg"
+  ]
+ },
+ "flies": {
+  "prompt": "Swarm of flies buzzing around a corpse, steady droning buzz",
+  "duration_seconds": 6.5,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "e0HT7XKvLFzaED4jAWOn",
+  "generation_ids": {
+   "a": "cnKdYBYzS1aHTaAySVsH",
+   "b": "0a4udIA4iiIyAym3o6Ml",
+   "c": "hnanhL4EZ4d1M0u8w3uF",
+   "d": "KacGIRNErjgxn0gSryXR"
+  },
+  "targets": [
+   "audio/sfx/flies.ogg"
+  ]
+ },
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')"
+}

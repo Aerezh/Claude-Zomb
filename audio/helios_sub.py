@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): audio/helios/* now come from ElevenLabs takes, audio/helios_el.py. Kept for
+reference: running this file would overwrite them with the old synthesis.
+
 helios_sub.py: the Helios laser rifle's SUB LAYER, a sub-bass roar that warbles, played on top of the
 beam's own sounds (audio/laser/*, the user's own: never touched, never mastered). The user asked for
 "some sub bass roaring and warbling" on the Helios (Nov 2026).

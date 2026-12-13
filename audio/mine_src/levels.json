@@ -1,0 +1,212 @@
+{
+ "mine/creak_0": {
+  "file": "mine/creak_0.wav",
+  "len_s": 2.7,
+  "metric": "I",
+  "peak": -1.08,
+  "value": -16.191
+ },
+ "mine/creak_1": {
+  "file": "mine/creak_1.wav",
+  "len_s": 2.157,
+  "metric": "I",
+  "peak": -4.3,
+  "value": -17.037
+ },
+ "mine/creak_2": {
+  "file": "mine/creak_2.wav",
+  "len_s": 2.996,
+  "metric": "I",
+  "peak": -0.29,
+  "value": -16.691
+ },
+ "mine/creak_3": {
+  "file": "mine/creak_3.wav",
+  "len_s": 2.331,
+  "metric": "I",
+  "peak": -2.52,
+  "value": -15.671
+ },
+ "mine/drip_0": {
+  "file": "mine/drip_0.wav",
+  "len_s": 1.097,
+  "metric": "Mmax",
+  "peak": -3.56,
+  "value": -19.557
+ },
+ "mine/drip_1": {
+  "file": "mine/drip_1.wav",
+  "len_s": 1.093,
+  "metric": "Mmax",
+  "peak": -3.21,
+  "value": -19.29
+ },
+ "mine/drip_2": {
+  "file": "mine/drip_2.wav",
+  "len_s": 1.285,
+  "metric": "Mmax",
+  "peak": -4.73,
+  "value": -20.142
+ },
+ "mine/drip_3": {
+  "file": "mine/drip_3.wav",
+  "len_s": 1.095,
+  "metric": "Mmax",
+  "peak": -3.16,
+  "value": -19.162
+ },
+ "mine/howl_0": {
+  "file": "mine/howl_0.wav",
+  "len_s": 5.058,
+  "metric": "I",
+  "peak": -0.28,
+  "value": -16.516
+ },
+ "mine/howl_1": {
+  "file": "mine/howl_1.wav",
+  "len_s": 4.696,
+  "metric": "I",
+  "peak": -1.66,
+  "value": -16.84
+ },
+ "mine/howl_2": {
+  "file": "mine/howl_2.wav",
+  "len_s": 5.378,
+  "metric": "I",
+  "peak": -1.1,
+  "value": -15.439
+ },
+ "mine/howl_3": {
+  "file": "mine/howl_3.wav",
+  "len_s": 4.791,
+  "metric": "I",
+  "peak": -3.43,
+  "value": -16.202
+ },
+ "mine/howl_3 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -13.71
+ },
+ "mine/pebble_0": {
+  "file": "mine/pebble_0.wav",
+  "len_s": 1.32,
+  "metric": "Mmax",
+  "peak": -6.4,
+  "value": -23.341
+ },
+ "mine/pebble_1": {
+  "file": "mine/pebble_1.wav",
+  "len_s": 1.266,
+  "metric": "Mmax",
+  "peak": -5.85,
+  "value": -21.509
+ },
+ "mine/pebble_2": {
+  "file": "mine/pebble_2.wav",
+  "len_s": 1.476,
+  "metric": "Mmax",
+  "peak": -5.99,
+  "value": -22.537
+ },
+ "mine/rockfall_far_0": {
+  "file": "mine/rockfall_far_0.wav",
+  "len_s": 3.514,
+  "metric": "Lbar",
+  "peak": -9.73,
+  "value": -22.099
+ },
+ "mine/rockfall_far_0 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -19.1
+ },
+ "mine/rockfall_far_1": {
+  "file": "mine/rockfall_far_1.wav",
+  "len_s": 4.143,
+  "metric": "Lbar",
+  "peak": -7.82,
+  "value": -22.115
+ },
+ "mine/rockfall_far_1 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -17.99
+ },
+ "mine/rockfall_far_2": {
+  "file": "mine/rockfall_far_2.wav",
+  "len_s": 4.171,
+  "metric": "Lbar",
+  "peak": -8.47,
+  "value": -20.865
+ },
+ "mine/rockfall_far_2 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -17.43
+ },
+ "mine/rockfall_near_0": {
+  "file": "mine/rockfall_near_0.wav",
+  "len_s": 2.757,
+  "metric": "Lbar",
+  "peak": -2.75,
+  "value": -16.877
+ },
+ "mine/rockfall_near_1": {
+  "file": "mine/rockfall_near_1.wav",
+  "len_s": 2.714,
+  "metric": "Lbar",
+  "peak": -3.18,
+  "value": -17.703
+ },
+ "mine/rockfall_near_1 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -14.19
+ },
+ "mine/rockfall_near_2": {
+  "file": "mine/rockfall_near_2.wav",
+  "len_s": 2.867,
+  "metric": "Lbar",
+  "peak": -0.95,
+  "value": -17.368
+ },
+ "mine/rockfall_near_2 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -13.63
+ },
+ "mine/whisper_0": {
+  "file": "mine/whisper_0.wav",
+  "len_s": 2.73,
+  "metric": "I",
+  "peak": -8.84,
+  "value": -24.055
+ },
+ "mine/whisper_1": {
+  "file": "mine/whisper_1.wav",
+  "len_s": 2.467,
+  "metric": "I",
+  "peak": -8.04,
+  "value": -24.365
+ },
+ "mine/whisper_2": {
+  "file": "mine/whisper_2.wav",
+  "len_s": 3.002,
+  "metric": "I",
+  "peak": -6.95,
+  "value": -23.449
+ },
+ "mine/wind_loop": {
+  "file": "mine/wind_loop.ogg",
+  "len_s": 60.0,
+  "metric": "I",
+  "peak": -3.06,
+  "value": -18.869
+ },
+ "mine/wind_loop mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -13.04
+ }
+}

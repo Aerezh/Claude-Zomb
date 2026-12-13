@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped foundry sounds (factory_loop, blast_hum, crucible, steam_*) are now built by
+audio/factory_el.py from ElevenLabs takes (audio/factory_src/). Running this file would overwrite them with the old
+library/synthesis build. Kept for reference.
+
 Foundry sounds (the third map), remade in the PS2 style (brief.md 2.F, 2.I): a rhythmic machine-hall
 bed, the hum of the blast furnaces, molten metal in the crucibles, and steam bursting from vents.
 Built from library recordings (lib/, credited in audio/credits/factory.json), slowed and layered as

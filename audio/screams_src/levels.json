@@ -1,0 +1,51 @@
+{
+ "screams/scream_aaah": {
+  "file": "screams/scream_aaah.wav",
+  "len_s": 3.448,
+  "metric": "Mmax",
+  "peak": -2.12,
+  "value": -12.401
+ },
+ "screams/scream_agony": {
+  "file": "screams/scream_agony.wav",
+  "len_s": 3.252,
+  "metric": "Mmax",
+  "peak": -1.56,
+  "value": -12.001
+ },
+ "screams/scream_cries": {
+  "file": "screams/scream_cries.wav",
+  "len_s": 4.397,
+  "metric": "Mmax",
+  "peak": -1.46,
+  "value": -11.46
+ },
+ "screams/scream_help": {
+  "file": "screams/scream_help.wav",
+  "len_s": 3.776,
+  "metric": "Mmax",
+  "peak": -1.34,
+  "value": -12.101
+ },
+ "screams/scream_no_no": {
+  "file": "screams/scream_no_no.wav",
+  "len_s": 3.819,
+  "metric": "Mmax",
+  "peak": -1.48,
+  "value": -11.207
+ },
+ "screams/scream_nooo": {
+  "file": "screams/scream_nooo.wav",
+  "len_s": 3.246,
+  "metric": "Mmax",
+  "peak": -2.43,
+  "value": -11.643
+ },
+ "screams/scream_why": {
+  "file": "screams/scream_why.wav",
+  "len_s": 3.033,
+  "metric": "Mmax",
+  "peak": -1.18,
+  "value": -10.675
+ }
+}

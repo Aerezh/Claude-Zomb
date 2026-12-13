@@ -1,0 +1,156 @@
+{
+ "zombie/zdeath_0": {
+  "file": "zombie/zdeath_0.wav",
+  "len_s": 1.526,
+  "metric": "Mmax",
+  "peak": -0.42,
+  "value": -14.208
+ },
+ "zombie/zdeath_1": {
+  "file": "zombie/zdeath_1.wav",
+  "len_s": 1.341,
+  "metric": "Mmax",
+  "peak": -0.26,
+  "value": -15.035
+ },
+ "zombie/zdeath_2": {
+  "file": "zombie/zdeath_2.wav",
+  "len_s": 1.165,
+  "metric": "Mmax",
+  "peak": -1.8,
+  "value": -14.29
+ },
+ "zombie/zmoan_0": {
+  "file": "zombie/zmoan_0.wav",
+  "len_s": 2.173,
+  "metric": "Mmax",
+  "peak": -1.54,
+  "value": -13.089
+ },
+ "zombie/zmoan_1": {
+  "file": "zombie/zmoan_1.wav",
+  "len_s": 1.553,
+  "metric": "Mmax",
+  "peak": -0.62,
+  "value": -13.07
+ },
+ "zombie/zmoan_2": {
+  "file": "zombie/zmoan_2.wav",
+  "len_s": 2.104,
+  "metric": "Mmax",
+  "peak": -1.48,
+  "value": -13.928
+ },
+ "zombie/zmoan_3": {
+  "file": "zombie/zmoan_3.wav",
+  "len_s": 2.318,
+  "metric": "Mmax",
+  "peak": -0.74,
+  "value": -13.961
+ },
+ "zombie/zmoan_4": {
+  "file": "zombie/zmoan_4.wav",
+  "len_s": 2.089,
+  "metric": "Mmax",
+  "peak": -0.29,
+  "value": -13.032
+ },
+ "zombie/zmoan_5": {
+  "file": "zombie/zmoan_5.wav",
+  "len_s": 2.231,
+  "metric": "Mmax",
+  "peak": -2.21,
+  "value": -13.812
+ },
+ "zombie/zpain_0": {
+  "file": "zombie/zpain_0.wav",
+  "len_s": 0.524,
+  "metric": "Mmax",
+  "peak": -0.52,
+  "value": -15.251
+ },
+ "zombie/zpain_1": {
+  "file": "zombie/zpain_1.wav",
+  "len_s": 0.471,
+  "metric": "Mmax",
+  "peak": -0.42,
+  "value": -14.446
+ },
+ "zombie/zpain_2": {
+  "file": "zombie/zpain_2.wav",
+  "len_s": 0.553,
+  "metric": "Mmax",
+  "peak": -1.16,
+  "value": -16.097
+ },
+ "zombie/zpain_3": {
+  "file": "zombie/zpain_3.wav",
+  "len_s": 0.653,
+  "metric": "Mmax",
+  "peak": -0.6,
+  "value": -14.373
+ },
+ "zombie/zroar_0": {
+  "file": "zombie/zroar_0.wav",
+  "len_s": 1.791,
+  "metric": "Mmax",
+  "peak": -2.17,
+  "value": -14.401
+ },
+ "zombie/zroar_1": {
+  "file": "zombie/zroar_1.wav",
+  "len_s": 1.668,
+  "metric": "Mmax",
+  "peak": -1.44,
+  "value": -13.536
+ },
+ "zombie/zshriek_0": {
+  "file": "zombie/zshriek_0.wav",
+  "len_s": 1.148,
+  "metric": "Mmax",
+  "peak": -0.29,
+  "value": -8.899
+ },
+ "zombie/zshriek_1": {
+  "file": "zombie/zshriek_1.wav",
+  "len_s": 0.882,
+  "metric": "Mmax",
+  "peak": -0.15,
+  "value": -9.893
+ },
+ "zombie/zshriek_2": {
+  "file": "zombie/zshriek_2.wav",
+  "len_s": 1.167,
+  "metric": "Mmax",
+  "peak": -0.71,
+  "value": -8.792
+ },
+ "zombie/zsnarl_0": {
+  "file": "zombie/zsnarl_0.wav",
+  "len_s": 0.932,
+  "metric": "Mmax",
+  "peak": -0.22,
+  "value": -10.898
+ },
+ "zombie/zsnarl_1": {
+  "file": "zombie/zsnarl_1.wav",
+  "len_s": 0.843,
+  "metric": "Mmax",
+  "peak": -0.15,
+  "value": -11.547
+ },
+ "zombie/zsnarl_2": {
+  "file": "zombie/zsnarl_2.wav",
+  "len_s": 1.026,
+  "metric": "Mmax",
+  "peak": -1.6,
+  "value": -12.111
+ },
+ "zombie/zsnarl_3": {
+  "file": "zombie/zsnarl_3.wav",
+  "len_s": 0.964,
+  "metric": "Mmax",
+  "peak": -0.56,
+  "value": -11.041
+ }
+}

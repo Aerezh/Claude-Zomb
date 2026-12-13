@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped interface sounds (click, good, perfect, bad, buy, reload, wave, clear) are now built by
+audio/sfx_ui_el.py from ElevenLabs takes (audio/sfx_ui_src/). Running this file would overwrite them with the old
+library/additive build. Kept for reference.
+
 sfx_ui.py: the interface sounds, remade in the PS2 style (brief.md section D).
 
     python3 audio/sfx_ui.py [names...]      (no names: all eight; e.g. "good perfect")

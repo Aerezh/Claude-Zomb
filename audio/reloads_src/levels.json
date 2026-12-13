@@ -1,0 +1,2254 @@
+{
+ "reload/ak_home": {
+  "file": "reload/ak_home.wav",
+  "len_s": 0.246,
+  "metric": "Lbar",
+  "peak": -2.06,
+  "value": -19.258
+ },
+ "reload/ak_home beats": {
+  "beats": [
+   [
+    0.034,
+    0.0,
+    1168.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_home timing": {
+  "centroid_hz": 1894.0,
+  "crest_db": 15.8,
+  "len_s": 0.2456,
+  "onset_s": 0.0293
+ },
+ "reload/ak_in": {
+  "file": "reload/ak_in.wav",
+  "len_s": 0.272,
+  "metric": "Lbar",
+  "peak": -0.1,
+  "value": -16.317
+ },
+ "reload/ak_in beats": {
+  "beats": [
+   [
+    0.17,
+    0.0,
+    1995.8
+   ],
+   [
+    0.23,
+    -16.7,
+    823.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_in timing": {
+  "centroid_hz": 2271.4,
+  "crest_db": 15.94,
+  "len_s": 0.272,
+  "onset_s": 0.1691
+ },
+ "reload/ak_land": {
+  "file": "reload/ak_land.wav",
+  "len_s": 0.215,
+  "metric": "Lbar",
+  "peak": -0.4,
+  "value": -20.304
+ },
+ "reload/ak_land beats": {
+  "beats": [
+   [
+    0.113,
+    -7.6,
+    997.3
+   ],
+   [
+    0.184,
+    -14.4,
+    333.7
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_land timing": {
+  "centroid_hz": 1190.5,
+  "crest_db": 18.11,
+  "len_s": 0.2149,
+  "onset_s": 0.0006
+ },
+ "reload/ak_landfull": {
+  "file": "reload/ak_landfull.wav",
+  "len_s": 0.238,
+  "metric": "Lbar",
+  "peak": -0.45,
+  "value": -21.748
+ },
+ "reload/ak_landfull beats": {
+  "beats": [
+   [
+    0.094,
+    -15.9,
+    244.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_landfull timing": {
+  "centroid_hz": 601.5,
+  "crest_db": 18.32,
+  "len_s": 0.2384,
+  "onset_s": 0.0009
+ },
+ "reload/ak_out": {
+  "file": "reload/ak_out.wav",
+  "len_s": 0.153,
+  "metric": "Lbar",
+  "peak": -0.19,
+  "value": -17.433
+ },
+ "reload/ak_out beats": {
+  "beats": [
+   [
+    0.082,
+    -2.3,
+    1869.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_out timing": {
+  "centroid_hz": 1123.8,
+  "crest_db": 13.08,
+  "len_s": 0.1527,
+  "onset_s": 0.0006
+ },
+ "reload/ak_pat": {
+  "file": "reload/ak_pat.wav",
+  "len_s": 0.252,
+  "metric": "Lbar",
+  "peak": -1.04,
+  "value": -20.533
+ },
+ "reload/ak_pat beats": {
+  "beats": [
+   [
+    0.008,
+    0.0,
+    219.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_pat timing": {
+  "centroid_hz": 468.1,
+  "crest_db": 16.48,
+  "len_s": 0.2521,
+  "onset_s": 0.0001
+ },
+ "reload/ak_pouch": {
+  "file": "reload/ak_pouch.wav",
+  "len_s": 0.308,
+  "metric": "Mmax",
+  "peak": -0.43,
+  "value": -15.01
+ },
+ "reload/ak_pouch beats": {
+  "beats": [
+   [
+    0.133,
+    -2.5,
+    2785.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_pouch timing": {
+  "centroid_hz": 2104.3,
+  "crest_db": 14.78,
+  "len_s": 0.3075,
+  "onset_s": 0.0006
+ },
+ "reload/ak_pull": {
+  "file": "reload/ak_pull.wav",
+  "len_s": 0.334,
+  "metric": "Mmax",
+  "peak": -0.26,
+  "value": -12.599
+ },
+ "reload/ak_pull beats": {
+  "beats": [
+   [
+    0.142,
+    -1.3,
+    849.9
+   ],
+   [
+    0.182,
+    -1.0,
+    1282.5
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_pull timing": {
+  "centroid_hz": 2186.8,
+  "crest_db": 12.94,
+  "len_s": 0.3339,
+  "onset_s": 0.0006
+ },
+ "reload/ak_release": {
+  "file": "reload/ak_release.wav",
+  "len_s": 0.109,
+  "metric": "Mmax",
+  "peak": -0.31,
+  "value": -20.223
+ },
+ "reload/ak_release beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/ak_release timing": {
+  "centroid_hz": 1934.1,
+  "crest_db": 15.96,
+  "len_s": 0.1086,
+  "onset_s": 0.0006
+ },
+ "reload/elephant_belt": {
+  "file": "reload/elephant_belt.wav",
+  "len_s": 0.272,
+  "metric": "Mmax",
+  "peak": -2.28,
+  "value": -15.613
+ },
+ "reload/elephant_belt beats": {
+  "beats": [
+   [
+    0.121,
+    0.0,
+    2603.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_belt timing": {
+  "centroid_hz": 2569.4,
+  "crest_db": 13.66,
+  "len_s": 0.2722,
+  "onset_s": 0.1177
+ },
+ "reload/elephant_close": {
+  "file": "reload/elephant_close.wav",
+  "len_s": 0.234,
+  "metric": "Lbar",
+  "peak": -3.13,
+  "value": -19.554
+ },
+ "reload/elephant_close beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_close timing": {
+  "centroid_hz": 1578.3,
+  "crest_db": 14.93,
+  "len_s": 0.2336,
+  "onset_s": 0.0006
+ },
+ "reload/elephant_eject1": {
+  "file": "reload/elephant_eject1.wav",
+  "len_s": 0.302,
+  "metric": "Mmax",
+  "peak": -0.69,
+  "value": -14.254
+ },
+ "reload/elephant_eject1 beats": {
+  "beats": [
+   [
+    0.241,
+    -19.0,
+    1778.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_eject1 timing": {
+  "centroid_hz": 2451.3,
+  "crest_db": 14.38,
+  "len_s": 0.3025,
+  "onset_s": 0.0006
+ },
+ "reload/elephant_extract": {
+  "file": "reload/elephant_extract.wav",
+  "len_s": 0.347,
+  "metric": "Mmax",
+  "peak": -1.2,
+  "value": -15.437
+ },
+ "reload/elephant_extract beats": {
+  "beats": [
+   [
+    0.271,
+    -18.3,
+    1993.0
+   ],
+   [
+    0.301,
+    -19.9,
+    1829.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_extract timing": {
+  "centroid_hz": 3181.9,
+  "crest_db": 15.86,
+  "len_s": 0.3475,
+  "onset_s": 0.0006
+ },
+ "reload/elephant_load1": {
+  "file": "reload/elephant_load1.wav",
+  "len_s": 0.19,
+  "metric": "Mmax",
+  "peak": -0.8,
+  "value": -16.929
+ },
+ "reload/elephant_load1 beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_load1 timing": {
+  "centroid_hz": 2258.7,
+  "crest_db": 14.62,
+  "len_s": 0.1903,
+  "onset_s": 0.0686
+ },
+ "reload/elephant_load2": {
+  "file": "reload/elephant_load2.wav",
+  "len_s": 0.198,
+  "metric": "Mmax",
+  "peak": -1.46,
+  "value": -17.114
+ },
+ "reload/elephant_load2 beats": {
+  "beats": [
+   [
+    0.07,
+    0.0,
+    2341.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_load2 timing": {
+  "centroid_hz": 2384.0,
+  "crest_db": 14.41,
+  "len_s": 0.1976,
+  "onset_s": 0.0686
+ },
+ "reload/elephant_open": {
+  "file": "reload/elephant_open.wav",
+  "len_s": 0.362,
+  "metric": "Lbar",
+  "peak": -0.97,
+  "value": -16.456
+ },
+ "reload/elephant_open beats": {
+  "beats": [
+   [
+    0.211,
+    -4.7,
+    1662.7
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/elephant_open timing": {
+  "centroid_hz": 3487.6,
+  "crest_db": 17.25,
+  "len_s": 0.3621,
+  "onset_s": 0.0006
+ },
+ "reload/finest_case": {
+  "file": "reload/finest_case.wav",
+  "len_s": 0.489,
+  "metric": "Mmax",
+  "peak": -0.51,
+  "value": -14.141
+ },
+ "reload/finest_case beats": {
+  "beats": [
+   [
+    0.141,
+    -1.4,
+    1107.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/finest_case timing": {
+  "centroid_hz": 1342.6,
+  "crest_db": 15.22,
+  "len_s": 0.4894,
+  "onset_s": 0.0005
+ },
+ "reload/finest_gate": {
+  "file": "reload/finest_gate.wav",
+  "len_s": 0.101,
+  "metric": "Mmax",
+  "peak": -0.45,
+  "value": -18.848
+ },
+ "reload/finest_gate beats": {
+  "beats": [
+   [
+    0.033,
+    -5.4,
+    3147.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/finest_gate timing": {
+  "centroid_hz": 1022.8,
+  "crest_db": 12.15,
+  "len_s": 0.1009,
+  "onset_s": 0.0006
+ },
+ "reload/finest_rod": {
+  "file": "reload/finest_rod.wav",
+  "len_s": 0.323,
+  "metric": "Mmax",
+  "peak": -0.54,
+  "value": -12.109
+ },
+ "reload/finest_rod beats": {
+  "beats": [
+   [
+    0.069,
+    -0.4,
+    865.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/finest_rod timing": {
+  "centroid_hz": 2066.0,
+  "crest_db": 12.1,
+  "len_s": 0.3227,
+  "onset_s": 0.0676
+ },
+ "reload/finest_round": {
+  "file": "reload/finest_round.wav",
+  "len_s": 0.3,
+  "metric": "Mmax",
+  "peak": -0.28,
+  "value": -13.732
+ },
+ "reload/finest_round beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/finest_round timing": {
+  "centroid_hz": 2221.5,
+  "crest_db": 13.57,
+  "len_s": 0.3004,
+  "onset_s": 0.1081
+ },
+ "reload/finest_shut": {
+  "file": "reload/finest_shut.wav",
+  "len_s": 0.153,
+  "metric": "Mmax",
+  "peak": -0.51,
+  "value": -17.391
+ },
+ "reload/finest_shut beats": {
+  "beats": [
+   [
+    0.093,
+    -4.4,
+    2191.5
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/finest_shut timing": {
+  "centroid_hz": 1427.5,
+  "crest_db": 13.18,
+  "len_s": 0.1528,
+  "onset_s": 0.0006
+ },
+ "reload/finest_turn": {
+  "file": "reload/finest_turn.wav",
+  "len_s": 0.305,
+  "metric": "Mmax",
+  "peak": -0.35,
+  "value": -12.61
+ },
+ "reload/finest_turn beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/finest_turn timing": {
+  "centroid_hz": 1634.9,
+  "crest_db": 12.06,
+  "len_s": 0.3048,
+  "onset_s": 0.0006
+ },
+ "reload/flamer_clamp": {
+  "file": "reload/flamer_clamp.wav",
+  "len_s": 0.187,
+  "metric": "Mmax",
+  "peak": -0.45,
+  "value": -14.872
+ },
+ "reload/flamer_clamp beats": {
+  "beats": [
+   [
+    0.087,
+    -6.9,
+    5311.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_clamp timing": {
+  "centroid_hz": 1656.1,
+  "crest_db": 11.64,
+  "len_s": 0.1867,
+  "onset_s": 0.0016
+ },
+ "reload/flamer_in": {
+  "file": "reload/flamer_in.wav",
+  "len_s": 0.188,
+  "metric": "Mmax",
+  "peak": -0.62,
+  "value": -14.794
+ },
+ "reload/flamer_in beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_in timing": {
+  "centroid_hz": 1919.4,
+  "crest_db": 12.03,
+  "len_s": 0.1884,
+  "onset_s": 0.0402
+ },
+ "reload/flamer_land": {
+  "file": "reload/flamer_land.wav",
+  "len_s": 0.314,
+  "metric": "Mmax",
+  "peak": -0.43,
+  "value": -15.085
+ },
+ "reload/flamer_land beats": {
+  "beats": [
+   [
+    0.121,
+    -2.7,
+    829.8
+   ],
+   [
+    0.196,
+    -9.1,
+    1120.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_land timing": {
+  "centroid_hz": 1670.8,
+  "crest_db": 14.74,
+  "len_s": 0.3138,
+  "onset_s": 0.0016
+ },
+ "reload/flamer_lock": {
+  "file": "reload/flamer_lock.wav",
+  "len_s": 0.269,
+  "metric": "Mmax",
+  "peak": -0.49,
+  "value": -14.944
+ },
+ "reload/flamer_lock beats": {
+  "beats": [
+   [
+    0.143,
+    -0.2,
+    2238.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_lock timing": {
+  "centroid_hz": 2062.5,
+  "crest_db": 13.62,
+  "len_s": 0.2694,
+  "onset_s": 0.0016
+ },
+ "reload/flamer_out": {
+  "file": "reload/flamer_out.wav",
+  "len_s": 0.205,
+  "metric": "Mmax",
+  "peak": -0.52,
+  "value": -15.004
+ },
+ "reload/flamer_out beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_out timing": {
+  "centroid_hz": 1246.2,
+  "crest_db": 11.9,
+  "len_s": 0.2049,
+  "onset_s": 0.0302
+ },
+ "reload/flamer_pilot": {
+  "file": "reload/flamer_pilot.wav",
+  "len_s": 0.459,
+  "metric": "Mmax",
+  "peak": -0.93,
+  "value": -14.909
+ },
+ "reload/flamer_pilot beats": {
+  "beats": [
+   [
+    0.032,
+    0.0,
+    1001.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_pilot timing": {
+  "centroid_hz": 1325.1,
+  "crest_db": 15.13,
+  "len_s": 0.4586,
+  "onset_s": 0.0201
+ },
+ "reload/flamer_pouch": {
+  "file": "reload/flamer_pouch.wav",
+  "len_s": 0.411,
+  "metric": "Mmax",
+  "peak": -2.99,
+  "value": -14.912
+ },
+ "reload/flamer_pouch beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_pouch timing": {
+  "centroid_hz": 1883.2,
+  "crest_db": 13.28,
+  "len_s": 0.4105,
+  "onset_s": 0.0009
+ },
+ "reload/flamer_prime": {
+  "file": "reload/flamer_prime.wav",
+  "len_s": 0.228,
+  "metric": "Mmax",
+  "peak": -0.47,
+  "value": -15.119
+ },
+ "reload/flamer_prime beats": {
+  "beats": [
+   [
+    0.081,
+    0.0,
+    897.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_prime timing": {
+  "centroid_hz": 1900.6,
+  "crest_db": 13.37,
+  "len_s": 0.2278,
+  "onset_s": 0.0801
+ },
+ "reload/flamer_shut": {
+  "file": "reload/flamer_shut.wav",
+  "len_s": 0.2,
+  "metric": "Mmax",
+  "peak": -0.22,
+  "value": -15.1
+ },
+ "reload/flamer_shut beats": {
+  "beats": [
+   [
+    0.032,
+    -0.9,
+    1502.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_shut timing": {
+  "centroid_hz": 1598.7,
+  "crest_db": 12.87,
+  "len_s": 0.2001,
+  "onset_s": 0.0301
+ },
+ "reload/flamer_twist": {
+  "file": "reload/flamer_twist.wav",
+  "len_s": 0.431,
+  "metric": "Mmax",
+  "peak": -0.86,
+  "value": -15.177
+ },
+ "reload/flamer_twist beats": {
+  "beats": [
+   [
+    0.022,
+    0.0,
+    418.4
+   ],
+   [
+    0.204,
+    -8.6,
+    2644.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/flamer_twist timing": {
+  "centroid_hz": 1880.3,
+  "crest_db": 15.84,
+  "len_s": 0.431,
+  "onset_s": 0.0201
+ },
+ "reload/laser_detent": {
+  "file": "reload/laser_detent.wav",
+  "len_s": 0.155,
+  "metric": "Mmax",
+  "peak": -0.12,
+  "value": -19.374
+ },
+ "reload/laser_detent beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_detent timing": {
+  "centroid_hz": 2862.9,
+  "crest_db": 17.08,
+  "len_s": 0.1546,
+  "onset_s": 0.0009
+ },
+ "reload/laser_drop": {
+  "file": "reload/laser_drop.wav",
+  "len_s": 0.214,
+  "metric": "Lbar",
+  "peak": -0.17,
+  "value": -21.067
+ },
+ "reload/laser_drop beats": {
+  "beats": [
+   [
+    0.123,
+    -12.4,
+    1242.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_drop timing": {
+  "centroid_hz": 1006.8,
+  "crest_db": 18.84,
+  "len_s": 0.2144,
+  "onset_s": 0.0006
+ },
+ "reload/laser_in": {
+  "file": "reload/laser_in.wav",
+  "len_s": 0.202,
+  "metric": "Lbar",
+  "peak": -0.38,
+  "value": -21.49
+ },
+ "reload/laser_in beats": {
+  "beats": [
+   [
+    0.061,
+    0.0,
+    1551.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_in timing": {
+  "centroid_hz": 2008.2,
+  "crest_db": 18.81,
+  "len_s": 0.202,
+  "onset_s": 0.0591
+ },
+ "reload/laser_latch": {
+  "file": "reload/laser_latch.wav",
+  "len_s": 0.125,
+  "metric": "Mmax",
+  "peak": -0.52,
+  "value": -19.172
+ },
+ "reload/laser_latch beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_latch timing": {
+  "centroid_hz": 2541.0,
+  "crest_db": 15.58,
+  "len_s": 0.1252,
+  "onset_s": 0.0006
+ },
+ "reload/laser_lever": {
+  "file": "reload/laser_lever.wav",
+  "len_s": 0.47,
+  "metric": "Mmax",
+  "peak": -0.1,
+  "value": -16.511
+ },
+ "reload/laser_lever beats": {
+  "beats": [
+   [
+    0.223,
+    -2.9,
+    1552.8
+   ],
+   [
+    0.292,
+    -12.1,
+    4273.8
+   ],
+   [
+    0.425,
+    -2.9,
+    847.7
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_lever timing": {
+  "centroid_hz": 2802.2,
+  "crest_db": 18.22,
+  "len_s": 0.47,
+  "onset_s": 0.0006
+ },
+ "reload/laser_out": {
+  "file": "reload/laser_out.wav",
+  "len_s": 0.318,
+  "metric": "Mmax",
+  "peak": -1.12,
+  "value": -14.504
+ },
+ "reload/laser_out beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_out timing": {
+  "centroid_hz": 1877.8,
+  "crest_db": 13.43,
+  "len_s": 0.318,
+  "onset_s": 0.0006
+ },
+ "reload/laser_rack": {
+  "file": "reload/laser_rack.wav",
+  "len_s": 0.661,
+  "metric": "Lbar",
+  "peak": -0.6,
+  "value": -18.77
+ },
+ "reload/laser_rack beats": {
+  "beats": [
+   [
+    0.621,
+    0.0,
+    3602.7
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_rack timing": {
+  "centroid_hz": 3082.8,
+  "crest_db": 21.83,
+  "len_s": 0.6607,
+  "onset_s": 0.6196
+ },
+ "reload/laser_release": {
+  "file": "reload/laser_release.wav",
+  "len_s": 0.25,
+  "metric": "Lbar",
+  "peak": -0.19,
+  "value": -19.763
+ },
+ "reload/laser_release beats": {
+  "beats": [
+   [
+    0.038,
+    -5.7,
+    2416.9
+   ],
+   [
+    0.126,
+    -11.7,
+    2282.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/laser_release timing": {
+  "centroid_hz": 2185.7,
+  "crest_db": 18.84,
+  "len_s": 0.2496,
+  "onset_s": 0.0006
+ },
+ "reload/m16_in": {
+  "file": "reload/m16_in.wav",
+  "len_s": 0.311,
+  "metric": "Mmax",
+  "peak": -1.01,
+  "value": -17.04
+ },
+ "reload/m16_in beats": {
+  "beats": [
+   [
+    0.073,
+    0.0,
+    4132.9
+   ],
+   [
+    0.194,
+    -3.5,
+    3785.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_in timing": {
+  "centroid_hz": 3843.3,
+  "crest_db": 17.37,
+  "len_s": 0.3108,
+  "onset_s": 0.0711
+ },
+ "reload/m16_land": {
+  "file": "reload/m16_land.wav",
+  "len_s": 0.256,
+  "metric": "Mmax",
+  "peak": -0.78,
+  "value": -16.844
+ },
+ "reload/m16_land beats": {
+  "beats": [
+   [
+    0.05,
+    -6.6,
+    3728.2
+   ],
+   [
+    0.112,
+    -5.0,
+    644.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_land timing": {
+  "centroid_hz": 2135.1,
+  "crest_db": 15.22,
+  "len_s": 0.2563,
+  "onset_s": 0.0008
+ },
+ "reload/m16_landfull": {
+  "file": "reload/m16_landfull.wav",
+  "len_s": 0.221,
+  "metric": "Lbar",
+  "peak": -1.48,
+  "value": -19.716
+ },
+ "reload/m16_landfull beats": {
+  "beats": [
+   [
+    0.041,
+    -13.3,
+    2116.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_landfull timing": {
+  "centroid_hz": 800.9,
+  "crest_db": 15.01,
+  "len_s": 0.2213,
+  "onset_s": 0.0006
+ },
+ "reload/m16_out": {
+  "file": "reload/m16_out.wav",
+  "len_s": 0.241,
+  "metric": "Mmax",
+  "peak": -0.36,
+  "value": -13.487
+ },
+ "reload/m16_out beats": {
+  "beats": [
+   [
+    0.078,
+    -1.1,
+    4413.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_out timing": {
+  "centroid_hz": 4238.8,
+  "crest_db": 13.54,
+  "len_s": 0.2413,
+  "onset_s": 0.0759
+ },
+ "reload/m16_pat": {
+  "file": "reload/m16_pat.wav",
+  "len_s": 0.188,
+  "metric": "Mmax",
+  "peak": -1.28,
+  "value": -18.89
+ },
+ "reload/m16_pat beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_pat timing": {
+  "centroid_hz": 1063.9,
+  "crest_db": 14.45,
+  "len_s": 0.1878,
+  "onset_s": 0.0006
+ },
+ "reload/m16_pouch": {
+  "file": "reload/m16_pouch.wav",
+  "len_s": 0.361,
+  "metric": "Mmax",
+  "peak": -0.31,
+  "value": -13.711
+ },
+ "reload/m16_pouch beats": {
+  "beats": [
+   [
+    0.151,
+    -6.5,
+    3809.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_pouch timing": {
+  "centroid_hz": 2431.6,
+  "crest_db": 14.47,
+  "len_s": 0.3612,
+  "onset_s": 0.0012
+ },
+ "reload/m16_release": {
+  "file": "reload/m16_release.wav",
+  "len_s": 0.108,
+  "metric": "Mmax",
+  "peak": -0.47,
+  "value": -21.909
+ },
+ "reload/m16_release beats": {
+  "beats": [
+   [
+    0.034,
+    -7.5,
+    3290.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_release timing": {
+  "centroid_hz": 2589.7,
+  "crest_db": 16.86,
+  "len_s": 0.1085,
+  "onset_s": 0.0008
+ },
+ "reload/m16_slap": {
+  "file": "reload/m16_slap.wav",
+  "len_s": 0.186,
+  "metric": "Mmax",
+  "peak": -0.31,
+  "value": -16.557
+ },
+ "reload/m16_slap beats": {
+  "beats": [
+   [
+    0.032,
+    -2.1,
+    2445.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/m16_slap timing": {
+  "centroid_hz": 2643.2,
+  "crest_db": 14.58,
+  "len_s": 0.1862,
+  "onset_s": 0.0007
+ },
+ "reload/pistol_drop": {
+  "file": "reload/pistol_drop.wav",
+  "len_s": 0.25,
+  "metric": "Mmax",
+  "peak": -1.28,
+  "value": -18.563
+ },
+ "reload/pistol_drop beats": {
+  "beats": [
+   [
+    0.047,
+    0.0,
+    2611.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_drop timing": {
+  "centroid_hz": 2206.5,
+  "crest_db": 16.8,
+  "len_s": 0.2501,
+  "onset_s": 0.0441
+ },
+ "reload/pistol_enter": {
+  "file": "reload/pistol_enter.wav",
+  "len_s": 0.192,
+  "metric": "Mmax",
+  "peak": -0.97,
+  "value": -15.268
+ },
+ "reload/pistol_enter beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_enter timing": {
+  "centroid_hz": 1480.5,
+  "crest_db": 12.04,
+  "len_s": 0.1915,
+  "onset_s": 0.0011
+ },
+ "reload/pistol_grip": {
+  "file": "reload/pistol_grip.wav",
+  "len_s": 0.19,
+  "metric": "Mmax",
+  "peak": -1.99,
+  "value": -18.011
+ },
+ "reload/pistol_grip beats": {
+  "beats": [
+   [
+    0.107,
+    -14.1,
+    2145.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_grip timing": {
+  "centroid_hz": 874.1,
+  "crest_db": 12.79,
+  "len_s": 0.1898,
+  "onset_s": 0.0006
+ },
+ "reload/pistol_land": {
+  "file": "reload/pistol_land.wav",
+  "len_s": 0.387,
+  "metric": "Mmax",
+  "peak": -0.49,
+  "value": -18.904
+ },
+ "reload/pistol_land beats": {
+  "beats": [
+   [
+    0.107,
+    -6.9,
+    643.0
+   ],
+   [
+    0.141,
+    -14.6,
+    2677.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_land timing": {
+  "centroid_hz": 641.6,
+  "crest_db": 17.84,
+  "len_s": 0.387,
+  "onset_s": 0.0007
+ },
+ "reload/pistol_landfull": {
+  "file": "reload/pistol_landfull.wav",
+  "len_s": 0.224,
+  "metric": "Lbar",
+  "peak": -1.26,
+  "value": -18.934
+ },
+ "reload/pistol_landfull beats": {
+  "beats": [
+   [
+    0.037,
+    -11.6,
+    2771.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_landfull timing": {
+  "centroid_hz": 912.9,
+  "crest_db": 14.55,
+  "len_s": 0.2236,
+  "onset_s": 0.0006
+ },
+ "reload/pistol_out": {
+  "file": "reload/pistol_out.wav",
+  "len_s": 0.145,
+  "metric": "Mmax",
+  "peak": -0.43,
+  "value": -18.216
+ },
+ "reload/pistol_out beats": {
+  "beats": [
+   [
+    0.05,
+    0.0,
+    3165.3
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_out timing": {
+  "centroid_hz": 3006.9,
+  "crest_db": 15.49,
+  "len_s": 0.1454,
+  "onset_s": 0.0492
+ },
+ "reload/pistol_pouch": {
+  "file": "reload/pistol_pouch.wav",
+  "len_s": 0.213,
+  "metric": "Mmax",
+  "peak": -0.65,
+  "value": -16.152
+ },
+ "reload/pistol_pouch beats": {
+  "beats": [
+   [
+    0.099,
+    -1.3,
+    3546.5
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_pouch timing": {
+  "centroid_hz": 1743.9,
+  "crest_db": 13.8,
+  "len_s": 0.2125,
+  "onset_s": 0.001
+ },
+ "reload/pistol_release": {
+  "file": "reload/pistol_release.wav",
+  "len_s": 0.106,
+  "metric": "Mmax",
+  "peak": -1.82,
+  "value": -20.828
+ },
+ "reload/pistol_release beats": {
+  "beats": [
+   [
+    0.041,
+    -2.6,
+    2113.5
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_release timing": {
+  "centroid_hz": 2657.2,
+  "crest_db": 14.64,
+  "len_s": 0.1062,
+  "onset_s": 0.0006
+ },
+ "reload/pistol_seat": {
+  "file": "reload/pistol_seat.wav",
+  "len_s": 0.095,
+  "metric": "Mmax",
+  "peak": -0.33,
+  "value": -19.72
+ },
+ "reload/pistol_seat beats": {
+  "beats": [
+   [
+    0.042,
+    -9.9,
+    3191.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/pistol_seat timing": {
+  "centroid_hz": 2635.3,
+  "crest_db": 13.99,
+  "len_s": 0.0948,
+  "onset_s": 0.0006
+ },
+ "reload/revolver_case": {
+  "file": "reload/revolver_case.wav",
+  "len_s": 0.41,
+  "metric": "Mmax",
+  "peak": -0.45,
+  "value": -15.821
+ },
+ "reload/revolver_case beats": {
+  "beats": [
+   [
+    0.111,
+    -2.6,
+    1149.1
+   ],
+   [
+    0.196,
+    -15.3,
+    2499.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_case timing": {
+  "centroid_hz": 1348.5,
+  "crest_db": 15.65,
+  "len_s": 0.4102,
+  "onset_s": 0.0006
+ },
+ "reload/revolver_close": {
+  "file": "reload/revolver_close.wav",
+  "len_s": 0.133,
+  "metric": "Mmax",
+  "peak": -0.63,
+  "value": -16.435
+ },
+ "reload/revolver_close beats": {
+  "beats": [
+   [
+    0.044,
+    0.0,
+    2047.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_close timing": {
+  "centroid_hz": 1954.6,
+  "crest_db": 12.21,
+  "len_s": 0.1325,
+  "onset_s": 0.0381
+ },
+ "reload/revolver_drop": {
+  "file": "reload/revolver_drop.wav",
+  "len_s": 0.351,
+  "metric": "Lbar",
+  "peak": -1.91,
+  "value": -21.27
+ },
+ "reload/revolver_drop beats": {
+  "beats": [
+   [
+    0.116,
+    -10.3,
+    967.7
+   ],
+   [
+    0.223,
+    -15.2,
+    1263.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_drop timing": {
+  "centroid_hz": 463.8,
+  "crest_db": 17.22,
+  "len_s": 0.3511,
+  "onset_s": 0.0006
+ },
+ "reload/revolver_eject": {
+  "file": "reload/revolver_eject.wav",
+  "len_s": 0.251,
+  "metric": "Mmax",
+  "peak": -0.52,
+  "value": -12.695
+ },
+ "reload/revolver_eject beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_eject timing": {
+  "centroid_hz": 1797.5,
+  "crest_db": 11.02,
+  "len_s": 0.2512,
+  "onset_s": 0.0006
+ },
+ "reload/revolver_insert": {
+  "file": "reload/revolver_insert.wav",
+  "len_s": 0.219,
+  "metric": "Mmax",
+  "peak": -0.51,
+  "value": -14.59
+ },
+ "reload/revolver_insert beats": {
+  "beats": [
+   [
+    0.131,
+    -2.5,
+    549.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_insert timing": {
+  "centroid_hz": 3009.9,
+  "crest_db": 12.98,
+  "len_s": 0.2193,
+  "onset_s": 0.0005
+ },
+ "reload/revolver_open": {
+  "file": "reload/revolver_open.wav",
+  "len_s": 0.274,
+  "metric": "Mmax",
+  "peak": -0.56,
+  "value": -14.357
+ },
+ "reload/revolver_open beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_open timing": {
+  "centroid_hz": 2230.0,
+  "crest_db": 13.54,
+  "len_s": 0.2738,
+  "onset_s": 0.0006
+ },
+ "reload/revolver_pouch": {
+  "file": "reload/revolver_pouch.wav",
+  "len_s": 0.351,
+  "metric": "Mmax",
+  "peak": -0.12,
+  "value": -11.279
+ },
+ "reload/revolver_pouch beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_pouch timing": {
+  "centroid_hz": 1886.4,
+  "crest_db": 11.66,
+  "len_s": 0.351,
+  "onset_s": 0.003
+ },
+ "reload/revolver_twist": {
+  "file": "reload/revolver_twist.wav",
+  "len_s": 0.138,
+  "metric": "Mmax",
+  "peak": -0.36,
+  "value": -15.712
+ },
+ "reload/revolver_twist beats": {
+  "beats": [
+   [
+    0.023,
+    0.0,
+    1332.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/revolver_twist timing": {
+  "centroid_hz": 2189.1,
+  "crest_db": 11.91,
+  "len_s": 0.138,
+  "onset_s": 0.0181
+ },
+ "reload/rifle_cloth": {
+  "file": "reload/rifle_cloth.wav",
+  "len_s": 0.307,
+  "metric": "Mmax",
+  "peak": -0.82,
+  "value": -13.555
+ },
+ "reload/rifle_cloth beats": {
+  "beats": [
+   [
+    0.008,
+    0.0,
+    399.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_cloth timing": {
+  "centroid_hz": 1193.4,
+  "crest_db": 11.89,
+  "len_s": 0.307,
+  "onset_s": 0.0005
+ },
+ "reload/rifle_home": {
+  "file": "reload/rifle_home.wav",
+  "len_s": 0.168,
+  "metric": "Lbar",
+  "peak": -2.04,
+  "value": -20.534
+ },
+ "reload/rifle_home beats": {
+  "beats": [
+   [
+    0.026,
+    0.0,
+    1565.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_home timing": {
+  "centroid_hz": 1527.6,
+  "crest_db": 15.54,
+  "len_s": 0.1677,
+  "onset_s": 0.0241
+ },
+ "reload/rifle_hook": {
+  "file": "reload/rifle_hook.wav",
+  "len_s": 0.171,
+  "metric": "Mmax",
+  "peak": -1.68,
+  "value": -19.921
+ },
+ "reload/rifle_hook beats": {
+  "beats": [
+   [
+    0.032,
+    0.0,
+    2423.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_hook timing": {
+  "centroid_hz": 2376.5,
+  "crest_db": 16.31,
+  "len_s": 0.1707,
+  "onset_s": 0.0294
+ },
+ "reload/rifle_land": {
+  "file": "reload/rifle_land.wav",
+  "len_s": 0.266,
+  "metric": "Lbar",
+  "peak": -1.87,
+  "value": -19.885
+ },
+ "reload/rifle_land beats": {
+  "beats": [
+   [
+    0.097,
+    -3.9,
+    538.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_land timing": {
+  "centroid_hz": 539.9,
+  "crest_db": 15.17,
+  "len_s": 0.2658,
+  "onset_s": 0.0008
+ },
+ "reload/rifle_landfull": {
+  "file": "reload/rifle_landfull.wav",
+  "len_s": 0.232,
+  "metric": "Lbar",
+  "peak": -4.94,
+  "value": -21.673
+ },
+ "reload/rifle_landfull beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_landfull timing": {
+  "centroid_hz": 564.1,
+  "crest_db": 13.08,
+  "len_s": 0.2324,
+  "onset_s": 0.0007
+ },
+ "reload/rifle_latch": {
+  "file": "reload/rifle_latch.wav",
+  "len_s": 0.116,
+  "metric": "Mmax",
+  "peak": -0.99,
+  "value": -20.891
+ },
+ "reload/rifle_latch beats": {
+  "beats": [
+   [
+    0.039,
+    -8.6,
+    2598.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_latch timing": {
+  "centroid_hz": 3464.8,
+  "crest_db": 15.96,
+  "len_s": 0.116,
+  "onset_s": 0.0006
+ },
+ "reload/rifle_pat": {
+  "file": "reload/rifle_pat.wav",
+  "len_s": 0.187,
+  "metric": "Lbar",
+  "peak": -3.95,
+  "value": -21.143
+ },
+ "reload/rifle_pat beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_pat timing": {
+  "centroid_hz": 957.0,
+  "crest_db": 13.91,
+  "len_s": 0.187,
+  "onset_s": 0.0006
+ },
+ "reload/rifle_pouch": {
+  "file": "reload/rifle_pouch.wav",
+  "len_s": 0.336,
+  "metric": "Mmax",
+  "peak": -0.72,
+  "value": -13.021
+ },
+ "reload/rifle_pouch beats": {
+  "beats": [
+   [
+    0.008,
+    0.0,
+    695.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_pouch timing": {
+  "centroid_hz": 2097.5,
+  "crest_db": 12.77,
+  "len_s": 0.3358,
+  "onset_s": 0.0009
+ },
+ "reload/rifle_pull": {
+  "file": "reload/rifle_pull.wav",
+  "len_s": 0.106,
+  "metric": "Mmax",
+  "peak": -0.71,
+  "value": -17.483
+ },
+ "reload/rifle_pull beats": {
+  "beats": [
+   [
+    0.03,
+    0.0,
+    3923.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_pull timing": {
+  "centroid_hz": 3541.8,
+  "crest_db": 13.36,
+  "len_s": 0.1061,
+  "onset_s": 0.0292
+ },
+ "reload/rifle_seat": {
+  "file": "reload/rifle_seat.wav",
+  "len_s": 0.183,
+  "metric": "Lbar",
+  "peak": -0.52,
+  "value": -18.969
+ },
+ "reload/rifle_seat beats": {
+  "beats": [
+   [
+    0.062,
+    0.0,
+    2573.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_seat timing": {
+  "centroid_hz": 2668.1,
+  "crest_db": 16.86,
+  "len_s": 0.1834,
+  "onset_s": 0.0591
+ },
+ "reload/rifle_seathard": {
+  "file": "reload/rifle_seathard.wav",
+  "len_s": 0.182,
+  "metric": "Lbar",
+  "peak": -0.45,
+  "value": -19.451
+ },
+ "reload/rifle_seathard beats": {
+  "beats": [
+   [
+    0.061,
+    0.0,
+    2915.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_seathard timing": {
+  "centroid_hz": 2711.5,
+  "crest_db": 17.39,
+  "len_s": 0.1825,
+  "onset_s": 0.0591
+ },
+ "reload/rifle_unhook": {
+  "file": "reload/rifle_unhook.wav",
+  "len_s": 0.297,
+  "metric": "Mmax",
+  "peak": -0.52,
+  "value": -14.668
+ },
+ "reload/rifle_unhook beats": {
+  "beats": [
+   [
+    0.012,
+    0.0,
+    1495.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rifle_unhook timing": {
+  "centroid_hz": 2581.2,
+  "crest_db": 14.53,
+  "len_s": 0.297,
+  "onset_s": 0.0008
+ },
+ "reload/rpg_cap": {
+  "file": "reload/rpg_cap.wav",
+  "len_s": 0.091,
+  "metric": "Mmax",
+  "peak": -2.12,
+  "value": -21.963
+ },
+ "reload/rpg_cap beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_cap timing": {
+  "centroid_hz": 1751.5,
+  "crest_db": 14.11,
+  "len_s": 0.0913,
+  "onset_s": 0.0016
+ },
+ "reload/rpg_capland": {
+  "file": "reload/rpg_capland.wav",
+  "len_s": 0.228,
+  "metric": "Mmax",
+  "peak": -2.08,
+  "value": -19.328
+ },
+ "reload/rpg_capland beats": {
+  "beats": [
+   [
+    0.075,
+    -2.5,
+    846.3
+   ],
+   [
+    0.131,
+    -8.0,
+    828.7
+   ],
+   [
+    0.175,
+    -13.3,
+    804.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_capland timing": {
+  "centroid_hz": 2221.2,
+  "crest_db": 16.11,
+  "len_s": 0.2278,
+  "onset_s": 0.0017
+ },
+ "reload/rpg_clock": {
+  "file": "reload/rpg_clock.wav",
+  "len_s": 0.177,
+  "metric": "Mmax",
+  "peak": -0.54,
+  "value": -17.634
+ },
+ "reload/rpg_clock beats": {
+  "beats": [
+   [
+    0.051,
+    -0.5,
+    1874.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_clock timing": {
+  "centroid_hz": 2089.3,
+  "crest_db": 14.81,
+  "len_s": 0.1771,
+  "onset_s": 0.0501
+ },
+ "reload/rpg_cock": {
+  "file": "reload/rpg_cock.wav",
+  "len_s": 0.177,
+  "metric": "Mmax",
+  "peak": -0.58,
+  "value": -17.333
+ },
+ "reload/rpg_cock beats": {
+  "beats": [
+   [
+    0.081,
+    -0.0,
+    2853.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_cock timing": {
+  "centroid_hz": 2863.8,
+  "crest_db": 14.96,
+  "len_s": 0.1768,
+  "onset_s": 0.0801
+ },
+ "reload/rpg_grab": {
+  "file": "reload/rpg_grab.wav",
+  "len_s": 0.417,
+  "metric": "Mmax",
+  "peak": -0.35,
+  "value": -11.554
+ },
+ "reload/rpg_grab beats": {
+  "beats": [
+   [
+    0.264,
+    -3.2,
+    2447.0
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_grab timing": {
+  "centroid_hz": 1780.8,
+  "crest_db": 12.46,
+  "len_s": 0.4174,
+  "onset_s": 0.1006
+ },
+ "reload/rpg_insert": {
+  "file": "reload/rpg_insert.wav",
+  "len_s": 0.473,
+  "metric": "Mmax",
+  "peak": -0.56,
+  "value": -11.231
+ },
+ "reload/rpg_insert beats": {
+  "beats": [
+   [
+    0.414,
+    -6.3,
+    880.6
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_insert timing": {
+  "centroid_hz": 1963.8,
+  "crest_db": 12.38,
+  "len_s": 0.4729,
+  "onset_s": 0.0016
+ },
+ "reload/rpg_safe": {
+  "file": "reload/rpg_safe.wav",
+  "len_s": 0.097,
+  "metric": "Mmax",
+  "peak": -1.36,
+  "value": -22.234
+ },
+ "reload/rpg_safe beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_safe timing": {
+  "centroid_hz": 1741.4,
+  "crest_db": 15.1,
+  "len_s": 0.0972,
+  "onset_s": 0.0016
+ },
+ "reload/rpg_seat": {
+  "file": "reload/rpg_seat.wav",
+  "len_s": 0.145,
+  "metric": "Lbar",
+  "peak": -2.61,
+  "value": -19.103
+ },
+ "reload/rpg_seat beats": {
+  "beats": [
+   [
+    0.008,
+    0.0,
+    1458.1
+   ],
+   [
+    0.094,
+    -11.2,
+    4141.9
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/rpg_seat timing": {
+  "centroid_hz": 1726.6,
+  "crest_db": 12.72,
+  "len_s": 0.1452,
+  "onset_s": 0.0014
+ },
+ "reload/sawbow_clang": {
+  "file": "reload/sawbow_clang.wav",
+  "len_s": 0.883,
+  "metric": "Mmax",
+  "peak": -0.38,
+  "value": -7.84
+ },
+ "reload/sawbow_clang beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_clang timing": {
+  "centroid_hz": 2144.8,
+  "crest_db": 11.9,
+  "len_s": 0.8828,
+  "onset_s": 0.0016
+ },
+ "reload/sawbow_cut": {
+  "file": "reload/sawbow_cut.wav",
+  "len_s": 0.323,
+  "metric": "Mmax",
+  "peak": -0.43,
+  "value": -11.835
+ },
+ "reload/sawbow_cut beats": {
+  "beats": [
+   [
+    0.008,
+    -0.3,
+    227.3
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_cut timing": {
+  "centroid_hz": 1073.9,
+  "crest_db": 10.54,
+  "len_s": 0.3226,
+  "onset_s": 0.0016
+ },
+ "reload/sawbow_draw": {
+  "file": "reload/sawbow_draw.wav",
+  "len_s": 0.591,
+  "metric": "Mmax",
+  "peak": -0.6,
+  "value": -9.578
+ },
+ "reload/sawbow_draw beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_draw timing": {
+  "centroid_hz": 1763.5,
+  "crest_db": 11.06,
+  "len_s": 0.5909,
+  "onset_s": 0.0002
+ },
+ "reload/sawbow_fire": {
+  "file": "reload/sawbow_fire.wav",
+  "len_s": 0.426,
+  "metric": "Lbar",
+  "peak": -0.65,
+  "value": -16.538
+ },
+ "reload/sawbow_fire beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_fire timing": {
+  "centroid_hz": 987.2,
+  "crest_db": 15.7,
+  "len_s": 0.4256,
+  "onset_s": 0.0017
+ },
+ "reload/sawbow_grab": {
+  "file": "reload/sawbow_grab.wav",
+  "len_s": 0.383,
+  "metric": "Mmax",
+  "peak": -1.72,
+  "value": -14.617
+ },
+ "reload/sawbow_grab beats": {
+  "beats": [
+   [
+    0.063,
+    0.0,
+    437.5
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_grab timing": {
+  "centroid_hz": 1297.1,
+  "crest_db": 13.44,
+  "len_s": 0.3834,
+  "onset_s": 0.0601
+ },
+ "reload/sawbow_home": {
+  "file": "reload/sawbow_home.wav",
+  "len_s": 0.272,
+  "metric": "Mmax",
+  "peak": -0.62,
+  "value": -14.508
+ },
+ "reload/sawbow_home beats": {
+  "beats": [
+   [
+    0.121,
+    0.0,
+    1940.1
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_home timing": {
+  "centroid_hz": 2665.1,
+  "crest_db": 14.26,
+  "len_s": 0.272,
+  "onset_s": 0.1201
+ },
+ "reload/sawbow_hook": {
+  "file": "reload/sawbow_hook.wav",
+  "len_s": 0.189,
+  "metric": "Lbar",
+  "peak": -1.46,
+  "value": -16.478
+ },
+ "reload/sawbow_hook beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_hook timing": {
+  "centroid_hz": 1962.6,
+  "crest_db": 13.05,
+  "len_s": 0.1889,
+  "onset_s": 0.0018
+ },
+ "reload/sawbow_latch": {
+  "file": "reload/sawbow_latch.wav",
+  "len_s": 0.153,
+  "metric": "Lbar",
+  "peak": -1.99,
+  "value": -18.24
+ },
+ "reload/sawbow_latch beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_latch timing": {
+  "centroid_hz": 2909.8,
+  "crest_db": 13.87,
+  "len_s": 0.1527,
+  "onset_s": 0.0016
+ },
+ "reload/sawbow_lay": {
+  "file": "reload/sawbow_lay.wav",
+  "len_s": 0.243,
+  "metric": "Mmax",
+  "peak": -1.22,
+  "value": -21.933
+ },
+ "reload/sawbow_lay beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_lay timing": {
+  "centroid_hz": 1595.5,
+  "crest_db": 19.55,
+  "len_s": 0.2432,
+  "onset_s": 0.0018
+ },
+ "reload/sawbow_stirrup": {
+  "file": "reload/sawbow_stirrup.wav",
+  "len_s": 0.178,
+  "metric": "Lbar",
+  "peak": -3.28,
+  "value": -18.817
+ },
+ "reload/sawbow_stirrup beats": {
+  "beats": [
+   [
+    0.06,
+    -1.5,
+    1022.7
+   ],
+   [
+    0.136,
+    -17.6,
+    1349.4
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/sawbow_stirrup timing": {
+  "centroid_hz": 914.0,
+  "crest_db": 11.89,
+  "len_s": 0.1777,
+  "onset_s": 0.0016
+ },
+ "reload/sawbow_whirr": {
+  "file": "reload/sawbow_whirr.ogg",
+  "len_s": 1.2,
+  "metric": "I",
+  "peak": -0.37,
+  "value": -9.036
+ },
+ "reload/shotgun_back": {
+  "file": "reload/shotgun_back.wav",
+  "len_s": 0.175,
+  "metric": "Lbar",
+  "peak": -0.28,
+  "value": -18.505
+ },
+ "reload/shotgun_back beats": {
+  "beats": [
+   [
+    0.087,
+    0.0,
+    1881.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/shotgun_back timing": {
+  "centroid_hz": 2134.1,
+  "crest_db": 15.87,
+  "len_s": 0.1751,
+  "onset_s": 0.0843
+ },
+ "reload/shotgun_carrier": {
+  "file": "reload/shotgun_carrier.wav",
+  "len_s": 0.147,
+  "metric": "Mmax",
+  "peak": -0.67,
+  "value": -21.393
+ },
+ "reload/shotgun_carrier beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/shotgun_carrier timing": {
+  "centroid_hz": 2538.5,
+  "crest_db": 18.59,
+  "len_s": 0.1465,
+  "onset_s": 0.0007
+ },
+ "reload/shotgun_close": {
+  "file": "reload/shotgun_close.wav",
+  "len_s": 0.234,
+  "metric": "Lbar",
+  "peak": -0.86,
+  "value": -18.888
+ },
+ "reload/shotgun_close beats": {
+  "beats": [
+   [
+    0.075,
+    0.0,
+    1866.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/shotgun_close timing": {
+  "centroid_hz": 2059.6,
+  "crest_db": 16.8,
+  "len_s": 0.2344,
+  "onset_s": 0.0744
+ },
+ "reload/shotgun_pump": {
+  "file": "reload/shotgun_pump.wav",
+  "len_s": 0.392,
+  "metric": "Mmax",
+  "peak": -0.19,
+  "value": -13.249
+ },
+ "reload/shotgun_pump beats": {
+  "beats": [
+   [
+    0.177,
+    -1.9,
+    1074.2
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/shotgun_pump timing": {
+  "centroid_hz": 2524.3,
+  "crest_db": 14.63,
+  "len_s": 0.3924,
+  "onset_s": 0.0007
+ },
+ "reload/shotgun_release": {
+  "file": "reload/shotgun_release.wav",
+  "len_s": 0.133,
+  "metric": "Mmax",
+  "peak": -0.21,
+  "value": -19.703
+ },
+ "reload/shotgun_release beats": {
+  "beats": [],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/shotgun_release timing": {
+  "centroid_hz": 2656.9,
+  "crest_db": 17.1,
+  "len_s": 0.1334,
+  "onset_s": 0.0006
+ },
+ "reload/shotgun_shell": {
+  "file": "reload/shotgun_shell.wav",
+  "len_s": 0.142,
+  "metric": "Mmax",
+  "peak": -0.29,
+  "value": -16.501
+ },
+ "reload/shotgun_shell beats": {
+  "beats": [
+   [
+    0.063,
+    0.0,
+    2074.8
+   ]
+  ],
+  "metric": "3 ms energy peaks rising >= 12 dB within 8 ms, within 22 dB of the file's top: (t s, dB re top, centroid Hz of 25 ms from 3 ms before), old file"
+ },
+ "reload/shotgun_shell timing": {
+  "centroid_hz": 2299.1,
+  "crest_db": 13.3,
+  "len_s": 0.1418,
+  "onset_s": 0.0591
+ }
+}

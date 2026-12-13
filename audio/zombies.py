@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the game's zombie and Shade voices are now ElevenLabs takes processed by audio/zombies_el.py
+(zmoan, zsnarl, zshriek, zroar, zpain, zdeath) and audio/shade_el.py (sblink, swhisper, shiss), which import this
+file's voicing, edge, band fit, Shade layers and mastering (master_shape, shade_shape) unchanged. Running this file
+would overwrite those files with the old library build below (and write audio/credits/zombies.json, whose recordings
+no longer ship). Kept for reference and as their toolkit.
+
 Zombie and Shade vocals, remade in the PS2 style (brief section 2.G): processed human performances
 at the core (recorded growls, groans and grunts, pitched by playback rate, layered two or three deep,
 saturated, voiced for a TV with chest at 80-250 Hz and an edge at 1-4 kHz), short barks instead of

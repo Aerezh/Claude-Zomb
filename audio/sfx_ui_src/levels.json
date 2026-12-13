@@ -1,0 +1,58 @@
+{
+ "sfx/bad": {
+  "file": "sfx/bad.wav",
+  "len_s": 0.369,
+  "metric": "Lbar",
+  "peak": -8.12,
+  "value": -18.452
+ },
+ "sfx/buy": {
+  "file": "sfx/buy.wav",
+  "len_s": 0.39,
+  "metric": "Mmax",
+  "peak": -9.73,
+  "value": -21.953
+ },
+ "sfx/clear": {
+  "file": "sfx/clear.wav",
+  "len_s": 3.144,
+  "metric": "Lbar",
+  "peak": -10.05,
+  "value": -24.925
+ },
+ "sfx/click": {
+  "file": "sfx/click.wav",
+  "len_s": 0.049,
+  "metric": "Mmax",
+  "peak": -3.89,
+  "value": -23.695
+ },
+ "sfx/good": {
+  "file": "sfx/good.wav",
+  "len_s": 0.25,
+  "metric": "Mmax",
+  "peak": -9.63,
+  "value": -21.943
+ },
+ "sfx/perfect": {
+  "file": "sfx/perfect.wav",
+  "len_s": 0.45,
+  "metric": "Mmax",
+  "peak": -9.37,
+  "value": -21.059
+ },
+ "sfx/reload": {
+  "file": "sfx/reload.wav",
+  "len_s": 0.317,
+  "metric": "Mmax",
+  "peak": -4.97,
+  "value": -21.675
+ },
+ "sfx/wave": {
+  "file": "sfx/wave.wav",
+  "len_s": 2.989,
+  "metric": "Lbar",
+  "peak": -4.7,
+  "value": -20.76
+ }
+}

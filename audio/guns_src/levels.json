@@ -1,0 +1,483 @@
+{
+ "guns/ak_0": {
+  "file": "guns/ak_0.wav",
+  "len_s": 0.568,
+  "metric": "Lbar",
+  "peak": -0.4,
+  "value": -12.071
+ },
+ "guns/ak_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -17.67
+ },
+ "guns/ak_1": {
+  "file": "guns/ak_1.wav",
+  "len_s": 0.551,
+  "metric": "Lbar",
+  "peak": -0.22,
+  "value": -12.433
+ },
+ "guns/ak_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -16.28
+ },
+ "guns/ak_2": {
+  "file": "guns/ak_2.wav",
+  "len_s": 0.559,
+  "metric": "Lbar",
+  "peak": -0.4,
+  "value": -12.781
+ },
+ "guns/ak_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -15.89
+ },
+ "guns/elephant_0": {
+  "file": "guns/elephant_0.wav",
+  "len_s": 1.409,
+  "metric": "Lbar",
+  "peak": -0.89,
+  "value": -11.265
+ },
+ "guns/elephant_0 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -14.02
+ },
+ "guns/elephant_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.59
+ },
+ "guns/elephant_1": {
+  "file": "guns/elephant_1.wav",
+  "len_s": 1.439,
+  "metric": "Lbar",
+  "peak": -0.89,
+  "value": -10.706
+ },
+ "guns/elephant_1 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -17.65
+ },
+ "guns/elephant_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -7.99
+ },
+ "guns/elephant_2": {
+  "file": "guns/elephant_2.wav",
+  "len_s": 1.438,
+  "metric": "Lbar",
+  "peak": -1.34,
+  "value": -10.823
+ },
+ "guns/elephant_2 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -10.58
+ },
+ "guns/elephant_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -12.85
+ },
+ "guns/finest_0": {
+  "file": "guns/finest_0.wav",
+  "len_s": 1.392,
+  "metric": "Lbar",
+  "peak": -2.36,
+  "value": -12.048
+ },
+ "guns/finest_0 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -12.88
+ },
+ "guns/finest_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -10.74
+ },
+ "guns/finest_1": {
+  "file": "guns/finest_1.wav",
+  "len_s": 1.397,
+  "metric": "Lbar",
+  "peak": -2.12,
+  "value": -11.294
+ },
+ "guns/finest_1 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -7.04
+ },
+ "guns/finest_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -14.38
+ },
+ "guns/finest_2": {
+  "file": "guns/finest_2.wav",
+  "len_s": 1.401,
+  "metric": "Lbar",
+  "peak": -1.14,
+  "value": -10.68
+ },
+ "guns/finest_2 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -11.11
+ },
+ "guns/finest_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -10.78
+ },
+ "guns/gl_0": {
+  "file": "guns/gl_0.wav",
+  "len_s": 0.712,
+  "metric": "Lbar",
+  "peak": -0.91,
+  "value": -12.987
+ },
+ "guns/gl_0 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -18.34
+ },
+ "guns/gl_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -13.09
+ },
+ "guns/gl_1": {
+  "file": "guns/gl_1.wav",
+  "len_s": 0.725,
+  "metric": "Lbar",
+  "peak": -0.45,
+  "value": -12.814
+ },
+ "guns/gl_1 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -20.6
+ },
+ "guns/gl_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.68
+ },
+ "guns/gl_2": {
+  "file": "guns/gl_2.wav",
+  "len_s": 0.728,
+  "metric": "Lbar",
+  "peak": -1.14,
+  "value": -13.012
+ },
+ "guns/gl_2 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -19.17
+ },
+ "guns/gl_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.92
+ },
+ "guns/m16_0": {
+  "file": "guns/m16_0.wav",
+  "len_s": 0.451,
+  "metric": "Lbar",
+  "peak": -0.82,
+  "value": -12.911
+ },
+ "guns/m16_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -21.06
+ },
+ "guns/m16_1": {
+  "file": "guns/m16_1.wav",
+  "len_s": 0.451,
+  "metric": "Lbar",
+  "peak": -1.14,
+  "value": -13.414
+ },
+ "guns/m16_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -22.43
+ },
+ "guns/m16_2": {
+  "file": "guns/m16_2.wav",
+  "len_s": 0.441,
+  "metric": "Lbar",
+  "peak": -0.45,
+  "value": -12.683
+ },
+ "guns/m16_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -23.53
+ },
+ "guns/mg_0": {
+  "file": "guns/mg_0.wav",
+  "len_s": 0.563,
+  "metric": "Lbar",
+  "peak": -0.42,
+  "value": -12.425
+ },
+ "guns/mg_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -14.76
+ },
+ "guns/mg_1": {
+  "file": "guns/mg_1.wav",
+  "len_s": 0.577,
+  "metric": "Lbar",
+  "peak": -0.72,
+  "value": -12.414
+ },
+ "guns/mg_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -13.81
+ },
+ "guns/mg_2": {
+  "file": "guns/mg_2.wav",
+  "len_s": 0.573,
+  "metric": "Lbar",
+  "peak": -0.19,
+  "value": -12.924
+ },
+ "guns/mg_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.82
+ },
+ "guns/pistol_0": {
+  "file": "guns/pistol_0.wav",
+  "len_s": 0.498,
+  "metric": "Lbar",
+  "peak": -1.1,
+  "value": -13.041
+ },
+ "guns/pistol_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -21.81
+ },
+ "guns/pistol_1": {
+  "file": "guns/pistol_1.wav",
+  "len_s": 0.52,
+  "metric": "Lbar",
+  "peak": -0.87,
+  "value": -13.238
+ },
+ "guns/pistol_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -19.69
+ },
+ "guns/pistol_2": {
+  "file": "guns/pistol_2.wav",
+  "len_s": 0.522,
+  "metric": "Lbar",
+  "peak": -1.16,
+  "value": -13.226
+ },
+ "guns/pistol_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -19.06
+ },
+ "guns/revolver_0": {
+  "file": "guns/revolver_0.wav",
+  "len_s": 0.938,
+  "metric": "Lbar",
+  "peak": -0.91,
+  "value": -11.578
+ },
+ "guns/revolver_0 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -9.69
+ },
+ "guns/revolver_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -12.7
+ },
+ "guns/revolver_1": {
+  "file": "guns/revolver_1.wav",
+  "len_s": 0.986,
+  "metric": "Lbar",
+  "peak": -0.91,
+  "value": -10.674
+ },
+ "guns/revolver_1 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -10.81
+ },
+ "guns/revolver_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.22
+ },
+ "guns/revolver_2": {
+  "file": "guns/revolver_2.wav",
+  "len_s": 0.995,
+  "metric": "Lbar",
+  "peak": -0.91,
+  "value": -11.124
+ },
+ "guns/revolver_2 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -8.07
+ },
+ "guns/revolver_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -13.03
+ },
+ "guns/rifle_0": {
+  "file": "guns/rifle_0.wav",
+  "len_s": 0.413,
+  "metric": "Lbar",
+  "peak": -0.72,
+  "value": -13.707
+ },
+ "guns/rifle_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -18.17
+ },
+ "guns/rifle_1": {
+  "file": "guns/rifle_1.wav",
+  "len_s": 0.431,
+  "metric": "Lbar",
+  "peak": -1.2,
+  "value": -14.288
+ },
+ "guns/rifle_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -19.32
+ },
+ "guns/rifle_2": {
+  "file": "guns/rifle_2.wav",
+  "len_s": 0.437,
+  "metric": "Lbar",
+  "peak": -0.45,
+  "value": -12.86
+ },
+ "guns/rifle_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -18.94
+ },
+ "guns/rpg_0": {
+  "file": "guns/rpg_0.wav",
+  "len_s": 1.285,
+  "metric": "Lbar",
+  "peak": -1.54,
+  "value": -11.332
+ },
+ "guns/rpg_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -12.63
+ },
+ "guns/rpg_1": {
+  "file": "guns/rpg_1.wav",
+  "len_s": 1.24,
+  "metric": "Lbar",
+  "peak": -1.66,
+  "value": -10.673
+ },
+ "guns/rpg_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.65
+ },
+ "guns/rpg_2": {
+  "file": "guns/rpg_2.wav",
+  "len_s": 1.307,
+  "metric": "Lbar",
+  "peak": -1.54,
+  "value": -10.738
+ },
+ "guns/rpg_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -11.42
+ },
+ "guns/sentry_0": {
+  "file": "guns/sentry_0.wav",
+  "len_s": 0.384,
+  "metric": "Mmax",
+  "peak": -0.19,
+  "value": -12.633
+ },
+ "guns/sentry_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -21.46
+ },
+ "guns/sentry_1": {
+  "file": "guns/sentry_1.wav",
+  "len_s": 0.379,
+  "metric": "Mmax",
+  "peak": -0.51,
+  "value": -12.918
+ },
+ "guns/sentry_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -21.93
+ },
+ "guns/sentry_2": {
+  "file": "guns/sentry_2.wav",
+  "len_s": 0.399,
+  "metric": "Mmax",
+  "peak": -0.6,
+  "value": -12.963
+ },
+ "guns/sentry_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -21.02
+ },
+ "guns/shotgun_0": {
+  "file": "guns/shotgun_0.wav",
+  "len_s": 1.12,
+  "metric": "Lbar",
+  "peak": -1.36,
+  "value": -11.054
+ },
+ "guns/shotgun_0 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -9.45
+ },
+ "guns/shotgun_0 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -12.25
+ },
+ "guns/shotgun_1": {
+  "file": "guns/shotgun_1.wav",
+  "len_s": 1.12,
+  "metric": "Lbar",
+  "peak": -1.54,
+  "value": -11.778
+ },
+ "guns/shotgun_1 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -9.7
+ },
+ "guns/shotgun_1 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -13.85
+ },
+ "guns/shotgun_2": {
+  "file": "guns/shotgun_2.wav",
+  "len_s": 1.108,
+  "metric": "Lbar",
+  "peak": -0.93,
+  "value": -12.171
+ },
+ "guns/shotgun_2 crack": {
+  "metric": "2-8 kHz share of the first 250 ms, dB (old file)",
+  "value": -9.2
+ },
+ "guns/shotgun_2 sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -12.67
+ },
+ "sfx/empty": {
+  "file": "sfx/empty.wav",
+  "len_s": 0.04,
+  "metric": "Mmax",
+  "peak": -3.11,
+  "value": -24.752
+ },
+ "sfx/explosion": {
+  "file": "sfx/explosion.wav",
+  "len_s": 2.058,
+  "metric": "Mmax",
+  "peak": -0.21,
+  "value": -6.022
+ },
+ "sfx/explosion sub": {
+  "metric": "sub 25-80 Hz, first 300 ms, dBFS",
+  "value": -12.44
+ },
+ "sfx/shell": {
+  "file": "sfx/shell.wav",
+  "len_s": 0.149,
+  "metric": "Mmax",
+  "peak": -8.38,
+  "value": -26.712
+ }
+}

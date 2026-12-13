@@ -1,0 +1,205 @@
+{
+ "lich/lich_bones_0": {
+  "file": "lich/lich_bones_0.wav",
+  "len_s": 0.832,
+  "metric": "Mmax",
+  "peak": -0.15,
+  "value": -15.072
+ },
+ "lich/lich_bones_1": {
+  "file": "lich/lich_bones_1.wav",
+  "len_s": 0.749,
+  "metric": "Mmax",
+  "peak": -0.4,
+  "value": -14.996
+ },
+ "lich/lich_bones_2": {
+  "file": "lich/lich_bones_2.wav",
+  "len_s": 0.979,
+  "metric": "Mmax",
+  "peak": -0.29,
+  "value": -15.616
+ },
+ "lich/lich_crackle_0": {
+  "file": "lich/lich_crackle_0.wav",
+  "len_s": 1.6,
+  "metric": "Mmax",
+  "peak": -3.3,
+  "value": -25.05
+ },
+ "lich/lich_crackle_1": {
+  "file": "lich/lich_crackle_1.wav",
+  "len_s": 1.6,
+  "metric": "Mmax",
+  "peak": -2.82,
+  "value": -25.545
+ },
+ "lich/lich_crackle_2": {
+  "file": "lich/lich_crackle_2.wav",
+  "len_s": 1.6,
+  "metric": "Mmax",
+  "peak": -4.53,
+  "value": -24.028
+ },
+ "lich/lich_crackle_3": {
+  "file": "lich/lich_crackle_3.wav",
+  "len_s": 1.6,
+  "metric": "Mmax",
+  "peak": -3.3,
+  "value": -25.039
+ },
+ "lich/lich_death_0": {
+  "file": "lich/lich_death_0.wav",
+  "len_s": 2.804,
+  "metric": "Mmax",
+  "peak": -0.45,
+  "value": -8.574
+ },
+ "lich/lich_enter_0": {
+  "file": "lich/lich_enter_0.wav",
+  "len_s": 2.0,
+  "metric": "Mmax",
+  "peak": -0.29,
+  "value": -10.965
+ },
+ "lich/lich_hurt_0": {
+  "file": "lich/lich_hurt_0.wav",
+  "len_s": 0.489,
+  "metric": "Mmax",
+  "peak": -0.29,
+  "value": -14.005
+ },
+ "lich/lich_hurt_1": {
+  "file": "lich/lich_hurt_1.wav",
+  "len_s": 0.408,
+  "metric": "Mmax",
+  "peak": -1.62,
+  "value": -13.968
+ },
+ "lich/lich_hurt_2": {
+  "file": "lich/lich_hurt_2.wav",
+  "len_s": 0.567,
+  "metric": "Mmax",
+  "peak": -1.08,
+  "value": -13.854
+ },
+ "lich/lich_hurt_3": {
+  "file": "lich/lich_hurt_3.wav",
+  "len_s": 0.443,
+  "metric": "Mmax",
+  "peak": -1.66,
+  "value": -13.964
+ },
+ "lich/lich_laugh_0": {
+  "file": "lich/lich_laugh_0.wav",
+  "len_s": 1.05,
+  "metric": "Mmax",
+  "peak": -0.14,
+  "value": -10.674
+ },
+ "lich/lich_laugh_1": {
+  "file": "lich/lich_laugh_1.wav",
+  "len_s": 1.35,
+  "metric": "Mmax",
+  "peak": -0.21,
+  "value": -10.687
+ },
+ "lich/lich_laugh_2": {
+  "file": "lich/lich_laugh_2.wav",
+  "len_s": 1.65,
+  "metric": "Mmax",
+  "peak": -0.17,
+  "value": -10.596
+ },
+ "lich/lich_laugh_3": {
+  "file": "lich/lich_laugh_3.wav",
+  "len_s": 1.95,
+  "metric": "Mmax",
+  "peak": -0.14,
+  "value": -10.383
+ },
+ "lich/lich_rise_0": {
+  "file": "lich/lich_rise_0.wav",
+  "len_s": 0.918,
+  "metric": "Mmax",
+  "peak": -1.14,
+  "value": -16.069
+ },
+ "lich/lich_rise_1": {
+  "file": "lich/lich_rise_1.wav",
+  "len_s": 1.095,
+  "metric": "Mmax",
+  "peak": -0.51,
+  "value": -15.979
+ },
+ "lich/lich_rise_2": {
+  "file": "lich/lich_rise_2.wav",
+  "len_s": 0.914,
+  "metric": "Mmax",
+  "peak": -0.54,
+  "value": -16.037
+ },
+ "lich/lich_rise_3": {
+  "file": "lich/lich_rise_3.wav",
+  "len_s": 1.137,
+  "metric": "Mmax",
+  "peak": -1.89,
+  "value": -16.065
+ },
+ "lich/lich_summon_0": {
+  "file": "lich/lich_summon_0.wav",
+  "len_s": 2.0,
+  "metric": "Mmax",
+  "peak": -0.21,
+  "value": -11.052
+ },
+ "lich/lich_summon_1": {
+  "file": "lich/lich_summon_1.wav",
+  "len_s": 2.0,
+  "metric": "Mmax",
+  "peak": -0.26,
+  "value": -11.038
+ },
+ "lich/lich_unbind_0": {
+  "file": "lich/lich_unbind_0.wav",
+  "len_s": 0.502,
+  "metric": "Mmax",
+  "peak": -2.28,
+  "value": -19.963
+ },
+ "lich/lich_unbind_1": {
+  "file": "lich/lich_unbind_1.wav",
+  "len_s": 0.428,
+  "metric": "Mmax",
+  "peak": -2.7,
+  "value": -19.913
+ },
+ "lich/lich_unbind_2": {
+  "file": "lich/lich_unbind_2.wav",
+  "len_s": 0.604,
+  "metric": "Mmax",
+  "peak": -1.32,
+  "value": -19.916
+ },
+ "lich/lich_whoosh_0": {
+  "file": "lich/lich_whoosh_0.wav",
+  "len_s": 0.437,
+  "metric": "Mmax",
+  "peak": -0.31,
+  "value": -13.88
+ },
+ "lich/lich_whoosh_1": {
+  "file": "lich/lich_whoosh_1.wav",
+  "len_s": 0.379,
+  "metric": "Mmax",
+  "peak": -0.82,
+  "value": -13.936
+ },
+ "lich/lich_whoosh_2": {
+  "file": "lich/lich_whoosh_2.wav",
+  "len_s": 0.51,
+  "metric": "Mmax",
+  "peak": -1.66,
+  "value": -14.015
+ }
+}

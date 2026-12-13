@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): every audio/reload/* file now comes from ElevenLabs takes, audio/reloads_el.py
+(same names, lengths and main-hit offsets). Kept for reference (its event table documents each hit's offset);
+running it would overwrite its gun's files with the old library build. (Other scripts may still import its kit.)
+
 The RPG-7's reload foley (scripts/reloads/rpg.gd), remade in the PS2 style (brief.md section B):
 close-miked library foley, dry, clicky and louder than life, the click on top even for this heavy
 launcher (which adds a low-mid clack), every event short, mono, its main transient where the reload

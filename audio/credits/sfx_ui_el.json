@@ -1,0 +1,98 @@
+[
+ {
+  "output": "audio/sfx/bad.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/bad_a.mp3",
+  "prompt": "Dull low falling buzz with a muted metal clunk, error sound, short, dry (0.7 s, influence 0.60)"
+ },
+ {
+  "output": "audio/sfx/buy.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/buy_c.mp3",
+  "prompt": "Cash register: coins clinking and a small register bell ding, short, dry (0.7 s, influence 0.60)"
+ },
+ {
+  "output": "audio/sfx/clear.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/clear_d.mp3",
+  "prompt": "Short orchestral brass and strings cadence resolving from minor to major, triumphant but dark, in a hall (3.5 s, influence 0.50)"
+ },
+ {
+  "output": "audio/sfx/click.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/click_d.mp3",
+  "prompt": "A tiny crisp mechanical relay tick, very short, clean, dry (0.5 s, influence 0.60)"
+ },
+ {
+  "output": "audio/sfx/good.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/good_b.mp3",
+  "prompt": "Two small bell notes rising a fifth, clean chime, short, dry (0.6 s, influence 0.60)"
+ },
+ {
+  "output": "audio/sfx/perfect.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/perfect_a.mp3",
+  "prompt": "Three bright bell notes rising quickly, clean sparkling chime, short, dry (0.8 s, influence 0.60)"
+ },
+ {
+  "output": "audio/sfx/reload.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/reload_refill_c.mp3",
+  "prompt": "Ammo box latch clicking open and loose rifle rounds rattling, short, close, dry (0.7 s, influence 0.60)"
+ },
+ {
+  "output": "audio/sfx/wave.wav",
+  "source": "elevenlabs/sound-effects-v3/sfx_ui",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): sfx_ui",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/sfx_ui_el.py",
+  "generator": "sfx_ui_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/sfx_ui_src/wave_a.mp3",
+  "prompt": "One heavy deep gong toll ringing out in a large hall (3.4 s, influence 0.55)"
+ }
+]

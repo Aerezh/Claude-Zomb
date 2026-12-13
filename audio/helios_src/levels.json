@@ -1,0 +1,23 @@
+{
+ "helios/helios_sub_loop": {
+  "file": "helios/helios_sub_loop.ogg",
+  "len_s": 4.0,
+  "metric": "I",
+  "peak": -1.0,
+  "value": -16.195
+ },
+ "helios/helios_sub_start": {
+  "file": "helios/helios_sub_start.wav",
+  "len_s": 0.95,
+  "metric": "Mmax",
+  "peak": -0.95,
+  "value": -17.65
+ },
+ "helios/helios_sub_stop": {
+  "file": "helios/helios_sub_stop.wav",
+  "len_s": 0.959,
+  "metric": "Mmax",
+  "peak": -1.4,
+  "value": -21.194
+ }
+}

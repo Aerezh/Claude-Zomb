@@ -1,0 +1,38 @@
+[
+ {
+  "output": "audio/flamer/flamer_dry.ogg",
+  "source": "elevenlabs/sound-effects-v3/flamer",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): flamer",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/flamer_el.py",
+  "generator": "flamer_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/flamer_src/flamer_dry_c.mp3",
+  "prompt": "Flamethrower running out of fuel mid-burn: three stuttering, weakening fire whoomphs, a gurgle, a spit of fuel, then a dry hiss (1.3 s, influence 0.55)"
+ },
+ {
+  "output": "audio/flamer/flamer_dry.ogg",
+  "source": "elevenlabs/sound-effects-v3/flamer",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): flamer",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/flamer_el.py",
+  "generator": "flamer_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/flamer_src/flamer_dry_d.mp3",
+  "prompt": "Flamethrower running out of fuel mid-burn: three stuttering, weakening fire whoomphs, a gurgle, a spit of fuel, then a dry hiss (1.3 s, influence 0.55)"
+ },
+ {
+  "output": "audio/flamer/flamer_vent.ogg",
+  "source": "elevenlabs/sound-effects-v3/flamer",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): flamer",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/flamer_el.py",
+  "generator": "flamer_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/flamer_src/flamer_vent_c.mp3",
+  "prompt": "Heavy iron relief valve thunk, then pressurized gas venting with a falling hiss and a low rumble (1.2 s, influence 0.55)"
+ }
+]

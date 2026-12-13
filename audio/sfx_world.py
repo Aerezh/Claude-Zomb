@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped world sounds (hit, headshot, swipe, hurt, build, break, door, step and the wind, embers
+and flies loops) are now built by audio/sfx_world_el.py from ElevenLabs takes (audio/sfx_world_src/). Running this
+file would overwrite them with the old library build. Kept for reference.
+
 sfx_world.py: the world sounds (gore, melee, hurt, building, breaking, doors and three loops),
 remade in the PS2 style (brief.md sections C, E and F).
 

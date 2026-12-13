@@ -254,6 +254,7 @@ func _debug_args() -> void:
 		for i in 400:
 			EnemyW.prewarm_step()      # debug: build every shared zombie mesh up front
 
+	load("res://scripts/manpig_debug.gd").setup(self, _dbg)   # --- manpig: the Man Pig's debug flags
 	if _dbg.has("hideui"):
 		hud.visible = false
 	if _dbg.has("brightview"):
@@ -417,6 +418,7 @@ func _debug_build() -> void:
 func _debug_tick(delta: float) -> void:
 	_dbg_t += delta
 	load("res://scripts/lich_debug.gd").tick(self, _dbg, delta)   # --- lich
+	load("res://scripts/manpig_debug.gd").tick(self, _dbg, delta)   # --- manpig
 	if _dbg.has("bot") and Game.started and not Game.over:
 		# aim at the nearest zombie and fire bursts so the combat code gets exercised
 		var best: Node3D = null

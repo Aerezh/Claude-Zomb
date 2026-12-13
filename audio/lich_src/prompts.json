@@ -1,0 +1,142 @@
+{
+ "lich_laugh": {
+  "prompt": "Evil skeletal sorcerer cackling, staccato raspy heh-hah laugh with chattering teeth, close, dry",
+  "duration_seconds": 2.3,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "fxkbJGUqVwQ73q75SwwC",
+  "generation_ids": {
+   "a": "SCjEsgtSr4lqb8LjyUvn",
+   "b": "xqusN9LVDfbWQrCpi6O3",
+   "c": "nBpeqSideowqNQsOYgQf",
+   "d": "fy1zwpMs6MQcHypblFrx"
+  }
+ },
+ "lich_summon": {
+  "prompt": "Dark sorcerer summoning the dead: dissonant chanting voices building over a swelling ground rumble, earth cracking, a fire whoomp at the end",
+  "duration_seconds": 2.5,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "TH8K2ypdUXmmZAFw58EB",
+  "generation_ids": {
+   "a": "oZe5ZJi4try9J1OxjlET",
+   "b": "gxeHYJUcRu7Lj2rFCfhy",
+   "c": "zHLY28bNrhpfEfO0kExW",
+   "d": "B1dd8Vz8XZYSGWXzxhKT"
+  }
+ },
+ "lich_rise": {
+  "prompt": "Undead skeleton bursting out of frozen earth: stone cracking, a thump, a fire fwoomp, falling grit and a dry gasp",
+  "duration_seconds": 1.4,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "QZKegBfjutBDpZmmL9Au",
+  "generation_ids": {
+   "a": "9vcOelYakC0e8c7LRhdL",
+   "b": "J843p2RPRaYbTRRrxCRk",
+   "c": "Dcivusf0DGh1Ic7j0hY5",
+   "d": "TVqQ8WtoLVuy1JwJxyBi"
+  }
+ },
+ "lich_crackle": {
+  "prompt": "Soft eerie magical fire crackling and roaring gently, hollow resonance",
+  "duration_seconds": 2.0,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "1a47wAXomwrqvqjYKMDo",
+  "generation_ids": {
+   "a": "bPWDZdYtOIhe1wadtXJq",
+   "b": "UcunHXtwQVduhSR04WUV",
+   "c": "TpzwKcUE2VwzoEdnpgnS",
+   "d": "AEiYi1sdp1JPiirqEBBq"
+  }
+ },
+ "lich_whoosh": {
+  "prompt": "Cloak snapping and a quick swept fire whoosh, dodge, close, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "6cGdlhhrm15a7wUhPY6x",
+  "generation_ids": {
+   "a": "f6t4C06BqCFDNYXZmejJ",
+   "b": "ZBEsuSXlVoRK1RIg21iH",
+   "c": "IEXconfKSFcO6MjEgDzV",
+   "d": "F1YsMeZxWqIK1lmdwoUI"
+  }
+ },
+ "lich_hurt": {
+  "prompt": "Skeletal creature hit, hissing breathy rasp with a bone rattle, close, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "KhL8c8JoCq4JUE6vRuxT",
+  "generation_ids": {
+   "a": "IHdQkJMbYmjbzQuxr7aR",
+   "b": "MxxFxd1oW2ac75icoHgG",
+   "c": "vgzmxP90JvTlN0NEB0pz",
+   "d": "k3uXJtqfc8JtKiiGZilf"
+  }
+ },
+ "lich_death": {
+  "prompt": "Undead sorcerer dying: a long falling wail splitting in two, fire sucked in and blown out, crumbling into a garbled whisper",
+  "duration_seconds": 3.1,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "kO0Oc2g6gW2ekAWmBbvn",
+  "generation_ids": {
+   "a": "4JRwVwTfSyO9tLj2o4w3",
+   "b": "b8KmqCPf10VFMlf2MKKI",
+   "c": "rDnJjphcJUSoUi38rwTY",
+   "d": "javNDqm0tQF2nbZnv6am"
+  }
+ },
+ "lich_bones": {
+  "prompt": "Light dry bones clattering on stone, a hollow skull knock bouncing, close, dry",
+  "duration_seconds": 1.2,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "lnUoZihLUmQURAYrVwKZ",
+  "generation_ids": {
+   "a": "ph31iMzwjrszOSyScZj7",
+   "b": "ihjLSUJefQNPKL5qM7lt",
+   "c": "oSlGmM2C76pejdu9UE5W",
+   "d": "Lsy9vCam5PLyAL6zlw7K"
+  }
+ },
+ "lich_enter": {
+  "prompt": "Roaring swell of magical fire erupting into a pillar, a low two-voice chant under it, flames catching at the end",
+  "duration_seconds": 2.3,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "gkof3GNYuZP2Mmz6p1rg",
+  "generation_ids": {
+   "a": "dfQS5bIe03cjJ2UN9jdF",
+   "b": "SuDsRYwvgCdCpgxBKaTo",
+   "c": "PovJyAqzteoKamjvrBxu",
+   "d": "lj7QlmWPXtezWP7nJbA6"
+  }
+ },
+ "lich_unbind": {
+  "prompt": "Magic flame snuffed out: a soft puff, a fizzle and a faint ghostly sigh",
+  "duration_seconds": 0.9,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "NJNqMrO0s2PeUtZZArCh",
+  "generation_ids": {
+   "a": "BQC4eEAHIXX2ExGVoCb0",
+   "b": "mMVQqJi1D4eI1rOLuKID",
+   "c": "JN3WZ5jwjZeKKiySnGuB",
+   "d": "2iN6V2eZoIyRgKk7lUYV"
+  }
+ }
+}

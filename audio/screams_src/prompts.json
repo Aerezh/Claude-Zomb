@@ -1,0 +1,100 @@
+{
+ "scream_aaah": {
+  "prompt": "A man screaming in terror far away in the dark, long desperate aaah",
+  "duration_seconds": 3.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "pyH6WPrj43U2JFzXvH1z",
+  "generation_ids": {
+   "a": "MZyJJ3vR3JD8hCmDgNRt",
+   "b": "6bweVSqkVTXHJVZXlmR2",
+   "c": "IJXrP1cFhhuJbJLTL4DI",
+   "d": "eHqOdqIrBQ2uM1FeZ4d1"
+  }
+ },
+ "scream_agony": {
+  "prompt": "A man screaming in agony far away, raw anguished wail",
+  "duration_seconds": 3.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "sqqkVThRswAcr2GSPBeR",
+  "generation_ids": {
+   "a": "mwgiMPsb0f4CeyTYiiBI",
+   "b": "fRYL8lJZtvPTprNIxrF9",
+   "c": "7YHbUYi7D3TkkCgn6o5g",
+   "d": "TdKsAEwSBUtKhCRsR58E"
+  }
+ },
+ "scream_cries": {
+  "prompt": "A man sobbing and crying out three times far away in the dark, ah, ah, ah",
+  "duration_seconds": 4.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "f4MagfeLdgqHSxsREjDw",
+  "generation_ids": {
+   "a": "Ctrclnrk0hkbddiYjTIJ",
+   "b": "qhQfG10kj6dotVMSJX9B",
+   "c": "DvEGYpTjVWvNjLshCX6k",
+   "d": "PNaqR4GkXjSDyGJ0GAkr"
+  }
+ },
+ "scream_help": {
+  "prompt": "A man shouting help, then screaming HELP, far away in the dark",
+  "duration_seconds": 4.1,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "sji0Jsc5NkEC4vmS9a6g",
+  "generation_ids": {
+   "a": "80DZEMDDptiiSHV6KN41",
+   "b": "76KDbh9RjHnUp5SWIV5c",
+   "c": "5Ez6PPbTwL0T74LtNZMy",
+   "d": "RysXh6cThwrUBSt3I7Ff"
+  }
+ },
+ "scream_no_no": {
+  "prompt": "A man screaming no, no, NO in terror, far away in the dark",
+  "duration_seconds": 4.2,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "eUijLkJLw8v7S2mCPWeF",
+  "generation_ids": {
+   "a": "bJnbXL0tDRCRAhsTynbP",
+   "b": "GOaOBEfLPcpBtRjQNgXQ",
+   "c": "WPJYfMV3dtOUOd3uwFQU",
+   "d": "iIa22AMqlbsS7vdjzfkf"
+  }
+ },
+ "scream_nooo": {
+  "prompt": "A man screaming a long despairing nooo, far away in the dark",
+  "duration_seconds": 3.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "LpjKyGnYbTokJcZuywUs",
+  "generation_ids": {
+   "a": "cECv6qwi4Ou1Q9rNTSrw",
+   "b": "EL71TbNmbb6ACUAUpvZM",
+   "c": "k5nLtN5MmCgfvHdPyFbn",
+   "d": "Qp0m9jmEY7wRo4otR70n"
+  }
+ },
+ "scream_why": {
+  "prompt": "A man screaming why in despair, far away in the dark",
+  "duration_seconds": 3.4,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "X8nUtW4duUCygpsDyatF",
+  "generation_ids": {
+   "a": "SAoAzjdru1YqOQXEAXP8",
+   "b": "OaYHF2Z8SGYCXu5aebNF",
+   "c": "GkGtUyNbPnMUWi66t7t9",
+   "d": "zndAIOlzq6HHhtKroVt3"
+  }
+ }
+}

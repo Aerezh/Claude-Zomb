@@ -1,0 +1,16 @@
+{
+ "flamer/flamer_dry": {
+  "file": "flamer/flamer_dry.wav",
+  "len_s": 0.982,
+  "metric": "Mmax",
+  "peak": -0.51,
+  "value": -11.495
+ },
+ "flamer/flamer_vent": {
+  "file": "flamer/flamer_vent.wav",
+  "len_s": 0.81,
+  "metric": "Mmax",
+  "peak": -0.47,
+  "value": -16.693
+ }
+}

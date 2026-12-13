@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): every audio/reload/* file now comes from ElevenLabs takes, audio/reloads_el.py
+(same names, lengths and main-hit offsets). Kept for reference (its event table documents each hit's offset);
+running it would overwrite its gun's files with the old library build. (Other scripts may still import its kit.)
+
 The .357 snub's (Taurus 856) reload foley for scripts/reloads/revolver.gd, remade in the PS2 style
 (the brief's section B: close-miked library foley, dry, clicky, louder and crisper than life, a few
 short events; voiced 1-4 kHz with a little low-mid clack; mono; written UNMASTERED at 48 kHz:

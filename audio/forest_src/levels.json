@@ -1,0 +1,105 @@
+{
+ "forest/creak_0": {
+  "file": "forest/creak_0.wav",
+  "len_s": 2.669,
+  "metric": "I",
+  "peak": -7.87,
+  "value": -22.517
+ },
+ "forest/creak_1": {
+  "file": "forest/creak_1.wav",
+  "len_s": 2.354,
+  "metric": "I",
+  "peak": -5.75,
+  "value": -22.196
+ },
+ "forest/creak_2": {
+  "file": "forest/creak_2.wav",
+  "len_s": 2.66,
+  "metric": "I",
+  "peak": -0.95,
+  "value": -21.466
+ },
+ "forest/creak_3": {
+  "file": "forest/creak_3.wav",
+  "len_s": 2.691,
+  "metric": "I",
+  "peak": -13.05,
+  "value": -23.006
+ },
+ "forest/creak_3 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -21.6
+ },
+ "forest/crow_0": {
+  "file": "forest/crow_0.wav",
+  "len_s": 1.904,
+  "metric": "I",
+  "peak": -3.97,
+  "value": -17.788
+ },
+ "forest/crow_1": {
+  "file": "forest/crow_1.wav",
+  "len_s": 1.728,
+  "metric": "I",
+  "peak": -6.3,
+  "value": -17.663
+ },
+ "forest/crow_2": {
+  "file": "forest/crow_2.wav",
+  "len_s": 2.383,
+  "metric": "I",
+  "peak": -6.12,
+  "value": -19.272
+ },
+ "forest/crow_3": {
+  "file": "forest/crow_3.wav",
+  "len_s": 1.415,
+  "metric": "I",
+  "peak": -2.21,
+  "value": -17.711
+ },
+ "forest/crow_4": {
+  "file": "forest/crow_4.wav",
+  "len_s": 0.989,
+  "metric": "I",
+  "peak": -3.68,
+  "value": -17.614
+ },
+ "forest/forest_wind": {
+  "file": "forest/forest_wind.ogg",
+  "len_s": 40.0,
+  "metric": "I",
+  "peak": -3.59,
+  "value": -16.377
+ },
+ "forest/gust_0": {
+  "file": "forest/gust_0.wav",
+  "len_s": 5.536,
+  "metric": "I",
+  "peak": -2.17,
+  "value": -14.482
+ },
+ "forest/gust_1": {
+  "file": "forest/gust_1.wav",
+  "len_s": 4.106,
+  "metric": "I",
+  "peak": -0.51,
+  "value": -13.989
+ },
+ "forest/gust_2": {
+  "file": "forest/gust_2.wav",
+  "len_s": 4.486,
+  "metric": "I",
+  "peak": -3.5,
+  "value": -13.852
+ },
+ "forest/gust_3": {
+  "file": "forest/gust_3.wav",
+  "len_s": 5.579,
+  "metric": "I",
+  "peak": -1.12,
+  "value": -15.454
+ }
+}

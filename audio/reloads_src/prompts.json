@@ -1,0 +1,1430 @@
+{
+ "r_ak_home": {
+  "prompt": "AK bolt carrier slamming home, heavy steel clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "E1aozAVVsH04mrP5ufXo",
+  "generation_ids": {
+   "a": "orAN4JN6uIJRANZZG8oR",
+   "b": "w4XIpwmfcwOQRb9yN7dn",
+   "c": "hHdmOcHnP0M3BPgngTim",
+   "d": "rU4XapC5wJuHaV9zzuJR"
+  }
+ },
+ "r_ak_in": {
+  "prompt": "Steel magazine rocked into an AK rifle, one big clack, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "lThdemRQEGK26H7ReU9X",
+  "generation_ids": {
+   "a": "6NTPO0YdSrNb7qhG1KoF",
+   "b": "L3JCWi6KRz7O8RcPyvCi",
+   "c": "GovjZukD3r8ViAugKs9S",
+   "d": "vhQsfd2RtKJtMBAVRymv"
+  }
+ },
+ "r_ak_land": {
+  "prompt": "Empty polymer rifle magazine dropping on hard ground, dull, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "JwLOoI3wGmxRUkuYg5hi",
+  "generation_ids": {
+   "a": "zrbQkHcSDbvsqLXbRN9X",
+   "b": "QZ167IA3ArZhQJ0O4Z2D",
+   "c": "VXqUGkJgJbQp55xAASHX",
+   "d": "EfDUB1RlYjkFepDFjkxy"
+  }
+ },
+ "r_ak_landfull": {
+  "prompt": "Loaded rifle magazine dropping on hard ground, heavy, rounds shifting, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "B7LwTLNDrHzVqCamjJSx",
+  "generation_ids": {
+   "a": "20g2tSKKNlUtDTZdR8o1",
+   "b": "ns8FKkghSOYRL5pYubfz",
+   "c": "bpI9JgFDuPD2VYqxDlkB",
+   "d": "LUS1bBhUN2CkMPNaIryV"
+  }
+ },
+ "r_ak_out": {
+  "prompt": "Heavy steel magazine knocked out of an AK rifle, hard clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "E7wIc1cUgD2YkpsvH7rj",
+  "generation_ids": {
+   "a": "LtXY8rsTfUPI7rSYfoi2",
+   "b": "SKf6SDAvqE9I1VyhYAG4",
+   "c": "qIr2s48Gm3za2VvvtpeA",
+   "d": "d2AtVeGKU7EdryqhAuiZ"
+  }
+ },
+ "r_ak_pat": {
+  "prompt": "Palm patting a polymer rifle handguard, dull slap, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "Hrpznd61k0ASOe98wQ3H",
+  "generation_ids": {
+   "a": "D2f2uCXynNhmrIUjNhFr",
+   "b": "D6pP0ccw8RfXNn3mBSvW",
+   "c": "F8agxzlOBzoKLmlGHiuk",
+   "d": "1nod4slpyejQNTKommNC"
+  }
+ },
+ "r_ak_pouch": {
+  "prompt": "Steel magazine drawn from a chest rig pouch, flap tab letting go, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "0DExOKMvoCEi327nt9OG",
+  "generation_ids": {
+   "a": "0CJ4wv8Zlnvifk3Yv5sT",
+   "b": "UbkCK4LpGCxifU7UzvZA",
+   "c": "zxamUlNkUbjbwkATm69Z",
+   "d": "bCEOpWcuY9PRdq88a3Or"
+  }
+ },
+ "r_ak_pull": {
+  "prompt": "AK charging handle yanked back, gritty steel bolt grinding, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "foUGU39hqnG77D90A9gj",
+  "generation_ids": {
+   "a": "yff06PS8vgCE2wmSabPN",
+   "b": "26EsFaOSbIKDtGcIzhkw",
+   "c": "17RZpdK6uQjjKFT9xCju",
+   "d": "pZPV3EZcFdITCxX6ridT"
+  }
+ },
+ "r_ak_release": {
+  "prompt": "AK magazine release paddle pushed, metal click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "n6DN8GfLYB8ZLDsIni0r",
+  "generation_ids": {
+   "a": "9BoHnzXfeORSn5LY2ovP",
+   "b": "hemw9dEDeXWBlMQ0JLzT",
+   "c": "wAeMQiJ8Dc6IP9e1tsC7",
+   "d": "K7EfaTw5GSDOyLz0MALR"
+  }
+ },
+ "r_elephant_belt": {
+  "prompt": "Big rifle cartridge pulled from a leather belt loop, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "ZG0hHNtkIrvDLOIdX6kT",
+  "generation_ids": {
+   "a": "CLfzWN96uz5rmCeQ17G0",
+   "b": "L7n8NU560CeHIGixGzeP",
+   "c": "fJ1yjvci3bnO5OHRpVgN",
+   "d": "trb13cGbnKXjX1rcQCts"
+  }
+ },
+ "r_elephant_close": {
+  "prompt": "Break-action double rifle snapped shut, solid steel clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "NE2GpZsduMHsDPTB4NDK",
+  "generation_ids": {
+   "a": "qihW0PuP8c3xX6QPcq09",
+   "b": "wLagfK6oXwgqk9e8YK0d",
+   "c": "NgePz7cWmKStAbLegQgx",
+   "d": "Vwx7flCml28yDQnAdMOU"
+  }
+ },
+ "r_elephant_eject1": {
+  "prompt": "Ejector kicking a big brass case out of a double rifle, sharp ping, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "ANtmYtDRsI4kx0gpMMSO",
+  "generation_ids": {
+   "a": "Xd6Vwg8reQa2HgTKTeyk",
+   "b": "9pGtUQ0sEO5Z2osMS9Be",
+   "c": "duDXQmJ6fTAoP10OTVIR",
+   "d": "iwNRl7v9SEiQstclbOkF"
+  }
+ },
+ "r_elephant_extract": {
+  "prompt": "Big brass cases drawn out of a double rifle's chambers, scrape, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "aVQwAZL5cZ8b3xbXsULZ",
+  "generation_ids": {
+   "a": "JYsoBuYAUilI1x5LRVJT",
+   "b": "gu74L1ehrccLbtqxsXNH",
+   "c": "loVoJIHivFRQwY6jBRHi",
+   "d": "Uj20k8ddqoSmVIQM1KYY"
+  }
+ },
+ "r_elephant_load1": {
+  "prompt": "Big brass cartridge slid into a double rifle chamber, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "O0H0eFbv69oltOlqoYjJ",
+  "generation_ids": {
+   "a": "udcqitIgZKJKxVvMW1cp",
+   "b": "AWzFPa3rVAaylej2KmqQ",
+   "c": "MWlG466K56AhLFCTwQjN",
+   "d": "JsKWTOu7WY6gEFWr6DIh"
+  }
+ },
+ "r_elephant_load2": {
+  "prompt": "Second big brass cartridge slid into a double rifle chamber, click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "VrbHl6JrTO57JUVFZqgr",
+  "generation_ids": {
+   "a": "bc9CHUpPZl8FrWthuKEn",
+   "b": "cuVOLBrstasXUsJ5HX9U",
+   "c": "BCnCb008OA33WPLMUNI0",
+   "d": "eEJKeZVlzaxMOqT8LK2a"
+  }
+ },
+ "r_elephant_open": {
+  "prompt": "Break-action double rifle opened, lever and hinge, heavy steel clack, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "yYe7UW2H5FhQolFJmS0D",
+  "generation_ids": {
+   "a": "O9ugkSy6ASY2YkhiHksJ",
+   "b": "7j3jn2cBeGrnyrVrkM2O",
+   "c": "NW4sMro3BFUfxAwE2YW7",
+   "d": "Gw4wD2VyI0XeYxEnl7vM"
+  }
+ },
+ "r_finest_case": {
+  "prompt": "Huge empty brass case falling and bouncing on hard ground, ringing, close-mic, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "pIo2O12r3Vy4j365T0si",
+  "generation_ids": {
+   "a": "BGzr6XRd8eH4X9tGu8K5",
+   "b": "cEZJNzMHmvDYQApO4zFZ",
+   "c": "9Z4k7LgHmiGbqTST5qvJ",
+   "d": "WTxf4HfgTxfH6WJUGDgN"
+  }
+ },
+ "r_finest_gate": {
+  "prompt": "Heavy revolver loading gate flipped open, hard steel click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "yrZ8JzVQrpZiBLcT0VeY",
+  "generation_ids": {
+   "a": "osb1ZmowNGP3Gb7bjts6",
+   "b": "xVSbjAKBnXBKKCKc5t2x",
+   "c": "Zf4daXDtAB2ZUpXPOHCM",
+   "d": "j4K0bddcjm6FWBJoSrEs"
+  }
+ },
+ "r_finest_rod": {
+  "prompt": "Ejector rod striking a big brass case and dragging it out, metal scrape, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "grvvvsWABJ0WBlVXU1GZ",
+  "generation_ids": {
+   "a": "BgLKJSYcp96BiUAl2Iko",
+   "b": "Ki2WLWUh8egUDwMmYJsq",
+   "c": "FYc36fecdLl7s57g7xVZ",
+   "d": "EQs3KQ6CyLwPizA6DHRz"
+  }
+ },
+ "r_finest_round": {
+  "prompt": "Huge cartridge pushed into a revolver chamber, brass sliding in, heavy click, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "vcHM4UmQ6P4rGYGLaOpr",
+  "generation_ids": {
+   "a": "fPAr7EiwVIO918rv1cb5",
+   "b": "xGqc7BYEhvIdlxen6pgg",
+   "c": "Vc4HDIMhBWf6GeOfOFQN",
+   "d": "sketqS2QLbEqPVJ823bw"
+  }
+ },
+ "r_finest_shut": {
+  "prompt": "Heavy revolver loading gate snapped shut, steel click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "0iNjP61LOmf4QvfSRZMB",
+  "generation_ids": {
+   "a": "cEK8V5sqMH5XpDRxc3KJ",
+   "b": "xjTsr6VLDQXOgktEJoLW",
+   "c": "Qpxuq9zsZpd4PGml11HQ",
+   "d": "01VBEAll84juahTvBtTP"
+  }
+ },
+ "r_finest_turn": {
+  "prompt": "Heavy revolver cylinder rolled by a finger, freewheeling steel whisper, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "xHtBJxVFRwCDOSO5iMXF",
+  "generation_ids": {
+   "a": "I34wxq53Cfz8BpHzgFKZ",
+   "b": "uMLd7HciG0894HiNzWJ2",
+   "c": "S9DQMysGXsvjlRHmt5QG",
+   "d": "AnXoE2a4WlDiTiu01TcZ"
+  }
+ },
+ "r_flamer_clamp": {
+  "prompt": "Heavy iron clamp lever flipped open, clack and short ratchet, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "Eg8lYGDaZ2blUDDJRg8m",
+  "generation_ids": {
+   "a": "PxMwHfR39ARSaxPDZFZ6",
+   "b": "UA48hjDXyviLKYeB9l3J",
+   "c": "N5SmSZh9UT8EmEYj21iz",
+   "d": "MEmqtCxboz6RM79aVEeY"
+  }
+ },
+ "r_flamer_in": {
+  "prompt": "Fuel canister pushed onto a coupling, heavy seat clunk, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "dtKjVPtglsk70S2UptKs",
+  "generation_ids": {
+   "a": "oZwDtFYPa49SnEauZ5Y3",
+   "b": "jeLYvCSIbYsWIny5ODcW",
+   "c": "zu6TsHfRYf4rwTWMTxuR",
+   "d": "E1MHFYOKeEJ3SnJccxQo"
+  }
+ },
+ "r_flamer_land": {
+  "prompt": "Empty steel canister dropping on hard ground, hollow drum clang and roll, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "5n2jiJxjLguhR76Usows",
+  "generation_ids": {
+   "a": "D7gDz1zbLev4BsgGA6sO",
+   "b": "mGq8VOwKP6XNAXvZVOmt",
+   "c": "3knLwgZyjosKIZGJlF1o",
+   "d": "ofXbpckbYOKc9TV99FOI"
+  }
+ },
+ "r_flamer_lock": {
+  "prompt": "Canister turned to lock, three ratchet clicks, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "XpcArU9EgJlsJPqWJcrC",
+  "generation_ids": {
+   "a": "MTV1UR0iKfSKQy28AMY0",
+   "b": "VbwAMaoVFO7Hs25yrGRf",
+   "c": "KGXZXQcY8cHywiOHfp6u",
+   "d": "slBftXfv9w6zUBWjp8L1"
+  }
+ },
+ "r_flamer_out": {
+  "prompt": "Fuel canister pulled off a coupling, pressure pop-hiss and hollow clunk, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "VGASyU1tCJkJGgbdbqv5",
+  "generation_ids": {
+   "a": "nhieq2HIuip4sz5xpC07",
+   "b": "2tiiGZXkvq310Op7QZ36",
+   "c": "1jp3GaAb5FNgMp6FasdS",
+   "d": "Rg0rmAdpwe6IGAQk7EpB"
+  }
+ },
+ "r_flamer_pilot": {
+  "prompt": "Spark igniter tick, small flame catching with a pomf, gas hiss, close-mic, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "4dnCHNF7LGlcAxgVsCwr",
+  "generation_ids": {
+   "a": "zpGsRFo7au4yPKEem6Z1",
+   "b": "Nnd7v1wZBXdJXU1fJaao",
+   "c": "OwQCsPVLFx1HLeC2iqAJ",
+   "d": "Mg1Am3KHmg68qyOM9Liv"
+  }
+ },
+ "r_flamer_pouch": {
+  "prompt": "Heavy sloshing fuel canister pulled off a backpack, cloth and strap, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "GhrbzlotYktDhyCtb2BB",
+  "generation_ids": {
+   "a": "wASOeZeGngyDhqviCtGj",
+   "b": "sUJZ5ZKcwCqMMIe1927C",
+   "c": "oMSorVgeCv9EXP5Vf73E",
+   "d": "AJyg8gVCQrYb6diEUwAl"
+  }
+ },
+ "r_flamer_prime": {
+  "prompt": "Primer pump plunger drawn and driven home, air squeak, clack, squirt hiss, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "jKIscQAmuBQYNnryDC5m",
+  "generation_ids": {
+   "a": "h1wOeFfVip9OU6DSTbeE",
+   "b": "sRngeMdhSGFVKPXzUj4h",
+   "c": "60gQdZiNqmhFTzXNVuJ0",
+   "d": "x8XdSQ7Ud3b3qAdmcRBU"
+  }
+ },
+ "r_flamer_shut": {
+  "prompt": "Iron clamp slammed shut, big iron clang, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "j3UMVOv28Vms0W7WEJQj",
+  "generation_ids": {
+   "a": "xOSGm17KbeQZfSS1I9Wb",
+   "b": "DP7AqUCeOe8Zf8xyU7Is",
+   "c": "w1iAAqQxTwMkljj9n4lM",
+   "d": "P2znKes4CPqRa1bGD3ky"
+  }
+ },
+ "r_flamer_twist": {
+  "prompt": "Metal canister turned off its coupling, grind and short gas hiss, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "S4ZNC2cOXFIaCzfaPZ2a",
+  "generation_ids": {
+   "a": "57L0KkTnFlh9xfnfCunt",
+   "b": "2lGplbt4C5rTmIM5Pi7G",
+   "c": "2JO4TWPeLNSyX2zkEO4j",
+   "d": "a71qi3lTlETRmd5E5DIA"
+  }
+ },
+ "r_laser_detent": {
+  "prompt": "Two small ball detent clicks, polymer cradle, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "FT0A5uu1DlTLoteCx0KQ",
+  "generation_ids": {
+   "a": "IjeOnnRCMthu42qEg0ew",
+   "b": "hyHDi8iWJe76a0Vee7KH",
+   "c": "tesbyLxCggyTeo5ylYxD",
+   "d": "HNRFZgoSADqbM1CcCVix"
+  }
+ },
+ "r_laser_drop": {
+  "prompt": "Plastic battery cell dropping on hard ground, crackle, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "5EmPkCoUy7ts9k7BUT4B",
+  "generation_ids": {
+   "a": "j2wHzoFZevVlUdxiW0I0",
+   "b": "pSh3XThnKbtkyEWDIW2y",
+   "c": "8ZwQVDF3ewQqWQ0C3Pbm",
+   "d": "ZCgTE7UKEDj9hi3FvqGL"
+  }
+ },
+ "r_laser_in": {
+  "prompt": "Battery cell pushed into a metal cradle, polymer clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "auDo0u8ERJb8XLQNXa7l",
+  "generation_ids": {
+   "a": "7Pja0cVki2SaGixHH9Q7",
+   "b": "tsZQDflgRShFebgCixCu",
+   "c": "S2KWmflJ9DkGovEyIvow",
+   "d": "fd6d4UI35blyVWP3vAUa"
+  }
+ },
+ "r_laser_latch": {
+  "prompt": "Spring latch snapping shut, light alloy click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "6l29YPu7heRd6ggxeiSL",
+  "generation_ids": {
+   "a": "bKDhGABjrXL2fvOwnno9",
+   "b": "55iFekQhDUdLxSgCDnrP",
+   "c": "5GdrtDjd4NNIz3A0Zzxr",
+   "d": "Zl9dIG41CYJm1y4eksbR"
+  }
+ },
+ "r_laser_lever": {
+  "prompt": "Steel charging lever pulled, ratchet, rising electric hum, close-mic, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "u2ICzUfSFAfNZgV5SlSd",
+  "generation_ids": {
+   "a": "OQnE1tQlaJPsyvzfNOzZ",
+   "b": "KYxfDkHj938Y6tP9LZZ7",
+   "c": "K2APtmkTQQVZTpBYkhdr",
+   "d": "gnpuZwu87lgEadx0nhXA"
+  }
+ },
+ "r_laser_out": {
+  "prompt": "Battery cell pulled out of a cradle, polymer slide, electric crackle, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "cn9qCcwgF8xTXiG9D28B",
+  "generation_ids": {
+   "a": "m2LajyUbc56aoVVMLZ8q",
+   "b": "QkP4X98lvWde0FMiREVS",
+   "c": "RBobnLFld8IOzlapW7fH",
+   "d": "dRHKzYYLCaHJDxasSimY"
+  }
+ },
+ "r_laser_rack": {
+  "prompt": "Capacitor bank charging up with a rising whine, ending in a ready click, close-mic, dry",
+  "duration_seconds": 1.0,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "tog5ir4PjXAJJggkgEta",
+  "generation_ids": {
+   "a": "qGg7qfM2ikGEncwhdAaF",
+   "b": "SdDSNIqT28O7swzZhvoy",
+   "c": "IlbVb1w01e48LWLKQqo4",
+   "d": "wzMHjOeE6kHQzSr1SucM"
+  }
+ },
+ "r_laser_release": {
+  "prompt": "Latch paddle click on a sci-fi battery pack, electric hum sinking, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "cISmNL3Wa6aeyn8Obkcc",
+  "generation_ids": {
+   "a": "dUw0SFoSCfQa86xyyiLP",
+   "b": "cpkKMq2P9sNM7QZ1uCol",
+   "c": "ipfifWraFvfGytJWTuDX",
+   "d": "KDw2BpcW3u4p1VGNfvI6"
+  }
+ },
+ "r_m16_in": {
+  "prompt": "Aluminium magazine driven up into a rifle, hollow click, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "ZpH3RWvjVXsH4LgfKvvp",
+  "generation_ids": {
+   "a": "rgRYz5zkcGX0UpyVAIno",
+   "b": "GVEewp3LqwA8iKsW7eRu",
+   "c": "iCQDlXSoNBqReN3mdKoA",
+   "d": "tkC0FZqAEYh3ARsV2I8w"
+  }
+ },
+ "r_m16_land": {
+  "prompt": "Empty aluminium magazine dropping on hard ground, hollow, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "0TyHoQq1UT7H6t6iJJhX",
+  "generation_ids": {
+   "a": "0m5HJtHJnDHhEPALImyv",
+   "b": "UTPC7ONXZIeQ5F2QsrjC",
+   "c": "jfQD3bHJjdjJFoWmDiNQ",
+   "d": "6dLknMrcU2lqWdl81VPW"
+  }
+ },
+ "r_m16_landfull": {
+  "prompt": "Loaded aluminium magazine dropping on hard ground, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "dFyy93iyOBvmrFvCzsag",
+  "generation_ids": {
+   "a": "d9O3YjXxV1yZ3MFT2vN8",
+   "b": "xhlIR7RF3wxqYhKjgu56",
+   "c": "TdS1knzgG427j4P61g8O",
+   "d": "4Fo4ttrdYUWVWgG2T2D0"
+  }
+ },
+ "r_m16_out": {
+  "prompt": "Empty aluminium magazine sliding out of a rifle well, hollow scrape, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "RWCaS4fPbuwYEhysY2WS",
+  "generation_ids": {
+   "a": "fTvC5OlUm3p5KiMzJFsQ",
+   "b": "l82zzu8InRhW75BbAyN5",
+   "c": "fFwvZvH68QaMjHlHB7kw",
+   "d": "53Z7uMLiOdpz4IEt3OR0"
+  }
+ },
+ "r_m16_pat": {
+  "prompt": "Palm patting a ribbed plastic rifle handguard, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "JI2IHV3y0djlgnsM1HZw",
+  "generation_ids": {
+   "a": "sqLLUvco01LcHCSsUzTq",
+   "b": "y5iJryMFbkI0ugY3uvFW",
+   "c": "v6Hc0cfzcwgs1iqZD1NG",
+   "d": "zFoICFlJ95TtKYOYF1IR"
+  }
+ },
+ "r_m16_pouch": {
+  "prompt": "Nylon magazine pouch snap opened, aluminium magazine drawn, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "93Qn2aR707684RMLElGS",
+  "generation_ids": {
+   "a": "uuOZFasnvaw3eHfcFqyN",
+   "b": "MNkNSXyH1ON5sMg5JxLz",
+   "c": "6byCJ32aC31IiOq51naS",
+   "d": "tcWUq4PFSkAT0wDgBWEP"
+  }
+ },
+ "r_m16_release": {
+  "prompt": "M16 magazine release click, sharp, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "HrixjnRiK2hbclRhxTfI",
+  "generation_ids": {
+   "a": "IhbmYthFTlx5U1C2NBhN",
+   "b": "AzGNPlc29W1ZGEeDofPd",
+   "c": "lTr4NQPkBliBpkrpRCQs",
+   "d": "4lPLfrsICfPlFqCgeOOb"
+  }
+ },
+ "r_m16_slap": {
+  "prompt": "Palm slapping a rifle bolt catch, bolt carrier slamming home with a spring twang, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "oKmd9zmaMIX20QOWY0Uo",
+  "generation_ids": {
+   "a": "jqcm9kd1fqq8CTTwyfkY",
+   "b": "pYh09rFT3KGKpLcSiwxg",
+   "c": "b1lbLZ4oPX0w9NyxX6CC",
+   "d": "mTXVcJST3LT5yR9Le0qJ"
+  }
+ },
+ "r_pistol_drop": {
+  "prompt": "Pistol slide stop released, slide slamming forward, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "PALUygeQdAtLTMBMfsuB",
+  "generation_ids": {
+   "a": "ezysNA3UmMw8VqnVqRWk",
+   "b": "ZwKh5wFW5TFqlbDJX1ys",
+   "c": "tLjgWJKROnJfvXoORbQA",
+   "d": "O7HYZYmfUwfR8d3kBZCN"
+  }
+ },
+ "r_pistol_enter": {
+  "prompt": "Magazine inserted into the well of a polymer pistol, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "fI1smNK0aL3moZn0R8X5",
+  "generation_ids": {
+   "a": "wdOzAqcxfQfsppXxm2TM",
+   "b": "6QuGShwIBZiAVVjIubOU",
+   "c": "5NhnGJ2I1ciOR3sF0Ns4",
+   "d": "9M9JMWQKx78HwBAwWjaR"
+  }
+ },
+ "r_pistol_grip": {
+  "prompt": "Palm slapping the stippled grip of a polymer pistol, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "Mmg2Svg3NlEe9btcOm0A",
+  "generation_ids": {
+   "a": "Oocd5ka0G88Nb5FALzax",
+   "b": "NjhcQPKHVSe2qXBN3cnf",
+   "c": "vnoifkzX72oppQJRhdSi",
+   "d": "4Cdx2GEqSh1zVegFsg9s"
+  }
+ },
+ "r_pistol_land": {
+  "prompt": "Empty pistol magazine dropping on hard ground, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "xPGvs7mVa1FMqmpj1gAb",
+  "generation_ids": {
+   "a": "wAZnBh4522gUDHkRl3qn",
+   "b": "zBfdQkA5iQ9cB6ffdA26",
+   "c": "efhl0fSiGZglOyNqUATO",
+   "d": "2pbuYLgguD2ztaXbvddG"
+  }
+ },
+ "r_pistol_landfull": {
+  "prompt": "Loaded pistol magazine dropping on hard ground, rounds shifting, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "yALpmfKXFLzsCUE0dSw4",
+  "generation_ids": {
+   "a": "or54EYyEzjBYhIhbPBYO",
+   "b": "mOmqRgxaCudhMvc4Fq0u",
+   "c": "DL0GsV3sAzkDFA6kU5NG",
+   "d": "UZAQbMSJiLkF7FRmPqX0"
+  }
+ },
+ "r_pistol_out": {
+  "prompt": "Empty magazine sliding out of a polymer pistol, steel on polymer, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "9PvZSiiDltYqvllkHcZ8",
+  "generation_ids": {
+   "a": "GBcYpTOKJ1KvlwfEKMei",
+   "b": "8OJrO1izwIxIG38swRgc",
+   "c": "OZRaCNk8FnOoYcwUKyFi",
+   "d": "I7mEPolD7QCWzrMEUYgE"
+  }
+ },
+ "r_pistol_pouch": {
+  "prompt": "Pistol magazine pulled from a nylon webbing pouch, retention tab snap, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "C1pihldFgP20oIBTBcMs",
+  "generation_ids": {
+   "a": "9DhtJac2tpPryCUVyEL9",
+   "b": "v0zKNiX5rcnWZqKKoovd",
+   "c": "Ubr0AiHyuWcGVktg6vZW",
+   "d": "SJ0dbwfb1x0SBahxLSHV"
+  }
+ },
+ "r_pistol_release": {
+  "prompt": "Magazine release button click on a polymer pistol, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "uwlHbLYxBCYX7L7Nx9sS",
+  "generation_ids": {
+   "a": "pdsRv0iHXFX1kaseaRo4",
+   "b": "FRxdr6KNCkuZT2gY1mjH",
+   "c": "3iNgJyDbINfspvjrD65u",
+   "d": "6m5sPFasEV77LfVK2o1h"
+  }
+ },
+ "r_pistol_seat": {
+  "prompt": "Magazine slapped home in a polymer pistol, sharp polymer click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "At3SpG67kGGAQ8nw89a0",
+  "generation_ids": {
+   "a": "B5fxLoH2jHiWJEKDWuPg",
+   "b": "uVyVaSZoQdScCFDRzaJT",
+   "c": "ZNuHV0XrujusCiRvQ2fj",
+   "d": "oTJRaIQvnxm3fgWt4OpK"
+  }
+ },
+ "r_revolver_case": {
+  "prompt": "Empty brass revolver cases falling and bouncing on hard ground, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "WH7BTEFMLqQ1EM4Tgcl1",
+  "generation_ids": {
+   "a": "O5kb9HhlfizwP6Z4swZS",
+   "b": "HP6hxTtFNzNQ5oxlN85i",
+   "c": "vAa1wjHJ0xP0W8u8tnFT",
+   "d": "n6ReKlayefFFCbbIvzmE"
+  }
+ },
+ "r_revolver_close": {
+  "prompt": "Revolver cylinder snapped shut, crisp steel click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "vSVvge9gB01UGszNTXMs",
+  "generation_ids": {
+   "a": "m9PQrwGE6EmOuWOWDIJ6",
+   "b": "g1TZ4UUZV9JUWnsTgsD0",
+   "c": "yajE5yrl05CBvTgdHvMn",
+   "d": "Z2ALhmPyN8m5hLVkoIyb"
+  }
+ },
+ "r_revolver_drop": {
+  "prompt": "Handful of brass revolver cartridges dropped on the ground, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "pgm67A1N9EgS8LbLUoHb",
+  "generation_ids": {
+   "a": "E063n1u03Ih5L6iGzyNt",
+   "b": "VSxvpgq6A7yjXl02uTSE",
+   "c": "M29JFOLtxXTLJciLMExy",
+   "d": "PsDHJVg2jd4na8GRovWM"
+  }
+ },
+ "r_revolver_eject": {
+  "prompt": "Revolver ejector rod pushed, brass cases sliding out, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "Ha6wCD17KTqiIWH8dPGd",
+  "generation_ids": {
+   "a": "JPacymJFLGWnKyVtX8rC",
+   "b": "GJg2ZUmhIEm6s7J9FxZ0",
+   "c": "iGwLDB6o4GmjhUcOwVgP",
+   "d": "8JzXVx0UhSxSm6a0Vecz"
+  }
+ },
+ "r_revolver_insert": {
+  "prompt": "Cartridge dropped into a revolver chamber, brass click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "nu3dilFIP897ht90yRZ1",
+  "generation_ids": {
+   "a": "6L2zH62FGYbOZI8pCSvU",
+   "b": "S9WumxS0lbDz0zM9M7gj",
+   "c": "m4LoyIUWQyNEsXafYv71",
+   "d": "QuRYOoxoGWknwJxpzljh"
+  }
+ },
+ "r_revolver_open": {
+  "prompt": "Revolver cylinder swung open, oiled steel click, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "GcGS0NuAUGtBd7dGwdTK",
+  "generation_ids": {
+   "a": "RpQEUjL5Ssnf0jKE70Kn",
+   "b": "2oDAgNffjhlZAY6I349p",
+   "c": "GKElkxnzrseZGh2Aialx",
+   "d": "6ur6IRwd78kKzTcSAB4R"
+  }
+ },
+ "r_revolver_pouch": {
+  "prompt": "Hand digging cartridges from a leather pouch, brass clinking, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "E66rbs6L6ZOLVzr8jC1G",
+  "generation_ids": {
+   "a": "3dxwwEfEjKJOoKMRMp7i",
+   "b": "ATZTlcagUxfhKLxfDgdP",
+   "c": "QToF2VYKPMfbZugxMtHQ",
+   "d": "i8gHvftEHPIhKfYFfVnE"
+  }
+ },
+ "r_revolver_twist": {
+  "prompt": "Revolver cylinder turned, ticking click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "eId85AgBDCIkpDaBiDTa",
+  "generation_ids": {
+   "a": "7xy8J703VjgkSgf3lpFC",
+   "b": "4gQWAuJcvu1JoiXATW8X",
+   "c": "vqgko2NiXbfLesHDSD7o",
+   "d": "SsrjsH1XqQPulaiObScG"
+  }
+ },
+ "r_rifle_cloth": {
+  "prompt": "Hand leaving a rifle handguard, sleeve swish, webbing crunch, sling swivel jingle, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "GgX8E1FPwQh28jNGVG8O",
+  "generation_ids": {
+   "a": "WQ7n8vvJKRGVdW0jvptc",
+   "b": "UsxPiIRSwI7JrgVzJRrp",
+   "c": "iLynGwRz72n11flhL3Rh",
+   "d": "nBaqXrf7KNIf3LlzBmkW"
+  }
+ },
+ "r_rifle_home": {
+  "prompt": "Rifle bolt slamming home, steel clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "jU14hfoe6SvXl2CzjjLv",
+  "generation_ids": {
+   "a": "OHOsdemIZvRpKYGJRtd5",
+   "b": "ZDigjjVWM6pwH3GonnKh",
+   "c": "iwNgoGaghKXxZugxwNNd",
+   "d": "8d9mN6NUjRZv0l11m3sW"
+  }
+ },
+ "r_rifle_hook": {
+  "prompt": "Steel magazine hooked onto a rifle's front catch, tinny clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "8RD1zIUpXLLd1REp6RgL",
+  "generation_ids": {
+   "a": "BCmoNdwqLUbdFrGDpVZ2",
+   "b": "QWnw0hVceANTtipOi20a",
+   "c": "pQkEQxdzLAaM35NVKblh",
+   "d": "3viH0MFFpXxw5iPHZ4c3"
+  }
+ },
+ "r_rifle_land": {
+  "prompt": "Empty steel rifle magazine dropping on hard ground, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "6DtbWiKiiDPUy8NpRKIC",
+  "generation_ids": {
+   "a": "eKduH9knNxZ5QLnTmzLA",
+   "b": "B78M269YVQMgPtMmfM1C",
+   "c": "CaVDd5kf01PxlqtSke6q",
+   "d": "gJ0zHAqVRejv1g2uJHLp"
+  }
+ },
+ "r_rifle_landfull": {
+  "prompt": "Loaded steel rifle magazine dropping on hard ground, rounds rattling, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "vI72huJYOvlHPBL8o7Xt",
+  "generation_ids": {
+   "a": "auKpVZxFTSgmX6yRVFag",
+   "b": "yLITsjtbSuESolpvNlSG",
+   "c": "HJGweb3M20MCU6wCB306",
+   "d": "EXzV6fG9ajRXF8ICjQ1j"
+  }
+ },
+ "r_rifle_latch": {
+  "prompt": "Rifle magazine paddle latch click, sharp, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "pvAxKUboGuYMzwtxIFoU",
+  "generation_ids": {
+   "a": "6VYuMnKCcJEzwY1texIx",
+   "b": "OZ8wAJ3HeRYAbCVmfNdU",
+   "c": "ENYnQXEv2XKr7WjMHpHm",
+   "d": "31gfmla0fSoYws1xp7mj"
+  }
+ },
+ "r_rifle_pat": {
+  "prompt": "Palm patting a walnut rifle stock, dull wooden knock, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "YBJ2w1u4RPWv1cqxEbBz",
+  "generation_ids": {
+   "a": "ADBRsfrfMOEZAOv3PTMk",
+   "b": "PDNmMPaMLZG1AJbleuf5",
+   "c": "xmhnv6QEEH9L6A2FA7WY",
+   "d": "9lERq5yTPiZWmQB7qlz0"
+  }
+ },
+ "r_rifle_pouch": {
+  "prompt": "Canvas pouch opened, two steel magazines knocking, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "wciLDW2TWLMqZKV4ZcaX",
+  "generation_ids": {
+   "a": "fH0OChgNJ73J4YpuUfhp",
+   "b": "3sh7ht3GyqSBoANFKqC8",
+   "c": "KqoGqNXSPs1aAgquurJF",
+   "d": "o0cus8VYs7PVQWwpm7TZ"
+  }
+ },
+ "r_rifle_pull": {
+  "prompt": "Rifle operating rod pulled back, quick metal slide, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "IdwoJAkS9NiGYqIeKq66",
+  "generation_ids": {
+   "a": "G0LgY2pkz2DqjhlxFCNH",
+   "b": "1PLU6qEH3x5ANz0PBO4p",
+   "c": "iWVkhWcdzmthCR5b8BHq",
+   "d": "XEvA53XC0CpbKym01koR"
+  }
+ },
+ "r_rifle_seat": {
+  "prompt": "Steel magazine rocked back into a rifle, latch click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "vgdBwLUesTCmXBoLEwxf",
+  "generation_ids": {
+   "a": "uCZ7CD6ttkAHvPyT1NCz",
+   "b": "Wz4TDX5I3cw2AxnVbtnU",
+   "c": "A3y5osSeygYOk8orwjy7",
+   "d": "UoYaeYT9xBR5CQ0XntPV"
+  }
+ },
+ "r_rifle_seathard": {
+  "prompt": "Steel magazine slammed hard into a rifle, loud latch clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "0vC7ikI70lB7wMGjzYS3",
+  "generation_ids": {
+   "a": "bzgQg9PvMr2EAEtcUSbz",
+   "b": "VPQFtCDmBivQbLAg8mmI",
+   "c": "cKWq1Z4VfFawJHHzgkNo",
+   "d": "maMpLAlVMY3hHiQNu05X"
+  }
+ },
+ "r_rifle_unhook": {
+  "prompt": "Steel rifle magazine rocked off its catch and pulled out, tinny rattle, ribs knocking, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "4lhirlDlX9wid4uOWOHJ",
+  "generation_ids": {
+   "a": "E7flaUtQxVrVsd4wUusz",
+   "b": "cxLVWeYdNQ6apBo4Ui7u",
+   "c": "daQBw1pghjR0BeBigH6J",
+   "d": "3m6708At5LjjVkTygMhK"
+  }
+ },
+ "r_rpg_cap": {
+  "prompt": "Plastic nose cap popped off a rocket fuze, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "yWi2Ny94uojeamdpbzfc",
+  "generation_ids": {
+   "a": "jgpyASVmcXSNJyIJtyNY",
+   "b": "sJUIsKpoRY5W8aiRdnKz",
+   "c": "M2rWikIexLS0drDqFti3",
+   "d": "j8BnkXtad9rVndnB9qAA"
+  }
+ },
+ "r_rpg_capland": {
+  "prompt": "Small plastic cap landing and bouncing on hard ground, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "2ffImfRZKdmx6knKcxig",
+  "generation_ids": {
+   "a": "LZoeMkFsX3HHZqFIP87r",
+   "b": "FjmNyy1ll5jlOS5gxmMT",
+   "c": "CLMu5nvxqmvSSQaGUbxF",
+   "d": "zCVsM8x1SYkNVNiW5WAx"
+  }
+ },
+ "r_rpg_clock": {
+  "prompt": "Rocket round twisted and clocked into its notch, metal clunk, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "plrpgCjkT6vy1zZ4hkg1",
+  "generation_ids": {
+   "a": "Vwv7MaLtbwHPa6Fr0gly",
+   "b": "YEUvMZf55oPSKMtyhTQ6",
+   "c": "IXhywQc0pYDSgbqbGn49",
+   "d": "vcyaurtRqkGcM0WBYrnI"
+  }
+ },
+ "r_rpg_cock": {
+  "prompt": "External hammer cocked back on a launcher, heavy spring click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "JTT2BpNJCiW5UIcb4Uq7",
+  "generation_ids": {
+   "a": "aa2QEDsB24JoxANL4P7J",
+   "b": "Nvo3MBbaA0iDmQ0q7ZLW",
+   "c": "3eS6Ek1HpzwLCv1oQSWJ",
+   "d": "JfrF8GO4wXe2DCVPeSNU"
+  }
+ },
+ "r_rpg_grab": {
+  "prompt": "Rocket round pulled out of a canvas carrier, coarse cloth scrape, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "lFhUvWQXWNGoM6IocRqh",
+  "generation_ids": {
+   "a": "qsCAsNteWKkidgvwuqIi",
+   "b": "JFiFuFbQX3yAwdbOsggf",
+   "c": "S2k18DHSajJFP56fGopQ",
+   "d": "2DIVXIerF8kBbtdnNQPN"
+  }
+ },
+ "r_rpg_insert": {
+  "prompt": "Rocket round tail knocking on a launcher muzzle and scraping down the steel tube, close-mic, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "LZM2APdx1fzWjaI6YTJY",
+  "generation_ids": {
+   "a": "Vp08V0HTyywbwHEKAawl",
+   "b": "Id4laqkkDf64V5WB3SIe",
+   "c": "19ItGdtygusySdYodOLQ",
+   "d": "1AksVK8KBUIx2VZiYMmC"
+  }
+ },
+ "r_rpg_safe": {
+  "prompt": "Cross-bolt safety pushed through on a launcher, small steel click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "iy6QAc6IXQsJqYWvht75",
+  "generation_ids": {
+   "a": "fXXZkoGVCh3PRUSWZYrs",
+   "b": "uhLo6nFFfKj0KirnBi7Q",
+   "c": "66GFCSW7iq7Ui6B1dIZo",
+   "d": "dPGamwKqMt6sPknjvB5g"
+  }
+ },
+ "r_rpg_seat": {
+  "prompt": "Rocket round pushed home in a launcher tube, heavy dry steel clunk, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "sFPDULOhOyt9yk8K1gBG",
+  "generation_ids": {
+   "a": "UMb89PvrEoXyAMXkRglA",
+   "b": "D9ysPmIVBg2r5zwJEhyg",
+   "c": "YUaxcHltJ2vEAUXj6eaM",
+   "d": "k1F39Z5Hv78kx8EnKQ1u"
+  }
+ },
+ "r_sawbow_clang": {
+  "prompt": "Spinning saw blade ricocheting off steel, loud ringing clang, close-mic, dry",
+  "duration_seconds": 1.2,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "BKTIYnnU1L3MXHhinInj",
+  "generation_ids": {
+   "a": "4napI3HKM9puYzwog7zy",
+   "b": "bxWmpfNJE5ahXyGIF7ox",
+   "c": "1fvlvR3kYg6W2b1eMg7x",
+   "d": "EuEFSkDTypdAC5h9NjNb"
+  }
+ },
+ "r_sawbow_cut": {
+  "prompt": "Spinning saw blade slicing into flesh, wet meaty cut, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "J5Gqf7fHIHYTSNq2Vy8o",
+  "generation_ids": {
+   "a": "rK8C2Ls4TdchA0pcM2xt",
+   "b": "YY00uuyGVedoK5zlaHhc",
+   "c": "chRkxW7IIQA6GrehVuvJ",
+   "d": "Q6btjhGjkVWrrWWLf7WH"
+  }
+ },
+ "r_sawbow_draw": {
+  "prompt": "Heavy crossbow string hauled back by hand, steel limbs groaning, close-mic, dry",
+  "duration_seconds": 0.9,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "Nsb02SaK8qlxnVQOUuWp",
+  "generation_ids": {
+   "a": "6sZ5EO5rosQ4tbWNO9sv",
+   "b": "u1JEnRLfSp81CrYE4CBc",
+   "c": "lNEujE6rJZ1KmIsLoTNA",
+   "d": "akMkUuPOtTIDWIcDWYNh"
+  }
+ },
+ "r_sawbow_fire": {
+  "prompt": "Heavy crossbow firing, string slap and thrum, saw blade released, dry, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "CGHVPf7trhhfLfwQ49FA",
+  "generation_ids": {
+   "a": "qvBDu2vm89jbWwSDIWCF",
+   "b": "qAqTZRd77S0IRWeYST1H",
+   "c": "cLxXpMHbgznPN6fsm1ak",
+   "d": "yMv3WzLOhWFokNoXzaCr"
+  }
+ },
+ "r_sawbow_grab": {
+  "prompt": "Circular saw blade drawn ringing from a leather sheath, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "j7skNPkozn2LFOY7pGjK",
+  "generation_ids": {
+   "a": "IQmYYXSDCg5Wt6TbkQDh",
+   "b": "1b9ctDnTYJaOZlg8UIWG",
+   "c": "Dqjq6COxgBc98yrI2kfO",
+   "d": "YfCklYOL3r2AnUpSMzOI"
+  }
+ },
+ "r_sawbow_home": {
+  "prompt": "Saw blade pushed home on a crossbow rail, metal click, close-mic, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "bvntlmWE1cX8lVQRoilu",
+  "generation_ids": {
+   "a": "uY27c3kdaossBnNM1Jt8",
+   "b": "4M3ftQ3jDRyqmBZHqILU",
+   "c": "khI45WO05ftANIwXAbI2",
+   "d": "jg6O4TVRrMCIiD74lEcs"
+  }
+ },
+ "r_sawbow_hook": {
+  "prompt": "Gloved hands grabbing a taut crossbow string, leather grab, string thrum, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "OyLyzYfFrujkIx6bSBdh",
+  "generation_ids": {
+   "a": "e9TFxbdutbYk3ldo5iEm",
+   "b": "Gukw22AG351C8OZv8ul0",
+   "c": "e1nyLdvmTsV43KWQ9hCG",
+   "d": "LI95CvyiZN0W1xlPmpYL"
+  }
+ },
+ "r_sawbow_latch": {
+  "prompt": "Crossbow string clicking onto the trigger latch, heavy click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "u8Clh24Q9deWeWg3g0Ci",
+  "generation_ids": {
+   "a": "AlvpmfVwenTXtY6nvCKY",
+   "b": "fVEubQpLAd31o48lhHDo",
+   "c": "MTHKzxouCuAIrpQzuIqW",
+   "d": "7dpRlpNbpPYCX6VeZIfp"
+  }
+ },
+ "r_sawbow_lay": {
+  "prompt": "Steel saw blade laid onto a crossbow rail, light metal scrape, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "6qPderD8PywevAHqLJGB",
+  "generation_ids": {
+   "a": "YCylFOfMEy06jzYU82qG",
+   "b": "SYyZ8mDriZyVT7xynaNg",
+   "c": "8ib3LwNdpr2hON1BUU1q",
+   "d": "PfLPMUxbsdECJSuh7gwN"
+  }
+ },
+ "r_sawbow_stirrup": {
+  "prompt": "Steel crossbow stirrup knocking on frozen ground, snow crunch, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "CqvABN3x5MRhOFY6dhPJ",
+  "generation_ids": {
+   "a": "O9adDZEQkKh3JOvVeAXr",
+   "b": "5RCMiBNPpHqNn3gZN3dR",
+   "c": "1lAJRU7ffZlyxrTfxKd0",
+   "d": "pOZKoImhhRxiSyZPE9aA"
+  }
+ },
+ "r_sawbow_whirr": {
+  "prompt": "Spinning circular saw blade flying through the air, steady metallic whirring hum",
+  "duration_seconds": 4.0,
+  "loop": true,
+  "prompt_influence": 0.55,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "FHHyeLTMcxP4Yss3DZvP",
+  "generation_ids": {
+   "a": "UPzDkBPHGLYCOfs8U9sM",
+   "b": "7xSRb5ctB91mnnaRQbZt",
+   "c": "I7SWmhM2kMreSfcyCZHy",
+   "d": "ffUSHxbtrjtZzbif3gww"
+  }
+ },
+ "r_shotgun_back": {
+  "prompt": "Pump shotgun fore-end pulled back, wood and steel clack, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "2Z24eh3asnKof8RHKwTM",
+  "generation_ids": {
+   "a": "Vhdeze1YKCxw8K6rB3Do",
+   "b": "DNfdmKD2FpT7Sy4LMoVw",
+   "c": "S8ul1xc7r1qfrjpwnU40",
+   "d": "AJ5MDda4Xmk5TvK7j2Ae"
+  }
+ },
+ "r_shotgun_carrier": {
+  "prompt": "Shotgun carrier springing back into place, small metal click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "kXh6jTE5Umvn75Fk86l4",
+  "generation_ids": {
+   "a": "vyiKPsN2yVH4VyLztCtA",
+   "b": "6JhkG5DTy77nZCe9FORM",
+   "c": "LQ3eSnPoJD789x01u6q9",
+   "d": "FCtUZARsNfsdYb71KMfG"
+  }
+ },
+ "r_shotgun_close": {
+  "prompt": "Pump shotgun slide driven forward home, wood and steel clunk, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "1OuyV0cOqsusDqlQEXWT",
+  "generation_ids": {
+   "a": "a1rDRzsz9zPS3lkGa9gW",
+   "b": "kIzyQujV8dTptPmtYzYq",
+   "c": "PqEigjdrls13Vi47Epar",
+   "d": "SpEgxCDBPdt00oCTyeTp"
+  }
+ },
+ "r_shotgun_pump": {
+  "prompt": "Pump shotgun racked back and forward, chk-chunk, a hull flicked out, close-mic, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "zae2yKJn894Qdnfvwenu",
+  "generation_ids": {
+   "a": "UGJNsPyTjxEGrCOrUVwl",
+   "b": "5l0XxIwsytGoN4R3eh7Y",
+   "c": "QlaVwSbKkHIFHZUQssn7",
+   "d": "VhfegxFWprnBnXHkH0Ml"
+  }
+ },
+ "r_shotgun_release": {
+  "prompt": "Shotgun action release lever click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "7Y1ZQlYwSBedr5r0UMRg",
+  "generation_ids": {
+   "a": "QawpJmVgFtKb7on6Ay9J",
+   "b": "RcAmYiGsOAud16VugzDC",
+   "c": "kAkHlxqQHv4YZgFFxSg8",
+   "d": "vLGj5wljRSg7kZdV1KCo"
+  }
+ },
+ "r_shotgun_shell": {
+  "prompt": "Shotgun shell thumbed into a tube magazine, click, close-mic, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "35C1kz8ZsDbBGIyqzxFk",
+  "generation_ids": {
+   "a": "YGcxVyKqUaRKV6h7MZ9Z",
+   "b": "VqRfOx0uwe4JmIZ239uZ",
+   "c": "fKJDFgUe5gQaav5eT9Jz",
+   "d": "ZmJul9NtMXe8su3gNwgK"
+  }
+ }
+}

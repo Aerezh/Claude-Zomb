@@ -1,0 +1,110 @@
+[
+ {
+  "output": "audio/zombie/sblink_0.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/sblink_b.mp3",
+  "prompt": "Supernatural creature teleporting: an air crack, bones snapping, a deep body thud and a torn whoosh of ghostly cries, close, dry (1.6 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/sblink_1.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/sblink_d.mp3",
+  "prompt": "Supernatural creature teleporting: an air crack, bones snapping, a deep body thud and a torn whoosh of ghostly cries, close, dry (1.6 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/sblink_2.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/sblink_a.mp3",
+  "prompt": "Supernatural creature teleporting: an air crack, bones snapping, a deep body thud and a torn whoosh of ghostly cries, close, dry (1.6 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/shiss_0.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/shiss_b.mp3",
+  "prompt": "Creature straining a long hissing breath through stitched lips, nasal hnnn rising with strain, building, dry (1.8 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/shiss_1.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/shiss_c.mp3",
+  "prompt": "Creature straining a long hissing breath through stitched lips, nasal hnnn rising with strain, building, dry (1.8 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/swhisper_0.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/swhisper_a.mp3",
+  "prompt": "Several ghostly voices whispering at once, unintelligible breathy murmurs of men, women and children, close and eerie, dry (2.4 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/swhisper_1.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/swhisper_b.mp3",
+  "prompt": "Several ghostly voices whispering at once, unintelligible breathy murmurs of men, women and children, close and eerie, dry (2.4 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/swhisper_2.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/swhisper_c.mp3",
+  "prompt": "Several ghostly voices whispering at once, unintelligible breathy murmurs of men, women and children, close and eerie, dry (2.4 s, influence 0.50)"
+ },
+ {
+  "output": "audio/zombie/swhisper_3.ogg",
+  "source": "elevenlabs/sound-effects-v3/shade",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): shade",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/shade_el.py (the Shade's body and mastering chain of audio/zombies.py)",
+  "generator": "shade_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/shade_src/swhisper_d.mp3",
+  "prompt": "Several ghostly voices whispering at once, unintelligible breathy murmurs of men, women and children, close and eerie, dry (2.4 s, influence 0.50)"
+ }
+]

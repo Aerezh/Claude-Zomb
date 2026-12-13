@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped compound ambience (furnace_loop, grind_*, strain_*, clank_*) is now built by
+audio/ambience_el.py from ElevenLabs takes (audio/ambience_src/). Running this file would overwrite it with the old
+library build. Kept because factory.py and forest.py import its helpers (hall_loop, stereo_hall_loop, calm_seam, ...)
+and factory_el.py uses stereo_hall_loop.
+
 Industrial ambience for the compound, remade in the PS2 style (brief.md 2.F, 2.I): a blast furnace
 droning somewhere behind the walls, and now and then huge metal parts grinding, a frame straining
 or something heavy knocking far away. sfx.gd plays the bed non-positional on the dry SFX bus and

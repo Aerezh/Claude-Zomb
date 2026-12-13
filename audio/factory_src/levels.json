@@ -1,0 +1,44 @@
+{
+ "factory/blast_hum": {
+  "file": "factory/blast_hum.ogg",
+  "len_s": 8.0,
+  "metric": "Lbar",
+  "peak": -5.54,
+  "value": -20.645
+ },
+ "factory/crucible": {
+  "file": "factory/crucible.ogg",
+  "len_s": 6.0,
+  "metric": "I",
+  "peak": -0.34,
+  "value": -15.547
+ },
+ "factory/factory_loop": {
+  "file": "factory/factory_loop.ogg",
+  "len_s": 16.0,
+  "metric": "Lbar",
+  "peak": -0.12,
+  "value": -20.481
+ },
+ "factory/steam_0": {
+  "file": "factory/steam_0.wav",
+  "len_s": 1.37,
+  "metric": "Mmax",
+  "peak": -0.74,
+  "value": -7.716
+ },
+ "factory/steam_1": {
+  "file": "factory/steam_1.wav",
+  "len_s": 1.603,
+  "metric": "Mmax",
+  "peak": -0.69,
+  "value": -7.964
+ },
+ "factory/steam_2": {
+  "file": "factory/steam_2.wav",
+  "len_s": 1.197,
+  "metric": "Mmax",
+  "peak": -0.33,
+  "value": -7.185
+ }
+}

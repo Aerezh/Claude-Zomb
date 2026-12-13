@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): every audio/reload/* file now comes from ElevenLabs takes, audio/reloads_el.py
+(same names, lengths and main-hit offsets). Kept for reference (its event table documents each hit's offset);
+running it would overwrite its gun's files with the old library build. (Other scripts may still import its kit.)
+
 The PUMP-12's reload and handling foley (scripts/reloads/shotgun.gd and the rig's own pump after
 every shot, scripts/weapon_rig.gd), remade in the PS2 style (brief.md section B): close-miked
 library foley, dry and clicky, "louder and crisper than life", short rings, band-limited by

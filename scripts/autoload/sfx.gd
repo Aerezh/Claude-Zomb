@@ -198,6 +198,15 @@ func _ready() -> void:
 		if lich_sfx != null:
 			lich_sfx.load_into(sounds)
 	# --- /lich
+	# --- manpig: THE MAN PIG's sounds (audio/manpig_el.py -> audio/manpig/manpig_<slot>_<i>.wav, played by
+	# scripts/manpig_model.gd; slots and counts in scripts/manpig_const.gd SND_COUNT)
+	if DirAccess.dir_exists_absolute("res://audio/manpig"):
+		for f in ResourceLoader.list_directory("res://audio/manpig"):
+			if _is_snd(f) and f.begins_with("manpig_"):
+				var mst := _snd("manpig", f.get_basename())
+				if mst:
+					sounds[f.get_basename()] = mst
+	# --- /manpig
 	_ambient = AudioStreamPlayer.new()
 	_ambient.stream = sounds["wind"]
 	_ambient.volume_db = -9.0

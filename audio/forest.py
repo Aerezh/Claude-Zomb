@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped forest sounds (forest_wind, gust_*, crow_*, creak_*) are now built by audio/forest_el.py
+from ElevenLabs takes (audio/forest_src/). Running this file would overwrite them with the old library build. Kept
+for reference.
+
 Dark Forest ambience, remade in the PS2 style (brief.md section F row forest_wind, section I rows
 crow / creak (tree) / gust). Wind high in the pines, gusts that sweep across, crows somewhere up in
 the trees, trunks creaking under the snow. No drones, nothing low and steady.

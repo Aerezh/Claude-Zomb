@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped gunshots, explosion, dry-fire click and case tink are now built by
+audio/guns_el.py from ElevenLabs takes, through THIS file's war-tapes chain (it imports master_shape,
+heavy_parts, match, voice_to, the recipes GUNS/VOICE/ENV/WEIGHT/HTRIM/AGC/BSLAP from here). Running this
+file itself would overwrite them with the old library-recording build. Kept as the chain's home.
+
 guns.py: every gunshot in the game, plus the explosion, the dry-fire click, the generic action
 cycle and the spent-case tink, remade in the PS2 style (brief.md section A, B and E).
 

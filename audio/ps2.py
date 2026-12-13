@@ -97,7 +97,7 @@ from scipy.signal import resample_poly, lfilter, butter, sosfiltfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, "ps2_manifest.json")
-DIRS = ["guns", "reload", "zombie", "screams", "ambience", "forest", "factory", "mine", "sfx", "flamer", "lich", "helios", "slaughter"]  # --- lich; helios: the Helios's sub layer (helios_sub.py); slaughter: the slaughterhouse (slaughterhouse_el.py)
+DIRS = ["guns", "reload", "zombie", "screams", "ambience", "forest", "factory", "mine", "sfx", "flamer", "lich", "helios", "slaughter", "manpig"]  # --- lich; helios: the Helios's sub layer (helios_sub.py); slaughter: the slaughterhouse (slaughterhouse_el.py)
 NEVER = ["laser/*"]          # the Helios firing sound (and radiation.gd's hum): never re-mastered
 RATE = 32000                 # the container rate of every mastered file
 CHAIN_VERSION = 3            # 1: VAG at 32 kHz (before the remake); 2: storage-rate chain; 3: + the bit-crush (step 6)
@@ -143,6 +143,7 @@ STORE = [
     ("slaughter/squeal_*", 16000), ("slaughter/grunt_*", 16000), ("slaughter/creak_*", 16000),
     ("slaughter/flies_swarm_loop", 16000), ("slaughter/flies_loop", 16000), ("slaughter/lamp_buzz_loop", 16000),
     ("slaughter/*", 22050),              # bed_loop, chain_*, drip_*, machine_*, ice_*, step_tile_*, step_grate_*
+    ("manpig/*", 22050),                 # THE MAN PIG (audio/manpig_el.py): his voice, the bites, the charge
     ("*", 32000),                        # anything else: the old behaviour (32 kHz)
 ]
 

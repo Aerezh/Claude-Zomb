@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED: unused since the per-gun reload_<model>.py builds, which are themselves superseded
+(Dec 2026) by audio/reloads_el.py (ElevenLabs takes).
+
 Reload foley, one set per weapon, synthesized and bit-crushed.
 
 Every sound is built from a few physical pieces: the transient of two parts

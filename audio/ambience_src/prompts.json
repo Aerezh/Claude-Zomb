@@ -1,0 +1,97 @@
+{
+ "furnace_loop": {
+  "prompt": "Deep roar of a distant blast furnace behind thick walls, low droning rumble with slow surges, steady",
+  "duration_seconds": 26.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "fCHAQqiHD8FBfqa2N6OD",
+  "generation_ids": {
+   "a": "sBkK7F3NOIX2sWAsxuvB",
+   "b": "Dp2x44bGzksK3Usu1UTV",
+   "c": "eKgAyMBzoMVPAxS6kpzF",
+   "d": "0KZ6rSlF7y56dFgj4GgH"
+  },
+  "targets": [
+   "audio/ambience/furnace_loop.ogg"
+  ]
+ },
+ "grind_a": {
+  "prompt": "Huge metal parts grinding against each other far away in a vast industrial hall, screeching scrape",
+  "duration_seconds": 3.2,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "e0agCU9PHGdafJoa7XYA",
+  "generation_ids": {
+   "a": "tnAREbm7X5Z9DWaKFdyN",
+   "b": "4v2YUw9MI8g6OEITvl2q",
+   "c": "NoVCtqsrErfoBTTiTSIk",
+   "d": "UZpYTxtjoLkME3Or5tfR"
+  },
+  "targets": [
+   "audio/ambience/grind_0.wav",
+   "audio/ambience/grind_1.wav",
+   "audio/ambience/grind_2.wav"
+  ]
+ },
+ "grind_b": {
+  "prompt": "Heavy steel beam dragged on steel far away in a cavernous factory, stick-slip squeal and groan",
+  "duration_seconds": 3.2,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "k0EzqKSuCiQdpywzdYWD",
+  "generation_ids": {
+   "a": "ExRMKEKUdTfnIxinpP07",
+   "b": "S6Sz9ZhvuCIoLl67ODgI",
+   "c": "40TOVoSL8TQeXPXTGSCj",
+   "d": "3isd7IycX7yLDPCg1UXn"
+  },
+  "targets": [
+   "audio/ambience/grind_3.wav",
+   "audio/ambience/grind_4.wav",
+   "audio/ambience/grind_5.wav"
+  ]
+ },
+ "strain": {
+  "prompt": "Massive steel frame groaning and straining under load far away, deep metal creak",
+  "duration_seconds": 3.2,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "xSwzaG6SxScSXNRUmsoD",
+  "generation_ids": {
+   "a": "VfoIyGkEMUPpyFiB6hvT",
+   "b": "m0MKOJDEA918v8rVFx2Z",
+   "c": "kJUfFJBg9wDzJssEpI2s",
+   "d": "C4kMTe4wsivuoZMSYBhy"
+  },
+  "targets": [
+   "audio/ambience/strain_0.wav",
+   "audio/ambience/strain_1.wav",
+   "audio/ambience/strain_2.wav"
+  ]
+ },
+ "clank": {
+  "prompt": "Something very heavy knocking on iron far away in a huge hall, deep metallic boom",
+  "duration_seconds": 1.9,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "nZOAVAfk7rCO9C05WhPJ",
+  "generation_ids": {
+   "a": "REEjjffYCbLEthw3IqW3",
+   "b": "dJm8Y0n3xB32dhv4la1P",
+   "c": "BuHNGHf5Wq797NIVp4Wq",
+   "d": "odcImjmI7hb9HEKhd1zz"
+  },
+  "targets": [
+   "audio/ambience/clank_0.wav",
+   "audio/ambience/clank_1.wav",
+   "audio/ambience/clank_2.wav",
+   "audio/ambience/clank_3.wav"
+  ]
+ },
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')"
+}

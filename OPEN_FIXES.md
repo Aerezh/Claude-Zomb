@@ -55,6 +55,13 @@ Keep `FLAME_GHOST_DB` at 0.34, keep `_wait_grids`, and don't touch `audio/laser*
 - **Freezer echo:** its decay is about 0.7 s, the shortest Godot's built-in reverb gives; it is only much quieter than the small rooms. A truly dead freezer would need a different effect (e.g. a short delay/filter chain instead of reverb).
 - **The mine probably has the same 3D-sound bug** the slaughterhouse had: its reverb zones send positional sounds only to the reverb, losing the direct sound. Fix: `audio_bus_override = true`, `audio_bus_name = "Cave"` on each zone in `scripts/maps/mine.gd` `_reverb_zones()`, then re-measure.
 
+## Man Pig: open after the animation redo (2026-12-13)
+- **Fight length:** the rage gate (health can't pass the next 10% mark while a rage is owed or playing, and he can't die before the 10% rage) makes a solo fight about 75-100 s. Kept as built; shorten it only if the owner asks (e.g. release the gate at the scream's end instead of after the rage charge's bite/skid/stun).
+- **Co-op events are not lag-compensated:** a guest plays each host event when it arrives (no shared clock to seek by the lag), so on a slow link a guest sees the windup, bite or scream up to one round trip late. Damage is unaffected (host only).
+- **Readability in the darkest rooms:** in the freezer (no light) he can't be seen past the flashlight's reach, so there the windup is a sound cue only; on the lit kill floor and in the pens he reads at 10-20 m. A self-lit skin was tried (an emissive lift and a rim on the pale skin) and made no visible difference at any natural strength under the PS2 post, so it was taken out; a real fix would be light in those rooms (or a stronger flashlight).
+- **A charge with no clear line at all** (you inside a pen, him outside): a rage backs off up to 4.5 s looking for a clear line, then charges anyway and is usually stunned on the fence. A smarter rage could walk round to an opening first.
+- **Animation notes from the animators:** the hands are small at 10-20 m in a dark room; charge_run reads rounded (heavy arch, tucked arms) with only ~2 airborne frames per stride; the STALK right hand hangs rather than touching the floor; the bite takes are up to 1.1 dB under their level target; the far LOD's fingertips are about 4 cm short (only drawn past 30 m).
+
 ## Other optional extras offered earlier (not requested yet)
 - Re-shoot the Lich video closer, and fix the "Next wave in 9999" HUD text in it.
 - Shade death, pain and psychic-hit sounds.

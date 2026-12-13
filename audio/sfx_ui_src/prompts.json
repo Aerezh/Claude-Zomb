@@ -1,0 +1,139 @@
+{
+ "click": {
+  "prompt": "A tiny crisp mechanical relay tick, very short, clean, dry",
+  "duration_seconds": 0.5,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "eqllXTlzE1Gmpkfm6rth",
+  "generation_ids": {
+   "a": "n2U0gKYSRiNxZ34xQdMv",
+   "b": "pYKrV18V6HaLRI8wKqW9",
+   "c": "p3yltqKNrtFGsimQbJMa",
+   "d": "T6ZFhy264DRDB4n9rm5m"
+  },
+  "targets": [
+   "audio/sfx/click.wav"
+  ]
+ },
+ "good": {
+  "prompt": "Two small bell notes rising a fifth, clean chime, short, dry",
+  "duration_seconds": 0.6,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "TYPFjSfxOTbpcsza56SJ",
+  "generation_ids": {
+   "a": "GA3imHnLnrSQYggn9x1F",
+   "b": "66FzhvBo2RSuWrGlCjo9",
+   "c": "n3bp4aqKAgwe9M8N2hel",
+   "d": "8yjotjqDyKlOzgGdQG3V"
+  },
+  "targets": [
+   "audio/sfx/good.wav"
+  ]
+ },
+ "perfect": {
+  "prompt": "Three bright bell notes rising quickly, clean sparkling chime, short, dry",
+  "duration_seconds": 0.8,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "cJNHFDWtT9ITf51CeJ8a",
+  "generation_ids": {
+   "a": "JZIS8zdaLjPigvEQ0A22",
+   "b": "NUtuI0lpiKrVIleoYP1f",
+   "c": "QBJmKlB2jR2WQTVoJ1hf",
+   "d": "PAZgmDeyKEZxynbPLWfI"
+  },
+  "targets": [
+   "audio/sfx/perfect.wav"
+  ]
+ },
+ "bad": {
+  "prompt": "Dull low falling buzz with a muted metal clunk, error sound, short, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "E4rQTjnm9VWSGK8St7fC",
+  "generation_ids": {
+   "a": "hXKr7hmosMqyDDkFDqGz",
+   "b": "jMtPxG1Ig5ye8RtD7Mcq",
+   "c": "WZj8n3uAYqrRA2pZha6a",
+   "d": "gqlrUVcZ4FjOYNrYqSbw"
+  },
+  "targets": [
+   "audio/sfx/bad.wav"
+  ]
+ },
+ "buy": {
+  "prompt": "Cash register: coins clinking and a small register bell ding, short, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "E91D2oD6mIaNv1CqiDl1",
+  "generation_ids": {
+   "a": "zehFan8Fi9bTKFMrbRsH",
+   "b": "46DNWW9j9IfHFC329HMs",
+   "c": "ld7vV3pVvy6JzfnF4nFB",
+   "d": "oMVpSkJTxNusnk2jPDFK"
+  },
+  "targets": [
+   "audio/sfx/buy.wav"
+  ]
+ },
+ "reload_refill": {
+  "prompt": "Ammo box latch clicking open and loose rifle rounds rattling, short, close, dry",
+  "duration_seconds": 0.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "7oThIqw7onYaudFSoOkb",
+  "generation_ids": {
+   "a": "4usJi2bDQcFG6tip9rhn",
+   "b": "CKXGsag8NMlDQ3hqkqfz",
+   "c": "i7VVketyne2UoTR5WUsk",
+   "d": "7ywMmOWElKLYve99jYdX"
+  },
+  "targets": [
+   "audio/sfx/reload.wav"
+  ]
+ },
+ "wave": {
+  "prompt": "One heavy deep gong toll ringing out in a large hall",
+  "duration_seconds": 3.4,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "LHSedCeIkIOfvnF9QiAo",
+  "generation_ids": {
+   "a": "OJazLeM4KgCPJc008igp",
+   "b": "5a3Xd15yIH50OIDKr0R1",
+   "c": "QMR2uQgc7Up4PSa7uFTz",
+   "d": "Ms2R41G3ZDmGXnMyqkle"
+  },
+  "targets": [
+   "audio/sfx/wave.wav"
+  ]
+ },
+ "clear": {
+  "prompt": "Short orchestral brass and strings cadence resolving from minor to major, triumphant but dark, in a hall",
+  "duration_seconds": 3.5,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "K9b54butB56WWAjyriAU",
+  "generation_ids": {
+   "a": "RcW8ZPjQ8ftdYRpopLtw",
+   "b": "5EAsDFbrOrQaFuJyL9iZ",
+   "c": "m38GP3jcTdcatNrc0Qra",
+   "d": "Z5cuA4VUa830Z368Sx2q"
+  },
+  "targets": [
+   "audio/sfx/clear.wav"
+  ]
+ },
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')"
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "output": "audio/helios/helios_sub_loop.ogg",
+  "source": "elevenlabs/sound-effects-v3/helios",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): helios",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/helios_el.py",
+  "generator": "helios_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/helios_src/helios_sub_loop_a.mp3",
+  "prompt": "Deep warbling sub-bass roar, distorted growling low hum, steady and pulsing (8.0 s, loop, influence 0.50)"
+ },
+ {
+  "output": "audio/helios/helios_sub_start.ogg",
+  "source": "elevenlabs/sound-effects-v3/helios",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): helios",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/helios_el.py",
+  "generator": "helios_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/helios_src/helios_sub_start_a.mp3",
+  "prompt": "Deep sub-bass roar spinning up from silence, a heavy saturated low drop, rumbling (1.3 s, influence 0.50)"
+ },
+ {
+  "output": "audio/helios/helios_sub_stop.ogg",
+  "source": "elevenlabs/sound-effects-v3/helios",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): helios",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/helios_el.py",
+  "generator": "helios_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/helios_src/helios_sub_stop_d.mp3",
+  "prompt": "Deep sub-bass thump, then a low roar winding down and fading out (1.3 s, influence 0.50)"
+ }
+]

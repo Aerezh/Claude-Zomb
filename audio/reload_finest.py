@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): every audio/reload/* file now comes from ElevenLabs takes, audio/reloads_el.py
+(same names, lengths and main-hit offsets). Kept for reference (its event table documents each hit's offset);
+running it would overwrite its gun's files with the old library build. (Other scripts may still import its kit.)
+
 THE FINEST's (Magnum Research BFR, .600 Nitro) reload foley for scripts/reloads/finest.gd, remade in
 the PS2 style (the brief's section B, heavy-gun mechanism and floor-drop rows: close-miked library
 foley, dry, the click on top with a low-mid clack under it; mono; written UNMASTERED at 48 kHz:

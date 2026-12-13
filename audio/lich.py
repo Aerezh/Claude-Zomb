@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the Lich's sounds are now ElevenLabs takes processed by audio/lich_el.py, which imports this
+file's era ceiling, band windows, natural ends and level setting (shape), the syllable measure (gd_lines) and the
+checks (python3 -B audio/lich.py --check still measures the shipped files). Building with this file would overwrite
+them with the old synthesis below (and write audio/credits/lich.json, whose recordings no longer ship).
+
 THE LICH: its sounds and its lesser zombies' (spec section 7; PS2 brief sections 0, 1, 2.0, G, 3).
 
 An original grave-fire sorcerer: a pauper's grave turned against the living. Nothing here copies any

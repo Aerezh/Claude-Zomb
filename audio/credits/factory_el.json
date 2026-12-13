@@ -1,0 +1,122 @@
+[
+ {
+  "output": "audio/factory/blast_hum.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/blast_hum_a.mp3",
+  "prompt": "Blast furnace low electrical hum with a deep roar, steady breathing drone (8.0 s, loop, influence 0.50)"
+ },
+ {
+  "output": "audio/factory/crucible.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/crucible_d.mp3",
+  "prompt": "Molten metal bubbling thickly in a crucible, heavy blubs and surface pops, low roar (6.0 s, loop, influence 0.50)"
+ },
+ {
+  "output": "audio/factory/factory_loop.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/factory_bed_b.mp3",
+  "prompt": "Machine hall ambience, heavy machinery humming and rattling, chains, hissing air, steady (16.0 s, loop, influence 0.50)"
+ },
+ {
+  "output": "audio/factory/factory_loop.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/factory_press_a.mp3",
+  "prompt": "Single heavy industrial press stamping down, deep metal slam with a clank, in a large hall (1.5 s, influence 0.60)"
+ },
+ {
+  "output": "audio/factory/factory_loop.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/factory_press_b.mp3",
+  "prompt": "Single heavy industrial press stamping down, deep metal slam with a clank, in a large hall (1.5 s, influence 0.60)"
+ },
+ {
+  "output": "audio/factory/factory_loop.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/factory_press_c.mp3",
+  "prompt": "Single heavy industrial press stamping down, deep metal slam with a clank, in a large hall (1.5 s, influence 0.60)"
+ },
+ {
+  "output": "audio/factory/factory_loop.ogg",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/factory_press_d.mp3",
+  "prompt": "Single heavy industrial press stamping down, deep metal slam with a clank, in a large hall (1.5 s, influence 0.60)"
+ },
+ {
+  "output": "audio/factory/steam_0.wav",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/steam_a.mp3",
+  "prompt": "Steam bursting from a pipe vent, sharp pressurized hiss fading, close (1.9 s, influence 0.55)"
+ },
+ {
+  "output": "audio/factory/steam_1.wav",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/steam_b.mp3",
+  "prompt": "Steam bursting from a pipe vent, sharp pressurized hiss fading, close (1.9 s, influence 0.55)"
+ },
+ {
+  "output": "audio/factory/steam_2.wav",
+  "source": "elevenlabs/sound-effects-v3/factory",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): factory",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/factory_el.py",
+  "generator": "factory_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/factory_src/steam_a.mp3",
+  "prompt": "Steam bursting from a pipe vent, sharp pressurized hiss fading, close (1.9 s, influence 0.55)"
+ }
+]

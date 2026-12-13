@@ -95,6 +95,7 @@ func _ready() -> void:
 	ef.add_child(_btn("Lich: summon now", func() -> void: _lich_force("summon")))
 	ef.add_child(_btn("Lich: laugh now", func() -> void: _lich_force("laugh")))
 	# --- /lich
+	ef.add_child(_btn("Man Pig", func() -> void: _spawn("manpig", false)))   # --- manpig (any map)
 	ef.add_child(_btn("Kill all zombies", _kill_all))
 
 	# ---- waves

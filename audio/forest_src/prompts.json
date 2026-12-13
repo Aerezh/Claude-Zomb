@@ -1,0 +1,97 @@
+{
+ "forest_wind": {
+  "prompt": "Wind high in snowy pine trees, soft rushing through needles, steady, no whistle",
+  "duration_seconds": 21.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "Y4n5OGWCpMRA5rYxrmQK",
+  "generation_ids": {
+   "a": "rBirL7RHSir4r2QWwlBH",
+   "b": "MPLdDbZDFh3nCspBVb0h",
+   "c": "PJ6E0CTWHJ93kNbP0Laq",
+   "d": "RpGrQuRNY65DEU5v7Rot"
+  },
+  "targets": [
+   "audio/forest/forest_wind.ogg"
+  ]
+ },
+ "gust": {
+  "prompt": "A strong gust of wind sweeping through a pine forest, rising and falling",
+  "duration_seconds": 5.8,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "PRMizDdfc866k0S3xtDQ",
+  "generation_ids": {
+   "a": "3kcOWYw9rQrzGnURIahK",
+   "b": "kiDXSTEH96WHnT8G7N3a",
+   "c": "L0Ho8LVCRj2VO2dH2hBd",
+   "d": "GdqxvPN1jlxbEArYNI7j"
+  },
+  "targets": [
+   "audio/forest/gust_0.wav",
+   "audio/forest/gust_1.wav",
+   "audio/forest/gust_2.wav",
+   "audio/forest/gust_3.wav"
+  ]
+ },
+ "crow_a": {
+  "prompt": "A crow cawing high in the trees in a cold forest, distant",
+  "duration_seconds": 2.6,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "ap7NWnMQKQCjVT0FuX86",
+  "generation_ids": {
+   "a": "YLJxO29f6AVC4rdX2sqA",
+   "b": "vBTpC8Fp0okmB8NJV4Ob",
+   "c": "Oh5rMI3E3zXG7HM1gV5k",
+   "d": "pmF1O1a13yVg4AZRHrY5"
+  },
+  "targets": [
+   "audio/forest/crow_0.wav",
+   "audio/forest/crow_1.wav",
+   "audio/forest/crow_2.wav"
+  ]
+ },
+ "crow_b": {
+  "prompt": "Two harsh crow caws echoing through a quiet winter forest",
+  "duration_seconds": 2.0,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "yL9zDd5p1cRg4N4BXMmT",
+  "generation_ids": {
+   "a": "MLrRKQ8gz29SrgJwWb0F",
+   "b": "FBd9PRCd8IbAmlgBad4e",
+   "c": "Ths6tmbPlv8D5ptSYop5",
+   "d": "63ToAUOK3wqCSBYOH6Sf"
+  },
+  "targets": [
+   "audio/forest/crow_3.wav",
+   "audio/forest/crow_4.wav"
+  ]
+ },
+ "creak": {
+  "prompt": "Tree trunk creaking slowly under heavy snow, deep wooden groan",
+  "duration_seconds": 3.0,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "eq8vmrfpVKXDZZUFSu7s",
+  "generation_ids": {
+   "a": "LZleBnkhaRp4il2x112e",
+   "b": "8VYhwoxhYXTK8gWAynfV",
+   "c": "usOg5dCNPkBrUk5OeZUD",
+   "d": "Ddrcq38RuudcFZRU4vrM"
+  },
+  "targets": [
+   "audio/forest/creak_0.wav",
+   "audio/forest/creak_1.wav",
+   "audio/forest/creak_2.wav",
+   "audio/forest/creak_3.wav"
+  ]
+ },
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')"
+}

@@ -1,0 +1,30 @@
+{
+ "flamer_dry": {
+  "prompt": "Flamethrower running out of fuel mid-burn: three stuttering, weakening fire whoomphs, a gurgle, a spit of fuel, then a dry hiss",
+  "duration_seconds": 1.3,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "A9vmMdM3AoG3LOodUnrp",
+  "generation_ids": {
+   "a": "iPrl7rhUBCkZOq6sbrGO",
+   "b": "gzK629m6BVi0BoSqiUC8",
+   "c": "NP7zrffId9nbwYhyYxWG",
+   "d": "WuR8xVoIJbGMU99UNL1f"
+  }
+ },
+ "flamer_vent": {
+  "prompt": "Heavy iron relief valve thunk, then pressurized gas venting with a falling hiss and a low rumble",
+  "duration_seconds": 1.2,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "AXu1Yqrgs93g1ku7dMCP",
+  "node_id": "TDARpKMFe1GAHfMj5o7E",
+  "generation_ids": {
+   "a": "Z7XMmJPL3xv0c0Eyg3h2",
+   "b": "h2twUGBqC2NGaHBYCFhr",
+   "c": "6bJcyPDPtAGmZg2PTIG8",
+   "d": "sBXKQsP7HNoMFgVjrZi6"
+  }
+ }
+}

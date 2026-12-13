@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+PARTLY SUPERSEDED (Dec 2026): flamer_dry and flamer_vent now come from ElevenLabs takes
+(audio/flamer_el.py). This file still owns the firing sequence (ignite, loop, ghosts, rumble, stop,
+relight, flamer_env.json); do not run it for dry/vent (it would overwrite them with the old synthesis).
+
 THE BRAZIER's firing sounds (the heavy flamethrower; spec section 7.2), in the PS2 style (brief.md:
 mono, dry, voiced for a TV, band-limited by the 24 kHz store; the start-up by a 32 kHz one). Seven files in
 audio/flamer/, and an eighth under the firing: the ghost layer (flamer_ghosts, stereo, on its own player):

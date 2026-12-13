@@ -24,8 +24,8 @@ const LC = preload("res://scripts/lich_const.gd")
 # Syllable onsets (s) of lich_laugh_0..3 (the model chatters the jaw on them) and the files' lengths,
 # measured from the mastered files by audio/lich.py, which rewrites these two lines.
 # LAUGH_LEN must equal LC.LAUGH_LEN within 0.03 s.
-const LAUGH_SYLL := [[0.000, 0.151, 0.303, 0.461, 0.623, 0.788], [0.000, 0.108, 0.251, 0.399, 0.548, 0.682, 0.863, 1.026], [0.000, 0.157, 0.306, 0.453, 0.591, 0.741, 0.902, 1.075, 1.267], [0.002, 0.367, 0.507, 0.649, 0.787, 0.939, 1.093, 1.241, 1.428]]
-const LAUGH_LEN := [1.050, 1.350, 1.650, 1.950]
+const LAUGH_SYLL := [[0.000, 0.159, 0.314, 0.493, 0.684, 0.903], [0.012, 0.212, 0.301, 0.437, 0.543, 0.656, 0.832, 1.014], [0.014, 0.149, 0.295, 0.434, 0.580, 0.719, 0.874, 1.004, 1.205, 1.346], [0.032, 0.208, 0.382, 0.569, 0.734, 0.890, 0.984, 1.222, 1.441, 1.620, 1.766]]
+const LAUGH_LEN := [1.050, 1.350, 1.635, 1.950]
 
 const COUNT := {"laugh": 4, "summon": 2, "rise": 4, "crackle": 4, "whoosh": 3, "hurt": 4, "death": 1,
 	"bones": 3, "enter": 1, "unbind": 3}

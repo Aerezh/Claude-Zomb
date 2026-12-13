@@ -1,0 +1,44 @@
+{
+ "sblink": {
+  "prompt": "Supernatural creature teleporting: an air crack, bones snapping, a deep body thud and a torn whoosh of ghostly cries, close, dry",
+  "duration_seconds": 1.6,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "15fKW5piKyodmZmCLhtj",
+  "generation_ids": {
+   "a": "z1pI2hnqkYnOJQXGQEsL",
+   "b": "HqVROWT7S9YIZ9B9ZwUS",
+   "c": "jhxTCpHLSUYUcAH7Blzc",
+   "d": "lTMYj7haC48YnqnRTDHu"
+  }
+ },
+ "swhisper": {
+  "prompt": "Several ghostly voices whispering at once, unintelligible breathy murmurs of men, women and children, close and eerie, dry",
+  "duration_seconds": 2.4,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "mQE0jscanl72BClXTTi8",
+  "generation_ids": {
+   "a": "P5x4noDof8mPwXI9kyje",
+   "b": "K5eHhphh4JQLwg1DA2bu",
+   "c": "WtpmaFJM2pxNAei8XBuc",
+   "d": "D1TPorFECH8Q8G7MmBn3"
+  }
+ },
+ "shiss": {
+  "prompt": "Creature straining a long hissing breath through stitched lips, nasal hnnn rising with strain, building, dry",
+  "duration_seconds": 1.8,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "avi4Eul1450e3BJR7MiE",
+  "generation_ids": {
+   "a": "CI59vuZBjSV0IwL2qv8U",
+   "b": "IPmuPCAmxVMS9xG9qY8T",
+   "c": "5Vqx648vc5Yp1i0BFMKN",
+   "d": "Rd0sKekHCxuG8P41cUoQ"
+  }
+ }
+}

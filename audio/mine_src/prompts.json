@@ -1,0 +1,175 @@
+{
+ "mine_wind": {
+  "prompt": "Hollow wind moaning down a deep mine shaft, low howling drone in a cave",
+  "duration_seconds": 30.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "DS98zNHsGq5XYSR4sTL6",
+  "generation_ids": {
+   "a": "8yRwLO8MnKBSNrO2bPJG",
+   "b": "pts7NajW6Ip7gkOu5LhB",
+   "c": "mzmkvfjXkmhpomvS4gj2",
+   "d": "AyH8jMf0foSpI2RYjToM"
+  },
+  "targets": [
+   "audio/mine/wind_loop.ogg"
+  ]
+ },
+ "howl": {
+  "prompt": "A gust howling down a mine shaft, eerie rising and falling whistle-moan in a cave",
+  "duration_seconds": 5.6,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "QpsSrpSPwjVEp2TCKFo6",
+  "generation_ids": {
+   "a": "SwR5CzbQFiipqK1q28up",
+   "b": "0QniKNnCLmf93EOr2wGo",
+   "c": "UeQXV7xy9YRdbBAYR6Zj",
+   "d": "W5FTCm1iuQgVELUZDmNI"
+  },
+  "targets": [
+   "audio/mine/howl_0.wav",
+   "audio/mine/howl_1.wav",
+   "audio/mine/howl_2.wav",
+   "audio/mine/howl_3.wav"
+  ]
+ },
+ "drip": {
+  "prompt": "Single water drop falling into a puddle in a cave, plip with echo",
+  "duration_seconds": 1.4,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "IXYP8b1CYYzGlOvfvEYj",
+  "generation_ids": {
+   "a": "5yV6jRom1EsY345DUUWU",
+   "b": "faT66eV9iGNeM79MJYMk",
+   "c": "dDXZ9y6Hkeu3SsvaJQW5",
+   "d": "c6J8cFHSFPYRrVhG8lfe"
+  },
+  "targets": [
+   "audio/mine/drip_0.wav",
+   "audio/mine/drip_1.wav",
+   "audio/mine/drip_2.wav",
+   "audio/mine/drip_3.wav"
+  ]
+ },
+ "pebble": {
+  "prompt": "A small stone falling from a cave roof and bouncing on rock, clicks, echo",
+  "duration_seconds": 1.7,
+  "loop": false,
+  "prompt_influence": 0.6,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "Cz2F5PLOaDfdTQUdIZHW",
+  "generation_ids": {
+   "a": "2Y9t5rzxF5qdzofGTyyy",
+   "b": "w9TvKFmuCtx5KPCVC5D3",
+   "c": "aAXJNVXO9hgPAZy1G6Cj",
+   "d": "O71IXeeNjV2oWM7hqLuT"
+  },
+  "targets": [
+   "audio/mine/pebble_0.wav",
+   "audio/mine/pebble_1.wav",
+   "audio/mine/pebble_2.wav"
+  ]
+ },
+ "rockfall_far": {
+  "prompt": "Distant rockfall deep inside a mine, low rumbling collapse, muffled",
+  "duration_seconds": 4.4,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "fLSwHtGvoR9F4Ivj1GYL",
+  "generation_ids": {
+   "a": "UVHyNuqhmjzf42rWa03n",
+   "b": "WmvFaIBEnlMMZqT3N58T",
+   "c": "4SwDSU6jBwLhg2jLNxVF",
+   "d": "yVfZPNKaKJKchhBLkhHJ"
+  },
+  "targets": [
+   "audio/mine/rockfall_far_0.wav",
+   "audio/mine/rockfall_far_1.wav",
+   "audio/mine/rockfall_far_2.wav"
+  ]
+ },
+ "rockfall_near": {
+  "prompt": "Rocks collapsing nearby in a mine tunnel, crashing stones and grit, cave echo",
+  "duration_seconds": 3.2,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "9uLZsAk7DdykE5h1Aqji",
+  "generation_ids": {
+   "a": "pJtZzrTugTWoEl6yYAAK",
+   "b": "XnZVA0iHjlAUwBgYHkGH",
+   "c": "wcAElFuZEtupcyqyKfNH",
+   "d": "NmL0QuLS2QXx5bNkdj0n"
+  },
+  "targets": [
+   "audio/mine/rockfall_near_0.wav",
+   "audio/mine/rockfall_near_1.wav",
+   "audio/mine/rockfall_near_2.wav"
+  ]
+ },
+ "creak_mine": {
+  "prompt": "Old wooden mine support beam creaking and groaning under the weight of rock",
+  "duration_seconds": 3.2,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "g3tY3pq4dj5Efju5ec31",
+  "generation_ids": {
+   "a": "VEnxel0xYTvCzkCLtVcO",
+   "b": "HHW3hsx5tL7kdx4HsDco",
+   "c": "zpu04IiBKz9M4Xe5uCxo",
+   "d": "XsNn6ZHelDDaQUrKIDO4"
+  },
+  "targets": [
+   "audio/mine/creak_0.wav",
+   "audio/mine/creak_1.wav",
+   "audio/mine/creak_2.wav",
+   "audio/mine/creak_3.wav"
+  ]
+ },
+ "whisper": {
+  "prompt": "Faint eerie unintelligible whispering in the dark of a cave, breathy, echo",
+  "duration_seconds": 3.3,
+  "loop": false,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "nIYDkAoctr4dIT96m4Gv",
+  "generation_ids": {
+   "a": "OJXGsiTc46TmH1DsAhGp",
+   "b": "2a8fvcr03scAoJQ3DOlc",
+   "c": "TzFDRDTN1n4hRN1dIZ1A",
+   "d": "EYKmlPo5kivth1Gd6ODd"
+  },
+  "targets": [
+   "audio/mine/whisper_0.wav",
+   "audio/mine/whisper_1.wav",
+   "audio/mine/whisper_2.wav"
+  ]
+ },
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')",
+ "forest_wind": {
+  "prompt": "Wind high in snowy pine trees, soft rushing through needles, steady, no whistle",
+  "duration_seconds": 21.0,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "flow_id": "IJ81qVOKzaouQTXtyEVk",
+  "node_id": "Y4n5OGWCpMRA5rYxrmQK",
+  "generation_ids": {
+   "a": "rBirL7RHSir4r2QWwlBH",
+   "b": "MPLdDbZDFh3nCspBVb0h",
+   "c": "PJ6E0CTWHJ93kNbP0Laq",
+   "d": "RpGrQuRNY65DEU5v7Rot"
+  },
+  "targets": [
+   "audio/mine/wind_loop.ogg (the shaft whistle layer)",
+   "audio/forest/forest_wind.ogg"
+  ],
+  "note": "the forest node's take d, reused band-passed as the mine wind's whistle (the mine wind takes carry nothing over 1.5 kHz)"
+ }
+}

@@ -26,6 +26,12 @@ var _lwarm_res: Array = []      # (what it loaded on the thread, held until it's
 var _lwarm_paths: Array = []
 var _lwarm_model: Node3D = null # (the throwaway build, freed the next frame)
 # --- /lich
+# --- manpig: on the slaughterhouse only, one Man Pig on every wave from 7 (arrives when to_spawn falls to 85 %)
+const MPC = preload("res://scripts/manpig_const.gd")
+var manpig_quota := 0
+var _manpig_start := 0
+var _mp_warm := 0          # 0 not begun, 1 its files on the loader thread, 2 loaded
+# --- /manpig
 
 
 func _process(delta: float) -> void:
@@ -39,6 +45,7 @@ func _process(delta: float) -> void:
 	# --- lich (INTEGRATOR): in the break before its first wave (PERF: a stage a frame, and once
 	# begun it carries on into the wave: a client, or a break cut short)
 	if not _lich_warm and (_lwarm > 0 or (state != "active" and wave + 1 >= LC.FIRST_WAVE)): _lich_prewarm_step()
+	if _mp_warm < 2 and Game.map_id == MPC.MAP and (_mp_warm > 0 or wave + 1 >= MPC.FIRST_WAVE): _manpig_prewarm_step()   # --- manpig
 	if Net.is_client():
 		# mirror the host
 		if state == "active":
@@ -86,6 +93,14 @@ func _start_wave() -> void:
 		if OS.has_environment("GP_LICH"):
 			print("LICHWAVE wave=%d to_spawn=%d arrive_at=%d max_alive=%d" % [wave, to_spawn, int(ceil(to_spawn * LC.ARRIVE_AT)), max_alive])
 	# --- /lich
+	# --- manpig: the slaughterhouse only, every wave from 7
+	manpig_quota = 1 if (Game.map_id == MPC.MAP and wave >= MPC.FIRST_WAVE) else 0
+	_manpig_start = to_spawn
+	if manpig_quota > 0:
+		max_alive = mini(max_alive, MPC.MAX_ALIVE_WAVE)
+	if OS.has_environment("GP_MANPIG") or "--manpiglog" in OS.get_cmdline_user_args():
+		print("MANPIGWAVEPLAN wave=%d map=%s quota=%d to_spawn=%d arrive_at=%d max_alive=%d" % [wave, Game.map_id, manpig_quota, to_spawn, int(ceil(to_spawn * MPC.ARRIVE_AT)), max_alive])
+	# --- /manpig
 	Net.respawn_all()
 	play_event("start", wave, 0)
 	Net.wave_event("start", wave, 0)
@@ -133,6 +148,7 @@ func _spawn_one() -> void:
 
 func _spawn_one_inner() -> void:
 	if lich_quota > 0 and to_spawn <= int(ceil(_lich_start * LC.ARRIVE_AT)): _spawn_lich(); return   # --- lich
+	if manpig_quota > 0 and to_spawn <= int(ceil(_manpig_start * MPC.ARRIVE_AT)): _spawn_manpig(); return   # --- manpig
 	var players := Net.alive_players()
 	# spawn points not right on top of anyone, but near enough to arrive (the
 	# Compound is 240 m across: use the ones within 55 m of a player, or
@@ -219,6 +235,94 @@ func _spawn_lich() -> void:
 			nd = minf(nd, pos.distance_to((pl as Node3D).global_position))
 		print("LICHARRIVAL wave=%d to_spawn=%d start=%d dist=%.1f hp=%.0f max_alive=%d" % [wave, to_spawn + 1, _lich_start, nd, e.max_hp, max_alive])
 # --- /lich
+
+
+# --- manpig: it comes up in the pens, at the pen spawn point (out of every player's sight, 18 m+ away, the
+# nearest such), else any spawn point that far
+func _spawn_manpig() -> void:
+	manpig_quota = 0
+	var players := Net.alive_players()
+	var pos := _manpig_spot(players)
+	var e := Enemy.new()
+	e.setup("manpig", wave)
+	Game.world.add_child(e)
+	e.global_position = pos
+	var nd := 1e9
+	var near: Node3D = null
+	for pl in players:
+		var d := pos.distance_to((pl as Node3D).global_position)
+		if d < nd:
+			nd = d
+			near = pl
+	if near != null:
+		var to := near.global_position - pos
+		e.rotation.y = atan2(-to.x, -to.z)
+	e.died.connect(_on_died)
+	Net.register_enemy(e)
+	alive += 1
+	to_spawn -= 1
+	if OS.has_environment("GP_MANPIG") or "--manpiglog" in OS.get_cmdline_user_args():
+		print("MANPIGARRIVAL wave=%d to_spawn=%d start=%d at=%s dist=%.1f hp=%.0f damage=%.0f max_alive=%d" % [wave, to_spawn + 1, _manpig_start, str(pos), nd, e.max_hp, e.damage, max_alive])
+
+
+## Where the Man Pig comes in (and goes back to, when stuck): the spawn points inside the pens first.
+func manpig_points() -> Array:
+	var out: Array = []
+	var m = Game.main.map if Game.main != null and "map" in Game.main else null
+	for sp in spawn_points:
+		if m != null and m.has_method("room_at"):
+			if str(m.room_at(sp)) == MPC.ARRIVE_ROOM:
+				out.append(sp)
+		elif sp.x >= -58.0 and sp.x <= -16.0 and sp.z >= -50.0 and sp.z <= -8.4:   # (the pens' rectangle)
+			out.append(sp)
+	if out.is_empty():
+		out = spawn_points.duplicate()
+	return out
+
+
+func _manpig_spot(players: Array) -> Vector3:
+	var best := Vector3.INF
+	var bd := 1e9
+	for pass_i in 2:
+		var pts: Array = manpig_points() if pass_i == 0 else spawn_points
+		for sp in pts:
+			var nearest := 1e9
+			var seen := false
+			for pl in players:
+				var pp := (pl as Node3D).global_position
+				nearest = minf(nearest, sp.distance_to(pp))
+				if Game.raycast(pp + Vector3.UP * 1.6, (sp as Vector3) + Vector3.UP * 1.0, Game.L_WORLD).is_empty():
+					seen = true
+			if nearest >= 18.0 and not seen and nearest < bd:
+				bd = nearest
+				best = sp
+		if best != Vector3.INF:
+			return best
+	return manpig_points().pick_random() if not spawn_points.is_empty() else Vector3.ZERO
+
+
+## Its model's files (the mesh, the clip library, the texture, the shader) on the loader thread in the
+## break before its first wave, so its arrival doesn't hitch; the build itself is ~10 ms.
+func _manpig_prewarm_step() -> void:
+	var paths := ["res://assets/enemies/manpig/manpig.glb", "res://assets/enemies/manpig/manpig_anims.res",
+		"res://assets/enemies/manpig/manpig_albedo.png", "res://shaders/manpig.gdshader", "res://scripts/manpig_model.gd"]
+	if _mp_warm == 0:
+		for p in paths:
+			if ResourceLoader.exists(p):
+				ResourceLoader.load_threaded_request(p)
+		_mp_warm = 1
+		return
+	for p in paths:
+		if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+	for p in paths:
+		if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(p)
+	var ms = load("res://scripts/manpig_model.gd")
+	if ms != null:
+		ms.prewarm()
+	_mp_warm = 2
+# --- /manpig
 
 
 # --- lich (FIXER): a navmesh point 25-55 m from the nearest player, open 3 m overhead, reachable

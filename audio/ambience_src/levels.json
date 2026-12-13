@@ -1,0 +1,125 @@
+{
+ "ambience/clank_0": {
+  "file": "ambience/clank_0.wav",
+  "len_s": 1.542,
+  "metric": "Lbar",
+  "peak": -5.62,
+  "value": -21.443
+ },
+ "ambience/clank_1": {
+  "file": "ambience/clank_1.wav",
+  "len_s": 1.639,
+  "metric": "Lbar",
+  "peak": -8.43,
+  "value": -22.241
+ },
+ "ambience/clank_2": {
+  "file": "ambience/clank_2.wav",
+  "len_s": 1.417,
+  "metric": "Lbar",
+  "peak": -5.46,
+  "value": -20.801
+ },
+ "ambience/clank_3": {
+  "file": "ambience/clank_3.wav",
+  "len_s": 1.502,
+  "metric": "Lbar",
+  "peak": -5.18,
+  "value": -22.008
+ },
+ "ambience/furnace_loop": {
+  "file": "ambience/furnace_loop.ogg",
+  "len_s": 48.0,
+  "metric": "Lbar",
+  "peak": -5.93,
+  "value": -18.823
+ },
+ "ambience/grind_0": {
+  "file": "ambience/grind_0.wav",
+  "len_s": 2.282,
+  "metric": "I",
+  "peak": -7.42,
+  "value": -18.767
+ },
+ "ambience/grind_1": {
+  "file": "ambience/grind_1.wav",
+  "len_s": 2.846,
+  "metric": "I",
+  "peak": -9.03,
+  "value": -19.719
+ },
+ "ambience/grind_1 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -18.03
+ },
+ "ambience/grind_2": {
+  "file": "ambience/grind_2.wav",
+  "len_s": 2.475,
+  "metric": "I",
+  "peak": -7.46,
+  "value": -18.931
+ },
+ "ambience/grind_3": {
+  "file": "ambience/grind_3.wav",
+  "len_s": 2.402,
+  "metric": "I",
+  "peak": -7.7,
+  "value": -18.825
+ },
+ "ambience/grind_4": {
+  "file": "ambience/grind_4.wav",
+  "len_s": 2.379,
+  "metric": "I",
+  "peak": -8.56,
+  "value": -20.16
+ },
+ "ambience/grind_4 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -18.68
+ },
+ "ambience/grind_5": {
+  "file": "ambience/grind_5.wav",
+  "len_s": 2.889,
+  "metric": "I",
+  "peak": -9.13,
+  "value": -19.604
+ },
+ "ambience/grind_5 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -18.6
+ },
+ "ambience/strain_0": {
+  "file": "ambience/strain_0.wav",
+  "len_s": 2.596,
+  "metric": "Lbar",
+  "peak": -10.72,
+  "value": -23.822
+ },
+ "ambience/strain_1": {
+  "file": "ambience/strain_1.wav",
+  "len_s": 2.903,
+  "metric": "Lbar",
+  "peak": -9.89,
+  "value": -23.162
+ },
+ "ambience/strain_1 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -20.51
+ },
+ "ambience/strain_2": {
+  "file": "ambience/strain_2.wav",
+  "len_s": 2.729,
+  "metric": "Lbar",
+  "peak": -12.25,
+  "value": -24.43
+ },
+ "ambience/strain_2 mmax": {
+  "cap_db": 2.0,
+  "metric": "Mmax of the old file (momentary max, LUFS): the remake held within cap_db over it",
+  "value": -22.21
+ }
+}

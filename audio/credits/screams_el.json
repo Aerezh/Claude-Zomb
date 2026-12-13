@@ -1,0 +1,86 @@
+[
+ {
+  "output": "audio/screams/scream_aaah.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_aaah_c.mp3",
+  "prompt": "A man screaming in terror far away in the dark, long desperate aaah (3.8 s, influence 0.60)"
+ },
+ {
+  "output": "audio/screams/scream_agony.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_agony_a.mp3",
+  "prompt": "A man screaming in agony far away, raw anguished wail (3.6 s, influence 0.60)"
+ },
+ {
+  "output": "audio/screams/scream_cries.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_cries_b.mp3",
+  "prompt": "A man sobbing and crying out three times far away in the dark, ah, ah, ah (4.7 s, influence 0.60)"
+ },
+ {
+  "output": "audio/screams/scream_help.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_help_a.mp3",
+  "prompt": "A man shouting help, then screaming HELP, far away in the dark (4.1 s, influence 0.60)"
+ },
+ {
+  "output": "audio/screams/scream_no_no.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_no_no_a.mp3",
+  "prompt": "A man screaming no, no, NO in terror, far away in the dark (4.2 s, influence 0.60)"
+ },
+ {
+  "output": "audio/screams/scream_nooo.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_nooo_a.mp3",
+  "prompt": "A man screaming a long despairing nooo, far away in the dark (3.6 s, influence 0.60)"
+ },
+ {
+  "output": "audio/screams/scream_why.ogg",
+  "source": "elevenlabs/sound-effects-v3/screams",
+  "title": "ElevenLabs Sound Effects (text-to-sound v3): screams",
+  "author": "the project owner (generated on their ElevenLabs account)",
+  "note": "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)",
+  "generator": "screams_el",
+  "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
+  "page": "https://elevenlabs.io/sound-effects",
+  "use": "take audio/screams_src/scream_why_c.mp3",
+  "prompt": "A man screaming why in despair, far away in the dark (3.4 s, influence 0.60)"
+ }
+]

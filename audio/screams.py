@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the menu screams are now ElevenLabs takes processed by audio/screams_el.py, which imports
+this file's distance chain, band fit, crest fit and level offsets unchanged. Running this file would overwrite them
+with the old formant performances below (and write audio/credits/screams.json). Kept for reference, as that toolkit,
+and because music/samples.py imports its voice model (seg, VOWELS, render_voice).
+
 Distant human screams behind the main menu, remade in the PS2 style (brief section 2.H).
 
 WHAT THEY ARE. Seven files, audio/screams/scream_{aaah,agony,cries,help,no_no,nooo,why}.ogg, played

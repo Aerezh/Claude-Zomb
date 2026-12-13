@@ -1038,6 +1038,24 @@ func s_lich_event(id: int, kind: String, data: Array) -> void:
 # --- /lich
 
 
+# --- manpig: the Man Pig's events (state changes: windup, run, bite, skid, stun, rage, backoff, swing, turn,
+# ...; snap, trample, idlevar), host -> every client. Damage never travels here: a hit on a guest reaches it
+# once, from Avatar.take_damage (hurt_peer).
+func manpig_event(e: Node, kind: String, data: Array) -> void:
+	if online and multiplayer.is_server() and is_instance_valid(e):
+		s_manpig_event.rpc(e.net_id, kind, data)
+
+
+@rpc("authority", "call_remote", "reliable")
+func s_manpig_event(id: int, kind: String, data: Array) -> void:
+	if _arrival_ids.has(id):
+		return       # (not built here yet: its snapshots' state code shows what it's doing once it is)
+	var e = enemies.get(id)
+	if e != null and is_instance_valid(e) and e.manpig != null:
+		e.manpig.on_event(kind, data)
+# --- /manpig
+
+
 ## Rockets / launcher grenades. Every peer gets a copy; only the host's copy
 ## deals damage to zombies. Each copy can hurt the local player.
 func spawn_projectile(kind: String, pos: Vector3, vel: Vector3, damage: float, tier: int = 0) -> void:

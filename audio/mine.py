@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+SUPERSEDED (Dec 2026): the shipped mine sounds (wind_loop, howl_*, drip_*, pebble_*, rockfall_far_*, rockfall_near_*, creak_*,
+whisper_*) are now built by audio/mine_el.py from ElevenLabs takes (audio/mine_src/). Running this file would
+overwrite them with the old library build. Kept for reference.
+
 The coal mine's sound, remade in the PS2 style (brief.md, sections 2.F and 2.I).
 
 How the game plays these (scripts/autoload/sfx.gd): wind_loop is the mine's bed, non-positional on

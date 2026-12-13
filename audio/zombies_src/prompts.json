@@ -1,0 +1,100 @@
+{
+ "zmoan_a": {
+  "prompt": "Zombie moaning, low guttural throaty groan, slow swelling uh-oh syllables, close-mic, dry",
+  "duration_seconds": 2.6,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "GpTPg1BwHRqMXeq9il8D",
+  "generation_ids": {
+   "a": "WPXuRkhzQ7aFps7BqIer",
+   "b": "8aJG25ttPmjsKhytAfPh",
+   "c": "bIJMHGg3E9r5TPusT5Bw",
+   "d": "MXjAJCQnxkbFBRCNaInY"
+  }
+ },
+ "zmoan_b": {
+  "prompt": "Undead man groaning hungrily, raspy rotten throat, a breath then a long creaky moan, close-mic, dry",
+  "duration_seconds": 2.6,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "Oy6aZvn9Z2EJw67QSZh2",
+  "generation_ids": {
+   "a": "F5zQL72bnzsjAqgY7jdm",
+   "b": "n349Dv8c4U8BO57wWBGM",
+   "c": "rhP8Wx785ZSaA5qdg0Ea",
+   "d": "B1lftNyoAjRblGgwUthd"
+  }
+ },
+ "zsnarl": {
+  "prompt": "Zombie lunging with a vicious snarl, wet guttural growl with teeth, close-mic, dry",
+  "duration_seconds": 1.4,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "LiE1usfW3fuLzpvrtoIF",
+  "generation_ids": {
+   "a": "X0H6ipJ6NVdDKWv2jB2D",
+   "b": "FF6TrA9JKYiwl0WYRD4K",
+   "c": "Y7f9eVB4Od6yIqPExun2",
+   "d": "dKc2fRy6FROkFpIAKv2o"
+  }
+ },
+ "zshriek": {
+  "prompt": "Fast zombie shrieking, harsh piercing raspy scream, close-mic, dry",
+  "duration_seconds": 1.5,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "seH5It9NSXXw8QloeBhL",
+  "generation_ids": {
+   "a": "tyVGemmQRTHos9brENn9",
+   "b": "CdDcVfqH4SO1ahI7j7Po",
+   "c": "RkVNFyyFfA2Z9p1Q7fNe",
+   "d": "5Zc18iXP4TwSdONjsLmk"
+  }
+ },
+ "zroar": {
+  "prompt": "Huge brute zombie roaring, deep open-mouthed bellowing roar, close-mic, dry",
+  "duration_seconds": 2.2,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "8Qz1rLWoo7wMhqf5iOpM",
+  "generation_ids": {
+   "a": "BtIc5J4c1yIQ1ArHgNNd",
+   "b": "j2LJqeYvLJvfrl0NP9G8",
+   "c": "A1WNPFtxl8UKYOM1Uy5A",
+   "d": "1KnyqyjQ0ZWhFJCKZ5RN"
+  }
+ },
+ "zpain": {
+  "prompt": "Zombie hit by a bullet, short pained guttural grunt and ragged exhale, close-mic, dry",
+  "duration_seconds": 0.9,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "LqNvmAEeQfiHxRQt93Pb",
+  "generation_ids": {
+   "a": "ta94qTpzbMq8NAOmbCrO",
+   "b": "YKz0y2WdObUrzdkcSikt",
+   "c": "HmWoRr9fk0ix96XqJvtV",
+   "d": "TGvSpELnrPqycnQsb490"
+  }
+ },
+ "zdeath": {
+  "prompt": "Zombie dying, creaky falling groan into a wet gurgling death rattle, close-mic, dry",
+  "duration_seconds": 1.9,
+  "loop": false,
+  "prompt_influence": 0.55,
+  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
+  "node_id": "jVh3a7gF6woBwnTg9ls2",
+  "generation_ids": {
+   "a": "06iW0fBMSYnn0yy5dVXl",
+   "b": "RQ4qCtKlmBZzpyT0yDBM",
+   "c": "eNjvhpo0JhGLsTVxcmDQ",
+   "d": "Y9KXozjOtnyEQnr8QCNj"
+  }
+ }
+}

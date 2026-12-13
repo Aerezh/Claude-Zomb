@@ -9,6 +9,7 @@ signal died(enemy)
 const Ragdoll = preload("res://scripts/ragdoll.gd")
 const ShadeBrain = preload("res://scripts/shade.gd")
 const LichBrain = preload("res://scripts/lich.gd")   # --- lich
+const ManPigBrain = preload("res://scripts/manpig.gd")   # --- manpig
 const Sculpt = preload("res://scripts/zsculpt.gd")
 const ZMesh = preload("res://scripts/zmesh.gd")
 const MESH_TYPES := {"walker": 1.0, "runner": 0.85, "brute": 1.25, "shade": 0.82}   # body types with a sculpted skinned mesh (and their bulk)
@@ -449,6 +450,7 @@ var _target_node: Node3D = null
 var _target_t := 0.0
 var shade: Node3D = null
 var lich: Node3D = null   # --- lich: the Lich's brain (scripts/lich.gd), etype "lich" only
+var manpig: Node3D = null   # --- manpig: the Man Pig's brain (scripts/manpig.gd), etype "manpig" only
 # --- lesser (LESSER): the Lich's raised dead. A walker body (etype stays "walker": the shared
 # meshes, clips and outfits) with `lesser` set: 30 % of a walker's health at the same wave, a
 # little faster, weaker hits, paler (materials only: zmesh "skin_lesser", green "eyes_lesser",
@@ -668,6 +670,16 @@ func setup(t: String, wave: int) -> void:
 			struct_damage = 0.0
 			attack_range = 0.0
 		# --- /lich
+		# --- manpig: a massive health pool; every swipe, bite and trample is 3x a walker's 22 (66)
+		"manpig":
+			s = 1.0
+			max_hp = ManPigBrain.max_hp_for(wave, Net.player_count())
+			if ManPigBrain.dbg_hp > 0.0: max_hp = ManPigBrain.dbg_hp
+			speed = 0.0
+			damage = damage * ManPigBrain.MC.DAMAGE_MULT
+			struct_damage = ManPigBrain.MC.STRUCT_DAMAGE
+			attack_range = ManPigBrain.MC.SWIPE_RANGE
+		# --- /manpig
 		"brute":
 			s = 1.38
 			max_hp = 380.0 * hp_scale
@@ -708,11 +720,13 @@ func setup_puppet(t: String, s_val: float, seed_v: int) -> void:
 
 
 func chest_height() -> float:
+	if manpig != null: return ManPigBrain.MC.CHEST_Y   # --- manpig
 	return 1.3 * s
 
 
 func _ready() -> void:
 	if etype == "lich": LichBrain.attach(self); return   # --- lich
+	if etype == "manpig": ManPigBrain.attach(self); return   # --- manpig
 	add_to_group("enemy")
 	collision_layer = 0  # not shootable until it has clawed its way out of the ground
 	collision_mask = Game.L_WORLD | Game.L_PLAYER | Game.L_BUILD
@@ -2047,6 +2061,7 @@ func _target() -> Node3D:
 ## Snapshot flags: 1 attacking, 2 knocked down, 4 staggered just now, 8 burning, bits 4-7 fall direction.
 func net_flags_out() -> int:
 	if lich != null: return lich.flags_out()   # --- lich: its state code (bits 0-2), bit 3 stooped (FIXER)
+	if manpig != null: return manpig.flags_out()   # --- manpig: its state code (bits 0-3)
 	return (1 if attacking > 0.0 else 0) | (2 if down_t > 0.0 else 0) | (4 if lurch_t > 0.0 else 0) | (8 if burn_t > 0.0 else 0) | ((fall_dir & 15) << 4)
 
 
@@ -2065,6 +2080,7 @@ func net_update(pos: Vector3, yaw: float, spd: float, flags: int, ms: int = 0) -
 	net_yaw = yaw
 	net_speed = spd
 	if lich != null: lich.net_flags(flags); net_flags = flags; return   # --- lich
+	if manpig != null: manpig.net_flags(flags); net_flags = flags; return   # --- manpig
 	if flags & 1 and not (net_flags & 1):
 		attacking = ATTACK_TIME
 		_pick_attack()
@@ -2087,6 +2103,7 @@ func net_update(pos: Vector3, yaw: float, spd: float, flags: int, ms: int = 0) -
 
 func _puppet_process(delta: float) -> void:
 	if lich != null: lich.puppet_tick(delta); return   # --- lich
+	if manpig != null: manpig.puppet_tick(delta); return   # --- manpig
 	time += delta
 	flash_t -= delta
 	pain_cd -= delta
@@ -2270,6 +2287,7 @@ func _physics_body(delta: float) -> void:
 		return
 	time += delta
 	if lich != null: lich.host_tick(delta); return   # --- lich
+	if manpig != null: manpig.host_tick(delta); return   # --- manpig
 	if shade != null:
 		groan_t -= delta
 		flash_t -= delta
@@ -2527,6 +2545,7 @@ func _physics_body(delta: float) -> void:
 ## from the weapon (and how many pellets landed); `certain` forces a knockdown.
 func impact(stag_p: float, kd_p: float, dir: Vector3, certain: bool = false) -> String:
 	if lich != null: return "ignored"   # --- lich: nothing staggers it or knocks it down
+	if manpig != null: return "ignored"   # --- manpig: nor the Man Pig
 	if dead or puppet or rising > 0.0 or down_t > 0.0:
 		return "ignored"
 	if lesser: stag_p = minf(stag_p * LesserLC.LESSER_STAGGER, 1.0); kd_p = minf(kd_p * LesserLC.LESSER_STAGGER, 1.0)   # --- lesser: weak bodies fly about
@@ -3627,6 +3646,7 @@ func take_hit(dmg: float, pos: Vector3, dir: Vector3, force: float, source: Stri
 	if dead:
 		return {}
 	if lich != null: return lich.take_hit(dmg, pos, dir, force, source, explosive, saw)   # --- lich
+	if manpig != null: return manpig.take_hit(dmg, pos, dir, force, source, explosive, saw)   # --- manpig
 	var part := "chest" if explosive else _part_at(pos)
 	var is_head := part == "head"
 	if shade != null and shade.untouchable():
@@ -3756,6 +3776,7 @@ func burn_hit(dmg: float, pos: Vector3, dir: Vector3, source: String, tier: int,
 	if dead:
 		return {}
 	if lich != null: return lich.burn_hit(dmg, pos, dir, source)   # --- lich (INTEGRATOR): half damage, no burning look
+	if manpig != null: return manpig.burn_hit(dmg, pos, dir, source)   # --- manpig: full damage, no burning look
 	if shade != null and shade.untouchable():
 		if not puppet:
 			shade.spook(0.0)
@@ -3805,7 +3826,7 @@ func burn_hit(dmg: float, pos: Vector3, dir: Vector3, source: String, tier: int,
 
 ## A teammate's fire seen on this machine (visual only): it catches, in that fire's colour.
 func burn_visual(tier: int) -> void:
-	if dead or lich != null:   # --- lich (INTEGRATOR): the Lich already burns
+	if dead or lich != null or manpig != null:   # --- lich (INTEGRATOR): the Lich already burns (--- manpig: no fire look on it)
 		return
 	burn_tier = tier
 	burn_t = maxf(burn_t, 0.5)
@@ -3947,6 +3968,7 @@ var _hit_snd_head := false
 ## The visible reaction to a hit: joint torques, shove, stagger, flash, blood.
 func react(part: String, pos: Vector3, dir: Vector3, force: float, explosive: bool, burn: bool = false) -> void:
 	if lich != null: lich.react(part, pos, dir, force, explosive); return   # --- lich
+	if manpig != null: manpig.react(part, pos, dir, force, explosive); return   # --- manpig
 	if dead or not pivots.has(part):
 		return
 	var is_head := part == "head"
@@ -4136,6 +4158,7 @@ func _die(dir: Vector3, force: float, part: String, pos: Vector3, pop_head: int,
 	if dead:
 		return
 	if lich != null: lich.die(dir, killer); return   # --- lich
+	if manpig != null: manpig.die(dir, killer); return   # --- manpig
 	if not puppet:
 		Net.enemy_died(self, dir, force, part, pos, pop_head, killer, head)
 	dead = true
