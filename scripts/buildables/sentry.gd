@@ -80,6 +80,7 @@ func puppet_fire(end: Vector3) -> void:
 	shots += 1
 	if shots % 2 == 0:
 		Fx.tracer(from, end, 0.02)
+	Fx.peer_impact_smoke(from, end, "sentry", [get_rid()])     # (the host's hit, drawn here: its smoke)
 	Net.sentry_fired(self, end)
 	Sfx.play3d("sentry", from, -2.0, 0.1, 70.0)
 	Fx.flash_light(from, Color(1.0, 0.75, 0.4), 4.0, 8.0, 0.06)
@@ -176,6 +177,7 @@ func _fire() -> void:
 				Fx.blood(hit.position, dir, 4)
 		else:
 			Fx.impact(hit.position, hit.normal, "dirt")
+			Fx.impact_smoke(hit.position, hit.normal, c, "sentry")
 	if shots % 2 == 0:
 		Fx.tracer(from, end, 0.02)
 	Sfx.play3d("sentry", from, -2.0, 0.1, 70.0)

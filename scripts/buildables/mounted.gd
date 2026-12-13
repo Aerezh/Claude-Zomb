@@ -189,6 +189,7 @@ func _fire() -> void:
 					Fx.blood(hit.position, dir, 5)
 			else:
 				Fx.impact(hit.position, hit.normal, "dirt")
+				Fx.impact_smoke(hit.position, hit.normal, c, "mg")
 				Fx.decal(hit.position, hit.normal, "hole", 0.12)
 		if shots % 2 == 0:
 			Fx.tracer(from, end, 0.025)

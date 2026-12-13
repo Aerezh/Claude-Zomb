@@ -1230,6 +1230,7 @@ func _hitscan(from: Vector3, dir: Vector3, dmg: float, force: float, pierce: int
 	var exclude: Array = [player.get_rid()]
 	var pos := to
 	var uranium: bool = t["name"] == "URANIUM"
+	var gun: String = DEFS[cur]["model"]     # its impact smoke's calibre (Fx.SMOKE_CAL)
 	for n in pierce + 1:
 		var hit := Game.raycast(from, to, Game.L_WORLD | Game.L_ENEMY | Game.L_BUILD | Game.L_DEBRIS, exclude)
 		if hit.is_empty():
@@ -1256,8 +1257,10 @@ func _hitscan(from: Vector3, dir: Vector3, dmg: float, force: float, pierce: int
 				Fx.blood(pos, dir, 5)
 			else:
 				Fx.impact(pos, hit.normal, "metal")
+				Fx.impact_smoke(pos, hit.normal, c, gun)
 		elif c.is_in_group("buildable"):
 			Fx.impact(pos, hit.normal, c.mat_kind)
+			Fx.impact_smoke(pos, hit.normal, c, gun)
 		elif c.has_meta("pig") or c.has_meta("pigs") or c.has_meta("pig_pile"):
 			# a pig carcass (the slaughterhouse): a bullet wound and fresh blood where it hit
 			# (PigCarcass caps the wounds per carcass; cosmetic, this peer only)
@@ -1273,6 +1276,7 @@ func _hitscan(from: Vector3, dir: Vector3, dmg: float, force: float, pierce: int
 				Fx.impact(pos, hit.normal, "dirt")     # (the collider's empty corner: no hole in the air)
 		else:
 			Fx.impact(pos, hit.normal, "dirt")
+			Fx.impact_smoke(pos, hit.normal, c, gun)
 			Fx.decal(pos, hit.normal, "hole", 0.1 if force < 15.0 else 0.25)
 		return pos
 	return pos

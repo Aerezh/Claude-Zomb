@@ -32,6 +32,7 @@ var deco: Node3D
 var rng := RandomNumberGenerator.new()
 var spawn_points: Array[Vector3] = []
 var flicker_lights: Array = []
+var flatten_mixed := false   # optimise(): flatten indexed parts merged with plain ones (else those plain parts vanish)
 var perch_top := 12.0         # the Shade looks for high places to stand below this
 
 
@@ -92,6 +93,7 @@ var shadow_fade := 22.0        # lights stop casting shadows this far off (plus 
 
 
 func optimise(exclude: Array = []) -> void:
+	Fx.tag_surfaces(root_node)      # (impact smoke reads each body's surface off its mesh: before they're merged)
 	var skip := {}
 	for n in exclude:
 		if is_instance_valid(n):
@@ -104,6 +106,9 @@ func optimise(exclude: Array = []) -> void:
 			(f["bulb"] as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var groups := {}
 	var merged := 0
+	var mixed_groups := 0
+	var mixed_dropped := 0
+	var flat_cache := {}
 	for top in [nav, deco] + static_props:
 		if not is_instance_valid(top):
 			continue
@@ -136,10 +141,29 @@ func optimise(exclude: Array = []) -> void:
 		var parts: Array = g["parts"]
 		if parts.size() < 2:
 			continue
+		# a group can mix non-indexed meshes (Art.bevel_box) with indexed primitives (CylinderMesh...):
+		# SurfaceTool then keeps only the indexed parts' index list and the others vanish. If the
+		# group mixes them, the indexed ones are flattened to plain triangle lists first
+		var any_idx := false
+		var any_flat := false
+		for pr in parts:
+			if _indexed((pr[0] as MeshInstance3D).mesh):
+				any_idx = true
+			else:
+				any_flat = true
+		var mixed := any_idx and any_flat
+		if mixed and not flatten_mixed:
+			mixed_dropped += 1
+			mixed = false
+		elif mixed:
+			mixed_groups += 1
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for pr in parts:
-			st.append_from((pr[0] as MeshInstance3D).mesh, 0, pr[1])
+			var pm: Mesh = (pr[0] as MeshInstance3D).mesh
+			if mixed and _indexed(pm):
+				pm = _deindexed(pm, flat_cache)
+			st.append_from(pm, 0, pr[1])
 		var out := MeshInstance3D.new()
 		out.mesh = _with_lods(st)
 		out.material_override = g["mat"]
@@ -196,7 +220,7 @@ func optimise(exclude: Array = []) -> void:
 		dc.distance_fade_begin = 28.0
 		dc.distance_fade_length = 6.0
 	if OS.has_environment("GP_PERF"):
-		print("OPTIMISE merged %d meshes into %d" % [merged, groups.size()])
+		print("OPTIMISE merged %d meshes into %d (mixed indexed/plain groups: %d flattened, %d left as before)" % [merged, groups.size(), mixed_groups, mixed_dropped])
 
 
 ## A light someone carries: the local Player's (player.gd, weapon_rig.gd, flame_fx.gd) or a
@@ -249,6 +273,22 @@ func _bake_nav(half_size: float) -> void:
 ## full detail, several times over for the moon's shadow cascades.
 ## Made straight from the tool's arrays: committing a mesh first and reading its
 ## surface back sent every chunk to the GPU, back again and up a second time.
+func _indexed(m: Mesh) -> bool:
+	return m.surface_get_arrays(0)[Mesh.ARRAY_INDEX] != null
+
+
+## The same surface as a plain triangle list (cached per mesh resource: many parts share one).
+func _deindexed(m: Mesh, cache: Dictionary) -> Mesh:
+	if cache.has(m):
+		return cache[m]
+	var st := SurfaceTool.new()
+	st.create_from(m, 0)
+	st.deindex()
+	var out := st.commit()
+	cache[m] = out
+	return out
+
+
 func _with_lods(st: SurfaceTool) -> Mesh:
 	var arrs := st.commit_to_arrays()
 	if arrs.is_empty() or (arrs[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() < 300:

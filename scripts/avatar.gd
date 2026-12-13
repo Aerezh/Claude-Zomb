@@ -617,6 +617,7 @@ func play_fire(kind: String, from: Vector3, ends: Array, tier: int) -> void:
 			Fx.tracer(at, e, 0.02, _tracer_mat(6))
 		elif randf() < 0.5:
 			Fx.tracer(at, e)
+		Fx.peer_impact_smoke(from, e, kind)       # their round's impact smoke, found here
 	var snd := kind if kind != "sawbow" else "r_sawbow_fire"
 	if snd == "":
 		return

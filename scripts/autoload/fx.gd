@@ -16,6 +16,40 @@ var _unit_box: BoxMesh      # tracers: one 1 m box, scaled to each streak
 # range; two blasts' worth at once, an RPG's flash and its mushroom cloud's, is the worst frame)
 var _shadow_flash: WeakRef = null
 
+# ---- bullet-impact smoke (scripts/impact_smoke.gd draws it; README "Impact smoke")
+## Calibre scale of each gun's impact puff, by the gun's model / sound key (the same key the
+## shot carries to co-op peers). 1.0 is a full-power rifle round; size, life and the number of
+## puffs all follow it. Pellet guns make one (smaller) puff per pellet that lands.
+const SMOKE_CAL := {
+	"shotgun": 0.4,      # PUMP-12, 00 buck: nine small puffs
+	"pistol": 0.55,      # P-17, 9 mm
+	"sentry": 0.6,       # the sentry's light belt rounds
+	"rifle": 0.75,       # AR-7, 5.56
+	"m16": 0.75,         # M16A1, 5.56
+	"ak": 0.9,           # AK-12, 7.62
+	"elephant": 1.05,    # ELEPHANT GUN, .577: eleven heavy balls, a wall of dust
+	"mg": 1.1,           # the mounted MG, full-power belt
+	"revolver": 1.25,    # .357 magnum
+	"finest": 2.0,       # THE FINEST (the BFR), .600 Nitro
+}
+const SMOKE_PELLET := {"shotgun": true, "elephant": true}
+## Tint (rgb) and peak opacity (a) by surface.
+const SMOKE_TINT := {
+	"dirt": Color(0.40, 0.35, 0.29, 0.8),
+	"rock": Color(0.37, 0.35, 0.32, 0.8),
+	"concrete": Color(0.47, 0.45, 0.41, 0.78),
+	"tile": Color(0.62, 0.60, 0.57, 0.72),     # tile, plaster, paint: pale (grey enough to read on white)
+	"metal": Color(0.30, 0.30, 0.31, 0.62),    # dark, thin (the sparks are the show)
+	"wood": Color(0.52, 0.41, 0.28, 0.75),     # splinter dust
+	"sand": Color(0.58, 0.50, 0.37, 0.82),
+	"snow": Color(0.86, 0.88, 0.92, 0.7),
+	"coal": Color(0.15, 0.14, 0.13, 0.82),
+}
+## Surface by the level's default (what a hit on an untagged collider is taken to be).
+const MAP_SURF := {"mine": "rock", "foundry": "concrete", "slaughterhouse": "tile"}
+var _smoke: Node = null
+var _tex_names := {}        # texture -> its Art.tex name (surfaces are read off materials)
+
 
 func _ready() -> void:
 	_quad = QuadMesh.new()
@@ -101,7 +135,171 @@ func impact(pos: Vector3, normal: Vector3, kind: String) -> void:
 			particles(pos, normal, Color(0.4, 0.35, 0.25), 8, 2.5, 50.0, 0.6, 0.07)
 		_:
 			particles(pos, normal, Color(0.3, 0.28, 0.24), 7, 3.0, 35.0, 0.55, 0.06)
-			particles(pos, normal, Color(0.25, 0.24, 0.22, 0.6), 3, 0.8, 30.0, 1.2, 0.25, 0.3)
+			# (its old fixed-size dust puff is now impact_smoke's, sized by the calibre)
+
+
+## Bullet-impact smoke at a surface hit: `gun` is a SMOKE_CAL key, `collider` what the
+## round struck (its surface picks the tint; none on flesh). Cosmetic, this peer only:
+## each peer makes its own from the shot it draws (weapon_rig.gd, avatar.gd, the sentry
+## and the mounted MG).
+func impact_smoke(pos: Vector3, normal: Vector3, collider: Object, gun: String) -> void:
+	var cal: float = SMOKE_CAL.get(gun, 0.0)
+	if cal <= 0.0 or _root() == null or OS.has_environment("GP_NOSMOKE"):
+		return
+	var surf := surface_of(collider, pos, normal)
+	if surf == "":
+		return
+	var col: Color = SMOKE_TINT.get(surf, SMOKE_TINT["dirt"])
+	var sm := _smoke_node()
+	var pellet := SMOKE_PELLET.has(gun)
+	var size := pow(cal, 1.1)       # full-grown width (m): a pistol's ~0.5, the BFR's ~2.1
+	var life := clampf(0.7 + 0.55 * cal, 0.6, 2.0)
+	var speed := 0.45 + 0.5 * cal
+	var n := 1 if (pellet or cal < 0.6) else (2 if cal < 1.2 else 3)
+	# sustained fire (the MG, the sentries, full-auto): impacts pile up on one spot, so under
+	# pressure each hit makes one puff and they clear sooner (the pool's fill stays bounded)
+	var busy: int = sm.alive_count()
+	if busy > 40:
+		n = 1
+	if busy > 80:
+		life *= 0.7
+	for k in n:
+		# the first puff is the full one; the others smaller, slower and later-fading round it
+		var f := 1.0 if k == 0 else 0.75
+		sm.puff(pos, normal, size * f, life * (1.0 if k == 0 else 1.15), col, speed * (1.0 if k == 0 else 0.6))
+
+
+## A teammate's / the host sentry's shot as this peer draws it: only its end point comes
+## over the wire, so the surface it struck is found here (a short ray along the shot).
+## Ends in the air or on a zombie make none.
+func peer_impact_smoke(from: Vector3, end: Vector3, gun: String, exclude: Array = []) -> void:
+	if not SMOKE_CAL.has(gun) or from.distance_squared_to(end) < 0.01:
+		return
+	var d := (end - from).normalized()
+	var hit := Game.raycast(end - d * 0.3, end + d * 0.3, Game.L_WORLD | Game.L_BUILD | Game.L_DEBRIS, exclude)
+	if hit.is_empty() or (hit.position as Vector3).distance_to(end) > 0.2:
+		return
+	impact_smoke(hit.position, hit.normal, hit.collider, gun)
+
+
+func _smoke_node() -> Node:
+	if _smoke == null or not is_instance_valid(_smoke) or _smoke.get_parent() != _root():
+		_smoke = preload("res://scripts/impact_smoke.gd").new()
+		_root().add_child(_smoke)
+	return _smoke
+
+
+## The puffs alive / the pool (tests).
+func smoke_stats() -> Dictionary:
+	if _smoke == null or not is_instance_valid(_smoke):
+		return {"alive": 0, "cap": 0, "spawned": 0, "recycled": 0, "peak": 0}
+	return {"alive": _smoke.alive_count(), "cap": _smoke.CAP, "spawned": _smoke.spawned, "recycled": _smoke.recycled, "peak": _smoke.peak_alive, "cpu_ms": _smoke.cpu_us / 1000.0}
+
+
+## What a round hit is made of, for its smoke: "" for flesh (no smoke), else a SMOKE_TINT
+## key. A collider may say so itself (meta "surf"; map.gd's optimise tags every static body
+## from its own mesh's material before the meshes are merged), structures by their mat_kind,
+## a floor by the map's surface_at where it has one, else the level's default.
+func surface_of(c: Object, pos: Vector3, normal: Vector3) -> String:
+	if c == null or not is_instance_valid(c):
+		return ""
+	if c.is_in_group("enemy") or c.is_in_group("gore") or c.is_in_group("player") or c.is_in_group("avatar"):
+		return ""
+	if c.has_meta("pig") or c.has_meta("pigs") or c.has_meta("pig_pile"):
+		return ""
+	# a thing's own material wins (a sandbag or wood barricade, a crate, a steel table); the map's
+	# floor plan (surface_at: tile, concrete, grate) only refines a floor-like body it was shot on
+	if c.is_in_group("buildable"):
+		return String(c.get("mat_kind"))
+	var own := String(c.get_meta("surf")) if c.has_meta("surf") else ""
+	var map = Game.main.get("map") if Game.main != null else null
+	if normal.y > 0.6 and map != null and map.has_method("surface_at") and own in ["", "tile", "concrete", "dirt", "plaster"]:
+		var fs: String = map.surface_at(pos)
+		return "metal" if fs == "grate" else fs
+	if own != "":
+		return own
+	var s := ""
+	if c is Node:
+		for ch in (c as Node).get_children():
+			if ch is GeometryInstance3D:
+				s = material_surface((ch as GeometryInstance3D).material_override)
+				if s == "" and ch is MeshInstance3D and (ch as MeshInstance3D).mesh != null and (ch as MeshInstance3D).mesh.get_surface_count() > 0:
+					s = material_surface((ch as MeshInstance3D).mesh.surface_get_material(0))
+				if s != "":
+					break
+	if s == "" and c is RigidBody3D:
+		s = "metal"          # loose scrap, casings, drums
+	if s == "":
+		s = MAP_SURF.get(Game.map_id, "dirt")
+	c.set_meta("surf", s)
+	return s
+
+
+## Every static body under `root` takes its surface from its own mesh's material (meta
+## "surf"), while the meshes are still its children (map.gd optimise merges them away).
+func tag_surfaces(root: Node) -> void:
+	if root == null:
+		return
+	for sb in root.find_children("*", "StaticBody3D", true, false):
+		if sb.has_meta("surf"):
+			continue
+		for ch in sb.get_children():
+			if ch is GeometryInstance3D:
+				var s := material_surface((ch as GeometryInstance3D).material_override)
+				if s != "":
+					sb.set_meta("surf", s)
+					break
+
+
+## A material's surface for impact smoke, from its texture's name in Art.tex ("" unknown).
+func material_surface(m: Material) -> String:
+	if m == null:
+		return ""
+	var t: Texture2D = null
+	if m is ShaderMaterial:
+		var v = (m as ShaderMaterial).get_shader_parameter("albedo_tex")
+		if v is Texture2D:
+			t = v
+	elif m is BaseMaterial3D:
+		t = (m as BaseMaterial3D).albedo_texture
+	if t == null:
+		return ""
+	if not _tex_names.has(t):
+		_tex_names.clear()
+		for k in Art.tex:
+			if Art.tex[k] is Texture2D:
+				_tex_names[Art.tex[k]] = String(k)
+	return tname_surface(String(_tex_names.get(t, "")))
+
+
+static func tname_surface(t: String) -> String:
+	if t == "":
+		return ""
+	for w in ["metal", "steel", "galv", "rust", "grat", "chrome", "blued", "parkerized", "stainless", "iron", "pipe", "sheet", "tin"]:
+		if t.contains(w):
+			return "metal"
+	for w in ["wood", "bark", "plank", "timber", "shavings", "pallet"]:
+		if t.contains(w):
+			return "wood"
+	for w in ["tile", "white", "plaster", "ceiling", "paper", "enamel", "paint", "office"]:
+		if t.contains(w):
+			return "tile"
+	for w in ["snow", "frost", "ice"]:
+		if t.contains(w):
+			return "snow"
+	if t.contains("sand"):
+		return "sand"
+	if t.contains("coal"):
+		return "coal"
+	for w in ["rock", "stone", "cave", "seam"]:
+		if t.contains(w):
+			return "rock"
+	for w in ["concrete", "brick", "cement", "asphalt"]:
+		if t.contains(w):
+			return "concrete"
+	if t.contains("dirt") or t.contains("mud") or t.contains("soil") or t.contains("needles") or t.contains("leaf"):
+		return "dirt"
+	return ""
 
 
 func blood(pos: Vector3, dir: Vector3, amount: int = 8) -> void:
