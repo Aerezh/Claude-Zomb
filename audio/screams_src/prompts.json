@@ -1,30 +1,56 @@
 {
  "scream_aaah": {
-  "prompt": "A man screaming in terror far away in the dark, long desperate aaah",
-  "duration_seconds": 3.8,
-  "loop": false,
-  "prompt_influence": 0.6,
-  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
-  "node_id": "pyH6WPrj43U2JFzXvH1z",
+  "prompt": "[terrified] [screaming] Aaaaaaaaaaaahhhhh!",
+  "model": "eleven_v3",
+  "voice": "James P - Scared Australian",
+  "voice_id": "dOdGri2hgsKdUEaU09Ct",
+  "flow_id": "8QVMFVUqcg3IhAFEPBZz",
+  "node_id": "uKlSoMxpf5UBDtXwDGJP",
   "generation_ids": {
-   "a": "MZyJJ3vR3JD8hCmDgNRt",
-   "b": "6bweVSqkVTXHJVZXlmR2",
-   "c": "IJXrP1cFhhuJbJLTL4DI",
-   "d": "eHqOdqIrBQ2uM1FeZ4d1"
+   "ta": "0x23cGBxJc5YLQnBZknt",
+   "tb": "THI19EgV7GvM5Tc9uhdv",
+   "tc": "494nGuGGpSI7rrUn0QF0"
+  },
+  "picked": "tc",
+  "also_tried_sfx": {
+   "prompt": "Distant man shrieking in pure terror at night, ragged desperate scream, voice cracking and breaking",
+   "model": "eleven_text_to_sound_v3",
+   "duration_seconds": 3.8,
+   "prompt_influence": 0.6,
+   "node_id": "UOY8WdvMYZKVR5pyaOjq",
+   "generation_ids": [
+    "JIoiWXRCLvKUlIkiSKzC",
+    "f64Z7kC7gBMVgW9mZuqk",
+    "uRHTkTf9qffO0bfAeYNN",
+    "R8MRsYXF4SUjXTra2PqI"
+   ]
   }
  },
  "scream_agony": {
-  "prompt": "A man screaming in agony far away, raw anguished wail",
-  "duration_seconds": 3.6,
+  "prompt": "Distant man being dragged away screaming in agony, raw anguished wail that cracks and falls away, gasping",
+  "model": "eleven_text_to_sound_v3",
+  "duration_seconds": 3.8,
   "loop": false,
   "prompt_influence": 0.6,
-  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
-  "node_id": "sqqkVThRswAcr2GSPBeR",
+  "flow_id": "8QVMFVUqcg3IhAFEPBZz",
+  "node_id": "jXy9FdOotJWxmnn6onVH",
   "generation_ids": {
-   "a": "mwgiMPsb0f4CeyTYiiBI",
-   "b": "fRYL8lJZtvPTprNIxrF9",
-   "c": "7YHbUYi7D3TkkCgn6o5g",
-   "d": "TdKsAEwSBUtKhCRsR58E"
+   "sa": "nrr7POLcWFsiOBJEw0YS",
+   "sb": "IHrP4Y1SkhZfgPQJpG9S",
+   "sc": "N5xq7Jvn6aMxxP9y36DJ",
+   "sd": "R6Nvg6eveo9qVc88VK72"
+  },
+  "picked": "sb",
+  "also_tried_tts": {
+   "prompt": "[screaming in agony] AAAAARGH! [sobbing] [screaming] AAAAAAHHH!",
+   "model": "eleven_v3",
+   "voice_id": "dOdGri2hgsKdUEaU09Ct",
+   "node_id": "TJSLF26QoaOaaljtXy0a",
+   "generation_ids": [
+    "zZDacL6oKaBEaF49cenG",
+    "zsCO5zzwcetoIO2NjX6B",
+    "i23cLNTSI7uFU63SBKlh"
+   ]
   }
  },
  "scream_cries": {
@@ -42,59 +68,141 @@
   }
  },
  "scream_help": {
-  "prompt": "A man shouting help, then screaming HELP, far away in the dark",
-  "duration_seconds": 4.1,
-  "loop": false,
-  "prompt_influence": 0.6,
-  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
-  "node_id": "sji0Jsc5NkEC4vmS9a6g",
+  "prompt": "[terrified] [out of breath] help... somebody help me— [screaming] help me! please!",
+  "model": "eleven_v3",
+  "voice": "Terrified Man (menu screams)",
+  "voice_id": "37D69Uz3E3TIfscfHKoF",
+  "voice_design": {
+   "model": "eleven_ttv_v3",
+   "description": "A hoarse, breathless adult man in mortal terror, voice cracking, screaming and pleading. Neutral American accent, mid-low pitch, ragged and raw, gasping between words, sobbing, desperate rather than theatrical.",
+   "preview_text": "[terrified] [out of breath] help... somebody help me... please... [crying] no, no, no... it's coming... [screaming] help me!",
+   "previews": [
+    "sKW2UtM6KWZizWOP7lph",
+    "48DIdHrFzAoyhq2gnBkX",
+    "37D69Uz3E3TIfscfHKoF"
+   ],
+   "saved": "37D69Uz3E3TIfscfHKoF"
+  },
+  "flow_id": "OqPD37AhhQxoqcc9KKDR",
+  "node_id": "7fcVtpQLR1QpswvqQpqF",
   "generation_ids": {
-   "a": "80DZEMDDptiiSHV6KN41",
-   "b": "76KDbh9RjHnUp5SWIV5c",
-   "c": "5Ez6PPbTwL0T74LtNZMy",
-   "d": "RysXh6cThwrUBSt3I7Ff"
-  }
+   "da": "zG4qLwyhZRKnlv6ncxqe",
+   "db": "Fk1QADy238whixRYGfMl"
+  },
+  "picked": "db",
+  "also_tried": [
+   {
+    "voice": "Terrified Man (menu screams)",
+    "voice_id": "37D69Uz3E3TIfscfHKoF",
+    "stability": 0,
+    "prompt": "[sobbing] [out of breath] h-help... [gasps] somebody... please... [screaming] help me!",
+    "node_id": "LcxmSgK85CYhNaSJzcNa",
+    "generation_ids": [
+     "npsBIFB49Rg8fKqwrdrY",
+     "r39Z1GWKEaDveNN64FZp"
+    ]
+   },
+   {
+    "voice": "Jerry B. - Heroic Action Protagonist",
+    "voice_id": "NPVegEkwslClHaSZqnyS",
+    "prompt": "[out of breath] [terrified] help... [gasps] help me... [crying] [screaming] please, help me!",
+    "node_id": "pWIxkcR7yIEg3mDuhU8E",
+    "generation_ids": [
+     "7AgmsTG4mk2ZeK19nq8I",
+     "xh2PhkYnAtLmliCZxlID"
+    ]
+   },
+   {
+    "model": "eleven_text_to_sound_v3",
+    "prompt": "A terrified man far away in a dark forest at night, hoarse and out of breath, screaming \"help! help me!\" between ragged panicked gasps, voice cracking",
+    "node_id": "BkEFU6peCBbN92YMXGTe",
+    "generation_ids": [
+     "8O0tJZsZLd3VBwLIQ50c",
+     "SXUxEuzojIsnSXxwy8RZ"
+    ]
+   },
+   {
+    "previous_pick": "ta (voice James P - Scared Australian): [terrified] [screaming] HELP! [gasps] [screaming] HELP ME!",
+    "generation_id": "6NungnnhOFxBpvHdhGzI"
+   }
+  ]
  },
  "scream_no_no": {
-  "prompt": "A man screaming no, no, NO in terror, far away in the dark",
-  "duration_seconds": 4.2,
-  "loop": false,
-  "prompt_influence": 0.6,
-  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
-  "node_id": "eUijLkJLw8v7S2mCPWeF",
+  "prompt": "[terrified] [panicked] no... no, no, no, no— [crying] please... [screaming] no, NO!",
+  "model": "eleven_v3",
+  "voice": "Terrified Man (menu screams)",
+  "voice_id": "37D69Uz3E3TIfscfHKoF",
+  "voice_design": "see scream_help",
+  "flow_id": "OqPD37AhhQxoqcc9KKDR",
+  "node_id": "oM0NDous3NB9kkpQaoz7",
   "generation_ids": {
-   "a": "bJnbXL0tDRCRAhsTynbP",
-   "b": "GOaOBEfLPcpBtRjQNgXQ",
-   "c": "WPJYfMV3dtOUOd3uwFQU",
-   "d": "iIa22AMqlbsS7vdjzfkf"
-  }
+   "da": "ill2BSBX24cU9ubGllVa",
+   "db": "fkpu5Sl49GDo0qBC3c4k"
+  },
+  "picked": "db",
+  "also_tried": [
+   {
+    "voice": "Terrified Man (menu screams)",
+    "voice_id": "37D69Uz3E3TIfscfHKoF",
+    "stability": 0,
+    "prompt": "[trembling voice] n-no... no no no... [panicked] [gasps] no, please— [screaming] no!",
+    "node_id": "EgpwLag4Fi4OAl6HBCHZ",
+    "generation_ids": [
+     "mK2j3Qpwe8ueoXg8hXbe",
+     "lhdzdlUaeJCTYdzuxFO4"
+    ]
+   },
+   {
+    "voice": "Jerry B. - Heroic Action Protagonist",
+    "voice_id": "NPVegEkwslClHaSZqnyS",
+    "prompt": "[terrified] [trembling voice] no... no, no, no... [panicked] [crying] please no... [screaming] no, no, NO!",
+    "node_id": "BWNXiU6StuxgrPxOUzzl",
+    "generation_ids": [
+     "KNzkUPQbGTujOevKHSzu",
+     "8m9z2Jh1BmY2UjWdeYFo"
+    ]
+   },
+   {
+    "model": "eleven_text_to_sound_v3",
+    "prompt": "A terrified man far away in the dark pleading \"no, no, no\" in a breaking, sobbing voice that rises into a desperate scream as something grabs him",
+    "node_id": "mPTjSElJtquK3QSgyL0V",
+    "generation_ids": [
+     "X4nrrmpMjBEx9xo2x5Cy",
+     "aE1lDsVx8SGh86AgOl7i"
+    ]
+   },
+   {
+    "previous_pick": "tc (voice James P - Scared Australian): [terrified] [screaming] No... no, no, NO! [voice breaking] NOOO!",
+    "generation_id": "gFNtyvvecF0rxtvCNZch"
+   }
+  ]
  },
  "scream_nooo": {
-  "prompt": "A man screaming a long despairing nooo, far away in the dark",
-  "duration_seconds": 3.6,
-  "loop": false,
-  "prompt_influence": 0.6,
-  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
-  "node_id": "LpjKyGnYbTokJcZuywUs",
+  "prompt": "[terrified] [screaming] NOOOOOOOOOOO!",
+  "model": "eleven_v3",
+  "voice": "James P - Scared Australian",
+  "voice_id": "dOdGri2hgsKdUEaU09Ct",
+  "flow_id": "8QVMFVUqcg3IhAFEPBZz",
+  "node_id": "taxiweXVky4R6Z1clOHf",
   "generation_ids": {
-   "a": "cECv6qwi4Ou1Q9rNTSrw",
-   "b": "EL71TbNmbb6ACUAUpvZM",
-   "c": "k5nLtN5MmCgfvHdPyFbn",
-   "d": "Qp0m9jmEY7wRo4otR70n"
-  }
+   "ta": "9fIIBPDs8Nns6S0ztCf2",
+   "tb": "xNJT23AVdQhO5GxqG65q",
+   "tc": "AIVuTcBaNmJmMCZN2NJG"
+  },
+  "picked": "ta"
  },
  "scream_why": {
-  "prompt": "A man screaming why in despair, far away in the dark",
-  "duration_seconds": 3.4,
-  "loop": false,
-  "prompt_influence": 0.6,
-  "flow_id": "0aHvEsEEvlFnHGYwzMj4",
-  "node_id": "X8nUtW4duUCygpsDyatF",
+  "prompt": "[terrified] [sobbing] [screaming] WHY?! [voice breaking] WHYYYY?!",
+  "model": "eleven_v3",
+  "voice": "James P - Scared Australian",
+  "voice_id": "dOdGri2hgsKdUEaU09Ct",
+  "flow_id": "8QVMFVUqcg3IhAFEPBZz",
+  "node_id": "60PE5ypb0l3Jw130k7DR",
   "generation_ids": {
-   "a": "SAoAzjdru1YqOQXEAXP8",
-   "b": "OaYHF2Z8SGYCXu5aebNF",
-   "c": "GkGtUyNbPnMUWi66t7t9",
-   "d": "zndAIOlzq6HHhtKroVt3"
-  }
+   "ta": "oPb1PtUlqX6eq2xvuEZ9",
+   "tb": "oVlNbuiedaze5d7rdxYO",
+   "tc": "nNKsXUJNozfvIobmaY4Y"
+  },
+  "picked": "tb"
  }
 }
