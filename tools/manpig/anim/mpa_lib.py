@@ -112,10 +112,18 @@ def foot_rot(side, pitch, yaw):
 TOE_OFF = {}   # ankle - toe pivot in rest orientation. Pivot = ToeBase head + 0.7 (tail - head): the toe tips on
 TOE_K = 0.9   # the floor, so a heel-up roll about it never pushes the toes into the floor.
 def toe_offsets():
+    """AUDIT: the roll pivot is the CLAW TIPS on the floor: the foot vertex that is lowest when the foot is pitched heel-up
+    by ROLL_MAX (26 deg, the largest planted roll), so no vertex goes under it for any roll 0..26 deg. It was ToeBase head + 0.9 (tail - head), which is 4 cm BELOW the floor (the toe bone points
+    down): every heel-up roll swung the claws down through the floor and dragged them (walk push-off: 1.9 cm deep,
+    16 cm of scrape)."""
+    import meshcheck as M
+    co = np.array([v.co[:] for v in M.me.data.vertices])
     for s in "LR":
-        b = C.arm.data.bones[s + "_ToeBase"]
-        h = C.REST[s + "_ToeBase"].translation; t = h + (C.REST[s + "_ToeBase"].to_3x3() @ Vector((0, b.length, 0)))
-        TOE_OFF[s] = C.REST[s + "_Foot"].translation - (h + TOE_K * (t - h))
+        p = co[M.part(s, "foot")]
+        fwd = C.REST[s + "_ToeBase"].to_3x3().col[1].copy(); fwd.z = 0; fwd.normalize()
+        th = math.radians(26.0); sup = p[:, 2] * math.cos(th) - (p[:, :2] @ np.array(fwd.xy)) * math.sin(th)
+        tip = p[int(np.argmin(sup))].copy(); tip[2] = 0.0
+        TOE_OFF[s] = C.REST[s + "_Foot"].translation - Vector(tuple(tip))
 
 def ankle_from_toe(side, toe, pitch, yaw):
     """Ankle position when the toe (ToeBase head) is at `toe` and the foot has (pitch, yaw)."""
@@ -173,7 +181,9 @@ def build(base, o):
         fy = (g(s.lower() + "fr") or (0, 0))[1]
         kx = -0.05 if s == "L" else 0.05
         off = Matrix.Rotation(math.radians(fy), 3, 'Z') @ Vector((kx, 0.6, 0))
-        pole = (ank[0] + off.x, ank[1] + off.y, 0.35 + (g("kneez") or 0))
+        # AUDIT: the knee pole stays >= 0.219 u above a lifted ankle (a foot swung up near the fixed 0.35 pole flipped the
+        # knee: charge_run L thigh 100 deg in one frame); unchanged for a planted foot (ankle z 0.131)
+        pole = (ank[0] + off.x, ank[1] + off.y, max(0.35 + (g("kneez") or 0), ank[2] + 0.219))
         C.ik(s + "_Foot", ank, pole)
     lh = list(g("lh") or d["lh"]); rh = list(g("rh") or d["rh"])
     for s, h in (("L", lh), ("R", rh)):

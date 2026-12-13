@@ -31,6 +31,7 @@ And the interface and world sounds (`audio/sfx_ui_el.py`, `audio/sfx_world_el.py
 |---|---|
 | CC BY 4.0 | 4 |
 | Generated (ElevenLabs Sound Effects, project owner's account) | 16 |
+| Generated (ElevenLabs Text to Speech, project owner's account) | 1 |
 | Public domain | 1 |
 
 Recordings under CC BY must be credited as below wherever the game is distributed.
@@ -153,16 +154,22 @@ Recordings under CC BY must be credited as below wherever the game is distribute
     - Dark sorcerer summoning the dead: dissonant chanting voices building over a swelling ground rumble, earth cracking, a fire whoomp at the end (2.5 s, influence 0.50)
     - Cloak snapping and a quick swept fire whoosh, dodge, close, dry (0.8 s, influence 0.55)
 - **ElevenLabs Sound Effects (text-to-sound v3): manpig** by the project owner (generated on their ElevenLabs account) ([source](https://elevenlabs.io/sound-effects))
-  - Used in: `manpig_bite_0`, `manpig_bite_1`, `manpig_bite_2`, `manpig_charge_0`, `manpig_charge_1`, `manpig_death_0`, `manpig_death_1`, `manpig_grunt_0`, `manpig_grunt_1`, `manpig_grunt_2`, `manpig_grunt_3`, `manpig_pain_0` and 8 more
+  - Used in: `manpig_bite_0`, `manpig_bite_1`, `manpig_bite_2`, `manpig_charge_0`, `manpig_charge_1`, `manpig_charge_squeal_0`, `manpig_charge_squeal_1`, `manpig_charge_squeal_2`, `manpig_charge_squeal_3`, `manpig_circle_scream_0`, `manpig_circle_scream_1`, `manpig_circle_scream_2` and 33 more
   - Generators: `audio/manpig_el.py`
-  - Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account (flow 'Man Pig enemy SFX'); processed in audio/manpig_el.py
+  - Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account (flow 'Man Pig enemy SFX'; the Man Pig's takes come from the flows 'Man Pig enemy SFX' and 'Man Pig v3 voice'); processed in audio/manpig_el.py
   - Prompts:
     - Huge jaws snapping shut on flesh, a vicious crunching bite with a wet tearing sound and a pig snarl (1.2 s, influence 0.50)
     - Massive beast charging on all fours across a tiled floor, heavy pounding footfalls, snorting and squealing breaths (3.0 s, influence 0.50)
+    - Enraged giant boar letting out a sharp angry squeal as it charges, harsh and aggressive, a deep growl underneath (1.5 s, influence 0.55)
+    - Frenzied man-pig beast shrieking wildly while galloping, a manic stuttering pig squeal over a deep human roar (3.0 s, influence 0.50)
     - Giant man-pig monster dying, a long choking gurgling squeal fading into a heavy body collapsing on a wet tiled floor (4.0 s, influence 0.50)
     - Huge monstrous creature grunting and snorting like a giant hog with a deep human voice, heavy wet breathing (2.5 s, influence 0.50)
+    - Big pig squealing in terror after being hit, one short high-pitched piercing squeal, clear shrill pitch that rises and cracks, close up, no music (1.2 s, influence 0.60)
+    - Big hog softly oinking and snorting to itself while rooting in straw, low wet throaty grunts, close and quiet (2.5 s, influence 0.50)
     - Monstrous man-pig hit by a bullet, a short angry pained squeal mixed with a deep human grunt (1.2 s, influence 0.50)
     - Monstrous man-pig hybrid rearing up and screaming in rage, a deep human roar breaking into a shrieking pig squeal, guttural and wet (4.0 s, influence 0.50)
+    - Wounded man-pig monster screaming in panic as it flees, a shrill pig shriek cracking into a hoarse human scream (2.2 s, influence 0.50)
+    - Monstrous man-pig howling a long wavering scream, half human wail, half pig shriek, unhinged and mournful (3.4 s, influence 0.50)
     - Heavy clawed arm swiping through the air with a whoosh and a savage snarl (1.0 s, influence 0.50)
 - **ElevenLabs Sound Effects (text-to-sound v3): mine** by the project owner (generated on their ElevenLabs account) ([source](https://elevenlabs.io/sound-effects))
   - Used in: `creak_0`, `creak_1`, `creak_2`, `creak_3`, `drip_0`, `drip_1`, `drip_2`, `drip_3`, `howl_0`, `howl_1`, `howl_2`, `howl_3` and 13 more
@@ -286,17 +293,12 @@ Recordings under CC BY must be credited as below wherever the game is distribute
     - Shotgun action release lever click, close-mic, dry (0.5 s, influence 0.60)
     - Shotgun shell thumbed into a tube magazine, click, close-mic, dry (0.5 s, influence 0.60)
 - **ElevenLabs Sound Effects (text-to-sound v3): screams** by the project owner (generated on their ElevenLabs account) ([source](https://elevenlabs.io/sound-effects))
-  - Used in: `scream_aaah`, `scream_agony`, `scream_cries`, `scream_help`, `scream_no_no`, `scream_nooo`, `scream_why`
+  - Used in: `scream_agony`, `scream_cries`
   - Generators: `audio/screams_el.py`
-  - Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (the distance and mix chain of audio/screams.py)
+  - Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's account; processed in audio/screams_el.py (scream_cries: the distance and mix chain of audio/screams.py; scream_agony: its haunted distance chain)
   - Prompts:
-    - A man screaming in terror far away in the dark, long desperate aaah (3.8 s, influence 0.60)
-    - A man screaming in agony far away, raw anguished wail (3.6 s, influence 0.60)
+    - Distant man being dragged away screaming in agony, raw anguished wail that cracks and falls away, gasping (3.8 s, influence 0.60)
     - A man sobbing and crying out three times far away in the dark, ah, ah, ah (4.7 s, influence 0.60)
-    - A man shouting help, then screaming HELP, far away in the dark (4.1 s, influence 0.60)
-    - A man screaming no, no, NO in terror, far away in the dark (4.2 s, influence 0.60)
-    - A man screaming a long despairing nooo, far away in the dark (3.6 s, influence 0.60)
-    - A man screaming why in despair, far away in the dark (3.4 s, influence 0.60)
 - **ElevenLabs Sound Effects (text-to-sound v3): sfx_ui** by the project owner (generated on their ElevenLabs account) ([source](https://elevenlabs.io/sound-effects))
   - Used in: `bad`, `buy`, `clear`, `click`, `good`, `perfect`, `reload`, `wave`
   - Generators: `audio/sfx_ui_el.py`
@@ -346,6 +348,19 @@ Recordings under CC BY must be credited as below wherever the game is distribute
     - Huge brute zombie roaring, deep open-mouthed bellowing roar, close-mic, dry (2.2 s, influence 0.55)
     - Fast zombie shrieking, harsh piercing raspy scream, close-mic, dry (1.5 s, influence 0.55)
     - Zombie lunging with a vicious snarl, wet guttural growl with teeth, close-mic, dry (1.4 s, influence 0.55)
+
+## Generated (ElevenLabs Text to Speech, project owner's account)
+
+- **ElevenLabs Text to Speech (eleven_v3): screams** by the project owner (generated on their ElevenLabs account) ([source](https://elevenlabs.io/text-to-speech))
+  - Used in: `scream_aaah`, `scream_help`, `scream_no_no`, `scream_nooo`, `scream_why`
+  - Generators: `audio/screams_el.py`
+  - Generated with ElevenLabs Text to Speech (eleven_v3, audio tags) on the project owner's account, voices 'James P - Scared Australian' (dOdGri2hgsKdUEaU09Ct, ElevenLabs voice library: aaah, nooo, why) and 'Terrified Man (menu screams)' (37D69Uz3E3TIfscfHKoF, designed for help and no_no with ElevenLabs Voice Design, eleven_ttv_v3, on the project owner's account); processed in audio/screams_el.py (its haunted distance chain and the mix chain of audio/screams.py)
+  - Prompts:
+    - [terrified] [screaming] Aaaaaaaaaaaahhhhh! (spoken by 'James P - Scared Australian')
+    - [terrified] [out of breath] help... somebody help me— [screaming] help me! please! (spoken by 'Terrified Man (menu screams)')
+    - [terrified] [panicked] no... no, no, no, no— [crying] please... [screaming] no, NO! (spoken by 'Terrified Man (menu screams)')
+    - [terrified] [screaming] NOOOOOOOOOOO! (spoken by 'James P - Scared Australian')
+    - [terrified] [sobbing] [screaming] WHY?! [voice breaking] WHYYYY?! (spoken by 'James P - Scared Australian')
 
 ## Public domain
 

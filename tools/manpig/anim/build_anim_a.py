@@ -63,7 +63,7 @@ def herm(p0, p1, m0, m1, u):
     h00 = 2 * u**3 - 3 * u**2 + 1; h10 = u**3 - 2 * u**2 + u; h01 = -2 * u**3 + 3 * u**2; h11 = u**3 - u**2
     return h00 * p0 + h10 * m0 + h01 * p1 + h11 * m1
 
-def gait(f, N, v, strike, st, ys, lift_h, slip=0.0, slip_frames=0):
+def gait(f, N, v, strike, st, ys, lift_h, slip=0.0, slip_frames=0, soft=False):
     """Straight-line gait limb (body-space Y and lift Z). Planted from `strike` for `st` frames (body y goes
     ys -> ys - v*st, i.e. locked in world under forward motion v/frame), optionally followed by `slip_frames`
     of drag where the contact slides `slip` u forward in world. Then a Hermite swing back to ys whose end
@@ -75,6 +75,8 @@ def gait(f, N, v, strike, st, ys, lift_h, slip=0.0, slip_frames=0):
         k = (ff - st) / slip_frames; return ye - v * (ff - st) + slip * sstep(k), 0.0, "drag", k
     t0 = st + slip_frames; yl = ye - v * slip_frames + slip; S = N - t0; u = (ff - t0) / S
     y = herm(yl, ys, -v * S * 0.5, -v * S, u)
+    if soft:   # AUDIT (walk): eased lift-off (the sin(pi u^0.8)^0.7 profile lifts 7 cm in the first swing frame: arm pops)
+        return y, lift_h * math.sin(math.pi * u ** 0.8) ** 0.7 * sstep(u / 0.2), "sw", u
     return y, lift_h * math.sin(math.pi * u ** 0.8) ** 0.7, "sw", u
 
 # ============================================================== WALK (loop 32, 0.70 u/s, crutch-stalk)
@@ -85,6 +87,12 @@ class Walk(Clip):
     contacts = [("lf", 0, 20), ("rf", 16, 36), ("rh", 4, 13), ("lh", 20, 32)]
     V = 0.7 / 30; FST = 20; HST = 14
     FY = -0.165; HYL = 0.19; HYR = 0.05
+    # AUDIT: hand homes given AFTER the yaw fix (were x -0.15 / 0.22, y HYL / HYR in the authoring frame = (-0.225, 0.090) /
+    # (0.166, 0.153) after it: the R hand planted under the snout (R hand/forearm through the R shin and foot), the L forearm
+    # lay on the L thigh and shin)
+    HOME = {"L": (-0.31, 0.20), "R": (0.32, 0.24)}
+    def home(s, side):
+        h = s.HOME[side]; p = C.YAW_INV3 @ V3((h[0], h[1], 0.0)); return p.x, p.y
     def __init__(s):
         T = 32
         s.hz = Cv([(0, -0.006), (2, -0.02), (10, 0.012), (16, -0.006), (18, -0.02), (26, 0.012)], T)
@@ -103,20 +111,27 @@ class Walk(Clip):
             return ank, (pitch, 0)
         if ph == "sw":
             pitch = -26 * (1 - sstep(u / 0.55)) + 6 * pulse(u, 0.75, 0.2, 0.25)
-            # keep the toe above the floor while pitched
-            return (x, y, 0.131 + dz + max(0, 0.09 * math.sin(math.radians(-pitch)))), (pitch, 0)
+            # AUDIT: the swing is placed by the claw tips (lifted dz), continuing the toe-off roll exactly (the old ankle
+            # path jumped at lift-off and dragged the claws 10 cm along the floor), and arcs 3.5 cm inward mid-swing so
+            # the hind foot passes inside the planted hand
+            inw = 0.035 * math.sin(math.pi * u) * (1 if side == "L" else -1)
+            d = C.YAW_INV3 @ V3((inw, 0, 0)); x += d.x; y += d.y
+            toe = L.toe_from_ankle(side, (x, y, 0.131)); toe = (toe[0], toe[1], toe[2] + dz)
+            return L.ankle_from_toe(side, toe, pitch, 0), (pitch, 0)
         return (x, y, 0.131), (0, 0)
     def hand(s, f, side):
-        if side == "R": strike, st, slip, sf, yc, x = 4, 9, 0.0, 0, s.HYR, 0.22
-        else: strike, st, slip, sf, yc, x = 20, 12, 0.02, 4, s.HYL, -0.15
+        # AUDIT: R stance 9 -> 7 f (lifts at 11, before the R hind foot passes it), L knuckle drag 0.02 u -> 0 (it slid 3.4 cm)
+        if side == "R": strike, st, slip, sf = 4, 7, 0.0, 0
+        else: strike, st, slip, sf = 20, 12, 0.0, 4
+        x, yc = s.home(side)
         ys = yc + s.V * st / 2
-        y, dz, ph, u = gait(f, 32, s.V, strike, st, ys, 0.10, slip, sf)
+        y, dz, ph, u = gait(f, 32, s.V, strike, st, ys, 0.10, slip, sf, soft=True)
         k = side.lower()
         o = {}
         if ph in ("st", "drag"):
             o[k + "hlock"] = (strike, 1.0); fing = shape("fist")
         else:
-            o[k + "hlock"] = (strike, max(0.0, 1 - u / 0.25))
+            o[k + "hlock"] = (strike, max(0.0, 1 - u / 0.25, sstep((u - 0.75) / 0.25)))   # AUDIT: eases back into the lock (it snapped at the strike)
             fing = shape("fist", "loose", sstep((u - 0.3) / 0.25)) if u < 0.6 else shape("loose", "fist", sstep((u - 0.6) / 0.25))
             o[k + "hw"] = (12 * math.sin(math.pi * u), 0, 0)      # fingers trail, wrist flexes in swing
         o[k + "hgz"] = strike
@@ -126,13 +141,14 @@ class Walk(Clip):
     def pose(s, f):
         T = 32; w = 2 * math.pi / T
         hz = s.hz(f); hzl = s.hz(f - 2)
+        # AUDIT: clL lower/further forward than before ((3 cos - 3, 4 cos)) so the L arm reaches its wider, further-forward hand
         yawp = -5 * math.cos(w * f)
         o = dict(hip=(-0.012 * math.cos(w * (f - 10)), 0, hz - 0.016), hipr=(-2, 2.5 * math.cos(w * (f - 9)), yawp),
                  waist=(-8 - 70 * hzl, 0, 4 * math.cos(w * f)), sp1=(0, 0, 3 * math.cos(w * f)),
                  sp2=(0, 2 + 5 * math.cos(w * (f - 6)), 2 * math.cos(w * f)),
                  head=(-8 + 2 * pulse(f % 16, 2, 1, 4) - 60 * s.hz(f - 3), -2 * math.cos(w * (f - 7)), -3.5 * math.cos(w * (f - 2))),
                  nk1=(-2, 0, 0),
-                 clL=(3 * math.cos(w * (f - 22)) - 3, 4 * math.cos(w * (f - 20))), clR=(-12 - 5 * math.cos(w * (f - 8)), 6 + 4 * math.cos(w * (f - 4))))
+                 clL=(3 * math.cos(w * (f - 22)) - 7, 7 + 6 * math.cos(w * (f - 20))), clR=(-12 - 5 * math.cos(w * (f - 8)), 6 + 4 * math.cos(w * (f - 4))))
         for side in "LR":
             ank, fr = s.foot(f, side); o[side.lower() + "f"] = ank; o[side.lower() + "fr"] = fr
             o.update(s.hand(f, side))
@@ -164,13 +180,18 @@ class Turn(Clip):
         ini = lambda k: tuple(st[k]); fin = lambda k: Rz(90 * d, st[k])
         mid = lambda k, a: Rz(a * d, st[k])
         hi, ho, fi, fo = IN.lower() + "h", OUT.lower() + "h", IN.lower() + "f", OUT.lower() + "f"
+        # AUDIT: the inside hand's mid-turn plant is 30 % further out and lifts at 15 (was 17: the body turned past it and
+        # pulled the R upper arm into the mane) (it landed on the inside foot, turn_right R hand
+        # through the R foot/shin 8-14); the outside hand lifts at 4 in both turns (was 9 / 6) and the outside foot at 6
+        # (was 4), so the hand is up and away before the foot swings past it (turn_left R hand through the R foot 8-12)
+        wide = lambda p, k: (p[0] * k, p[1] * k, p[2])
         s.segs = {
-            hi: [(0, 2, ini(hi), 0), (8, 17, mid(hi, 48), 48 * d), (22, 24, fin(hi), 90 * d)],
-            fo: [(0, 4, ini(fo), 0), (12, 24, fin(fo), 90 * d)],
+            hi: [(0, 2, ini(hi), 0), (8, 15, wide(mid(hi, 48), 1.3), 48 * d), (22, 24, fin(hi), 90 * d)],
+            fo: [(0, 6, ini(fo), 0), (12, 24, fin(fo), 90 * d)],
             fi: [(0, 12, ini(fi), 0), (18, 24, fin(fi), 90 * d)],
-            ho: [(0, 9 if d > 0 else 6, ini(ho), 0), (20, 24, fin(ho), 90 * d)],
+            ho: [(0, 4, ini(ho), 0), (20, 24, fin(ho), 90 * d)],
         }
-        s.contacts = [(hi, 0, 2), (hi, 8, 17), (fo, 0, 4), (fo, 12, 24), (fi, 0, 12), (fi, 18, 24), (ho, 0, 9 if d > 0 else 6), (ho, 20, 24)]
+        s.contacts = [(hi, 0, 2), (hi, 8, 15), (fo, 0, 6), (fo, 12, 24), (fi, 0, 12), (fi, 18, 24), (ho, 0, 4), (ho, 20, 24)]
     def yaw(s, f): return 3.75 * s.d * min(24, max(0, f))
     def pose(s, f):
         d = s.d
@@ -199,9 +220,15 @@ class Turn(Clip):
                         o[k[0] + "hlock"] = (a, 1.0, -(s.yaw(f) - s.yaw(a)))
                     o[k[0] + "fing"] = shape("palm", "rest", 0) if (k == s.OUT.lower() + "h" and 3 <= f <= 8) else shape("rest")
                 else:
-                    o[k[0] + "fing"] = shape("loose", "claw", math.sin(math.pi * u))
+                    # AUDIT: fingers leave/arrive at the stance shape (rest), the hand eases into the next plant's lock
+                    # (lift-off/landing popped the wrist 15-23 deg and the fingers 18-23 deg in one frame)
+                    o[k[0] + "fing"] = shape("rest", "claw", math.sin(math.pi * u))
                     o[k[0] + "hw"] = (10 * math.sin(math.pi * u), 0, 0)
-                    o[k[0] + "hlock"] = (segs[i][0], max(0.0, 1 - u / 0.3), -(s.yaw(f) - s.yaw(segs[i][0])))
+                    if u < 0.5: o[k[0] + "hlock"] = (segs[i][0], 1 - sstep(u / 0.5), -(s.yaw(f) - s.yaw(segs[i][0])))
+                    else:
+                        j = i + 1; wl = sstep((u - 0.5) / 0.5)
+                        if j == len(segs) - 1: o[k[0] + "hlock"] = ("stalk", wl, -(s.yaw(f) - s.yaw(24)))
+                        else: o[k[0] + "hlock"] = (segs[j][0], wl, -(s.yaw(f) - s.yaw(segs[j][0])))
         # outside hand shoves the body round: a palm push 10-13 (hand flattens, shoulder drives)
         if True:
             k = s.OUT.lower()
@@ -233,7 +260,7 @@ class ChargeRun(Clip):
     def hind(s, f, side):
         strike = 0 if side == "L" else 2
         ys = s.YH + s.V * s.ST / 2
-        y, dz, ph, u = gait(f, 12, s.V, strike, s.ST, ys, 0.10)
+        y, dz, ph, u = gait(f, 12, s.V, strike, s.ST, ys, 0.08)   # AUDIT: lift 0.10 -> 0.08 (feet into the belly)
         x = PS["fours"][side.lower() + "f"][0]
         x, y = L.trav2(x, y, x, s.YH)
         ff = (f - strike) % 12
@@ -242,9 +269,15 @@ class ChargeRun(Clip):
                 k = (ff - (s.ST - 1)); pitch = -24 * k
                 toe = L.toe_from_ankle(side, (x, y, 0.131)); return L.ankle_from_toe(side, toe, pitch, 0), (pitch, 0)
             return (x, y, 0.131), (0, 0)
-        pitch = -30 - 25 * math.sin(math.pi * min(1, u * 1.2)) + 30 * sstep((u - 0.55) / 0.45)
+        # AUDIT: the swing starts from the push-off roll (-24 deg) and is placed by the claw tips (lifted dz), like the
+        # walk: the old ankle path jumped 12 deg / several cm at lift-off and the knee flipped (R thigh 56 deg in 1 f)
+        pitch = -24 - 26 * math.sin(math.pi * min(1, u * 1.2)) + 24 * sstep((u - 0.55) / 0.45)
         pitch = min(pitch, 0) if u < 0.9 else pitch * (1 - sstep((u - 0.9) / 0.1))
-        return (x, y, 0.131 + dz + max(0, 0.10 * math.sin(math.radians(-pitch)))), (pitch, 0)
+        # AUDIT: the hind feet swing 7 cm wide of the fore legs (they went through the fore hand/shin 9-11 and the thighs)
+        out = 0.07 * math.sin(math.pi * u) * (-1 if side == "L" else 1)
+        d = C.YAW_INV3 @ V3((out, 0, 0)); x += d.x; y += d.y
+        toe = L.toe_from_ankle(side, (x, y, 0.131)); toe = (toe[0], toe[1], toe[2] + dz)
+        return L.ankle_from_toe(side, toe, pitch, 0), (pitch, 0)
     def fore(s, f, side):
         strike = 5 if side == "R" else 7
         ys = (s.YF if side == "L" else s.YFR) + s.V * s.ST / 2
@@ -365,7 +398,9 @@ class ChargeWindup(Clip):
         # R hand: lift 8 -> 10, SLAP flat at 11 (palm down, fingers splay), then grips the floor through the coil
         rh = list(F["rh"])
         up = pulse(f, 10, 2, 1); out = Cv([(8, 0), (10, 1), (40, 1)])(f)
-        rh[2] += 0.17 * up; rh[1] += 0.05 * out; rh[0] += 0.09 * out
+        # AUDIT: the slap lands 6 cm out to his right after the yaw fix (was +0.09 x / +0.05 y before it: R hand under the
+        # head, through the cheek/mane 6-30, and overreached once FOURS rh moved out: slid 45 cm)
+        d = C.YAW_INV3 @ V3((0.06 * out, 0.02 * out, 0)); rh[2] += 0.17 * up; rh[0] += d.x; rh[1] += d.y
         o["rh"] = tuple(rh)
         flat = Cv([(8, 0), (10, 0.6), (11, 1), (15, 1), (20, 0.0)])(f)
         o["rhw"] = (-55 * flat, 0, 0)
@@ -461,6 +496,9 @@ class Skid(Clip):
         ])
     def pose(s, f):
         o = s.kp(f)
+        # AUDIT: the R hand plants 14 cm further out (after the yaw fix) through the skid, faded out 24-30: its keys put it
+        # under the head (R hand/forearm/upper arm through the cheek and mane 0-26, 7.7 cm)
+        dR = C.YAW_INV3 @ V3((0.14 * (1 - sstep((f - 24) / 6)), 0, 0)); o["rh"] = add(o["rh"], (dR.x, dR.y, 0))
         whip = pulse(f, 6, 3, 5); shake = 18 * math.sin(2 * math.pi * (f - 18) / 6) * (pulse(f, 21, 3, 3) if 18 <= f <= 25 else 0)
         sn = pulse(f, 20, 2, 3)
         o["head"] = add(o["head"], (-15 * whip + 10 * sn, 0, shake))
@@ -469,8 +507,14 @@ class Skid(Clip):
         # feet: swing under the body 2-8 (lifted), then planted/skidding; rise to STALK steps 24-28
         for k, f0, f1, h in (("lf", 0, 8, 0.05), ("rf", 1, 8, 0.05)):
             if f0 <= f < f1: o[k] = add(o[k], (0, 0, h * math.sin(math.pi * (f - f0) / (f1 - f0))))
-        for k, f0, f1, h in (("lf", 24, 27, 0.04), ("rf", 26, 29, 0.04)):
-            if f0 <= f < f1: o[k] = add(o[k], (0, 0, h * math.sin(math.pi * (f - f0) / (f1 - f0))))
+        # AUDIT: the recovery steps (L foot 24-27, R foot 26-29) and the L hand re-plant (24-28) land ON their STALK marks
+        # and stay there (the old interpolation kept moving them to frame 30 while planted: L hand 27 cm, L foot 6 cm)
+        if f >= 24:
+            K24 = s.kp(24)
+            for k, f0, f1, h in (("lf", 24, 27, 0.04), ("rf", 26, 29, 0.04), ("lh", 24, 28, 0.08), ("rh", 24, 30, 0.08)):
+                u = min(1.0, max(0.0, (f - f0) / (f1 - f0)))
+                a = K24[k] if k != "rh" else add(K24[k], tuple(C.YAW_INV3 @ V3((0.14, 0, 0))))
+                p = lerp(a, ST[k], sstep(u)); o[k] = (p[0], p[1], p[2] + h * math.sin(math.pi * u))
         o["lf"] = (o["lf"][0], o["lf"][1], max(0.131, o["lf"][2])); o["rf"] = (o["rf"][0], o["rf"][1], max(0.131, o["rf"][2]))
         # hands: slammed down at 2; L claws the floor (grip, fingers dragging), lifts 24 and re-plants as the crutch at 28
         if 2 <= f <= 24:
@@ -479,10 +523,9 @@ class Skid(Clip):
             o["lhw"] = (-15 * pulse(f, 3, 1, 4), 0, 0); o["rhw"] = (-25, 0, 0)
         elif f > 24:
             u = (f - 24) / 6.0
-            o["lh"] = add(o["lh"], (0, 0, 0.06 * math.sin(math.pi * min(1, (f - 24) / 4)))) if f < 28 else o["lh"]
-            o["rh"] = add(o["rh"], (0, 0, 0.07 * math.sin(math.pi * u)))
             o["lfing"] = shape("grip", "rest", sstep(u)); o["rfing"] = shape("palm", "rest", sstep(u)); o["rhw"] = (-25 * (1 - sstep(u)), 0, 0)
-            if f >= 27: o["lhsnap"] = True
+            # AUDIT: the L hand turns into its STALK orientation before it plants (it rotated on the floor after landing)
+            o["lhlock"] = ("stalk", sstep((f - 24) / 4))
         else:
             o["lfing"] = shape("fist", "splay", f / 2); o["rfing"] = shape("fist", "splay", f / 2)
             o["lhw"] = (40 * (1 - f / 2), 0, 0); o["rhw"] = (40 * (1 - f / 2), 0, 0)
@@ -493,26 +536,32 @@ class Skid(Clip):
 class Stun(Clip):
     name = "stun"; N = 60; base = "stalk"; anchors = {60: "stalk"}
     events = {"impact": 0, "land": 8, "shake": 44, "snort": 50, "recover": 52}
-    contacts = [("lf", 8, 50), ("rf", 8, 50), ("lh", 12, 50)]
+    contacts = [("lf", 8, 50), ("rf", 8, 50), ("lh", 12, 50), ("rh", 14, 44)]
     def __init__(s):
         Z = (0, 0, 0)
+        # AUDIT: the R hand no longer clutches the face (it was at (0.12, 0.26, 0.47) before the yaw fix, in front of the
+        # snout: R forearm/hand through the cheek, ear and mane 10-48, 8 cm, and any face contact sinks into the mane):
+        # both hands now prop him on the floor, the R one out to his side at (0.36, 0.24) after the yaw fix, while the
+        # head wobbles and shakes
+        RHF = tuple(C.YAW_INV3 @ V3((0.36, 0.24, 0.0)))[:2] + (0.20,)
         SIT = dict(hip=(0, -0.10, -0.25), hipr=(22, 0, 0), waist=(10, 0, 0), sp1=(4, 0, 0), sp2=(2, 0, 0), head=(-8, 0, 0),
                    lf=(-0.19, 0.06, 0.131), rf=(0.13, 0.02, 0.131))
+        s.SIT0 = SIT
         s.kp = KP([
             (0, dict(hip=(0, -0.08, -0.06), hipr=(6, 0, 0), waist=(14, 0, 0), sp1=(8, 0, 0), sp2=(6, 0, 0), head=(32, 0, 0), nk1=(8, 0, 0),
                      lf=(-0.17, -0.06, 0.14), rf=(0.10, -0.14, 0.14), lh=(-0.42, 0.10, 0.62), rh=(0.48, 0.02, 0.66), clL=(14, -6), clR=(14, -6))),
             (4, dict(hip=(0, -0.10, -0.12), hipr=(14, 0, 0), head=(20, 0, 0), nk1=(4, 0, 0), lf=(-0.18, 0.0, 0.17), rf=(0.12, -0.04, 0.17))),
             (8, dict(SIT, hip=(0, -0.10, -0.27), head=(-14, 0, 0), nk1=(-4, 0, 0), lh=(-0.34, 0.04, 0.30), rh=(0.40, 0.0, 0.34), clL=(0, 0), clR=(0, 0))),
             (11, dict(SIT, head=(-4, 0, 0), nk1=(0, 0, 0))),
-            (14, dict(lh=(-0.31, 0.02, 0.20), rh=(0.12, 0.26, 0.47), head=(-6, 0, 0))),
-            (44, dict(SIT, lh=(-0.31, 0.02, 0.20), rh=(0.12, 0.26, 0.47))),
+            (14, dict(lh=(-0.31, 0.02, 0.20), rh=RHF, head=(-6, 0, 0))),
+            (44, dict(SIT, lh=(-0.31, 0.02, 0.20), rh=RHF)),
             (50, dict(SIT, rh=(0.30, 0.12, 0.30), lh=(-0.31, 0.02, 0.20))),
             (56, dict(hip=(0, -0.04, -0.08), hipr=(6, 0, 0), waist=(2, 0, 0), sp1=Z, sp2=Z, head=(0, 0, 0), lf=(-0.17, -0.06, 0.131), rf=(0.10, -0.10, 0.131),
                       lh=ST["lh"], rh=ST["rh"])),
             (60, dict(hip=Z, hipr=Z, waist=Z, sp1=Z, sp2=Z, head=Z, nk1=Z, lh=ST["lh"], rh=ST["rh"], lf=ST["lf"], rf=ST["rf"], clL=(0, 0), clR=(0, 0))),
         ])
     def pose(s, f):
-        o = s.kp(f)
+        o = s.kp(f); SIT0 = s.SIT0
         # landing settle 8-11 (belly/head overshoot)
         st = pulse(f, 9, 1, 3)
         o["hip"] = add(o["hip"], (0, 0, -0.015 * st)); o["head"] = add(o["head"], (-8 * pulse(f, 9.5, 1.5, 3), 0, 0))
@@ -527,20 +576,27 @@ class Stun(Clip):
             env = math.sin(math.pi * (f - 43) / 8); sh = 20 * env * math.sin(2 * math.pi * (f - 43) / 5.4)
             o["head"] = add(o["head"], (0, 0.4 * sh, sh)); o["nk1"] = add(o.get("nk1", (0, 0, 0)), (0, 0, 0.4 * sh))
         o["head"] = add(o["head"], (8 * pulse(f, 50, 2, 3), 0, 0))
-        # hands: flung up/back splayed at impact, R hand clutches the face 12-44 (grip), L props on the floor 12-50
+        # hands: flung up/back splayed at impact, both prop on the floor (L 12-50, R 14-46)
         o["lfing"] = shape("splay") if f < 8 else shape("splay", "grip", sstep((f - 8) / 4) * (1 - sstep((f - 50) / 8)))
         o["rfing"] = shape("splay") if f < 10 else shape("splay", "grip", sstep((f - 10) / 4) * (1 - sstep((f - 46) / 6)))
         if 12 <= f <= 50: o["lhlock"] = (12, 1.0); o["lhsnap"] = True
-        if 10 <= f <= 46: o["rhw"] = (30 * sstep((f - 10) / 4) * (1 - sstep((f - 42) / 4)), 0, 0)
-        if f < 8: o["lhw"] = (-30, 0, 0); o["rhw"] = (-30, 0, 0)
+        if 14 <= f <= 48: o["rhlock"] = (14, 1.0 - sstep((f - 44) / 4)); o["rhsnap"] = f <= 44
+        if f < 9:   # AUDIT: faded out 5-9 (it cut off at 8: both wrists popped 30 deg)
+            wf = -30 * (1 - sstep((f - 5) / 4)); o["lhw"] = (wf, 0, 0)
+            if f < 8 or "rhw" not in o: o["rhw"] = (wf, 0, 0)
         o["lpole"] = (-0.7, -0.3, 0.5) if f < 12 else None
         o["rpole"] = (0.7, -0.3, 0.6) if f < 50 else None
         if o["lpole"] is None: del o["lpole"]
         if o["rpole"] is None: del o["rpole"]
         for k in ("lf", "rf"):
             if f >= 8: o[k] = (o[k][0], o[k][1], max(0.131, o[k][2]))
-        if f >= 50:   # feet step back under him to rise (50-56), small step settle to STALK
-            pass
+        # AUDIT: he rises by STEPPING: L foot 50-55, R foot 54-59, L hand 50-57 lift and re-plant on their STALK marks
+        # (the old interpolation slid both feet 38 / 54 cm and the L hand 28 cm along the floor while planted)
+        if f >= 50:
+            for k, a, b, h, src in (("lf", 50, 55, 0.05, SIT0["lf"]), ("rf", 54, 59, 0.05, SIT0["rf"]), ("lh", 50, 57, 0.06, (-0.31, 0.02, 0.20))):
+                u = min(1.0, max(0.0, (f - a) / (b - a)))
+                p = lerp(src, ST[k], sstep(u)); o[k] = (p[0], p[1], p[2] + h * math.sin(math.pi * u))
+                if k[1] == "f": o[k + "r"] = (-12 * math.sin(math.pi * u), 0)
         return "stalk", o
 
 # ============================================================== IDLE (loop 96)
@@ -583,7 +639,7 @@ class IdleSniff(Clip):
         UP = dict(hip=sc(D["hip"], 0.55), waist=sc(D["waist"], 0.5), sp1=sc(D["sp1"], 0.5), sp2=sc(D["sp2"], 0.5), head=add(sc(D["head"], 0.5), (8, 0, 0)), nk1=(-2, 0, 0), nk2=(0, 0, 0))
         s.kp = KP([(0, dict(hip=Z, waist=Z, sp1=Z, sp2=Z, head=Z, nk1=Z, nk2=Z)), (10, D), (30, D), (36, D), (39, UP), (50, UP),
                    (72, dict(hip=Z, waist=Z, sp1=Z, sp2=Z, head=Z, nk1=Z, nk2=Z))])
-        s.RH = (0.20, 0.30, 0.20)
+        s.RH = tuple(C.YAW_INV3 @ V3((0.31, 0.27, 0.0)))[:2] + (0.20,)   # AUDIT: (0.31, 0.27) after the yaw fix; was (0.20, 0.30) before it = under the snout (R arm through the cheek/mane for 57 f)
     def pose(s, f):
         o = s.kp(f)
         sweep = 12 * math.sin(2 * math.pi * (f - 10) / 10) * (pulse(f, 15, 5, 5))
@@ -598,7 +654,12 @@ class IdleSniff(Clip):
         o["lhlock"] = ("stalk", 1.0); o["lhsnap"] = True
         # R hand: down PALM flat beside the snout at 10, lifts at 54 with the fingers trailing
         st = PS["stalk"]["rh"]
-        if f <= 10: u = f / 10; o["rh"] = arc(st, s.RH, u, 0.04); o["rfing"] = shape("rest", "palm", u); o["rhw"] = (-30 * sstep(u), 0, 0)
+        if f < 10:
+            u = f / 10; o["rh"] = arc(st, s.RH, u, 0.04); o["rfing"] = shape("rest", "palm", u); o["rhw"] = (-30 * sstep(u), 0, 0)
+            # AUDIT: ease into the frame-10 palm ground offset (the hand went 7.9 cm into the floor on frames 8-10)
+            if (s.name, "R", 10) not in L.GZ:
+                b10, o10 = s.pose(10); L.build(b10, o10)
+            o["rh"] = add(o["rh"], (0, 0, L.GZ[(s.name, "R", 10)] * sstep(u)))
         elif f <= 54: o["rh"] = s.RH; o["rfing"] = shape("palm"); o["rhw"] = (-30, 0, 0); o["rhlock"] = (10, 1.0); o["rhgz"] = 10
         else:
             u = (f - 54) / 18; o["rh"] = arc(s.RH, st, u, 0.06); o["rfing"] = shape("claw", "rest", sstep(u)) if u > 0.2 else shape("palm", "claw", u / 0.2)

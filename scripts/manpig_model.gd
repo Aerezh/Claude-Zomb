@@ -7,8 +7,8 @@ extends Node3D
 ## Asset: assets/enemies/manpig/manpig.glb (tools/manpig/build_manpig.py): Armature/Skeleton3D (78 bones) with
 ## three skinned meshes: manpig_lod0 (8,000 tris, drawn within MC.LOD_FAR = 30 m), manpig_far (2,200 tris,
 ## past it) and manpig_shadow (700 tris, the only shadow caster). 1.0 u tall crouched, drawn x2.0, facing -Z.
-## Clips: assets/enemies/manpig/manpig_anims.res (tools/manpig/build_anims.gd), 21 clips (17 played, 4
-## additive overlays), events in MC.EV; the brain owns all gameplay timing (MC.EV / MC.FRAMES), the model
+## Clips: assets/enemies/manpig/manpig_anims.res (tools/manpig/build_anims.gd), 22 clips (17 played, walk_back
+## built but no longer played, 4 additive overlays), events in MC.EV; the brain owns all gameplay timing (MC.EV / MC.FRAMES), the model
 ## only follows.
 ##
 ## API:
@@ -40,7 +40,8 @@ extends Node3D
 ## Signals:
 ##   anim_event(clip, ev)             every event of MC.EV as the clip passes it
 ##   footfall(limb, world_pos)        walk / walk_back / charge_run / turn contacts, the windup slap, the rage
-##                                    slam, skid plant, stun land, death body: dust and camera shake
+##                                    slam, skid plant, stun land, stun_stagger steps and palm slap, death body
+##                                    (the floor impact, frame 24): dust and camera shake
 ##   strike(clip, ev)                 hit / hit1 / hit2 (swipes), snap (bite): FX only, damage is the brain's
 ##   scream_peak()                    rage_scream frame 40
 ##   clip_finished(clip)              a one-shot reached its end
@@ -49,9 +50,10 @@ extends Node3D
 ##   is skipped while a higher one sounds; SND below): oink (faint snorts on a mood timer, calm 3.5-8 s,
 ##   prowl 5-10 s, stalk 4-10 s, and 40 % of idle's "sniff"; never while fighting; local to each peer), grunt
 ##   (idle_sniff/idle_stare/spawn_emerge "grunt"), hurt_squeal (hurt()), pain (stun impact), charge_squeal
-##   (the angry squeal: every windup's snort1, the return, a circling cut-in), stalk_scream / retreat_scream /
+##   (the angry squeal: every windup's snort1, the return, a circling cut-in), stagger (a hurt_squeal take at
+##   priority 5 on stun_stagger "squeal": the pained squeal of the post-charge stagger), stalk_scream / retreat_scream /
 ##   circle_scream (the brain's stalk scream, flee and circle events), rage_scream (scream: its roar-to-squeal
-##   break lands on "squeal"), death (from frame 0: the take's body fall lands on "body").
+##   break lands on "squeal"), death (from frame 0; its body-fall thud is mixed in on "body", frame 24, the floor impact).
 ##   Not voice: swipe (whoosh*; each take trimmed so its peak lands on the hit frame), charge (a bed from
 ##   charge_run's start, following the body, faded out when the run ends; by mood), bite (snap).
 ## Debug: env GP_MANPIGMODEL=1 prints clip changes and events ("MPMODEL ..."); voice_log (--manpigvoice)
@@ -77,10 +79,14 @@ const LIMB_BONE := {"foot_l": "L_ToeBase", "foot_r": "R_ToeBase", "hand_l": "L_H
 	"hand_out": "R_Hand", "foot_in": "L_ToeBase", "foot_out": "R_ToeBase", "hands": "R_Hand", "feet": "R_ToeBase",
 	"slap": "R_Hand", "slam": "R_Hand", "plant": "L_Hand", "land": "Pelvis", "body": "Spine01", "knees": "L_Calf",
 	"palm": "R_Hand", "scrape1": "R_ToeBase", "scrape2": "R_ToeBase"}
+# per-clip overrides of LIMB_BONE (stun_stagger's steps R, L, R, L, R and its left palm slap)
+const CLIP_LIMB := {"stun_stagger": {"step1": "R_ToeBase", "step2": "L_ToeBase", "step3": "R_ToeBase",
+	"step4": "L_ToeBase", "step5": "R_ToeBase", "slap": "L_Hand"}, "death": {"body": "Spine01"}}
 const FOOTFALLS := {"walk": ["foot_l", "hand_r", "foot_r", "hand_l"], "walk_back": ["hands", "feet"],
 	"charge_run": ["hind_l", "hind_r", "fore_r", "fore_l"], "turn_left": ["hand_in", "foot_out", "foot_in", "hand_out"],
 	"turn_right": ["hand_in", "foot_out", "foot_in", "hand_out"], "charge_windup": ["slap", "scrape1", "scrape2"],
-	"rage_scream": ["slam"], "skid": ["plant"], "stun": ["land"], "death": ["knees", "palm", "body"]}
+	"rage_scream": ["slam"], "skid": ["plant"], "stun": ["land"], "death": ["body"],
+	"stun_stagger": ["step1", "step2", "step3", "step4", "step5", "slap"]}
 # head-aim weight per clip (bible 3.4); swipes aim only until frame 12
 const AIM_W := {"idle": 1.0, "idle_sniff": 1.0, "walk": 1.0, "turn_left": 1.0, "turn_right": 1.0,
 	"charge_windup": 1.0, "charge_run": 0.5, "walk_back": 0.5, "swipe_a": 1.0, "swipe_b": 1.0}
@@ -92,7 +98,10 @@ const SND := {"swipe": [0.0, 40.0, 0.05, 6.0, 0], "charge": [-1.0, 60.0, 0.03, 6
 	"hurt_squeal": [0.0, 55.0, 0.06, 6.0, 3], "pain": [-1.0, 50.0, 0.05, 6.0, 3],
 	"charge_squeal": [2.0, 70.0, 0.05, 8.0, 4], "stalk_scream": [2.0, 95.0, 0.03, 12.0, 4],
 	"retreat_scream": [3.0, 85.0, 0.03, 8.0, 5], "circle_scream": [4.0, 90.0, 0.02, 8.0, 5],
-	"rage_scream": [4.0, 90.0, 0.0, 6.0, 6], "death": [3.0, 80.0, 0.0, 6.0, 7]}
+	"rage_scream": [4.0, 90.0, 0.0, 6.0, 6], "death": [3.0, 80.0, 0.0, 6.0, 7],
+	"stagger": [3.0, 70.0, 0.04, 8.0, 5]}
+# a slot that plays another slot's files (the stagger's pained squeal is a hurt_squeal take, louder and above the lock)
+const SND_FILES := {"stagger": "hurt_squeal"}
 const OINK_EVERY := {"calm": Vector2(3.5, 8.0), "prowl": Vector2(5.0, 10.0), "stalk": Vector2(3.0, 7.0)}
 const OINK_GAP := 1.5           # s after any vocal
 const HURT_SQUEAL_CD := Vector2(1.3, 1.9)
@@ -451,7 +460,7 @@ func _fire(c: String, e: String) -> void:
 		print("MPMODEL t=%.2f event %s.%s" % [_now(), c, e])
 	anim_event.emit(c, e)
 	if FOOTFALLS.has(c) and e in FOOTFALLS[c]:
-		footfall.emit(e, bone_world(LIMB_BONE.get(e, "Hip")))
+		footfall.emit(e, bone_world(CLIP_LIMB.get(c, {}).get(e, LIMB_BONE.get(e, "Hip"))))
 	if e in ["hit", "hit1", "hit2", "snap"]:
 		strike.emit(c, e)
 	if c == "rage_scream" and e == "peak":
@@ -476,6 +485,9 @@ func _fire(c: String, e: String) -> void:
 		"stun":
 			if e == "impact":
 				vocal("pain")
+		"stun_stagger":
+			if e == "squeal":
+				vocal("stagger")
 		"rage_scream":
 			if e == "scream":
 				vocal("rage_scream")
@@ -498,10 +510,11 @@ func _sfx() -> Node:
 	return get_node_or_null("/root/Sfx")
 
 
-func _pick(slot: String) -> String:
+func _pick(slot0: String) -> String:
 	var sx := _sfx()
 	if sx == null:
 		return ""
+	var slot: String = SND_FILES.get(slot0, slot0)
 	var n: int = MC.SND_COUNT.get(slot, 0)
 	var have: Array = []
 	for i in n:

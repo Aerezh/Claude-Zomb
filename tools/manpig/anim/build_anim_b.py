@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np
 import mpb, mp_common as C
 from mpb import Clip, spring, osc
+from mathutils import Vector
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 ONLY = None; CHECK = True
@@ -47,6 +48,20 @@ def overlap(clip, head_gain=0.35, belly=60.0, freq=2.4, zeta=0.42, fade=6, z_gai
 def tremor(clip, chan, comp, f0, f1, amp, period=4.0, phase=0.0):
     def fn(ch, frames): ch[chan][:, comp] += osc(frames, f0, f1, period, amp, phase)
     clip.post.append(fn)
+
+def shift(clip, chan, f0, f1, f2, f3, v):
+    """AUDIT: add the offset v, given AFTER the yaw fix (x = his right, y = forward), to an IK target channel with a
+    trapezoid envelope (0 at f0, 1 over f1..f2, 0 at f3). Used to move hands that the keys put under or in front of
+    the head (the authoring frame is turned 30 deg to his right) out of the face; keep a planted span inside f1..f2."""
+    d = C.YAW_INV3 @ Vector(v)
+    def fn(ch, frames):
+        for i, x in enumerate(frames):
+            e = 0.0
+            if f0 < x < f1: e = (lambda t: t * t * (3 - 2 * t))((x - f0) / (f1 - f0))
+            elif f1 <= x <= f2: e = 1.0
+            elif f2 < x < f3: e = (lambda t: t * t * (3 - 2 * t))((f3 - x) / (f3 - f2))
+            ch[chan][i] += np.array(d) * e
+    clip.post.insert(0, fn)
 
 CLIPS = []; EVENTS = {}; CONTACTS = {}; GROUND = {}
 def clip(fn): CLIPS.append(fn); return fn
@@ -103,6 +118,7 @@ def swipe_a():
     c.k(28, lfoot=lf1); c.k(30, lfoot=add(lf0, V(-0.006, 0.025, 0.04))); c.k(33, lfoot=lf0); c.k(36, lfoot=lf0)
     c.k(0, lfrot=V(0, 0, 0)); c.k(3, lfrot=V(0, 0, 0)); c.k(5, lfrot=V(-18, 0, 0)); c.k(8, lfrot=V(0, 0, 0))
     c.k(28, lfrot=V(0, 0, 0)); c.k(30, lfrot=V(-15, 0, 0)); c.k(33, lfrot=V(0, 0, 0))
+    shift(c, "rhand", 6, 12, 25, 31, (0.10, 0.06, 0))    # AUDIT: the cock and strike ran the R arm through the cheek/mane (8 cm)
     overlap(c)
     CONTACTS["swipe_a"] = [("R_Foot", 0, 36), ("L_Foot", 8, 28), ("L_Foot", 33, 36), ("R_Hand", 21, 25)]
     return c, "stalk", "stalk"
@@ -169,6 +185,7 @@ def swipe_b():
     c.k(44, lfoot=add(lf0, V(0, 0.02, 0.03))); c.k(46, lfoot=lf0); c.k(48, lfoot=lf0)
     c.k(0, rfrot=V(0, 0, 0)); c.k(12, rfrot=V(0, 0, 0)); c.k(14, rfrot=V(-12, 0, 0)); c.k(16, rfrot=V(0, 0, 0)); c.k(40, rfrot=V(0, 0, 0)); c.k(42, rfrot=V(-10, 0, 0)); c.k(44, rfrot=V(0, 0, 0))
     c.k(0, lfrot=V(0, 0, 0)); c.k(20, lfrot=V(0, 0, 0)); c.k(22, lfrot=V(-12, 0, 0)); c.k(24, lfrot=V(0, 0, 0)); c.k(42, lfrot=V(0, 0, 0)); c.k(44, lfrot=V(-10, 0, 0)); c.k(46, lfrot=V(0, 0, 0))
+    shift(c, "rhand", 6, 12, 27, 33, (0.06, 0.08, 0))    # AUDIT: rake 1 ran the R arm through the cheek/mane (8 cm)
     overlap(c)
     CONTACTS["swipe_b"] = [("R_Foot", 0, 12), ("R_Foot", 16, 40), ("R_Foot", 44, 48), ("L_Foot", 0, 20), ("L_Foot", 24, 42),
                            ("L_Foot", 46, 48), ("R_Hand", 29, 39), ("L_Hand", 31, 39)]
@@ -315,6 +332,7 @@ def rage_scream():
     c.k(89, lclav=V(0, 0, 0), rclav=V(0, 0, 0)); c.k(91, lclav=V(0, 5, 0), rclav=V(0, -5, 0)); c.k(94, lclav=V(0, 0, 0), rclav=V(0, 0, 0))
     c.k(88, hip=V(0.03, 0.045, -0.145)); c.k(92, hip=V(0.03, 0.043, -0.13))
     c.pose_at(100, {k: F[k] for k in mpb.CH})
+    shift(c, "rhand", 50, 58, 86, 91, (0.12, 0, 0))      # AUDIT: the drop and slam put the R hand under the snout (R arm through the mane 56-100)
     overlap(c)
     CONTACTS["rage_scream"] = [("R_Foot", 0, 16), ("R_Foot", 20, 74), ("R_Foot", 78, 100), ("L_Foot", 0, 21), ("L_Foot", 24, 72),
                                ("L_Foot", 76, 100), ("L_Hand", 80, 88), ("R_Hand", 80, 88)]
@@ -479,7 +497,7 @@ def blend_in_from(c, ref, nframes=3):
     """bite starts exactly on charge_run frame 8 and eases into the authored motion over the first frames"""
     def fn(i):
         if i >= nframes: return
-        w = (1.0 - i / float(nframes)) ** 2
+        t = i / float(nframes); w = 1.0 - t * t * (3 - 2 * t)   # AUDIT: smoothstep (was (1 - t)^2 over 3 f: fingers popped 60-90 deg 0->1)
         for pb in C.P:
             q, l = ref[pb.name]; q0 = pb.rotation_quaternion.copy()
             if q0.dot(q) < 0: q = -q
@@ -581,7 +599,7 @@ for fn in CLIPS:
     c, st, en = fn()
     if c.name == "bite":
         ref = sample_anim_a("charge_run", 8)
-        if ref: blend_in_from(c, ref); MATCH["bite"] = "frame 0 = anim_a charge_run frame 8 (blended out over 3 f)"; print("MATCHED bite to anim_a charge_run f8")
+        if ref: blend_in_from(c, ref, 6); MATCH["bite"] = "frame 0 = anim_a charge_run frame 8 (blended out over 6 f)"; print("MATCHED bite to anim_a charge_run f8")
         else: MATCH["bite"] = "anim_a GLB not found: authored gathered pose"
     mpb.build(c, exact_start=mpb.EXACT.get(st), exact_end=mpb.EXACT.get(en))
     if c.name in GROUND: ground_fix(c, st, en, GROUND[c.name])

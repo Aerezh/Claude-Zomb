@@ -25,11 +25,13 @@ dies away like a sound in a room inside the cap), then the level match.
                     cap 3.0 s: the bed under charge_run (faded out by the model when the run ends).
   bite_0..2         takes a, c, d, x0.92, from the first crunch (2 ms pre-roll), low shelf 200 Hz +3, cap 1.0 s.
   pain_0..3         takes a-d, x0.9, from the onset, cap 0.9 s.
-  death_0..1        takes a, d, x0.94: a choking, gurgling squeal and the body hitting the wet tiles. Each is
-                    placed so that body fall (the strongest broadband onset after 1.8 s in the take, measured) lands
-                    at 3.267 s: the model starts it on death frame 0 and the fall lands on "body" (frame 98).
-                    A body-fall layer is mixed in on "body" too (body_thud(): synthesised here, a two-stage boom,
-                    shoulder then hip, with a wet slap; neither take has a clear thud of its own there).
+  death_0..1        takes a, d, x0.94: a choking, gurgling squeal and the body hitting the wet tiles. Death v4 (Dec
+                    2026: the heavy topple and the stuck-hog thrash, build_anim_c.py) hits the floor at frame 24, so
+                    each take now starts on its onset (the squeal from death frame 0) and the body-fall layer
+                    (body_thud(): synthesised here, a two-stage boom, shoulder then hip, with a wet slap) is mixed in
+                    at "body" = frame 24 (0.8 s), -3 dB; lighter thumps of it land on the thrash's four leg kicks
+                    (KICKS: frames 34, 46, 60, 76, -11 to -17 dB). The take's own fall (2.5-3.5 s after its onset)
+                    now sounds in the thrash as a last heave against the floor.
   swipe_0..2        takes a, c, d, x0.9: placed so the whoosh's peak lands at 0.115 s (the model starts it on
                     whoosh, 3-4 frames before the hit frame).
 
@@ -82,7 +84,8 @@ AUDIO = fx.AUDIO
 SRC = os.path.join(AUDIO, "manpig_src")
 OUT = os.path.join(AUDIO, "manpig")
 BREAK_AT = (52 - 26) / 30.0                    # 0.867 s: scream event -> squeal event
-BODY_AT = 98 / 30.0                            # 3.267 s: death frame 0 -> body
+BODY_AT = 24 / 30.0                            # 0.8 s: death frame 0 -> body (the floor impact, death v4)
+KICKS = [(34, -11.0), (46, -13.0), (60, -15.0), (76, -17.0)]   # death v4 kick1..kick4: frame, dB under the take
 WHOOSH_AT = 0.115
 
 # slot -> (takes, varispeed, cap s)
@@ -338,10 +341,15 @@ def build(slot, levels, report, credits):
             y = place(y, br, BREAK_AT)
             info.update(onset=round(t0, 3), squeal_break=round(br, 3), shift=round(BREAK_AT - br, 3))
         elif slot == "death":
+            t0 = onset(y, -30.0)
             bf = body_fall(y)
-            y = place(y, bf, BODY_AT)
-            y = add_at(y, body_thud(), BODY_AT, -3.0)
-            info.update(body_fall=round(bf, 3), shift=round(BODY_AT - bf, 3), body_layer="body_thud -3 dB")
+            y = place(y, t0, 0.002)
+            th = body_thud()
+            y = add_at(y, th, BODY_AT, -3.0)
+            for fr, db in KICKS:
+                y = add_at(y, th, fr / 30.0, db)
+            info.update(onset=round(t0, 3), take_fall_at=round(bf - t0 + 0.002, 3),
+                        body_layer="body_thud -3 dB at %.3f s, kicks %s" % (BODY_AT, KICKS))
         elif slot == "swipe":
             e, h = env(y, 10.0)
             pk = int(np.argmax(e)) * h / SR

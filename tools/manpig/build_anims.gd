@@ -1,7 +1,8 @@
 extends SceneTree
-## Builds THE MAN PIG's animation library, assets/enemies/manpig/manpig_anims.res, from the two clip GLBs that
-## tools/manpig/anim/build_anim_a.py and build_anim_b.py write (armature only, one glTF animation per clip,
-## sampled every frame at 30 fps).
+## Builds THE MAN PIG's animation library, assets/enemies/manpig/manpig_anims.res, from the three clip GLBs that
+## tools/manpig/anim/build_anim_a.py, build_anim_b.py and build_anim_c.py write (armature only, one glTF animation
+## per clip, sampled every frame at 30 fps). A clip may be in two files only if a later file is listed as replacing
+## it (REPLACES: C's death v4 replaces B's).
 ##
 ## The GLBs are read with GLTFDocument.append_from_file() + generate_scene(state, 30, false, false), NOT
 ## through Godot's scene importer: the importer thins the keys lossily even with its optimizer off (a
@@ -13,12 +14,14 @@ extends SceneTree
 ## Animation markers and as the "events" meta. One library, "", track paths "Armature/Skeleton3D:<Bone>"
 ## relative to the model root (manpig.glb's scene root).
 ##
-## Usage: godot --headless --path . -s res://tools/manpig/build_anims.gd -- <dir with manpig_anim_a.glb and
-##        manpig_anim_b.glb>
+## Usage: godot --headless --path . -s res://tools/manpig/build_anims.gd -- <dir with manpig_anim_a.glb,
+##        manpig_anim_b.glb and manpig_anim_c.glb>
 const MC = preload("res://scripts/manpig_const.gd")
 const OUT := "res://assets/enemies/manpig/manpig_anims.res"
 const EPS_ROT := 1e-5
 const EPS_POS := 1e-6
+const FILES := ["manpig_anim_a.glb", "manpig_anim_b.glb", "manpig_anim_c.glb"]
+const REPLACES := {"manpig_anim_c.glb": ["death"]}
 var _rest_of := {}
 
 
@@ -31,7 +34,7 @@ func _init() -> void:
 	var dir: String = args[0]
 	var lib := AnimationLibrary.new()
 	var report := {}
-	for f in ["manpig_anim_a.glb", "manpig_anim_b.glb"]:
+	for f in FILES:
 		var doc := GLTFDocument.new()
 		var st := GLTFState.new()
 		var err := doc.append_from_file(dir.path_join(f), st)
@@ -44,9 +47,13 @@ func _init() -> void:
 		var ap: AnimationPlayer = root.find_children("*", "AnimationPlayer", true, false)[0]
 		for nm in ap.get_animation_list():
 			if lib.has_animation(nm):
-				push_error("clip %s is in both files" % nm)
-				quit(1)
-				return
+				if String(nm) in REPLACES.get(f, []):
+					lib.remove_animation(nm)
+					print("  %s: %s replaces the earlier one" % [f, nm])
+				else:
+					push_error("clip %s is in two files" % nm)
+					quit(1)
+					return
 			var src: Animation = ap.get_animation(nm)
 			var a := _clean(src, sk, root.get_path_to(sk), report, nm)
 			lib.add_animation(nm, a)

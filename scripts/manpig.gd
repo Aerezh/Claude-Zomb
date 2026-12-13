@@ -13,11 +13,18 @@ extends Node3D
 ##
 ## States: SPAWN (spawn_emerge) -> HUNT (walk / idle) <-> TURN_L/TURN_R, SWIPE_A/SWIPE_B,
 ##   CHARGE_WINDUP -> CHARGE_RUN -> BITE (contact) | SKID (missed, no floor ahead, out of time) | STUN (a wall),
-##   RAGE_SCREAM -> [BACKOFF if the target is closer than 7.5 m] -> CHARGE_WINDUP -> CHARGE_RUN -> ...,
+##   RAGE_SCREAM -> CHARGE_WINDUP (from where he is: never a back-off; no clear line: he hunts toward the target with the
+##   charge pending, MC.RAGE_PURSUE s at most) -> CHARGE_RUN -> ..., STAGGER (stun_stagger: a post-charge window's
+##   10 % damage, see below),
 ##   IDLE (nobody to hunt: idle with idle_sniff / idle_stare now and then), DEAD (death, held),
 ##   FLEE (charge_run: away out of sight) -> STALK (15-60 s at the edge of sight: hold / move / peek / scream)
 ##   -> RETURN (charge_run back) -> HUNT, CIRCLE (last stand: windup "drop" -> charge_run "orbit" round the
 ##   target, SKID reversals, cut-ins that are a CHARGE_RUN -> BITE or a swipe, then back to the orbit).
+## Post-charge stagger: when a charge ends (the bite, skid or stun starts) a window opens for MC.VULN_T s; damage
+## to him in it (all sources, every player, before the gate) adds up, and at MC.STAGGER_FRAC x max health he staggers
+## back (STAGGER, MC.STAGGER_ROOT moved on the floor, never through a wall or off the navmesh / a ledge), then hunts.
+## One a window, MC.STAGGER_CD between; a rage owed waits for the window (stagger first, the rage after); the stagger
+## ends a rage's charge and, in the last stand, the circle (MANPIGVULN / MANPIGSTUN lines).
 ## Rage: rage_queue gets one for every 10 % mark of max health crossed (90 % .. 10 %); a queued rage starts as
 ## soon as it is between actions. While a rage is owed or playing (scream .. the end of its charge's bite, skid or
 ## stun) health cannot pass the next mark (so one hit takes at most one 10 % band), and it cannot die before the
@@ -32,18 +39,22 @@ extends Node3D
 ## target, and after MC.CIRCLE_AFTER attacks he sprints in circles round his target (CIRCLE) and cuts in.
 ## Debug: env GP_MANPIG=1 (or --manpiglog) prints MANPIGSTATE / MANPIGDMG / MANPIGTHRESH / MANPIGGATE / RAGE /
 ## MANPIGEV lines, and MANPIGFLEEMARK / MANPIGFLEE / MANPIGSTALK / MANPIGRETURN / MANPIGLAST / MANPIGCIRCLE /
-## MANPIGHIDE; the flags are in scripts/manpig_debug.gd.
+## MANPIGHIDE, MANPIGVULN (the post-charge window: open / close and its damage) / MANPIGSTUN (a stagger, its end, a
+## refusal on the cooldown) / MANPIGDEATHPOSE (bone heights over the floor when the death clip ends); the flags are in
+## scripts/manpig_debug.gd.
 
 const MC = preload("res://scripts/manpig_const.gd")
 const MODEL_PATH := "res://scripts/manpig_model.gd"
 const STATES := ["SPAWN", "IDLE", "HUNT", "TURN_L", "TURN_R", "SWIPE_A", "SWIPE_B", "CHARGE_WINDUP", "CHARGE_RUN",
-	"BITE", "SKID", "STUN", "RAGE_SCREAM", "BACKOFF", "DEAD", "FLEE", "STALK", "RETURN", "CIRCLE"]   # (codes 0..18; appended only)
+	"BITE", "SKID", "STUN", "RAGE_SCREAM", "BACKOFF", "DEAD", "FLEE", "STALK", "RETURN", "CIRCLE", "STAGGER"]   # (codes 0..19; appended only; BACKOFF is never entered now)
 # the event each state change sends to the clients (logged as MANPIGEV)
 const STATE_EV := {"SPAWN": "spawn", "IDLE": "idle", "HUNT": "hunt", "TURN_L": "turn", "TURN_R": "turn",
 	"SWIPE_A": "swing", "SWIPE_B": "swing", "CHARGE_WINDUP": "windup", "CHARGE_RUN": "run", "BITE": "bite",
 	"SKID": "skid", "STUN": "stun", "RAGE_SCREAM": "rage", "BACKOFF": "backoff", "DEAD": "death", "FLEE": "flee",
-	"STALK": "stalk", "RETURN": "return", "CIRCLE": "circle"}
-const FOURS := ["CHARGE_WINDUP", "CHARGE_RUN", "BITE", "SKID", "BACKOFF", "FLEE", "RETURN", "CIRCLE"]
+	"STALK": "stalk", "RETURN": "return", "CIRCLE": "circle", "STAGGER": "stagger"}
+const FOURS := ["CHARGE_WINDUP", "CHARGE_RUN", "BITE", "SKID", "FLEE", "RETURN", "CIRCLE"]
+const STAGGERABLE := ["BITE", "SKID", "STUN", "HUNT", "IDLE", "TURN_L", "TURN_R", "SWIPE_A", "SWIPE_B"]
+const VULN_CLOSERS := ["CHARGE_WINDUP", "CHARGE_RUN", "RAGE_SCREAM", "FLEE", "CIRCLE", "DEAD"]
 const NO_PLAYERS := ["CHARGE_RUN", "FLEE", "RETURN", "CIRCLE"]   # states that barge through players (no collision)
 const PIT_ROOMS := ["pit", "pitpass", "pitsouth"]
 const MASK := 1 | 8               # Game.L_WORLD | Game.L_BUILD
@@ -119,8 +130,17 @@ var rage_queue := 0
 var rage_active := false
 var rages_played := 0
 # backoff
-var back_dir := Vector3.ZERO
-var _back_t := 0.0
+var _pursue_t := 0.0              # s left of a rage's pursuit (no clear line after the scream: he hunts, charge pending)
+var _vuln_until := -1.0           # the post-charge window: open until this time
+var _vuln_t0 := 0.0
+var _vuln_dmg := 0.0
+var _vuln_from := ""
+var _stagger_ok_at := 0.0         # the cooldown: no stagger before this
+var _stag_o := Vector3.ZERO       # the stagger: where it started, its backward direction, the distance moved so far
+var _stag_back := Vector3.ZERO
+var _stag_done := 0.0
+var _stag_blocked := 0
+var _stag_after_rage := false
 # stuck
 var _stuck_ref := Vector3.ZERO
 var _stuck_t := 0.0
@@ -131,7 +151,6 @@ var _want := 0.0                  # the speed HUNT wants (TURN: trying to move t
 var _lunge := 0.0                 # m: this bite's leap
 var _clear_t := 0.0
 var _clear := false
-var _clear_dir := false           # a back-off direction exists that ends with a clear line at the target
 var _sweep_shape: CapsuleShape3D = null
 var _why := ""                    # (debug) why the last _clear_run failed
 # hits
@@ -338,6 +357,8 @@ func _set_state(s: String, dur: float = 0.0, extra: Array = []) -> void:
 	st_t = 0.0
 	st_dur = dur
 	_hit_done = {}
+	if s in VULN_CLOSERS and _vuln_until > 0.0 and not e.puppet:
+		_vuln_close("state " + s)
 	if not s in ["FLEE", "STALK", "CIRCLE"]:
 		sub = ""
 	var clip := _state_clip(s)
@@ -367,7 +388,7 @@ func _state_clip(s: String) -> String:
 		"SKID": return "skid"
 		"STUN": return "stun"
 		"RAGE_SCREAM": return "rage_scream"
-		"BACKOFF": return "walk_back"
+		"STAGGER": return "stun_stagger"
 		"DEAD": return "death"
 		"FLEE": return "charge_run"
 		"RETURN": return "charge_run"
@@ -435,9 +456,10 @@ func host_tick(delta: float) -> void:
 			print("MANPIGFLEEMARK t=%.2f forced (--manpigflee)" % c)
 	if state in ["FLEE", "STALK", "RETURN"] or dbg_track:
 		_sense(delta)
+	_vuln_tick()
 	_maybe_rage()
 	_maybe_flee()
-	if dbg_still and state != "SPAWN" and state != "RAGE_SCREAM":
+	if dbg_still and state != "SPAWN" and state != "RAGE_SCREAM" and state != "STAGGER":
 		hv = Vector3.ZERO
 	else:
 		match state:
@@ -467,8 +489,8 @@ func host_tick(delta: float) -> void:
 				hv = Vector3.ZERO
 				if st_t >= st_dur:
 					_after_scream()
-			"BACKOFF":
-				_backoff(delta)
+			"STAGGER":
+				_stagger(delta)
 			"FLEE":
 				_flee(delta)
 			"STALK":
@@ -514,6 +536,8 @@ func _maybe_rage() -> void:
 		return
 	if not state in ["IDLE", "HUNT", "TURN_L", "TURN_R"]:
 		return
+	if now() < _vuln_until:
+		return                       # (the post-charge window is open: a stagger plays first, the rage after)
 	rage_queue -= 1
 	rage_active = true
 	rages_played += 1
@@ -537,19 +561,19 @@ func _after_scream() -> void:
 			_circle_rage = true
 			_start_circle(r)
 			return
+	# no back-off: a clear line and he charges from where he is (close, it is a short charge: the windup from frame 8,
+	# a stride or two and the bite); no clear line and he hunts toward the target, launching when one opens
 	_clear = _clear_run(target.global_position)
-	_clear_t = 0.3
-	_clear_dir = false
-	if not _clear:
-		_pick_back_dir()          # (sets _clear_dir: is there anywhere to back off to that gives a clear run?)
-	if d < MC.BACKOFF_IF or (not _clear and _clear_dir):
+	if _clear:
 		if LOG >= 1:
-			print("RAGE n=%d backoff d=%.1f clear=%s" % [rages_played, d, str(_clear)])
-		_back_t = 0.0
-		back_dir = _pick_back_dir()
-		_set_state("BACKOFF", MC.BACKOFF_CLEAR_MAX)
-	else:
+			print("RAGE n=%d charge from here d=%.1f%s" % [rages_played, d, " (short)" if d < MC.CHARGE_MIN else ""])
 		_set_state("CHARGE_WINDUP", (MC.FRAMES["charge_windup"] - MC.WINDUP_FOURS_FROM) / MC.FPS)
+	else:
+		if LOG >= 1:
+			print("RAGE n=%d pursue d=%.1f (no clear line: %s)" % [rages_played, d, _why])
+		_pursue_t = MC.RAGE_PURSUE
+		_clear_t = 0.0
+		_set_state("HUNT")
 
 
 func _end_rage(how: String) -> void:
@@ -587,6 +611,20 @@ func _hunt(delta: float, c: float) -> void:
 	var to := flat(target.global_position - e.global_position)
 	var d := to.length()
 	var a := ang_right(to)
+	# a rage's pursuit: the charge is pending until a clear line opens (or MC.RAGE_PURSUE runs out)
+	if rage_active and rage_charge and _pursue_t > 0.0:
+		_pursue_t -= delta
+		_clear_t -= delta
+		if _clear_t <= 0.0:
+			_clear_t = 0.3
+			if los and absf(a) < 100.0 and _clear_run(target.global_position):
+				if LOG >= 1:
+					print("RAGE n=%d pursue: clear line d=%.1f after %.1f s" % [rages_played, d, MC.RAGE_PURSUE - _pursue_t])
+				_pursue_t = 0.0
+				_set_state("CHARGE_WINDUP", MC.FRAMES["charge_windup"] / MC.FPS)
+				return
+		if _pursue_t <= 0.0:
+			_end_rage("no line")
 	# swipe: in reach and in front
 	if d <= MC.SWIPE_RANGE and absf(a) <= MC.SWIPE_ARC and swipe_cd <= 0.0 and los:
 		_start_swipe()
@@ -821,15 +859,12 @@ func _swipe(delta: float) -> void:
 		swipe_cd = MC.LS_SWIPE_CD if last_stand else MC.SWIPE_CD
 		if _circle_on:
 			_circle_resume("swipe")
-		elif last_stand and _corridor and _alive(target) and rage_queue <= 0:
-			# (corridor mode: no room to circle, so he backs off to a clear line and charges)
+		elif last_stand and _corridor and _alive(target) and rage_queue <= 0 and charge_cd <= 0.0 and _clear_run(target.global_position):
+			# (corridor mode: no room to circle, so he follows the swipe with a charge from where he is)
 			rage_charge = false
-			_back_t = 0.0
-			_clear = false
-			back_dir = _pick_back_dir()
 			if LOG >= 1:
-				print("MANPIGCIRCLE t=%.2f corridor: back off and charge d=%.1f" % [now(), _tdist()])
-			_set_state("BACKOFF", MC.BACKOFF_CLEAR_MAX)
+				print("MANPIGCIRCLE t=%.2f corridor: charge from here d=%.1f" % [now(), _tdist()])
+			_set_state("CHARGE_WINDUP", MC.FRAMES["charge_windup"] / MC.FPS)
 		else:
 			_set_state("HUNT")
 
@@ -963,6 +998,7 @@ func _end_run(how: String) -> void:
 	count("run_" + how)
 	if LOG >= 1:
 		print("MANPIGRUN t=%.2f end=%s run_t=%.2f speed=%.2f rage=%s d=%.1f" % [now(), how, run_t, run_speed, str(rage_charge), _tdist()])
+	_vuln_open(how.to_lower())
 	match how:
 		"BITE":
 			# the leap: the body goes on forward over frames 0-7 so the snout lands just short of the target
@@ -1037,53 +1073,111 @@ func _stun(_delta: float) -> void:
 		_after_charge()
 
 
-# ---------------------------------------------------------------- the rage's back-off
+# ---------------------------------------------------------------- the post-charge stagger
 
-## Straight back from the target, or the nearest angle off it with floor and no wall.
-func _pick_back_dir() -> Vector3:
-	var away := Vector3.BACK
-	if _alive(target):
-		away = flat(e.global_position - target.global_position).normalized()
-	if away.length() < 0.1:
-		away = -fwd()
-	var first := Vector3.ZERO
-	_clear_dir = _clear
-	for off in [0.0, 30.0, -30.0, 55.0, -55.0, 80.0, -80.0, 110.0, -110.0]:
-		var dd := away.rotated(Vector3.UP, deg_to_rad(off))
-		var o := e.global_position
-		if _floor_at(o + dd * 1.5) and _floor_at(o + dd * 3.0) and _ray(o + Vector3.UP * 0.6, o + Vector3.UP * 0.6 + dd * 2.2).is_empty():
-			if _clear or not _alive(target) or _clear_run(target.global_position, o + dd * 2.0):
-				_clear_dir = true
-				return dd
-			if first == Vector3.ZERO:
-				first = dd
-	return first if first != Vector3.ZERO else away
+## A charge has ended (its bite, skid or stun starts): the window opens for MC.VULN_T s.
+func _vuln_open(how: String) -> void:
+	_vuln_t0 = now()
+	_vuln_dmg = 0.0
+	_vuln_from = how
+	_vuln_until = now() + MC.VULN_T
+	count("vuln_open")
+	if LOG >= 1:
+		print("MANPIGVULN open t=%.2f from=%s for=%.1f need=%.0f cd_left=%.1f hp=%.0f/%.0f" % [now(), how, MC.VULN_T, MC.STAGGER_FRAC * e.max_hp, maxf(0.0, _stagger_ok_at - now()), e.hp, e.max_hp])
 
 
-func _backoff(delta: float) -> void:
-	_back_t -= delta
-	if _back_t <= 0.0:
-		_back_t = 0.3
-		back_dir = _pick_back_dir()
-	hv = hv.move_toward(back_dir * MC.BACKOFF_SPEED, 12.0 * delta)
-	if _alive(target):
-		# it faces its target, backing away; well off straight back it turns toward the move (up to 25 deg)
-		var face := yaw_of(flat(target.global_position - e.global_position))
-		var off := rad_to_deg(wrapf(yaw_of(-back_dir) - face, -PI, PI))
-		if absf(off) > 35.0:
-			face += deg_to_rad(clampf(off, -25.0, 25.0))
-		var err := wrapf(face - e.rotation.y, -PI, PI)
-		e.rotation.y += clampf(err, -deg_to_rad(150.0) * delta, deg_to_rad(150.0) * delta)
-	_clear_t -= delta
-	if _clear_t <= 0.0 and _alive(target):
-		_clear_t = 0.3
-		_clear = _clear_run(target.global_position)
-	var far := _tdist() >= MC.BACKOFF_IF
-	var ok := _clear or not _clear_dir     # (no clear line to be had by backing off: the old 7.5 m / 2.6 s rule)
-	if (far and ok) or (st_t >= MC.BACKOFF_MAX and ok) or st_t >= st_dur or _tdist() < 0.0:
+func _vuln_close(why: String) -> void:
+	if LOG >= 1:
+		print("MANPIGVULN close t=%.2f why=%s after=%.2f dmg=%.0f need=%.0f" % [now(), why, now() - _vuln_t0, _vuln_dmg, MC.STAGGER_FRAC * e.max_hp])
+	_vuln_until = -1.0
+	_vuln_dmg = 0.0
+
+
+## Every host tick: the window's damage has reached MC.STAGGER_FRAC of his health: the stagger, as soon as he is in a
+## state it can break (STAGGERABLE: the charge's bite / skid / stun, hunting, turning, a swipe); the window closes on time.
+func _vuln_tick() -> void:
+	if _vuln_until <= 0.0:
+		return
+	var c := now()
+	if c >= _vuln_until:
+		_vuln_close("time")
+		return
+	if _vuln_dmg < MC.STAGGER_FRAC * e.max_hp or not state in STAGGERABLE or e.hp <= 0.0:
+		return
+	if c < _stagger_ok_at:
+		count("stagger_cd")
 		if LOG >= 1:
-			print("RAGE n=%d backoff end t=%.2f after %.2f s d=%.1f clear=%s rage=%s" % [rages_played, now(), st_t, _tdist(), str(_clear), str(rage_charge)])
-		_set_state("CHARGE_WINDUP", (MC.FRAMES["charge_windup"] - MC.WINDUP_FOURS_FROM) / MC.FPS)
+			print("MANPIGSTUN refused t=%.2f cooldown %.1f s left dmg=%.0f" % [c, _stagger_ok_at - c, _vuln_dmg])
+		_vuln_close("cooldown")
+		return
+	_start_stagger()
+
+
+func _start_stagger() -> void:
+	var c := now()
+	count("stagger")
+	if LOG >= 1:
+		print("MANPIGSTUN t=%.2f dmg=%.0f need=%.0f (%.1f%% of max) window_t=%.2f/%.1f charge_end=%s state=%s hp=%.0f/%.0f rage_active=%s rage_charge=%s rage_queue=%d flee_owed=%s last_stand=%s circle=%s d=%.1f" % [c, _vuln_dmg, MC.STAGGER_FRAC * e.max_hp, 100.0 * _vuln_dmg / e.max_hp, c - _vuln_t0, MC.VULN_T, _vuln_from, state, e.hp, e.max_hp, str(rage_active), str(rage_charge), rage_queue, str(flee_owed), str(last_stand), str(_circle_on), _tdist()])
+	_stagger_ok_at = c + MC.STAGGER_CD
+	_vuln_close("stagger")
+	# staggered out of a rage's bite / skid / stun: that rage's charge has played (the gate lets go)
+	if rage_active and rage_charge:
+		_end_rage("stagger")
+	rage_charge = false
+	_pursue_t = 0.0
+	# the last stand: a stagger ends the circle (the next one comes after MC.CIRCLE_AFTER_NEXT attacks)
+	if _circle_on:
+		_circle_on = false
+		_c_after = ""
+		ls_attacks = 0
+		if _circle_rage:
+			_circle_rage = false
+			_end_rage("circle-stagger")
+		count("circle_end_stagger")
+		if LOG >= 1:
+			print("MANPIGCIRCLE end t=%.2f why=stagger cuts=%d" % [c, circle_cuts])
+	hv = Vector3.ZERO
+	_stag_o = e.global_position
+	_stag_back = -flat(fwd()).normalized()
+	_stag_done = 0.0
+	_stag_blocked = 0
+	_set_state("STAGGER", MC.FRAMES["stun_stagger"] / MC.FPS)
+
+
+## stun_stagger's root motion at clip frame f (armature u, backward).
+static func stagger_root(f: float) -> float:
+	var r: Array = MC.STAGGER_ROOT
+	var i := clampi(int(floor(f)), 0, r.size() - 1)
+	var j := mini(i + 1, r.size() - 1)
+	return lerpf(float(r[i]), float(r[j]), clampf(f - float(i), 0.0, 1.0))
+
+
+## The stagger: facing fixed, the body carried backward along MC.STAGGER_ROOT (x SCALE); a step that would leave the
+## floor or the navmesh is skipped (he staggers on the spot), and move_and_slide keeps him out of walls.
+func _stagger(delta: float) -> void:
+	var want := stagger_root(st_t * MC.FPS) * MC.SCALE
+	var step := want - _stag_done
+	_stag_done = want
+	hv = Vector3.ZERO
+	if step > 0.0001 and delta > 0.0:
+		var probe := e.global_position + _stag_back * (step + MC.CAP_RADIUS + 0.15)
+		var cp := NavigationServer3D.map_get_closest_point(e.get_world_3d().navigation_map, probe)
+		if _floor_at(probe) and flat(cp - probe).length() < 0.6 and absf(cp.y - e.global_position.y) < 0.8:
+			hv = _stag_back * (step / delta)
+		else:
+			_stag_blocked += 1
+	if st_t >= st_dur:
+		_after_stagger()
+
+
+func _after_stagger() -> void:
+	swipe_cd = maxf(swipe_cd, 0.4)
+	if LOG >= 1:
+		print("MANPIGSTUN end t=%.2f moved=%.2f m (clip %.2f) blocked_ticks=%d hp=%.0f rage_queue=%d flee_owed=%s" % [now(), flat(e.global_position - _stag_o).length(), stagger_root(60.0) * MC.SCALE, _stag_blocked, e.hp, rage_queue, str(flee_owed)])
+	if flee_owed and rage_queue <= 0 and not rage_active and not last_stand and not Net.alive_players().is_empty():
+		_start_flee()
+		return
+	_set_state("HUNT")          # (a rage owed starts from here: _maybe_rage)
 
 
 # ---------------------------------------------------------------- moving
@@ -1170,6 +1264,8 @@ func _on_footfall(limb: String, pos: Vector3) -> void:
 			amt = 0.7
 		"land", "body", "plant":
 			amt = 0.6
+		"step1", "step2", "step3", "step4", "step5":
+			amt = 0.3
 	if amt <= 0.0:
 		return
 	if Game.player != null and Game.player.global_position.distance_to(pos) < 8.0:
@@ -1197,6 +1293,8 @@ func take_hit(dmg: float, pos: Vector3, dir: Vector3, force_v: float, source: St
 		_relocate()
 		return {"killed": false, "head": head}
 	var final := dmg * (MC.HEAD_MULT if head else 1.0)
+	if _vuln_until > 0.0 and now() < _vuln_until:
+		_vuln_dmg += final           # (the requested damage: the rage gate never hides a stagger)
 	var hp0: float = e.hp
 	var marks0 := marks
 	var nhp: float = e.hp - final
@@ -1312,6 +1410,16 @@ func die(dir: Vector3, killer: int) -> void:
 		model.global_transform = xf
 		if model.has_method("die"):
 			model.die()
+		if LOG >= 1 and model.has_signal("clip_finished"):
+			var m := model
+			m.clip_finished.connect(func(c: String) -> void:
+				if c != "death" or not is_instance_valid(m) or not m.has_method("bone_world"):
+					return
+				var fy: float = m.global_position.y
+				var parts := []
+				for b in ["Hip", "Spine02", "Head", "L_Hand", "R_Hand", "L_ToeBase", "R_ToeBase"]:
+					parts.append("%s=%.2f" % [b, (m.bone_world(b) as Vector3).y - fy])
+				print("MANPIGDEATHPOSE t=%.2f clip_t=%.2f/%.2f above_floor_m %s" % [now(), m.clip_time(), m.clip_length("death"), " ".join(parts)]))
 		var tw := model.create_tween()
 		var slide := flat(hv) * 0.25
 		tw.tween_property(model, "global_position", xf.origin + slide, 0.35).set_ease(Tween.EASE_OUT)
@@ -2306,7 +2414,7 @@ func _circle_clip(mode: int) -> void:
 		model.play("charge_run")
 		_c_drop = 0.0
 	else:
-		var fours := _clip_now in ["rage_scream", "walk_back"]     # (the model starts the windup at frame 8 then)
+		var fours := _clip_now == "rage_scream"     # (the model starts the windup at frame 8 then)
 		_clip_now = "charge_windup"
 		var from := 0.0 if mode == 0 and not fours else MC.WINDUP_FOURS_FROM / MC.FPS
 		model.play("charge_windup", from if from > 0.0 else -1.0)

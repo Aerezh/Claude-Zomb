@@ -26,15 +26,16 @@ const EV := {
 	"swipe_b":       {"spread": 0, "whoosh1": 13, "hit1": 16, "whoosh2": 21, "hit2": 24},
 	"bite":          {"lunge": 4, "snap": 7, "shake1": 9, "shake2": 13, "shake3": 17, "release": 20},
 	"rage_scream":   {"pant1": 4, "pant2": 10, "scream": 26, "peak": 40, "squeal": 52, "slam": 80, "snort": 92},
-	"death":         {"hit": 0, "choke": 14, "knees": 56, "palm": 66, "body": 98, "kick1": 104, "kick2": 110, "kick3": 118, "last_breath": 126},
+	"stun_stagger":  {"impact": 0, "squeal": 1, "step1": 8, "step2": 17, "step3": 27, "step4": 37, "slap": 42, "shake": 44, "step5": 54, "recover": 56},
+	"death":         {"hit": 0, "squeal": 1, "buckle": 8, "body": 24, "head": 26, "thrash": 30, "kick1": 34, "kick2": 46, "kick3": 60, "kick4": 76, "slow": 104, "twitch1": 114, "twitch2": 124, "shudder": 136, "last_breath": 146},
 	"spawn_emerge":  {"sniff1": 14, "sniff2": 17, "sniff3": 20, "tilt": 30, "grunt": 50, "fists": 56},
 }
 # clip -> frames (length = frames / FPS); the additive overlays are not played by the AnimationPlayer
 const FRAMES := {"idle": 96, "idle_sniff": 72, "idle_stare": 60, "walk": 32, "walk_back": 16, "turn_left": 24,
 	"turn_right": 24, "charge_windup": 30, "charge_run": 12, "skid": 30, "stun": 60, "swipe_a": 36, "swipe_b": 48,
-	"bite": 36, "rage_scream": 100, "death": 135, "spawn_emerge": 75,
+	"bite": 36, "rage_scream": 100, "stun_stagger": 60, "death": 165, "spawn_emerge": 75,
 	"add_hit_front": 12, "add_hit_back": 12, "add_twitch_snort": 10, "add_twitch_hackles": 14}
-const LOOPS := ["idle", "walk", "walk_back", "charge_run"]
+const LOOPS := ["idle", "walk", "walk_back", "charge_run"]   # (walk_back: still built, no longer played)
 const ADDITIVE := ["add_hit_front", "add_hit_back", "add_twitch_snort", "add_twitch_hackles"]
 const ADD_BONES := ["Hip", "Waist", "Spine01", "Spine02", "NeckTwist01", "NeckTwist02", "Head",
 	"L_Clavicle", "R_Clavicle", "L_Upperarm", "R_Upperarm"]
@@ -42,17 +43,17 @@ const WALK_REF := 1.4         # m/s the walk clip was authored at
 const BACK_REF := 3.2         # walk_back, m/s backward
 const RUN_REF := 9.75         # charge_run
 const TURN_RATE := 112.5      # deg/s during turn_left/right (90 deg per 0.8 s)
-const WINDUP_FOURS_FROM := 8  # frame: charge_windup's entry from rage_scream / walk_back (both end on FOURS)
+const WINDUP_FOURS_FROM := 8  # frame: charge_windup's entry from rage_scream (ends on FOURS)
 # brain states -> clips (manpig_model.play() takes either)
 const STATE_CLIP := {"SPAWN": "spawn_emerge", "IDLE": "idle", "HUNT": "walk", "WALK": "walk", "TURN_L": "turn_left",
 	"TURN_R": "turn_right", "SWIPE_A": "swipe_a", "SWIPE_B": "swipe_b", "CHARGE_WINDUP": "charge_windup",
 	"CHARGE_RUN": "charge_run", "BITE": "bite", "SKID": "skid", "STUN": "stun", "RAGE_SCREAM": "rage_scream",
-	"BACKOFF": "walk_back", "DEAD": "death", "FLEE": "charge_run", "RETURN": "charge_run", "STALK": "walk",
+	"STAGGER": "stun_stagger", "DEAD": "death", "FLEE": "charge_run", "RETURN": "charge_run", "STALK": "walk",
 	"CIRCLE": "charge_windup"}
 # cross-fade times (s), motion bible 3.3: [from group, to clip] (first match wins; "*" = any)
 # (the knuckle-walk posture clips: unrelated to the brain's STALK state)
 const KNUCKLE_CLIPS := ["idle", "idle_sniff", "idle_stare", "walk", "turn_left", "turn_right", "swipe_a", "swipe_b",
-	"bite", "skid", "stun", "spawn_emerge"]
+	"bite", "skid", "stun", "stun_stagger", "spawn_emerge"]
 const BLEND := [
 	["charge_windup", "charge_run", 0.0],
 	["walk", "charge_run", 0.20], ["charge_run", "walk", 0.30], ["charge_run", "idle", 0.30],
@@ -60,9 +61,9 @@ const BLEND := [
 	["skid", "charge_windup", 0.15],
 	["charge_run", "bite", 0.067], ["charge_run", "skid", 0.10], ["charge_run", "stun", 0.033],
 	["*", "death", 0.12],
+	["*", "stun_stagger", 0.10],     # (the hit snaps him back: a quick blend into frame 0's STALK)
 	["*", "rage_scream", 0.20],
-	["rage_scream", "walk_back", 0.15],
-	["rage_scream", "charge_windup", 0.10], ["walk_back", "charge_windup", 0.10],
+	["rage_scream", "charge_windup", 0.10],
 	["*", "charge_windup", 0.20],
 	["turn_left", "*", 0.15], ["turn_right", "*", 0.15], ["*", "turn_left", 0.15], ["*", "turn_right", 0.15],
 	["*", "swipe_a", 0.10], ["*", "swipe_b", 0.10],
@@ -71,7 +72,7 @@ const BLEND := [
 ]
 # while a clip is in these frames the body is reared upright: a blend out of it takes at least REAR_BLEND,
 # eased, or the body snaps down
-const REARED := {"rage_scream": [14, 76], "idle_stare": [6, 46], "swipe_a": [4, 16], "death": [0, 40]}
+const REARED := {"rage_scream": [14, 76], "idle_stare": [6, 46], "swipe_a": [4, 16], "death": [0, 12]}
 const REAR_BLEND := 0.35
 # the far mesh is drawn past this distance (m); the animation runs every frame within ANIM_NEAR, every 2nd
 # frame out to ANIM_MID, and at ANIM_FAR_HZ beyond it or off screen
@@ -149,10 +150,26 @@ const STUN_KNOCK := 0.5        # m knocked back over frames 0-6
 # rage: one rage (scream, then a charge) for every 10 % of max health lost (90 % .. 10 %): RAGE_MARKS
 const RAGE_STEP := 0.1
 const RAGE_MARKS := 9
-const BACKOFF_IF := 7.5        # after the scream: closer than this, it backs off first
-const BACKOFF_SPEED := 3.2
-const BACKOFF_MAX := 2.6
-const BACKOFF_CLEAR_MAX := 4.5 # s: with no clear line at its target it keeps backing off (sideways if need be) up to this
+# after the scream there is no back-off (he never walks backward to make room): with a clear line he charges from
+# where he is (close: a short charge, windup from frame 8 straight into the bite); without one he hunts toward the
+# target with the rage's charge pending and launches the moment a clear line opens (RAGE_PURSUE s at most)
+const RAGE_PURSUE := 8.0
+# ------------------------------------------------------------ the post-charge stagger (relief for the players)
+# When a charge ends (its bite, skid or wall stun starts) a window opens for VULN_T s. Damage dealt to him in it
+# (every source, every player: the requested damage before the rage gate) adds up; at STAGGER_FRAC x max health
+# he staggers (STAGGER: stun_stagger, a pained squeal, four steps backward, a palm slapped to the floor). One a
+# window, STAGGER_CD s from one stagger's start to the next window that can stagger him. A rage owed waits while
+# the window is open (the stagger plays first, the rage follows); a stagger out of a rage's bite / skid / stun ends
+# that rage; in the last stand it ends the circle. The window closes early when he starts a flee, a windup, a
+# circle or a scream.
+const VULN_T := 3.5
+const STAGGER_FRAC := 0.10
+const STAGGER_CD := 12.0
+# stun_stagger's root motion (tools/manpig/anim/build_anim_c.py, check_c.json root_motion_u): armature u backward
+# along -forward per frame 0..60 (x SCALE for m: 0.86 m by frame 41, then still); the clip is authored in place
+const STAGGER_ROOT := [0.0, 0.0039, 0.012, 0.0234, 0.0393, 0.0574, 0.075, 0.0925, 0.1108, 0.1287, 0.145, 0.1594,
+	0.1729, 0.1857, 0.1979, 0.21, 0.2218, 0.2332, 0.2443, 0.255, 0.2655, 0.2757, 0.2857, 0.2954, 0.305, 0.3144, 0.3236,
+	0.3326, 0.3414, 0.35, 0.3584, 0.3666, 0.3746, 0.3824, 0.39, 0.3976, 0.4052, 0.4122, 0.418, 0.4233, 0.428, 0.43]
 # the bite's leap (the clip has all four limbs off the floor over frames 0-7): the brain carries the body forward
 const BITE_LUNGE := 0.35       # m at most, ease-out over BITE_LUNGE_FRAMES
 const BITE_LUNGE_FRAMES := 7

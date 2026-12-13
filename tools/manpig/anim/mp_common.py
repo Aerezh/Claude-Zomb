@@ -91,10 +91,10 @@ def finish():
 POSES = {
     "stalk": dict(hip=(0.03, 0.03, -0.04), spine=(-12, -6, -4), head=10,
                   lf=(-0.17, -0.12, 0.131), rf=(0.09, -0.24, 0.131),
-                  lh=(-0.21, 0.15, 0.222), rh=(0.25, 0.02, 0.251), lpole=None, rpole=None),
+                  lh=(-0.200, 0.254, 0.226), rh=(0.315, 0.026, 0.251), lpole=None, rpole=None),   # AUDIT: were (-0.21, 0.15, 0.222) / (0.25, 0.02, 0.251): L forearm lay against the L thigh/shin, R hand under the R shoulder
     "fours": dict(hip=(0.03, 0.04, -0.13), spine=(-30, -12, -8), head=26,
                   lf=(-0.16, -0.18, 0.131), rf=(0.09, -0.26, 0.131),
-                  lh=(-0.26, 0.25, 0.222), rh=(0.22, 0.23, 0.180), lpole=None, rpole=None),
+                  lh=(-0.26, 0.25, 0.222), rh=(0.33, 0.08, 0.220), lpole=None, rpole=None),   # AUDIT: rh was (0.22, 0.23, 0.180): after the yaw fix the R hand sat under the head (R arm through the mane/cheek)
     "rear":  dict(hip=(0.03, 0.0, 0.06), spine=(26, 10, 4), head=18,
                   lf=(-0.17, -0.10, 0.131), rf=(0.09, -0.20, 0.131),
                   lh=(-0.50, 0.14, 0.70), rh=(0.52, 0.10, 0.70),

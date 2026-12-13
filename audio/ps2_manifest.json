@@ -1650,13 +1650,13 @@
 "chain": 3
 },
 "screams/scream_aaah.wav": {
-"sig": "199176:1797168404",
+"sig": "334840:1797180223",
 "store": 16000,
 "loop": false,
 "chain": 3
 },
 "screams/scream_agony.wav": {
-"sig": "177096:1797168404",
+"sig": "301376:1797180223",
 "store": 16000,
 "loop": false,
 "chain": 3
@@ -1668,25 +1668,25 @@
 "chain": 3
 },
 "screams/scream_help.wav": {
-"sig": "214940:1797168404",
+"sig": "323328:1797182115",
 "store": 16000,
 "loop": false,
 "chain": 3
 },
 "screams/scream_no_no.wav": {
-"sig": "225876:1797168404",
+"sig": "322896:1797182115",
 "store": 16000,
 "loop": false,
 "chain": 3
 },
 "screams/scream_nooo.wav": {
-"sig": "177908:1797168404",
+"sig": "348772:1797180317",
 "store": 16000,
 "loop": false,
 "chain": 3
 },
 "screams/scream_why.wav": {
-"sig": "185024:1797168404",
+"sig": "314268:1797180224",
 "store": 16000,
 "loop": false,
 "chain": 3
@@ -2122,13 +2122,13 @@
 "chain": 3
 },
 "manpig/manpig_death_0.wav": {
-"sig": "273326:1797175607",
+"sig": "250924:1797191037",
 "store": 22050,
 "loop": false,
 "chain": 3
 },
 "manpig/manpig_death_1.wav": {
-"sig": "253484:1797175608",
+"sig": "241326:1797191037",
 "store": 22050,
 "loop": false,
 "chain": 3
@@ -2207,6 +2207,156 @@
 },
 "manpig/manpig_swipe_2.wav": {
 "sig": "49144:1797168243",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_charge_squeal_0.wav": {
+"sig": "80046:1797180177",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_charge_squeal_1.wav": {
+"sig": "89006:1797180177",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_charge_squeal_2.wav": {
+"sig": "67246:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_charge_squeal_3.wav": {
+"sig": "81486:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_circle_scream_0.wav": {
+"sig": "172844:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_circle_scream_1.wav": {
+"sig": "177326:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_circle_scream_2.wav": {
+"sig": "178606:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_hurt_squeal_0.wav": {
+"sig": "36526:1797184534",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_hurt_squeal_1.wav": {
+"sig": "34604:1797184534",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_hurt_squeal_2.wav": {
+"sig": "46124:1797184534",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_hurt_squeal_3.wav": {
+"sig": "33966:1797184534",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_0.wav": {
+"sig": "28204:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_1.wav": {
+"sig": "25006:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_2.wav": {
+"sig": "23726:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_3.wav": {
+"sig": "28204:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_4.wav": {
+"sig": "18606:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_5.wav": {
+"sig": "30126:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_6.wav": {
+"sig": "24364:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_oink_7.wav": {
+"sig": "33324:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_retreat_scream_0.wav": {
+"sig": "119726:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_retreat_scream_1.wav": {
+"sig": "113964:1797180178",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_retreat_scream_2.wav": {
+"sig": "114606:1797180179",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_stalk_scream_0.wav": {
+"sig": "203564:1797180179",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_stalk_scream_1.wav": {
+"sig": "179244:1797180179",
+"store": 22050,
+"loop": false,
+"chain": 3
+},
+"manpig/manpig_stalk_scream_2.wav": {
+"sig": "204206:1797180179",
 "store": 22050,
 "loop": false,
 "chain": 3
