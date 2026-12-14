@@ -173,6 +173,31 @@ func tune_env(env: Environment, moon: DirectionalLight3D) -> void:
 	moon.shadow_enabled = false
 
 
+## Impact dust (Fx.impact_smoke asks for it; scripts/impact_dust.gd draws it): down here a
+## round into the rock, the coal or the floor pulverises it and shakes the settled dust loose,
+## a far bigger cloud than the plain smoke elsewhere. Per surface: the cloud's colour (dust),
+## the fresh burst's (paler: the finest powder), the heavy dust's (darker), the chips', how much
+## of it there is (amount, 1 = rock), how thick (alpha), its lingering haze, coal's glitter, timber's splinters.
+## Metal (tubs, rails, pipes) keeps the plain smoke and its sparks.
+const DUST := {
+	"rock": {"dust": Color(0.5, 0.47, 0.42), "burst": Color(0.66, 0.63, 0.57), "heavy": Color(0.36, 0.33, 0.29),
+		"chip": Color(0.3, 0.28, 0.26), "amount": 1.0, "haze": 1.0},
+	"dirt": {"dust": Color(0.44, 0.40, 0.34), "burst": Color(0.58, 0.54, 0.47), "heavy": Color(0.34, 0.30, 0.26),
+		"chip": Color(0.26, 0.24, 0.21), "amount": 0.85, "haze": 1.0},          # the floor: inches of settled dust
+	"coal": {"dust": Color(0.14, 0.135, 0.13), "burst": Color(0.22, 0.21, 0.2), "heavy": Color(0.09, 0.087, 0.085),
+		"chip": Color(0.07, 0.07, 0.075), "amount": 1.1, "haze": 1.0, "glint": 1.0},
+	"wood": {"dust": Color(0.66, 0.57, 0.43), "burst": Color(0.74, 0.66, 0.53), "heavy": Color(0.55, 0.46, 0.34),
+		"chip": Color(0.5, 0.38, 0.24), "amount": 0.5, "alpha": 0.7, "haze": 0.5, "splinter": true},
+	"settled": Color(0.55, 0.52, 0.47),      # what a heavy hit shakes off the roof and the timber
+	"settled_grit": Color(0.34, 0.32, 0.29),
+	"sift": 1.0,
+}
+
+
+func impact_dust() -> Dictionary:
+	return DUST
+
+
 ## Walls hide everything past a bend or two.
 func _batch_range(_centre: Vector3) -> float:
 	return 0.0 if OS.has_environment("GP_MINEVIEWALL") else 36.0

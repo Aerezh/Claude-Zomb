@@ -48,6 +48,10 @@ const SMOKE_TINT := {
 ## Surface by the level's default (what a hit on an untagged collider is taken to be).
 const MAP_SURF := {"mine": "rock", "foundry": "concrete", "slaughterhouse": "tile"}
 var _smoke: Node = null
+var _dust: Node = null      # the map's impact dust (scripts/impact_dust.gd), where it declares a profile
+var _dust_map: WeakRef = null
+var _dust_prof := {}
+var _no_dust := false       # GP_MINEDUST=0: the plain smoke everywhere (before/after renders)
 var _tex_names := {}        # texture -> its Art.tex name (surfaces are read off materials)
 
 
@@ -67,6 +71,7 @@ func _ready() -> void:
 	_glint_ramp.set_color(_glint_ramp.get_point_count() - 1, Color(1, 1, 1, 0))
 	_unit_box = BoxMesh.new()
 	_unit_box.size = Vector3.ONE
+	_no_dust = OS.get_environment("GP_MINEDUST") == "0"
 
 
 func _particle_quad(size: float, additive: bool) -> QuadMesh:
@@ -149,9 +154,14 @@ func impact_smoke(pos: Vector3, normal: Vector3, collider: Object, gun: String) 
 	var surf := surface_of(collider, pos, normal)
 	if surf == "":
 		return
+	var pellet := SMOKE_PELLET.has(gun)
+	# a map with a dust profile (the mine) turns the surfaces it names into a real dust cloud
+	var prof := dust_profile()
+	if prof.has(surf):
+		_dust_node().hit(pos, normal, cal, pellet, prof, prof[surf])
+		return
 	var col: Color = SMOKE_TINT.get(surf, SMOKE_TINT["dirt"])
 	var sm := _smoke_node()
-	var pellet := SMOKE_PELLET.has(gun)
 	var size := pow(cal, 1.1)       # full-grown width (m): a pistol's ~0.5, the BFR's ~2.1
 	var life := clampf(0.7 + 0.55 * cal, 0.6, 2.0)
 	var speed := 0.45 + 0.5 * cal
@@ -189,11 +199,39 @@ func _smoke_node() -> Node:
 	return _smoke
 
 
+## The level's impact-dust profile ({} for none): the map's own impact_dust(), read once per map.
+## Its keys are the surfaces (surface_of) that throw dust there instead of the plain smoke.
+func dust_profile() -> Dictionary:
+	if _no_dust or Game.main == null:
+		return {}
+	var map = Game.main.get("map")
+	if map == null:
+		return {}
+	if _dust_map == null or _dust_map.get_ref() != map:
+		_dust_map = weakref(map)
+		_dust_prof = map.impact_dust() if map.has_method("impact_dust") else {}
+	return _dust_prof
+
+
+func _dust_node() -> Node:
+	if _dust == null or not is_instance_valid(_dust) or _dust.get_parent() != _root():
+		_dust = preload("res://scripts/impact_dust.gd").new()
+		_root().add_child(_dust)
+	return _dust
+
+
 ## The puffs alive / the pool (tests).
 func smoke_stats() -> Dictionary:
+	var d := {}
+	if _dust != null and is_instance_valid(_dust):
+		d = {"dust_alive": _dust.puffs.alive_count(), "dust_cap": _dust.puffs.cap, "haze": _dust.puffs.haze_count(), "haze_merged": _dust.puffs.haze_merged,
+			"dust_spawned": _dust.puffs.spawned, "dust_recycled": _dust.puffs.recycled, "dust_peak": _dust.puffs.peak_alive, "chips": _dust.chips.alive_count(),
+			"sifts": _dust.sifts, "throttled": _dust.throttled, "cov": snappedf(_dust.puffs.cov_last, 0.01), "dust_cpu_ms": (_dust.puffs.cpu_us + _dust.chips.cpu_us) / 1000.0}
 	if _smoke == null or not is_instance_valid(_smoke):
-		return {"alive": 0, "cap": 0, "spawned": 0, "recycled": 0, "peak": 0}
-	return {"alive": _smoke.alive_count(), "cap": _smoke.CAP, "spawned": _smoke.spawned, "recycled": _smoke.recycled, "peak": _smoke.peak_alive, "cpu_ms": _smoke.cpu_us / 1000.0}
+		d.merge({"alive": 0, "cap": 0, "spawned": 0, "recycled": 0, "peak": 0})
+		return d
+	d.merge({"alive": _smoke.alive_count(), "cap": _smoke.cap, "spawned": _smoke.spawned, "recycled": _smoke.recycled, "peak": _smoke.peak_alive, "cpu_ms": _smoke.cpu_us / 1000.0})
+	return d
 
 
 ## What a round hit is made of, for its smoke: "" for flesh (no smoke), else a SMOKE_TINT
