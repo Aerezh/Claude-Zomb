@@ -14,9 +14,9 @@ are in audio/sfx_ui_src/prompts.json and the credits (audio/credits/sfx_ui_el.js
 
 Writes UNMASTERED 48 kHz .ogg renders to audio/sfx/ (ps2.py masters them into the 16-bit .wav files the game loads:
 store 32 kHz for click, good, perfect, buy, wave, clear; 22.05 kHz for bad and reload). Names, lengths and channel
-counts (wave and clear STEREO, the rest mono) are the old ones, so no game code changes (but clear is 5.0 s since
-2026-12-14, was 3.14 s: it plays at a wave's end, 30 s before the next wave's toll; a wave started early with [G]
-fades it out first, Sfx.cut_clear in waves.gd).
+counts (wave and clear STEREO, the rest mono) are the old ones, so no game code changes (but clear is 7.5 s since
+2026-12-14, was 3.14 s, then 5.0 s: it plays at a wave's end, 30 s before the next wave's toll; a wave started early
+with [G] fades it out first, Sfx.cut_clear in waves.gd).
 
 HOW THEY PLAY (unchanged): Sfx.play, non-positional, on the Spu bus (the live room), so the blips are DRY; wave and
 clear are stingers and carry their own hall. click is also the HIT MARKER (hud.gd: many per second), so it stays a
@@ -54,13 +54,19 @@ SLOTS (take = sfx_ui_src/<slot>_<take>.mp3)
            68.9 Hz -> C#2 69.3 Hz, x1.005; 0.55 s of its steady middle spliced out (2.10 s, correlation-aligned
            200 ms linear crossfade) so the breath dies away at ~4.4 s; HP 40 (the 34 Hz line itself goes, its
            half-harmonics carry the growl), high shelf 3.5 kHz -4 (breath hiss);
-           a big dark hall baked in (the user: "add reverb to it and fade out a bit sooner to make it sound smoother"):
-           RT60 3.0 s, predelay 60 ms, early taps 60-175 ms, late +2 dB, damp 2 kHz, LP 4.5 kHz, HP 110 Hz on the send,
-           wet -5 dB (was -11 dB at RT60 1.5 s), decorrelated L/R tail: the stereo; the voice stays in front;
-           5.0 s exactly, an equal-power (quarter-cosine) fade from 3.4 s (was a 0.5 s dB-linear tail-off from
-           4.5 s), eased into -20 dB at 5.0 s (then 12 ms to zero, so the last 10 ms
-           sit under -60 dB): the hall tail carries the last ~0.6 s softly out (a deeper floor lets the 10-bit crush
-           zero the last 30 ms: dead air, and the cut that follows would break the exact length). Level matched to the old brass stinger's Lbar (levels.json).
+           the dry voice eased out as in the 5 s version: an equal-power (quarter-cosine) fade from 3.4 s into -20 dB
+           at 5.0 s (the singing heard to ~4.5 s);
+           then a long dark hall baked in (the user: "add reverb to it and fade out a bit sooner to make it sound
+           smoother", then "make the reverb longer": the echo rings on past the voice, 7-8 s in all):
+           RT60 8 s nominal (was 3.0 s; the damping makes the tail fall ~9 dB/s, a measured T60 of ~6.6 s),
+           predelay 80 ms (was 60), early taps 80-234 ms, size 2.0 (was 1.6: longer, denser combs), late +3 dB,
+           damp 1.5 kHz (was 2 kHz) and LP 3.8 kHz (was 4.5 kHz): a darker, smoother late tail; HP 110 Hz on the
+           send, wet -5 dB as before (the wet/dry balance under the voice unchanged: the voice stays in front),
+           decorrelated L/R tail (L/R correlation ~-0.1 in the tail): the stereo;
+           7.5 s exactly: the tail's last 0.6 s eased 3 dB (equal-power) to sit at the 10-bit crush's floor at
+           7.5 s, then 12 ms to zero, so the last 10 ms are silent but the crush leaves no dead air over 20 ms
+           (the tail falls ~35 dB from the voice's end to there). Level matched to the old brass stinger's Lbar
+           (levels.json): the voice's part as loud as the 5 s version's (Mmax +0.2 dB), the tail adds length.
 Rejected takes: click a-c (their first line sits at 5-6 kHz: a click, not a pip), good a/c (same as b, b the
 cleanest), good d (4.1 kHz: off the A family by a quarter tone), perfect b-d, bad b-d, buy a/b/d (b and d brighter
 still), reload a/b/d (one burst), wave b-d (late onsets), clear_throat a/b (a, the first pick: a 70 Hz drone with a bright
@@ -241,8 +247,10 @@ def clear():
     """clear: one breath of kargyraa-style throat singing, take c (the user's "B": a growled drone on a 68.9 Hz voice,
     period-doubled: its 34 Hz subharmonic's half-harmonics 103 / 241 / 310 Hz as strong as the voice's own lines, a
     faint formant whistle), tuned to C#2, 0.55 s of its steady middle spliced out so the breath dies away at ~4.4 s,
-    a big dark SPU hall baked in (stereo, RT60 3.0 s, wet -5 dB), an equal-power fade from 3.4 s that the hall tail
-    carries out, 5.0 s."""
+    the dry voice eased out by an equal-power fade from 3.4 s (-20 dB at 5.0 s, as before); then a long dark SPU hall
+    baked in (stereo, RT60 8 s nominal: the tail falls ~9 dB/s, T60 ~6.6 s; damp 1.5 kHz, LP 3.8 kHz, predelay
+    80 ms, wet -5 dB) that rings on past the voice, its last 0.6 s eased 3 dB to the 10-bit crush's floor and closed
+    in 12 ms: 7.5 s."""
     y = E.take2(T, "clear_throat_c")
     y = y - y.mean(0)
     y = fx.fade_in(E.lead_cut(y, -40.0, 1.0), SR, 15.0)
@@ -252,9 +260,10 @@ def clear():
     print("  splice         2.10 s -> %.3f s (%.2f s out)" % (b, b - 2.10))
     y = fx.highpass(y, SR, 40, 4)                                  # (the 34 Hz subharmonic itself is below: its
     y = fx.eq(y, SR, [("hs", 3500, -4.0)])                       # half-harmonics carry the growl) breath hiss down
-    y = fx.baked(y, SR, "hall", rt60=3.0, predelay_ms=60.0, size=1.6, wet_db=-5.0, late_db=2.0, damp_hz=2000.0,
-                 lp_hz=4500.0, hp_hz=110.0, early_taps=[(60, 0), (87, -2), (124, -4), (175, -6)], stereo=True)
-    return ep_out(fx.pad(y, int(5.0 * SR)), 3.4, 5.0)
+    y = ep_out(fx.pad(y, int(5.0 * SR)), 3.4, 5.0)                # the voice ends as it did (the 5 s stinger's fade)
+    y = fx.baked(y, SR, "hall", rt60=8.0, predelay_ms=80.0, size=2.0, wet_db=-5.0, late_db=3.0, damp_hz=1500.0,
+                 lp_hz=3800.0, hp_hz=110.0, early_taps=[(80, 0), (116, -2), (166, -4), (234, -6)], stereo=True)
+    return ep_out(fx.pad(y, int(7.5 * SR)), 6.9, 7.5, floor_db=-3.0)   # the tail at the crush floor by 7.5 s
 
 
 SLOTS = {"click": click, "good": good, "perfect": perfect, "bad": _bad, "buy": buy, "reload": reload,

@@ -120,7 +120,7 @@ func play_event(kind: String, w: int, bonus: int) -> void:
 	wave = w
 	if kind == "start":
 		state = "active"
-		Sfx.cut_clear()      # a wave started within 5 s of the last one's clear ([G]): the drone fades for the toll
+		Sfx.cut_clear()      # a wave started within 7.5 s of the last one's clear ([G]): the drone fades for the toll
 		Sfx.play("wave", 2.0, 0.0)
 		Game.hud.big_message("WAVE %d" % w, Color(0.8, 0.05, 0.03))
 	else:

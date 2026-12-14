@@ -17,7 +17,7 @@ var _snd_log := OS.has_environment("GP_SNDLOG")
 # each asked for a hit and a hit-marker click; more copies of the same sample at once only add level)
 const PER_FRAME := 2
 var _frame := -1
-var _clear_p: AudioStreamPlayer = null   # the round-clear stinger while it plays (5 s: cut_clear)
+var _clear_p: AudioStreamPlayer = null   # the round-clear stinger while it plays (7.5 s: cut_clear)
 var _plays_2d := {}
 var _plays_3d := {}
 const RELOAD_SOUNDS := ["pistol_release", "pistol_out", "pistol_drop", "m16_release", "m16_out", "m16_in",
@@ -270,8 +270,8 @@ func play(sname: String, vol_db: float = 0.0, pitch_var: float = 0.05) -> void:
 			echo(sname, cam.global_position, vol_db)
 
 
-## The round-clear stinger (a 5 s throat-sung drone) faded out over `sec` if it is still playing: a wave started
-## early ([G] in the break) tolls its gong over a clean slate instead of over the drone's last seconds.
+## The round-clear stinger (a ~4.5 s throat-sung drone and its hall echo: 7.5 s) faded out over `sec` if it is still
+## playing: a wave started early ([G] in the break) tolls its gong over a clean slate, not over the drone or its echo.
 func cut_clear(sec: float = 0.35) -> void:
 	if not is_instance_valid(_clear_p) or not _clear_p.playing:
 		return
