@@ -1,9 +1,10 @@
 extends Node
 ## Sound effects: PS2-mastered files (audio/<category>/<name>.wav or .ogg, 32 kHz: audio/ps2.py writes
 ## one-shots as 16-bit PCM .wav, loops as Ogg) loaded by name over
-## lo-fi synthesized fallbacks (32 kHz mono, generated at startup).
+## lo-fi synthesized fallbacks (32 kHz mono, generated at startup, bit-crushed like the files: _wav()).
 
 const RATE := 32000     # PS2: the SPU2's usual sample rate (was 22050, PS1-ish)
+const Ps2Crush := preload("res://scripts/ps2_crush.gd")    # the bit-crush for the procedural sounds (_wav)
 var sounds := {}
 var _voices := 0
 var _ambient: AudioStreamPlayer
@@ -986,11 +987,15 @@ func _fly_tick(delta: float) -> void:
 
 # ------------------------------------------------------------ synthesis
 
+## Every procedural sound goes through here: bit-crushed as the sound files are (scripts/ps2_crush.gd: a
+## 16 kHz sample-and-hold, 10 bits, no dither; audio/ps2.py crush()), at the old level (32000 / 32768 of
+## full scale), so the 16-bit data are exact 10-bit codes (multiples of 64).
 func _wav(s: PackedFloat32Array, loop: bool = false) -> AudioStreamWAV:
+	var c := Ps2Crush.crush(s, RATE, loop, 32000.0 / 32768.0)
 	var data := PackedByteArray()
-	data.resize(s.size() * 2)
-	for i in s.size():
-		data.encode_s16(i * 2, int(clampf(s[i], -1.0, 1.0) * 32000.0))
+	data.resize(c.size() * 2)
+	for i in c.size():
+		data.encode_s16(i * 2, int(c[i] * 32768.0))
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
 	w.mix_rate = RATE

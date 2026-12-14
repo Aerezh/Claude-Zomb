@@ -9,6 +9,8 @@ pulses slowly, electric crackle, and a faint high whine riding over it all.
   laser_stop    the power-down: the drone falling away into a sub thump
 
 Usage:  python3 laser.py   -> audio/laser/*.ogg
+        then  python3 -B ps2.py --crush-migrate laser   (the game's bit-crush, Dec 2026: the
+        laser is never VAG-mastered, but it is crushed; a regenerated file is crushed again)
 """
 import os
 import subprocess

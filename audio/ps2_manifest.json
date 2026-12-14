@@ -5,9 +5,24 @@
 "loop": true,
 "chain": 3
 },
-"laser/laser_loop.ogg": "122458:1794761992",
-"laser/laser_start.ogg": "22517:1794761992",
-"laser/laser_stop.ogg": "20244:1794761992",
+"laser/laser_loop.ogg": {
+"sig": "293856:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered), loop",
+"md5": "410caaa3c69022730623fe94906b7c22"
+},
+"laser/laser_start.ogg": {
+"sig": "47664:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered)",
+"md5": "5edbd10c87859c96f4b32309aaa680ee"
+},
+"laser/laser_stop.ogg": {
+"sig": "43374:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered)",
+"md5": "eeda94be373a4aa87998c0b3f5f2a8b1"
+},
 "ambience/furnace_loop.ogg": {
 "sig": "2057755:1797171223",
 "store": 16000,
@@ -2360,5 +2375,29 @@
 "store": 22050,
 "loop": false,
 "chain": 3
+},
+"../music/ogg/01_rust_perimeter.ogg": {
+"sig": "5021760:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered)",
+"md5": "19fd59d08395a2ae29ab2582e80e8b36"
+},
+"../music/ogg/02_foundry_hymn.ogg": {
+"sig": "4754459:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered)",
+"md5": "3a952ff75e25ba6bf7c04639520a094d"
+},
+"../music/ogg/03_last_light.ogg": {
+"sig": "4836706:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered)",
+"md5": "448c6c70c087940010da595d63845bee"
+},
+"../music/ogg/04_salt_and_iron.ogg": {
+"sig": "9939503:1797265680",
+"crush": "10 bit, 16000 Hz hold",
+"only": "crush (never VAG-mastered), loop",
+"md5": "d2d2fb6e31fa8b1c5d148e55e9a2e8ed"
 }
 }

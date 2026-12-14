@@ -4,7 +4,8 @@ PS2 mastering: puts every sound file in the game through what a PS2 would have
 done to it. This is the ONE final mastering step: generators write unmastered
 files (44.1 or 48 kHz float renders, encoded as .ogg) and this script turns
 each into what the game plays. (The SPU2's hardware reverb is done live, per
-map, in sfx.gd; the Helios firing sound, audio/laser/*, is never touched.)
+map, in sfx.gd; the Helios firing sound, audio/laser/*, is never put through
+this chain: since Dec 2026 it gets step 6, the bit-crush, alone, as the music does.)
 
 The chain, per file and per channel (brief.md 1.1 / 6.3):
   1. anti-alias: 8th-order Butterworth low-pass at 0.45 x store (zero phase,
@@ -48,7 +49,7 @@ The chain, per file and per channel (brief.md 1.1 / 6.3):
 
 API (other scripts import these):
   vag(x)                        4-bit ADPCM round trip, float in/out (-1..1)
-  store_for(rel)                storage rate for "<folder>/<name>[.ogg]" (None for laser/*)
+  store_for(rel)                storage rate for "<folder>/<name>[.ogg]" (None for laser/*: never VAG-mastered)
   is_loop(rel)                  True for the loop files
   game_ext(rel)                 ".wav" or ".ogg": the container the game loads that file as
   rel_of(path)                  "<folder>/<name>.ogg" for a path (parent folder + file name)
@@ -78,11 +79,17 @@ API (other scripts import these):
                                 mastered again: its decoded samples are rewritten
                                 in the container game_ext names (convert).
                                 --dry lists what would be mastered and how.
-  python3 -B ps2.py --crush-migrate [dirs or files... | music]
+  python3 -B ps2.py --crush-migrate [dirs or files... | laser | music]
                                 step 6 ALONE on files mastered before it (manifest chain 2 or a bare
                                 entry), in place, same container, rate and channels; their entries
-                                become chain 3. Idempotent. laser/* is listed as skipped. The music is
-                                only crushed when named ("music": music/ogg/*.ogg, held at 16 kHz).
+                                become chain 3. Idempotent. Also crushes the files that never go
+                                through the VAG chain (user request, Dec 2026: "the bit crush should
+                                apply to every sound in the game"): the Helios firing sound
+                                (laser/*, NEVER: crushed only, its entry gets no chain number) and
+                                the music (music/ogg/*.ogg); both held at 16 kHz in their own rate.
+                                The default (no dirs) does all of DIRS, laser and music.
+  The sounds the game synthesises at runtime (sfx.gd's procedural fallbacks) get the same crush
+  when their PCM is built: scripts/ps2_crush.gd (CRUSH_BITS / CRUSH_HOLD_HZ mirror these).
 """
 import fnmatch
 import json
@@ -98,7 +105,11 @@ from scipy.signal import resample_poly, lfilter, butter, sosfiltfilt
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, "ps2_manifest.json")
 DIRS = ["guns", "reload", "zombie", "screams", "ambience", "forest", "factory", "mine", "sfx", "flamer", "lich", "helios", "slaughter", "manpig"]  # --- lich; helios: the Helios's sub layer (helios_sub.py); slaughter: the slaughterhouse (slaughterhouse_el.py)
-NEVER = ["laser/*"]          # the Helios firing sound (and radiation.gd's hum): never re-mastered
+NEVER = ["laser/*"]          # the Helios firing sound (and radiation.gd's hum): never VAG-re-mastered (no chain, no
+                             # level change); since Dec 2026 it IS bit-crushed (step 6 alone, --crush-migrate laser)
+CRUSH_SKIP = ["laser/source_*"]   # not a game sound: laser.py / reloads.py read it (the game never loads it), so never crushed
+CRUSH_LOOPS = {"laser/laser_loop", "../music/ogg/04_salt_and_iron"}   # loops among the crush-only files (sfx.gd loops
+                             # the Helios's; menu_scene.gd loops the menu theme): checked for a whole number of hold ticks
 RATE = 32000                 # the container rate of every mastered file
 CHAIN_VERSION = 3            # 1: VAG at 32 kHz (before the remake); 2: storage-rate chain; 3: + the bit-crush (step 6)
 CRUSH_BITS = 10              # step 6, the bit-crush (user request, Dec 2026): quantise to this many bits, no dither ...
@@ -106,7 +117,7 @@ CRUSH_HOLD_HZ = 16000        # ... after a sample-and-hold at min(this, store) H
 CRUSH_OGG_Q = 10             # Vorbis quality of the mastered Oggs (the loops) since the crush: q6 (the old setting)
                              # smears it (decoded vs crushed: the crush's error kept at r = 0.53..0.92), q10 keeps
                              # it (r = 0.88..0.999 for most; slaughter/bed_loop 0.79, helios_sub_loop 0.56) for ~2.9x the bytes (the 17 loops: 5.0 -> 14.4 MB)
-MUSIC = os.path.join(os.path.dirname(HERE), "music", "ogg")   # --crush-migrate music: not crushed unless asked
+MUSIC = os.path.join(os.path.dirname(HERE), "music", "ogg")   # --crush-migrate music: crushed (step 6 alone) since Dec 2026
 
 # Storage rate per file (brief.md table 1.1). First match wins; patterns are
 # fnmatch globs on "<folder>/<name>" (no extension).
@@ -155,7 +166,7 @@ LOOPS = {"sfx/wind", "sfx/embers", "sfx/flies", "ambience/furnace_loop", "factor
 
 # The container the game loads (game_ext): one-shots are 16-bit PCM .wav (no decoder to set up when
 # they play: see the chain, step 5). Ogg stays for the loops (long, and each started once) and for the
-# files their own scripts load by an .ogg path: the Helios's (sfx.gd; never mastered anyway). The menu
+# files their own scripts load by an .ogg path: the Helios's (sfx.gd; never VAG-mastered, only crushed). The menu
 # screams (menu_scene.gd), the Brazier's one-shots (flamer.py, its reload; flamer_loop is a loop) and
 # the Lich's (lich_sfx.gd) load .wav first since Nov 2026. fnmatch globs on "<folder>/<name>".
 OGG = ["laser/*"]
@@ -527,6 +538,12 @@ def _sig(p):
     return "%d:%d" % (st.st_size, int(st.st_mtime))
 
 
+def _md5(p):
+    import hashlib
+    with open(p, "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()
+
+
 def _done(entry, sig):
     if isinstance(entry, dict):
         return entry.get("sig") == sig
@@ -543,20 +560,29 @@ def crush_file(path, store=None, loop=False):
     return len(x), x.shape[1], sr, trim
 
 
-def _crushed(entry):
-    """True when a manifest entry's file already went through the crush (chain 3, or crush_migrate)."""
-    return isinstance(entry, dict) and ((entry.get("chain") or 0) >= 3 or bool(entry.get("crush")))
+def _crushed(entry, path=None):
+    """True when a manifest entry's file already went through the crush (chain 3, or crush_migrate).
+    With `path` (the crush-only files: laser/*, the music) the file must also still be the one crushed
+    (its md5: a fresh checkout's new mtimes do not make it look new), so a regenerated laser or track
+    is crushed again, and a crushed one never twice."""
+    if not isinstance(entry, dict):
+        return False
+    if path is not None:
+        return bool(entry.get("crush")) and entry.get("md5") == _md5(path)
+    return (entry.get("chain") or 0) >= 3 or bool(entry.get("crush"))
 
 
 def crush_migrate(args):
     """python3 -B ps2.py --crush-migrate [dirs or files...] : apply ONLY step 6 (the crush) to files
     mastered before it (manifest chain 2, or a bare "size:mtime" entry), in place, and mark them chain 3.
-    The VAG chain is not run again. Default: every folder in DIRS; laser/* is never touched (listed as
-    skipped). The music is not crushed unless named: `--crush-migrate music` (music/ogg, no store rate:
-    held at CRUSH_HOLD_HZ). Idempotent: a file whose entry is already crushed is left alone."""
+    The VAG chain is not run again. Default: every folder in DIRS, then laser and music. The Helios
+    firing sound (laser/*, NEVER) and the music (music/ogg) are crush-only: no store rate (held at
+    CRUSH_HOLD_HZ in their own rate), no chain number, no level change beyond the crush's rounding;
+    CRUSH_SKIP (laser/source_*, a generator input) is listed as skipped. Idempotent: a file whose entry
+    is already crushed is left alone (a crush-only file: while its md5 matches the entry)."""
     man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     todo = []
-    for d in (args or DIRS + ["laser"]):         # (laser: only to list its files as skipped)
+    for d in (args or DIRS + ["laser", "music"]):
         full = MUSIC if d in ("music", "music/ogg") else (d if os.path.isabs(d) else os.path.join(HERE, d))
         if os.path.isfile(full):
             todo.append(full)
@@ -568,22 +594,26 @@ def crush_migrate(args):
     for p in todo:
         rel = os.path.relpath(p, HERE).replace(os.sep, "/")
         music = os.path.abspath(p).startswith(MUSIC + os.sep)
-        if not music and is_never(rel):
-            skipped.append((rel, "never touched (the Helios firing sound)"))
+        if any(fnmatch.fnmatchcase(_key(rel), c) for c in CRUSH_SKIP):
+            skipped.append((rel, "not a game sound (a generator's source): never crushed"))
             continue
+        only = music or is_never(rel)               # crush-only: never VAG-mastered
         e = man.get(rel)
-        if _crushed(e):
+        if _crushed(e, p if only else None):
             n_had += 1
             continue
-        if e is None and not music:
+        if e is None and not only:
             skipped.append((rel, "not mastered yet (ps2.py will master and crush it)"))
             continue
-        st = None if music else (e.get("store") if isinstance(e, dict) else None) or store_for(rel)
-        lp = False if music else is_loop(rel)
+        st = None if only else (e.get("store") if isinstance(e, dict) else None) or store_for(rel)
+        lp = (_key(rel) in CRUSH_LOOPS) if only else is_loop(rel)
         n, ch, sr, trim = crush_file(p, st, lp)
-        e = dict(e) if isinstance(e, dict) else ({} if music else {"store": store_for(rel), "loop": lp})
+        e = {} if only else (dict(e) if isinstance(e, dict) else {"store": store_for(rel), "loop": lp})
         e.update({"sig": _sig(p), "crush": "%d bit, %d Hz hold" % (CRUSH_BITS, crush_hold_hz(st))})
-        if not music:
+        if only:
+            e["only"] = "crush (never VAG-mastered)" + (", loop" if lp else "")
+            e["md5"] = _md5(p)
+        else:
             e["chain"] = CHAIN_VERSION
         if trim:
             e["crush_trim_db"] = round(trim, 3)
