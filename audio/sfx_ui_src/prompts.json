@@ -130,6 +130,8 @@
    "b": "s16bM4RftFT73o9Rq9EA",
    "c": "dWV4tybj4v84IucvMgH3"
   },
+  "picked": "c",
+  "picked_note": "2026-12-14: the user chose c (\"B\" in the review reel: darker, a real subharmonic growl, a fainter whistle) over a; only clear_throat_c.mp3 is kept",
   "targets": [
    "audio/sfx/clear.wav"
   ],

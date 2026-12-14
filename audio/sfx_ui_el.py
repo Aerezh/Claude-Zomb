@@ -47,19 +47,24 @@ SLOTS (take = sfx_ui_src/<slot>_<take>.mp3)
   wave     wave_a, STEREO (one heavy gong toll in a hall: its 321 Hz line -> E4 330 Hz, x1.027), HP 40, high shelf
            2 kHz +3 (the old toll's metal shimmer: centroid 2 kHz, the take's 0.7 kHz), 2.99 s with a 0.9 s tail-off (to -24 dB:
            the hall rings to the end).
-  clear    clear_throat_a, STEREO (2026-12-14: one breath of a deep male throat singer, kargyraa style: a growled
-           70 Hz drone whose waveform alternates big and small cycles (the period-doubled rattle), the formant whistle
-           gliding 1.6 -> 1.05 kHz at ~1.5 s, swelling ~8 dB to the end of the breath; the take is a near-mono voice):
-           70.0 Hz -> C#2 69.3 Hz, x0.990; 0.29 s of its steady middle spliced out (2.95 s, correlation-aligned
-           150 ms linear crossfade) so the breath dies away at ~4.8 s; HP 45, high shelf 3.5 kHz -4 (breath hiss);
-           the "hall" space baked in (dark: damp 2.5 kHz, LP 5 kHz, wet -11 dB, decorrelated L/R tail: the stereo);
-           5.0 s exactly, a 0.5 s tail-off to -18 dB (deep enough to be a decay, shallow enough that the 10-bit
-           crush leaves no dead air at the end). Level matched to the old brass stinger's Lbar (levels.json).
-
+  clear    clear_throat_c, STEREO (2026-12-14, the user's pick "B" over take a: one breath of a deep male throat
+           singer, kargyraa style, darker than a: a growled drone on a 68.9 Hz voice, period-doubled, so a real
+           34 Hz subharmonic rattle whose half-harmonics (1.5x, 2.5x, 3.5x...) stand as strong as the voice's own lines;
+           its formant whistle faint, ~24 dB under the drone; the take is a near-mono voice):
+           68.9 Hz -> C#2 69.3 Hz, x1.005; 0.55 s of its steady middle spliced out (2.10 s, correlation-aligned
+           200 ms linear crossfade) so the breath dies away at ~4.4 s; HP 40 (the 34 Hz line itself goes, its
+           half-harmonics carry the growl), high shelf 3.5 kHz -4 (breath hiss);
+           a big dark hall baked in (the user: "add reverb to it and fade out a bit sooner to make it sound smoother"):
+           RT60 3.0 s, predelay 60 ms, early taps 60-175 ms, late +2 dB, damp 2 kHz, LP 4.5 kHz, HP 110 Hz on the send,
+           wet -5 dB (was -11 dB at RT60 1.5 s), decorrelated L/R tail: the stereo; the voice stays in front;
+           5.0 s exactly, an equal-power (quarter-cosine) fade from 3.4 s (was a 0.5 s dB-linear tail-off from
+           4.5 s), eased into -20 dB at 5.0 s (then 12 ms to zero, so the last 10 ms
+           sit under -60 dB): the hall tail carries the last ~0.6 s softly out (a deeper floor lets the 10-bit crush
+           zero the last 30 ms: dead air, and the cut that follows would break the exact length). Level matched to the old brass stinger's Lbar (levels.json).
 Rejected takes: click a-c (their first line sits at 5-6 kHz: a click, not a pip), good a/c (same as b, b the
 cleanest), good d (4.1 kHz: off the A family by a quarter tone), perfect b-d, bad b-d, buy a/b/d (b and d brighter
-still), reload a/b/d (one burst), wave b-d (late onsets), clear_throat b/c (b: a weak whistle, 16 dB under a's; c: darker, a real
-subharmonic growl, but its whistle 24 dB under the drone: a and its gliding whistle read as throat singing at once),
+still), reload a/b/d (one burst), wave b-d (late onsets), clear_throat a/b (a, the first pick: a 70 Hz drone with a bright
+whistle gliding 1.6 -> 1.05 kHz, replaced by c on the user's choice; b: a weak whistle, 16 dB under a's),
 and the two other prompts' six takes (see prompts.json: smoother chest drones without the rattle, or synth-steady
 harmonics decaying from the onset like a pad).
 Seeded/deterministic (no random numbers).
@@ -217,22 +222,39 @@ def splice(y, a, b, xf=0.15, search=0.02, sr=SR):
     return np.concatenate([y[:i], y[i:i + k] * (1 - w) + y[best:best + k] * w, y[best + k:]]), best / sr
 
 
+def ep_out(y, t0, t1, floor_db=-20.0, close_ms=12.0, sr=SR):
+    """Cut at t1 s with an equal-power (quarter-cosine) fade from t0, eased into floor_db (the last close_ms to zero):
+    gentle at first (-3 dB halfway), the end soft, no chop."""
+    y = np.array(y[:int(t1 * sr)], float)
+    i = int(t0 * sr)
+    k = len(y) - i
+    if k > 1:
+        fl = fx.undb(floor_db)
+        g = fl + (1.0 - fl) * np.cos(0.5 * np.pi * np.linspace(0.0, 1.0, k))
+        k3 = min(k, int(close_ms / 1000 * sr))
+        g[-k3:] *= np.linspace(1, 0, k3)
+        y[i:] *= g if y.ndim == 1 else g[:, None]
+    return y
+
+
 def clear():
-    """clear: one breath of kargyraa-style throat singing (the growled drone at 70 Hz with its period-doubled
-    rattle, the formant whistle gliding 1.6 -> 1.05 kHz at ~1.5 s, swelling ~8 dB to the end), tuned to C#2, 0.29 s
-    of its steady middle spliced out so the breath ends at ~4.8 s, a dark SPU hall baked in (stereo tail), 5.0 s."""
-    y = E.take2(T, "clear_throat_a")
+    """clear: one breath of kargyraa-style throat singing, take c (the user's "B": a growled drone on a 68.9 Hz voice,
+    period-doubled: its 34 Hz subharmonic's half-harmonics 103 / 241 / 310 Hz as strong as the voice's own lines, a
+    faint formant whistle), tuned to C#2, 0.55 s of its steady middle spliced out so the breath dies away at ~4.4 s,
+    a big dark SPU hall baked in (stereo, RT60 3.0 s, wet -5 dB), an equal-power fade from 3.4 s that the hall tail
+    carries out, 5.0 s."""
+    y = E.take2(T, "clear_throat_c")
     y = y - y.mean(0)
     y = fx.fade_in(E.lead_cut(y, -40.0, 1.0), SR, 15.0)
-    f = E.peak_freq(y, 50, 100, t0=0.5, t1=3.0)                   # the drone's fundamental (~70 Hz)
-    y = tuned(y, f, a_note(f), "clear_throat_a")                  # -> C#2 69.3 Hz
-    y, b = splice(y, 2.95, 3.25)
-    print("  splice         2.95 s -> %.3f s (%.2f s out)" % (b, b - 2.95))
-    y = fx.highpass(y, SR, 45, 4)
-    y = fx.eq(y, SR, [("hs", 3500, -4.0)])                       # the breath hiss down, the whistle kept
-    y = fx.baked(y, SR, "hall", wet_db=-11.0, damp_hz=2500.0, lp_hz=5000.0, hp_hz=120.0, stereo=True)
-    n = int(5.0 * SR)
-    return E.end_fade(fx.pad(y, n), n, 500.0, -18.0)
+    f = E.peak_freq(y, 50, 100, t0=0.5, t1=4.5)                   # the voice's fundamental (~69 Hz)
+    y = tuned(y, f, a_note(f), "clear_throat_c")                  # -> C#2 69.3 Hz
+    y, b = splice(y, 2.10, 2.65, xf=0.2)
+    print("  splice         2.10 s -> %.3f s (%.2f s out)" % (b, b - 2.10))
+    y = fx.highpass(y, SR, 40, 4)                                  # (the 34 Hz subharmonic itself is below: its
+    y = fx.eq(y, SR, [("hs", 3500, -4.0)])                       # half-harmonics carry the growl) breath hiss down
+    y = fx.baked(y, SR, "hall", rt60=3.0, predelay_ms=60.0, size=1.6, wet_db=-5.0, late_db=2.0, damp_hz=2000.0,
+                 lp_hz=4500.0, hp_hz=110.0, early_taps=[(60, 0), (87, -2), (124, -4), (175, -6)], stereo=True)
+    return ep_out(fx.pad(y, int(5.0 * SR)), 3.4, 5.0)
 
 
 SLOTS = {"click": click, "good": good, "perfect": perfect, "bad": _bad, "buy": buy, "reload": reload,
