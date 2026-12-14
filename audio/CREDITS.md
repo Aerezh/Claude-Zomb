@@ -306,7 +306,7 @@ Recordings under CC BY must be credited as below wherever the game is distribute
   - Prompts:
     - Dull low falling buzz with a muted metal clunk, error sound, short, dry (0.7 s, influence 0.60)
     - Cash register: coins clinking and a small register bell ding, short, dry (0.7 s, influence 0.60)
-    - Short orchestral brass and strings cadence resolving from minor to major, triumphant but dark, in a hall (3.5 s, influence 0.50)
+    - Deep dark male throat singing, low growling kargyraa drone with eerie whistling overtones, ominous, slow (6.0 s, influence 0.55)
     - A tiny crisp mechanical relay tick, very short, clean, dry (0.5 s, influence 0.60)
     - Two small bell notes rising a fifth, clean chime, short, dry (0.6 s, influence 0.60)
     - Three bright bell notes rising quickly, clean sparkling chime, short, dry (0.8 s, influence 0.60)

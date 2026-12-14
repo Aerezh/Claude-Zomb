@@ -118,22 +118,40 @@
    "audio/sfx/wave.wav"
   ]
  },
- "clear": {
-  "prompt": "Short orchestral brass and strings cadence resolving from minor to major, triumphant but dark, in a hall",
-  "duration_seconds": 3.5,
+ "clear_throat": {
+  "prompt": "Deep dark male throat singing, low growling kargyraa drone with eerie whistling overtones, ominous, slow",
+  "duration_seconds": 6.0,
   "loop": false,
-  "prompt_influence": 0.5,
-  "flow_id": "IJ81qVOKzaouQTXtyEVk",
-  "node_id": "K9b54butB56WWAjyriAU",
+  "prompt_influence": 0.55,
+  "flow_id": "O3vlGSSs7EClBZLdyWMZ",
+  "node_id": "aUgU5R9PqBuYqU5AtlDP",
   "generation_ids": {
-   "a": "RcW8ZPjQ8ftdYRpopLtw",
-   "b": "5EAsDFbrOrQaFuJyL9iZ",
-   "c": "m38GP3jcTdcatNrc0Qra",
-   "d": "Z5cuA4VUa830Z368Sx2q"
+   "a": "OrmGBwyYZ8NmsE38zpP3",
+   "b": "s16bM4RftFT73o9Rq9EA",
+   "c": "dWV4tybj4v84IucvMgH3"
   },
   "targets": [
    "audio/sfx/clear.wav"
-  ]
+  ],
+  "generated": "2026-12-14 (flow 'Grim Perimeter clear (throat singing)')",
+  "other_prompts_tried": {
+   "Solo male Tuvan throat singer, one long very low guttural drone with a rattling subharmonic growl and a thin ghostly overtone whistle, dark ritual chant, a little hall reverb, no instruments (6 s, influence 0.60)": {
+    "node_id": "oobpB5aDRr4tr3ATe4bl",
+    "generation_ids": [
+     "cs0FrTeqJyWrVC9ezklZ",
+     "FYMMpqKEuI4aTkgiYZfp",
+     "CcXtlEvM9WdlNRuWJrer"
+    ]
+   },
+   "Ominous deep male overtone chant, a single sustained bass growl swelling then fading, eerie harmonic whistles above it, dark cave ritual, voice only (6 s, influence 0.50)": {
+    "node_id": "UdIL1r5YenBccgYLotKv",
+    "generation_ids": [
+     "EyXQKzbCReEevsVVWKAv",
+     "2Qa1LE2erldFckAOikaK",
+     "lsNut3ftPDgoJXhFzswS"
+    ]
+   }
+  }
  },
- "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C')"
+ "model": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), generated 2026-12-13 on the user's ElevenLabs account (flow 'Grim Perimeter remake C'); clear_throat generated 2026-12-14 (flow 'Grim Perimeter clear (throat singing)')"
 }

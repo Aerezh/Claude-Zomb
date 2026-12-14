@@ -32,8 +32,8 @@
   "generator": "sfx_ui_el",
   "licence": "Generated (ElevenLabs Sound Effects, project owner's account)",
   "page": "https://elevenlabs.io/sound-effects",
-  "use": "take audio/sfx_ui_src/clear_d.mp3",
-  "prompt": "Short orchestral brass and strings cadence resolving from minor to major, triumphant but dark, in a hall (3.5 s, influence 0.50)"
+  "use": "take audio/sfx_ui_src/clear_throat_a.mp3",
+  "prompt": "Deep dark male throat singing, low growling kargyraa drone with eerie whistling overtones, ominous, slow (6.0 s, influence 0.55)"
  },
  {
   "output": "audio/sfx/click.wav",

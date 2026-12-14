@@ -17,6 +17,7 @@ var _snd_log := OS.has_environment("GP_SNDLOG")
 # each asked for a hit and a hit-marker click; more copies of the same sample at once only add level)
 const PER_FRAME := 2
 var _frame := -1
+var _clear_p: AudioStreamPlayer = null   # the round-clear stinger while it plays (5 s: cut_clear)
 var _plays_2d := {}
 var _plays_3d := {}
 const RELOAD_SOUNDS := ["pistol_release", "pistol_out", "pistol_drop", "m16_release", "m16_out", "m16_in",
@@ -261,10 +262,24 @@ func play(sname: String, vol_db: float = 0.0, pitch_var: float = 0.05) -> void:
 	add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)
+	if sname == "clear":
+		_clear_p = p
 	if ECHOES.has(sname) and amb_kind in CAVE_MAPS:
 		var cam := get_viewport().get_camera_3d() if Game.world == null else Game.world.get_viewport().get_camera_3d()
 		if cam:
 			echo(sname, cam.global_position, vol_db)
+
+
+## The round-clear stinger (a 5 s throat-sung drone) faded out over `sec` if it is still playing: a wave started
+## early ([G] in the break) tolls its gong over a clean slate instead of over the drone's last seconds.
+func cut_clear(sec: float = 0.35) -> void:
+	if not is_instance_valid(_clear_p) or not _clear_p.playing:
+		return
+	var p := _clear_p
+	_clear_p = null
+	var tw := create_tween()
+	tw.tween_property(p, "volume_db", p.volume_db - 40.0, sec)
+	tw.tween_callback(p.queue_free)
 
 
 # ------------------------------------------------------------ industrial ambience

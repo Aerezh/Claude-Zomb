@@ -14,7 +14,9 @@ are in audio/sfx_ui_src/prompts.json and the credits (audio/credits/sfx_ui_el.js
 
 Writes UNMASTERED 48 kHz .ogg renders to audio/sfx/ (ps2.py masters them into the 16-bit .wav files the game loads:
 store 32 kHz for click, good, perfect, buy, wave, clear; 22.05 kHz for bad and reload). Names, lengths and channel
-counts (wave and clear STEREO, the rest mono) are the old ones, so no game code changes.
+counts (wave and clear STEREO, the rest mono) are the old ones, so no game code changes (but clear is 5.0 s since
+2026-12-14, was 3.14 s: it plays at a wave's end, 30 s before the next wave's toll; a wave started early with [G]
+fades it out first, Sfx.cut_clear in waves.gd).
 
 HOW THEY PLAY (unchanged): Sfx.play, non-positional, on the Spu bus (the live room), so the blips are DRY; wave and
 clear are stingers and carry their own hall. click is also the HIT MARKER (hud.gd: many per second), so it stays a
@@ -45,14 +47,21 @@ SLOTS (take = sfx_ui_src/<slot>_<take>.mp3)
   wave     wave_a, STEREO (one heavy gong toll in a hall: its 321 Hz line -> E4 330 Hz, x1.027), HP 40, high shelf
            2 kHz +3 (the old toll's metal shimmer: centroid 2 kHz, the take's 0.7 kHz), 2.99 s with a 0.9 s tail-off (to -24 dB:
            the hall rings to the end).
-  clear    clear_d, STEREO (brass and strings from C minor resolving to C: down 3 semitones, x0.841, into A minor ->
-           A), crowned with an A5 bell note (880 Hz with the UI bell's partial ratios 1 / 2.0 / 3.18 / 4.28, t60 1.1 s,
-           -15 dB re the stinger's RMS) on the resolution at 1.45 s, as the old clear; HP 50, 3.14 s, 0.9 s tail-off (to
-           -24 dB).
+  clear    clear_throat_a, STEREO (2026-12-14: one breath of a deep male throat singer, kargyraa style: a growled
+           70 Hz drone whose waveform alternates big and small cycles (the period-doubled rattle), the formant whistle
+           gliding 1.6 -> 1.05 kHz at ~1.5 s, swelling ~8 dB to the end of the breath; the take is a near-mono voice):
+           70.0 Hz -> C#2 69.3 Hz, x0.990; 0.29 s of its steady middle spliced out (2.95 s, correlation-aligned
+           150 ms linear crossfade) so the breath dies away at ~4.8 s; HP 45, high shelf 3.5 kHz -4 (breath hiss);
+           the "hall" space baked in (dark: damp 2.5 kHz, LP 5 kHz, wet -11 dB, decorrelated L/R tail: the stereo);
+           5.0 s exactly, a 0.5 s tail-off to -18 dB (deep enough to be a decay, shallow enough that the 10-bit
+           crush leaves no dead air at the end). Level matched to the old brass stinger's Lbar (levels.json).
 
 Rejected takes: click a-c (their first line sits at 5-6 kHz: a click, not a pip), good a/c (same as b, b the
 cleanest), good d (4.1 kHz: off the A family by a quarter tone), perfect b-d, bad b-d, buy a/b/d (b and d brighter
-still), reload a/b/d (one burst), wave b-d (late onsets), clear a-c (a and c stay major: no minor-to-major turn).
+still), reload a/b/d (one burst), wave b-d (late onsets), clear_throat b/c (b: a weak whistle, 16 dB under a's; c: darker, a real
+subharmonic growl, but its whistle 24 dB under the drone: a and its gliding whistle read as throat singing at once),
+and the two other prompts' six takes (see prompts.json: smoother chest drones without the rattle, or synth-steady
+harmonics decaying from the onset like a pad).
 Seeded/deterministic (no random numbers).
 """
 import os
@@ -194,24 +203,36 @@ def wave():
     return E.end_fade(y, len(y), 900.0, -24.0)
 
 
+def splice(y, a, b, xf=0.15, search=0.02, sr=SR):
+    """y with [a, b) seconds taken out: the join point after b moved (within +-search s) to where the waveform best
+    matches the one after a (cross-correlation of the mid over xf), then a linear crossfade of xf (the two sides are
+    the same steady drone, so linear keeps the level flat)."""
+    i, k, n = int(a * sr), int(xf * sr), int(search * sr)
+    m = y.mean(1)
+    ref = m[i:i + k]
+    j0 = int(b * sr)
+    best = max(range(j0 - n, j0 + n + 1), key=lambda j: float(np.dot(ref, m[j:j + k])) /
+               (np.sqrt(np.dot(m[j:j + k], m[j:j + k])) + 1e-12))
+    w = np.linspace(0.0, 1.0, k)[:, None]
+    return np.concatenate([y[:i], y[i:i + k] * (1 - w) + y[best:best + k] * w, y[best + k:]]), best / sr
+
+
 def clear():
-    y = E.take2(T, "clear_d")
+    """clear: one breath of kargyraa-style throat singing (the growled drone at 70 Hz with its period-doubled
+    rattle, the formant whistle gliding 1.6 -> 1.05 kHz at ~1.5 s, swelling ~8 dB to the end), tuned to C#2, 0.29 s
+    of its steady middle spliced out so the breath ends at ~4.8 s, a dark SPU hall baked in (stereo tail), 5.0 s."""
+    y = E.take2(T, "clear_throat_a")
     y = y - y.mean(0)
-    y = fx.fade_in(E.lead_cut(y, -40.0, 1.0), SR, 2.0)
-    r = 2 ** (-3 / 12.0)
-    print("  clear_d        C minor -> C, down 3 semitones x%.3f (A minor -> A)" % r)
-    y = fx.pitch(y, r)
-    y = fx.highpass(y, SR, 50, 4)
-    n = int(3.14 * SR)
-    y = fx.pad(y, n + SR)
-    bell = fx.partials([880.0, 1760.0 * 1.0, 880 * 3.18, 880 * 4.28], [1.0, 0.45, 0.3, 0.15], [1.1, 0.8, 0.5, 0.35],
-                       1.6, SR, rng=1)
-    bell = fx.highpass(bell, SR, 300, 2)
-    t0 = int(1.45 * SR)
-    g = E.rms(y[:n]) * fx.undb(-15.0) / (E.rms(bell[:int(0.3 * SR)]) + 1e-12)
-    for c, w in enumerate((0.9, 1.1)):                         # a little right of centre
-        y[t0:t0 + len(bell), c] += bell * g * w
-    return E.end_fade(y, n, 900.0, -24.0)
+    y = fx.fade_in(E.lead_cut(y, -40.0, 1.0), SR, 15.0)
+    f = E.peak_freq(y, 50, 100, t0=0.5, t1=3.0)                   # the drone's fundamental (~70 Hz)
+    y = tuned(y, f, a_note(f), "clear_throat_a")                  # -> C#2 69.3 Hz
+    y, b = splice(y, 2.95, 3.25)
+    print("  splice         2.95 s -> %.3f s (%.2f s out)" % (b, b - 2.95))
+    y = fx.highpass(y, SR, 45, 4)
+    y = fx.eq(y, SR, [("hs", 3500, -4.0)])                       # the breath hiss down, the whistle kept
+    y = fx.baked(y, SR, "hall", wet_db=-11.0, damp_hz=2500.0, lp_hz=5000.0, hp_hz=120.0, stereo=True)
+    n = int(5.0 * SR)
+    return E.end_fade(fx.pad(y, n), n, 500.0, -18.0)
 
 
 SLOTS = {"click": click, "good": good, "perfect": perfect, "bad": _bad, "buy": buy, "reload": reload,
@@ -225,7 +246,7 @@ def main():
     O = E.Out("sfx_ui", T)
     want = [a for a in sys.argv[1:] if a in SLOTS] or list(SLOTS)
     for n in want:
-        O.oneshot("sfx/" + n, SLOTS[n](), exact_len=n in ("click",))
+        O.oneshot("sfx/" + n, SLOTS[n](), exact_len=n in ("click", "clear"))
     O.dump()
     if not os.environ.get("GP_EL_OUT"):
         T.credits("sfx_ui_el", "Generated with ElevenLabs Sound Effects (text-to-sound v3) on the project owner's "
